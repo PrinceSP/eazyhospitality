@@ -22,16 +22,12 @@ class Home extends CI_Controller {
 	{
 
 		$api_url = $this->config->item('api_url');
-
 		$url = $api_url."booking/get_project";
-//		$data_string = array("email" => '3578225603640001', "password" => 'password');
-
 		$ch=curl_init($url);
 
 		curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, 0);
 		curl_setopt($ch, CURLOPT_CUSTOMREQUEST, "GET");
 		curl_setopt($ch, CURLOPT_POST, 0);
-//		curl_setopt($ch, CURLOPT_POSTFIELDS, $data_string);
 		curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
 		curl_setopt($ch, CURLOPT_FOLLOWLOCATION, true);
 
@@ -41,23 +37,9 @@ class Home extends CI_Controller {
 
 		$resultArray = json_decode($resultJson);
 		$datares = $resultArray->data;
-/*		$projectid = $this->uri->segment('3');
-
-		$project_data = "";
-		for ($i=0; $i < count($datares); $i++)
-		{
-			if($datares[$i]->id == $projectid)
-			{
-				$project_data = $datares[$i];
-			}
-		}*/
 		$data['project'] = $datares;
-
-//		print "<pre>";	print_r($datares);	print "</pre>"; die();
 
 		$data['content'] = $this->load->view("view_home", $data, TRUE);
 		$this->load->view("template", $data);
-
-
 	}
 }
