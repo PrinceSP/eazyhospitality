@@ -6,8 +6,8 @@
 	<meta http-equiv="X-UA-Compatible" content="IE=edge">
 	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <meta name="description" content="indonesia jaman sekarang - Premium site template for INDONESIA JAMAN SEKARANG agencies, transfers and tickets.">
-    <meta name="author" content="Ansonika">
-    <title>INDONESIA JAMAN SEKARANG - INDONESIA JAMAN SEKARANG and travel site template by Ansonika</title>
+    <meta name="author" content="Prince Siachin Pasombaran">
+    <title>INDONESIA JAMAN SEKARANG</title>
 
     <!-- Favicons-->
     <link rel="shortcut icon" href="<?=base_url()?>/asset/img/favicon.ico" type="image/x-icon">
@@ -15,17 +15,15 @@
     <link rel="apple-touch-icon" type="image/x-icon" sizes="72x72" href="<?=base_url()?>/asset/img/apple-touch-icon-72x72-precomposed.png">
     <link rel="apple-touch-icon" type="image/x-icon" sizes="114x114" href="<?=base_url()?>/asset/img/apple-touch-icon-114x114-precomposed.png">
     <link rel="apple-touch-icon" type="image/x-icon" sizes="144x144" href="<?=base_url()?>/asset/img/apple-touch-icon-144x144-precomposed.png">
-
     <!-- GOOGLE WEB FONT -->
     <link href="https://fonts.googleapis.com/css?family=Gochi+Hand|Montserrat:300,400,700" rel="stylesheet">
-
     <!-- COMMON CSS -->
-	<link href="<?=base_url()?>/asset/css/bootstrap.min.css" rel="stylesheet">
+	  <link href="<?=base_url()?>/asset/css/bootstrap.min.css" rel="stylesheet">
     <link href="<?=base_url()?>/asset/css/style.css" rel="stylesheet">
-	<link href="<?=base_url()?>/asset/css/vendors.css" rel="stylesheet">
+	  <link href="<?=base_url()?>/asset/css/vendors.css" rel="stylesheet">
 
 	<!-- CUSTOM CSS -->
-	<link href="<?=base_url()?>/asset/css/custom.css" rel="stylesheet">
+	  <link href="<?=base_url()?>/asset/css/custom.css" type="text/css" rel="stylesheet">
 
 </head>
 
@@ -48,7 +46,7 @@
     <!-- Header================================================== -->
     <header>
 
-        
+
         <div class="container">
             <div class="row">
                 <div class="col-3">
@@ -66,7 +64,7 @@
                         <a href="#" class="open_close" id="close_in"><i class="icon_set_1_icon-77"></i></a>
                          <ul>
                     	<?php
-                    	
+
 						if ($this->session->userdata('token') != "")
 						{
 							echo '<li class="submenu" ><a href="'.base_url().'" >Home | </a></li>';
@@ -86,7 +84,7 @@
                     </div><!-- End main-menu -->
 					<ul id="top_tools">
 <!--                    	<?php
-                    	
+
 						if ($this->session->userdata('token') != "")
 						{
 							echo '<li style="border-right: 1px solid"><a href="'.base_url().'" >Home</a></li>';
@@ -109,18 +107,18 @@
             </div>
         </div><!-- container -->
     </header><!-- End Header -->
-	
 
+<!-- load content -->
 		<?=$content?>
 
 	<!-- End main -->
-    
+
     <footer class="revealed">
         <div class="container">
             <div class="row">
                 <div class="col-md-6">
                     <h3>Contact us</h3>
-                    
+
                     <a href="https://api.whatsapp.com/send?phone=+628111717535&text=Halo, I Need More Information"> <img src="<?=base_url('asset/img')?>/whatsapp.png" alt="" width="20px" /> +62 811-1717-535</a>
                     <br/> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Monday to Friday 09.00am – 06.00pm (WIB)
                     <br/><br/>
@@ -154,7 +152,7 @@
                             <li><a href="#"><i class="icon-instagram"></i></a></li>
                             <li><a href="#"><i class="icon-youtube-play"></i></a></li>
                         </ul>
-                        <p>© indonesia jaman sekarang 2018</p>
+                        <p>© Indonesia Jaman Sekarang 2023</p>
                     </div>
                 </div>
             </div><!-- End row -->
@@ -162,7 +160,7 @@
     </footer><!-- End footer -->
 
 	<div id="toTop"></div><!-- Back to top button -->
-	
+
 	<!-- Search Menu -->
 	<div class="search-overlay-menu">
 		<span class="search-overlay-close"><i class="icon_set_1_icon-77"></i></span>
@@ -172,7 +170,7 @@
 			</button>
 		</form>
 	</div><!-- End Search Menu -->
-	
+
 	<!-- Sign In Popup -->
 	<div id="sign-in-dialog" class="zoom-anim-dialog mfp-hide">
 		<div class="small-dialog-header">
@@ -220,11 +218,12 @@
     <script src="<?=base_url()?>/asset/js/jquery-2.2.4.min.js"></script>
     <script src="<?=base_url()?>/asset/js/common_scripts_min.js"></script>
     <script src="<?=base_url()?>/asset/js/functions.js"></script>
-	
+    <script src="https://kit.fontawesome.com/ae07725800.js" crossorigin="anonymous"></script>
+
 	<!-- NOTIFY BUBBLES  -->
 <!--	<script src="<?=base_url()?>/asset/js/notify_func.js"></script>-->
 
-	<?=@$js?>	
+	<?=@$js?>
 <!--dibawah untuk page 2-->
 
 
