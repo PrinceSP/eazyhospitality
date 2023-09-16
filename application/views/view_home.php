@@ -8,21 +8,6 @@ $api_img = $this->config->item('api_img');
 		<?php
 		for($i=0; $i < count($project); $i++)
 		{
-			if($project[$i]->id == 4)
-			{
-				$banner_proj = 'Royal Tulip';
-				$desc = 'a perfect place for your holiday or business stay, rejuvenate your body, mind and soul';
-			}
-			elseif($project[$i]->id == 5)
-			{
-				$banner_proj = 'Lavaya';
-				$desc = ': Your perfect getaway for family vacation of business stay. Artistic blend of nature and modern comfort well through all the facilities provided.';
-			}
-			else
-			{
-				$banner_proj = 'Tamora';
-				$desc = 'Provides higher quality dwelling environmentally conscious and comfortable to stay.';
-			}
 			echo '
 			<div class="owl-slide cover" style="background-image: url('.$project[$i]->cover_web[0].');">
 				<div class="opacity-mask d-flex align-items-center" data-opacity-mask="rgba(0, 0, 0, 0.5)">
@@ -40,7 +25,6 @@ $api_img = $this->config->item('api_img');
 					</div>
 				</div>
 			</div>
-
 			';
 		}
 		?>
@@ -97,176 +81,45 @@ $api_img = $this->config->item('api_img');
 
 
 	<div class="main_title">
-		<h2>Paris <span>Top</span> Hotels</h2>
-		<p>Quisque at tortor a libero posuere laoreet vitae sed arcu. Curabitur consequat.</p>
+		<h2>EAZY HOSPITALITY'S <span>Top</span> Videos</h2>
+		<p>Click to play and see our main rooms and spots.</p>
 	</div>
 
 	<div class="owl-carousel owl-theme list_carousel add_bottom_30">
-		<div class="item">
-			<div class="hotel_container">
-				<div class="ribbon_3 popular"><span>Popular</span></div>
-				<div class="img_container">
-					<a href="single_hotel.html">
-						<img src="<?=base_url() ?>/asset/img/hotel_1.jpg" width="800" height="533" class="img-fluid" alt="image">
-						<div class="score"><span>7.5</span>Good</div>
-						<div class="short_info hotel">
-							From/Per night<span class="price"><sup>$</sup>59</span>
-						</div>
-					</a>
-				</div>
-				<div class="hotel_title">
-					<h3>
-						<strong>Park Hyatt</strong> Hotel</h3>
-					<div class="rating">
-						<i class="icon-star voted"></i>
-						<i class="icon-star voted"></i>
-						<i class="icon-star voted"></i>
-						<i class="icon-star voted"></i>
-						<i class="icon-star-empty"></i>
-					</div>
-					<!-- end rating -->
-					<div class="wishlist">
-						<a class="tooltip_flip tooltip-effect-1" href="#">+<span class="tooltip-content-flip"><span class="tooltip-back">Add to wishlist</span></span></a>
-					</div>
-					<!-- End wish list-->
-				</div>
-			</div>
-			<!-- End box -->
-		</div>
-		<!-- /item -->
-		<div class="item">
-			<div class="hotel_container">
-				<div class="ribbon_3 popular"><span>Popular</span></div>
-				<div class="img_container">
-					<a href="single_hotel.html">
-						<img src="<?=base_url() ?>/asset/img/hotel_2.jpg" width="800" height="533" class="img-fluid" alt="image">
-						<div class="score"><span>9.0</span>Superb</div>
-						<div class="short_info hotel">
-							From/Per night<span class="price"><sup>$</sup>45</span>
-						</div>
-					</a>
-				</div>
-				<div class="hotel_title">
-					<h3>
-						<strong>Mariott</strong> Hotel</h3>
-					<div class="rating">
-						<i class="icon-star voted"></i>
-						<i class="icon-star voted"></i>
-						<i class="icon-star voted"></i>
-						<i class="icon-star voted"></i>
-						<i class="icon-star-empty"></i>
-					</div>
-					<!-- end rating -->
-					<div class="wishlist">
-						<a class="tooltip_flip tooltip-effect-1" href="#">+<span class="tooltip-content-flip"><span class="tooltip-back">Add to wishlist</span></span></a>
-					</div>
-					<!-- End wish list-->
-				</div>
-			</div>
-			<!-- End box -->
-		</div>
-		<!-- /item -->
-		<div class="item">
-			<div class="hotel_container">
-				<div class="ribbon_3"><span>Top rated</span></div>
-				<div class="img_container">
-					<a href="single_hotel.html">
-						<img src="<?=base_url() ?>/asset/img/hotel_3.jpg" width="800" height="533" class="img-fluid" alt="image">
-						<div class="score"><span>9.5</span>Superb</div>
-						<div class="short_info hotel">
-							From/Per night<span class="price"><sup>$</sup>39</span>
-						</div>
-					</a>
-				</div>
-				<div class="hotel_title">
-					<h3>
-						<strong>Lumiere</strong> Hotel</h3>
-					<div class="rating">
-						<i class="icon-star voted"></i>
-						<i class="icon-star voted"></i>
-						<i class="icon-star voted"></i>
-						<i class="icon-star voted"></i>
-						<i class="icon-star-empty"></i>
-					</div>
-					<!-- end rating -->
-					<div class="wishlist">
-						<a class="tooltip_flip tooltip-effect-1" href="#">+<span class="tooltip-content-flip"><span class="tooltip-back">Add to wishlist</span></span></a>
-					</div>
-					<!-- End wish list-->
-				</div>
-			</div>
-			<!-- End box -->
-		</div>
-		<!-- /item -->
-		<div class="item">
-			<div class="hotel_container">
-				<div class="ribbon_3"><span>Top rated</span></div>
-				<div class="img_container">
-					<a href="single_hotel.html">
-						<img src="<?=base_url() ?>/asset/img/hotel_4.jpg" width="800" height="533" class="img-fluid" alt="image">
-						<div class="score"><span>7.5</span>Good</div>
-						<div class="short_info hotel">
-							From/Per night<span class="price"><sup>$</sup>45</span>
-						</div>
-					</a>
-				</div>
-				<div class="hotel_title">
-					<h3>
-						<strong>Novelle</strong> Hotel</h3>
-					<div class="rating">
-						<i class="icon-star voted"></i>
-						<i class="icon-star voted"></i>
-						<i class="icon-star voted"></i>
-						<i class="icon-star voted"></i>
-						<i class="icon-star-empty"></i>
-					</div>
-					<!-- end rating -->
-					<div class="wishlist">
-						<a class="tooltip_flip tooltip-effect-1" href="javascript:void(0);">+<span class="tooltip-content-flip"><span class="tooltip-back">Add to wishlist</span></span></a>
-					</div>
-					<!-- End wish list-->
-				</div>
-			</div>
-			<!-- End box -->
-		</div>
-		<!-- /item -->
-		<div class="item">
-			<div class="hotel_container">
-				<div class="ribbon_3"><span>Top rated</span></div>
-				<div class="img_container">
-					<a href="single_hotel.html">
-						<img src="<?=base_url() ?>/asset/img/hotel_5.jpg" width="800" height="533" class="img-fluid" alt="image">
-						<div class="score"><span>8.0</span>Good</div>
-						<div class="short_info hotel">
-							From/Per night<span class="price"><sup>$</sup>39</span>
-						</div>
-					</a>
-				</div>
-				<div class="hotel_title">
-					<h3>
-						<strong>Louvre</strong> Hotel</h3>
-					<div class="rating">
-						<i class="icon-star voted"></i>
-						<i class="icon-star voted"></i>
-						<i class="icon-star voted"></i>
-						<i class="icon-star voted"></i>
-						<i class="icon-star-empty"></i>
-					</div>
-					<!-- end rating -->
-					<div class="wishlist">
-						<a class="tooltip_flip tooltip-effect-1" href="#">+<span class="tooltip-content-flip"><span class="tooltip-back">Add to wishlist</span></span></a>
-					</div>
-					<!-- End wish list-->
-				</div>
-			</div>
-			<!-- End box -->
-		</div>
-		<!-- /item -->
+    <?php
+      $projectVideos = array(array("/asset/videos/ASuite.mp4","Anagata Suite"), array("/asset/videos/FSuite.mp4","Family Suite"), array("/asset/videos/Lobby.mp4","Lobby"),array("/asset/videos/Premium.mp4","Premium Room"),array("/asset/videos/Swimpool.mp4","Swimming Pool"),array("/asset/videos/Units.mp4","Anagata's Rooms"));
+      for ($i=0; $i < count($projectVideos); $i++) {
+        echo '
+        <div class="item">
+          <div class="hotel_container">
+            <div class="ribbon_3 popular"><span>Featured</span></div>
+            <video width="320" height="240" controls controlsList="nodownload">
+              <source src="'.base_url().$projectVideos[$i][0].'" type="video/mp4">
+              Your browser does not support the video tag.
+            </video>
+            <div class="hotel_title">
+    					<h3>
+                <strong>'.$projectVideos[$i][1].'</strong>
+              </h3>
+    					<!--<div class="rating">
+    						<i class="icon-star voted"></i>
+    						<i class="icon-star voted"></i>
+    						<i class="icon-star voted"></i>
+    						<i class="icon-star voted"></i>
+    						<i class="icon-star-empty"></i>
+    					</div>-->
+    					<!-- end rating -->
+    				</div>
+          </div>
+        </div>
+        ';
+      }
+    ?>
 	</div>
 	<!-- /carousel -->
 
 	<p class="text-center nopadding">
-		<a href="all_hotels_list.html" class="btn_1">View all Hotels</a>
+		<a href="#" class="btn_1">View all Hotels</a>
 	</p>
 
 </div>
@@ -280,30 +133,13 @@ $api_img = $this->config->item('api_img');
 				Quisque at tortor a libero posuere laoreet vitae sed arcu. Curabitur consequat.
 			</p>
 		</div>
-		<div class="row feature_home_2">
-			<div class="col-md-4 text-center">
-				<img src="<?=base_url() ?>/asset/img/adventure_icon_1.svg" alt="" width="75" height="75">
-				<h3>Itineraries studied in detail</h3>
-				<p>Suscipit invenire petentium per in. Ne magna assueverit vel. Vix movet perfecto facilisis in, ius ad maiorum corrumpit, his esse docendi in.</p>
-			</div>
-			<div class="col-md-4 text-center">
-				<img src="<?=base_url() ?>/asset/img/adventure_icon_2.svg" alt="" width="75" height="75">
-				<h3>Room and food included</h3>
-				<p> Cum accusam voluptatibus at, et eum fuisset sententiae. Postulant tractatos ius an, in vis fabulas percipitur, est audiam phaedrum electram ex.</p>
-			</div>
-			<div class="col-md-4 text-center">
-				<img src="<?=base_url() ?>/asset/img/adventure_icon_3.svg" alt="" width="75" height="75">
-				<h3>Everything organized</h3>
-				<p>Integre vivendo percipitur eam in, graece suavitate cu vel. Per inani persius accumsan no. An case duis option est, pro ad fastidii contentiones.</p>
-			</div>
-		</div>
 
 		<div class="banner_2">
 			<div class="wrapper d-flex align-items-center opacity-mask" data-opacity-mask="rgba(0, 0, 0, 0.3)" style="background-color: rgba(0, 0, 0, 0.3);">
 				<div>
 					<h3>Your Perfect<br>Tour Experience</h3>
 					<p>Activities and accommodations</p>
-					<a href="all_tours_list.html" class="btn_1">Read more</a>
+					<a href="http://localhost/eazyhospitality/article" class="btn_1">Read more</a>
 				</div>
 			</div>
 			<!-- /wrapper -->
