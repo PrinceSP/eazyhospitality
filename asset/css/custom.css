@@ -1,6 +1,58 @@
-@charset "UTF-8";
-/* CSS Document */
 
 .slide-text {
     padding-top: 350px;
+}
+
+#social-container{
+  width:40%;
+  display:flex;
+  flex-direction:row;
+  justify-content:space-between;
+}
+
+a#share {
+  width: auto;      /* Allow the width to adapt to content */
+  height: 32px;
+  border-radius: 4px;
+  display: flex;
+  padding: 0 10px 0 4px;
+  align-items: center;
+  cursor: pointer;
+}
+
+a#share:hover{
+	outline: solid #777;
+}
+
+a#share.share-wa{
+	background-color:#25d366;
+}
+a#share.share-twitter{
+	background-color:#1da1f2;
+}
+a#share.share-instagram{
+	background-color:#c32aa3;
+}
+
+a#share > .icon{
+  padding:0 6px;
+  margin-right:10px;
+  border:0;
+  border-right-width: 1px;
+  border-right-color: #fff;
+  border-right-style:solid;
+  display:flex;
+  align-items: center;
+ 	justify-content:center;
+}
+
+a#share > .share-text {
+  color: #fff;
+  font-size: 16px;
+}
+.content-text{
+  /* font-family:'Gotham'; */
+  font-size: 17px;
+  letter-spacing:2px;
+  line-height: 30px;
 }
