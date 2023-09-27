@@ -1,78 +1,98 @@
-	<main>
-    <section id="hero" class="login">
-    	<div class="container">
-        	<div class="row justify-content-center">
-            	<div class="col-lg-12 col-md-12 col-sm-12">
-					<div id="login" style="margin-top: 100px">
-					<?php
-/*print "<pre>";	print_r($this->session->userdata());	print "</pre><hr/>";
-print "<pre>";	print_r($profile);	print "</pre>";
-*/
-					if($this->session->userdata('token') != "")
-					{
-					?>
-							<h6><strong>My Booking</strong></h6>
-							<hr/>
-							<div class="row">
-								<div class="col-sm-12">
-								<?php
-								for($i=0; $i < count($room); $i++)
-								{
-									echo '
-										<div class="strip_all_tour_list wow fadeIn" data-wow-delay="0.1s" style="visibility: visible; animation-delay: 0.1s; animation-name: fadeIn;">
-											<div class="row">
-												<div class="col-lg-3 col-md-3">
-													<div class="img_list">
-														<a href=""><img src="'.$room[$i]->room_photo[0].'" alt="Image"></a>
-													</div>
-												</div>
-												<div class="col-lg-6 col-md-6">
-													<div class="tour_list_desc">
-														<br/><br/><br/>
-														<h3><strong>'.$room[$i]->room_type.'</strong></h3>
-														<p>'.$room[$i]->room_type.'</p>
-													</div>
-												</div>
-												<div class="col-lg-3 col-md-3">
-												
-													<div class="price_list">
-														<div>
-															<table class="table" style="font-size: 12px; text-align: left">
-																<tbody>
-																	<tr>
-																		<td>Check in</td>
-																		<td>:</td>
-																		<td>10 October 2022</td>
-																	</tr>
-																	<tr>
-																		<td>Check out</td>
-																		<td>:</td>
-																		<td>11 October 2022</td>
-																	</tr>
+<?php
+$api_img = $this->config->item('api_img');
+$facilities = [];
+  for ($i = 0; $i < count($room); $i++) {
+    if ($room[$i]->id == 4) {
+        $facilities = [
+            'AC' => 'ac.png',
+            'Wifi' => 'wifi.png',
+            'LED TV' => 'ledtv.png',
+            'Breakfast' => 'breakfast.png',
+            'Pool' => 'pool.png',
+            'Kids Playground' => 'playground.png',
+            'Bathtub' => 'bathtub.png',
+        ];
+    } elseif ($room[$i]->id == 5) {
+        $facilities = [
+            'AC' => 'ac.png',
+            'Wifi' => 'wifi.png',
+            'Smart TV' => 'smarttv.png',
+            'Pool' => 'pool.png',
+            'Bathroom' => 'shower.png',
+            'No Smoking & Vaping Area' => 'nosmok.png',
+            'No Pet Allowed' => 'nopet.png',
+        ];
+    }
 
-																</tbody>
-															</table>
-
-														</div>
-													</div>
-												</div>
-											</div>
-										</div>
-
-									';
-								}
-								?>
-
-								</div>
-							</div>
-
-					<?php } ?>
-					
-
-					</div>
-					
+    $fac = '';
+    if (!empty($facilities)) {
+        $fac .= '<ul>';
+        foreach ($facilities as $name => $image) {
+            $fac .= '<li><img style="width: 40px;" src="' . base_url() . 'asset/facilities/' . $image . '" alt="" /><br/>' . $name . '</li>';
+        }
+        $fac .= '</ul>';
+    }
+  }
+ ?>
+<main>
+  <section id="hero" class="login">
+    <div class="container">
+      <div  class="row justify-content-center">
+        <div class="col-lg-12 col-md-12 col-sm-12">
+          <div id="login" style="margin-top: 100px;background-color:#e5e5e5;">
+            <?php
+            if ($this->session->userdata('token') != "") {
+            ?>
+            <div class="row">
+              <div class="col-sm-12">
+                <?php
+                for ($i = 0; $i < count($room); $i++) {
+                $this->session->set_userdata(array("reschedule" => $room[$i]));
+                echo '
+                <div class="strip_all_tour_list wow fadeIn" data-wow-delay="0.1s" style="visibility: visible; animation-delay: 0.1s; animation-name: fadeIn; box-shadow:none !important;">
+                  <section class="row custom-row">
+                    <div class="col-lg-3">
+                      <section class="img_list">
+                        <a href="#"><img src="' . $room[$i]->room_photo[0] . '" alt="Image"></a>
+                      </section>
+                    </div>
+                    <div class="dates col-lg-1">
+                      <section>
+                        <p>IN</p>
+                        <p>' . $room[$i]->date_start . '</p>
+                      </section>
+                      <section>
+                        <p>OUT</p>
+                        <p>' . $room[$i]->date_end . '</p>
+                      </section>
+                    </div>
+                    <div class="col-md-5 tour_list_desc preview-container">
+                      <section id="title">
+                        <h3><strong>' . $room[$i]->name . '</strong></h3>
+                        <p class="room_type_callout">' . $room[$i]->room_type . '</p>
+                      </section>
+                      </br>
+                      <h6>Guest Name</h6>
+                      <p>'.$room[$i]->customer_name.'</p>
+                      '.$fac.'
+                    </div>
+                    <div class="col-lg-3" style="display:flex;flex-direction:column;align-items:center;justify-content:center;">
+                      <section id="title">
+                        <h3><strong>Rp.' . $room[$i]->price . '</strong></h3>
+                      </section>
+                      <a href="'.base_url().'mybooking/reschedule" class="btn btn-outline-primary btn-md">Room Details</a>
+                    </div>
+                  </section>
                 </div>
+                ';
+                }
+                ?>
+              </div>
             </div>
+            <?php } ?>
+          </div>
         </div>
-    </section>
-	</main><!-- End main -->
+      </div>
+    </div>
+  </section>
+</main><!-- End main -->
