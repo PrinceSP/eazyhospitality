@@ -45,10 +45,10 @@ else
 			<div class="row">
 				<div class="col-lg-8">
 					<?php
-					
+
 //					print "<pre>";	print_r($this->session->userdata());	print "</pre><hr/>";
 
-					
+
 					if($this->session->userdata('token') == "")
 					{
 					?>
@@ -58,7 +58,7 @@ else
 					<a href="<?=base_url('login')?>"><strong>Login</strong></a>
 					</div>
 					<?php } ?>
-					
+
 					<?php
 					if($this->session->userdata('token') != "")
 					{
@@ -163,7 +163,7 @@ else
 
 													';
 												}
-												
+
 												echo '
 													<tr class="total">
 														<td>
@@ -187,7 +187,7 @@ else
 
 						</div>
 					</div>
-					
+
 
 					<?php } ?>
 
@@ -202,11 +202,11 @@ else
 							<?php
 							$date_1=date_create($datapost['start_date']);
 							$date_2=date_create($datapost['end_date']);
-							
+
 							$tgl1 = new DateTime($datapost['start_date']);
 							$tgl2 = new DateTime($datapost['end_date']);
 							$jarak = $tgl2->diff($tgl1);
-							
+
 							?>
 						<table class="table table_summary">
 							<tbody>
@@ -244,7 +244,7 @@ else
 										Guests
 									</td>
 									<td class="text-right">
-										<?=$datapost['guest']?> Person
+										<?=$datapost['adult']+$datapost['children']?> Person
 									</td>
 								</tr>
 								<tr>
@@ -278,7 +278,7 @@ else
 								<?php
 								if(!is_numeric($additional_price))
 								{
-									
+
 //									print "<pre>"; print_r($additional_price); print "</pre>";
 								?>
 								<tr>
@@ -319,7 +319,7 @@ else
 							</tbody>
 						</table>
 						<a class="btn_full" style="color: white" onclick="myFunction()">Continue</a>
-						<!--<a class="btn_full_outline" href="<?=base_url('cek/room_detail/'.$project->id_room)?>"><i class="icon-right"></i> Modify your search</a>-->
+						<!-- <a class="btn_full_outline" href="<?=base_url('cek/room_detail/'.$project->id_room)?>"><i class="icon-right"></i> Modify your search</a> -->
 					</div>
 
 					<div class="box_style_1">
