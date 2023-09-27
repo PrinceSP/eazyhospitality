@@ -179,12 +179,6 @@ else
 				</div>
 				<!--/box_style_1 -->
 
-				<div class="box_style_4">
-					<h3 class="inner">Reschedule & cancellation</h3>
-					<hr/>
-					This reservation is non-reschedule and non-refundable
-				</div>
-
 			</aside>
 		</div>
 		<!--End row -->
