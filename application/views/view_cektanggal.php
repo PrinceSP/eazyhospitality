@@ -145,10 +145,8 @@ else
 				</form>
 				</div>
 				<!--/box_style_1 -->
-
 				<div class="box_style_1 expose">
 					<h3 class="inner">Information</h3>
-
 					+ No durian allowed
 					<br/>+ Parking (TBC)
 					<br/>+ Safe deposit box
@@ -159,11 +157,7 @@ else
 					<br/>+ Dining table
 					<br/>+ Dressing table
 					<br/>+ Kids pool
-
-					<?=base_url('asset/img')?>
-
 				</div>
-
 			</aside>
 		</div>
 		<!--End row -->
