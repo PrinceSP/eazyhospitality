@@ -404,22 +404,22 @@ header#plain #logo_home h1 a{
 	background-image:url(../img/logo_sticky.png);
 }
 header.sticky#colored #logo_home h1 a{
-	background-image:url(../img/logo_sticky_colored.png);
+	background-image:url(../img/logo_sticky.png);
 }
 @media only screen and (min--moz-device-pixel-ratio: 2),
 only screen and (-o-min-device-pixel-ratio: 2/1),
 only screen and (-webkit-min-device-pixel-ratio: 2),
 only screen and (min-device-pixel-ratio: 2) {
 #logo_home h1 a, header#colored #logo_home h1 a{
-    background-image: url(../img/logo_2x.png);
+    background-image: url(../img/logo_sticky.png);
 	background-size: 160px 34px;
 }
 header.sticky #logo_home h1 a, header#plain #logo_home h1 a{
-    background-image: url(../img/logo_sticky_2x.png);
+    background-image: url(../img/logo_sticky.png);
 	background-size: 160px 34px;
 }
 header.sticky#colored #logo_home h1 a{
-    background-image: url(../img/logo_sticky_colored_2x.png);
+    background-image: url(../img/logo_sticky.png);
 	background-size: 160px 34px;
 }
 }
@@ -7063,12 +7063,12 @@ only screen and (min-device-pixel-ratio: 2) and (max-width: 991px) {
 
 	header.sticky #logo_home h1 a,
 	header#plain #logo_home h1 a {
-		background-image: url(../img/logo_sticky_2x.png);
-		background-size: auto 30px;
+		background-image: url(../img/logo_sticky.png);
+		background-size:30px 40px;
 	}
 
 	header.sticky#colored #logo_home h1 a {
-		background-image: url(../img/logo_sticky_colored_2x.png);
+		background-image: url(../img/logo_sticky.png);
 		background-size: auto 30px;
 	}
 }
