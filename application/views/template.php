@@ -7,7 +7,7 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <meta name="description" content="indonesia jaman sekarang - Premium site template for INDONESIA JAMAN SEKARANG agencies, transfers and tickets.">
     <meta name="author" content="Prince Siachin Pasombaran">
-    <title>INDONESIA JAMAN SEKARANG</title>
+    <title>Eazy Hospitality</title>
 
     <!-- Favicons-->
     <link rel="shortcut icon" href="<?=base_url()?>/asset/img/favicon.ico" type="image/x-icon">
@@ -45,21 +45,19 @@
 
     <!-- Header================================================== -->
     <header>
-
-
         <div class="container">
             <div class="row">
                 <div class="col-3">
                     <div id="logo_home">
 						<h1>
-							<a href="<?=base_url() ?>" title="INDONESIA JAMAN SEKARANG">INDONESIA JAMAN SEKARANG</a></h1>
+							<a href="<?=base_url() ?>" title="EAZY HOSPITALITY">EAZY HOSPITALITY</a></h1>
                     </div>
                 </div>
                 <nav class="col-9" style="text-align: right;">
                     <a class="cmn-toggle-switch cmn-toggle-switch__htx open_close" href="javascript:void(0);"><span>Menu mobile</span></a>
                     <div class="main-menu">
                         <div id="header_menu">
-                            <img src="<?=base_url()?>/asset/img/logo_sticky.png" width="160" height="34" alt="INDONESIA JAMAN SEKARANG" data-retina="true">
+                          <img style="height:70px;" src="<?=base_url('asset')?>/img/logo_sticky.png" alt="EAZY HOSPITALITY" data-retina="true">
                         </div>
                         <a href="#" class="open_close" id="close_in"><i class="icon_set_1_icon-77"></i></a>
                          <ul>
@@ -71,12 +69,12 @@
 							echo '<li class="submenu" ><a href="'.base_url('myproperty').'" >My Property | </a></li>';
 							echo '<li class="submenu" ><a href="'.base_url('profile').'" >Profile | </a></li>';
 							echo '<li class="submenu"><a href="'.base_url('mybooking').'" >My Booking | </a></li>';
-							echo '<li class="submenu"><a href="'.base_url("login/logout").'">LOGOUT</a></li>';
+							echo '<li class="submenu"><a href="'.base_url("login/logout").'">Sign Out</a></li>';
 						}
 						else
 						{
-							echo '<li class="submenu" ><a href="'.base_url('login').'" >Sign in  | </a></li>';
-							echo '<li class="submenu"><a href="'.base_url('register').'" >Sign Up</a></li>';
+							echo '<li class="submenu" ><a href="'.base_url('login').'" >Member  | </a></li>';
+							echo '<li class="submenu"><a href="'.base_url('register').'" >Non Member</a></li>';
 						}
                         ?>
                         </ul>
@@ -91,13 +89,12 @@
 							echo '<li style="border-right: 1px solid"><a href="'.base_url('myproperty').'" >My Property</a></li>';
 							echo '<li style="border-right: 1px solid"><a href="'.base_url('profile').'" >Profile</a></li>';
 							echo '<li style="border-right: 1px solid"><a href="'.base_url('mybooking').'" >My Booking</a></li>';
-							echo '<li><a href="'.base_url("login/logout").'">LOGOUT</a></li>';
+							echo '<li><a href="'.base_url("login/logout").'">Sign Out</a></li>';
 						}
 						else
 						{
-							echo '<li style="border-right: 1px solid"><a href="'.base_url('login').'" >Sign in</a></li>';
+							echo '<li style="border-right: 1px solid"><a href="'.base_url('login').'" >Sign In</a></li>';
 							echo '<li><a href="'.base_url('register').'" >Sign Up</a></li>';
-//							echo '<li><a href="#sign-in-dialog" id="access_link">Sign in</a></li>';
 						}
                         ?>
 -->
@@ -129,7 +126,7 @@
                     <ul>
                         <li><a href="#">About Us</a></li>
                         <li><a href="<?=base_url('faq')?>">FAQ</a></li>
-                        <li><a href="<?=base_url('login')?>">Sign in</a></li>
+                        <li><a href="<?=base_url('login')?>">Sign In</a></li>
                          <li><a href="<?=base_url('tac')?>">Terms and Condition</a></li>
                     </ul>
                 </div>
@@ -152,7 +149,7 @@
                             <li><a href="#"><i class="icon-instagram"></i></a></li>
                             <li><a href="#"><i class="icon-youtube-play"></i></a></li>
                         </ul>
-                        <p>© Indonesia Jaman Sekarang 2023</p>
+                        <p>© Eazy Hospitality 2023</p>
                     </div>
                 </div>
             </div><!-- End row -->
@@ -160,16 +157,6 @@
     </footer><!-- End footer -->
 
 	<div id="toTop"></div><!-- Back to top button -->
-
-	<!-- Search Menu -->
-	<div class="search-overlay-menu">
-		<span class="search-overlay-close"><i class="icon_set_1_icon-77"></i></span>
-		<form role="search" id="searchform" method="get">
-			<input value="" name="q" type="search" placeholder="Search..." />
-			<button type="submit"><i class="icon_set_1_icon-78"></i>
-			</button>
-		</form>
-	</div><!-- End Search Menu -->
 
 	<!-- Sign In Popup -->
 	<div id="sign-in-dialog" class="zoom-anim-dialog mfp-hide">
@@ -197,11 +184,11 @@
 				</div>
 				<div class="text-center"><input type="submit" value="Log In" class="btn_login"></div>
 				<div class="text-center">
-					Don’t have an account? <a href="javascript:void(0);">Register</a>
+					Don’t have an account? <a href="javascript:void(0);">Sign Up</a>
 				</div>
 				<div id="forgot_pw">
 					<div class="form-group">
-						<label>Please confirm login email below</label>
+						<label>Please confirm your email below</label>
 						<input type="email" class="form-control" name="email_forgot" id="email_forgot">
 						<i class="icon_mail_alt"></i>
 					</div>
