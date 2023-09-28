@@ -57,7 +57,7 @@
                     <a class="cmn-toggle-switch cmn-toggle-switch__htx open_close" href="javascript:void(0);"><span>Menu mobile</span></a>
                     <div class="main-menu">
                         <div id="header_menu">
-                          <img style="height:70px;" src="<?=base_url('asset')?>/img/logo_sticky.png" alt="EAZY HOSPITALITY" data-retina="true">
+                          <img style="height:70px;" src="<?=base_url('asset')?>/img/mhi.png" alt="EAZY HOSPITALITY" data-retina="true">
                         </div>
                         <a href="#" class="open_close" id="close_in"><i class="icon_set_1_icon-77"></i></a>
                          <ul>
