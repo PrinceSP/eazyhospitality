@@ -1,5 +1,6 @@
  <?php
 $api_img = $this->config->item('api_img');
+// print_r($project);
  ?>
 
  <div id="carousel-home">
@@ -15,10 +16,8 @@ $api_img = $this->config->item('api_img');
 						<div class="row justify-content-center justify-content-md-start">
 							<div class="col-lg-12 static">
 								<div class="slide-text text-center white">
+                  <img style="height:125px;width:125px;position:absolute;top:10%;left:45%;"src="'.$project[$i]->icon_web[0].'"/>
 									<h2 class="owl-slide-animated owl-slide-title">'.$project[$i]->name.'</h2>
-									<p class="owl-slide-animated owl-slide-subtitle">
-										'.$project[$i]->description.'
-									</p>
 								</div>
 							</div>
 						</div>
@@ -36,6 +35,9 @@ $api_img = $this->config->item('api_img');
 <main>
  <div class="white_bg">
 	<div class="container margin_60">
+    <div class="main_title">
+  		<h2>Book Your <span>Project</span></h2>
+  	</div>
 		<div class="row small-gutters categories_grid">
 			<div class="col-sm-12 col-md-12">
 				<div class="row small-gutters mt-md-0 mt-sm-2">
@@ -82,7 +84,7 @@ $api_img = $this->config->item('api_img');
 
 	<div class="main_title">
 		<h2>EAZY HOSPITALITY'S <span>Top</span> Videos</h2>
-		<p>Click to play and see our main rooms and spots.</p>
+		<p>Click to access and experience our main chambers and focal points.</p>
 	</div>
 
 	<div class="owl-carousel owl-theme list_carousel add_bottom_30">
@@ -128,18 +130,16 @@ $api_img = $this->config->item('api_img');
 <div class="white_bg">
 	<div class="container margin_60">
 		<div class="main_title">
-			<h2>Plan <span>Your Tour</span> Easly</h2>
-			<p>
-				Quisque at tortor a libero posuere laoreet vitae sed arcu. Curabitur consequat.
-			</p>
+			<h2>Bali <span>The World's</span> Paradise</h2>
+			<p>Explore our specially designed offers to enrich your stay and make lasting memories.</p>
 		</div>
 
 		<div class="banner_2">
-			<div class="wrapper d-flex align-items-center opacity-mask" data-opacity-mask="rgba(0, 0, 0, 0.3)" style="background-color: rgba(0, 0, 0, 0.3);">
+      <div class="wrapper d-flex align-items-center opacity-mask" data-opacity-mask="rgba(0, 0, 0, 0.3)" style="background-image: url('<?php echo base_url(); ?>/asset/img/coverArticle.jpeg');background-position:center;background-size:cover;">
 				<div>
 					<h3>Your Perfect<br>Tour Experience</h3>
 					<p>Activities and accommodations</p>
-					<a href="http://localhost/eazyhospitality/article" class="btn_1">Read more</a>
+					<a href="<?=base_url()?>article" class="btn_1">Read more</a>
 				</div>
 			</div>
 			<!-- /wrapper -->
