@@ -1,6 +1,5 @@
  <?php
 $api_img = $this->config->item('api_img');
-// print_r($room);
 if($datapost['prdproj'] == 4)
 {
 	$banner_proj = 'Royal Tulip';
@@ -120,6 +119,8 @@ else
 						$photo = $room[$i]->photo;
 						$fac = $room[$i]->icon_facilities_web;
 						$facil = "";
+            $straighthrought = $room[$i]->mode == 1 ? '<span class="normal_price_list">Rp. ' . number_format($room[$i]->base_price, 0, ',', '.') . '</span>' : NULL;
+
 						for($f=0; $f<count($fac); $f++)
 						{
 							$facil .= '<li><a href="javascript:void(0);" class="tooltip-1" data-placement="top" title="'.$fac[$f].'"><img style="padding:5px; width: 33px" src="'.base_url().'/asset/facilities/'.$fac[$f].'.png" /></a></li>';
@@ -131,24 +132,22 @@ else
 									<div class="img_list">
   									<a style="border-radius:10px;" href="single_hotel.html">
                       <img src="'.$photo[0].'" alt="Image">
-                      <div class="short_info">'.$room[$i]->room_size.' sqm</div>
   									</a>
 									</div>
 								</div>
 								<div class="col-lg-6 col-md-6">
 									<div class="tour_list_desc">
 										<h3><strong>'.$room[$i]->room_type.'</strong></h3>
-										<p>'.$room[$i]->description.'</p>
+										<p>'.$room[$i]->mode.'</p>
 										<ul class="add_info">
 											'.$facil.'
 										</ul>
 									</div>
 								</div>
 								<div class="col-lg-3 col-md-3">
-
 									<div class="price_list">
 										<div>
-                      <span class="normal_price_list">Rp. '.number_format($room[$i]->base_price,0,',','.').'</span>
+                      '.$straighthrought.'
 											<p>Rp.'.number_format($room[$i]->price,0,',','.').'</p>
 											<small>*) Total '.$jarak->d.' night <br/>	</small>
 											<small style="color: red">'.$room[$i]->room_remaining.' room available </small>
