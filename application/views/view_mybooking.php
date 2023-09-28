@@ -58,11 +58,11 @@ $facilities = [];
                     </div>
                     <div class="dates col-lg-1">
                       <section>
-                        <p>IN</p>
+                        <p>Check In</p>
                         <p>' . $room[$i]->date_start . '</p>
                       </section>
                       <section>
-                        <p>OUT</p>
+                        <p>Check Out</p>
                         <p>' . $room[$i]->date_end . '</p>
                       </section>
                     </div>
@@ -78,7 +78,7 @@ $facilities = [];
                     </div>
                     <div class="col-lg-3" style="display:flex;flex-direction:column;align-items:center;justify-content:center;">
                       <section id="title">
-                        <h3><strong>Rp.' . $room[$i]->price . '</strong></h3>
+                        <h3><strong>Rp.' .number_format(($room[$i]->price),0,',','.'). '</strong></h3>
                       </section>
                       <a href="'.base_url().'mybooking/reschedule" class="btn btn-outline-primary btn-md">Room Details</a>
                     </div>
