@@ -7,8 +7,8 @@ class Payment extends CI_Controller {
 	{
 		$api_url = $this->config->item('api_url');
 
-		$url = $api_url."booking/create";
-		
+		$url = base_url("booking/create");
+
 		$datapost = $this->session->userdata("datapost");
 		$datapost2 = $this->session->userdata("datapost2");
 		$guestname = ($datapost2['bookfor'] == 1) ? $this->session->userdata('customer_name') : $datapost2['customer_name'];
@@ -48,28 +48,6 @@ class Payment extends CI_Controller {
 		"pickup_date" => (isset($datapost2['pickup_date'])) ? $datapost2['pickup_date'] : 0,
 		"pickup_time" => "0",
 		);
-		
-
-/*		$data_string = array(
-		"id_room" => $datapost2['roomid'],
-		"customer_name" => $guestname,
-		"id_ktp" => $this->session->userdata('ktp'),
-		"number_day" => $jarak->d,
-		"date_start" => $datapost['start_date'],
-		"date_end" => $datapost['end_date'],
-		"adult" => $datapost['guest'],
-		"extra_bed" => 0,
-		"free_night" => 0,
-		"non_smoking" => 0,
-		"high_floor" => 0,
-		"connection_room" => 0,
-		"bedtype" => 0,
-		"notes" => "",
-		"checkin" => @$datapost['checkin'],
-		"checkout" => @$datapost['checkout'],
-		"airport_shuttle" => "0"
-		);*/
-		
 
 		$ch=curl_init($url);
 
@@ -89,14 +67,8 @@ class Payment extends CI_Controller {
 
 		$booking_id = $resultArray->id;
 
-/*		print "<pre>";	print_r($datapost);	print "</pre>";print "<hr>";
-		print "<pre>";	print_r($datapost2);	print "</pre>";print "<hr>";
-		print "<pre>";	print_r($data_string);	print "</pre>";print "<hr>";
-		print "<pre>";	print_r($resultArray);	print "</pre><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/>";
-		die();*/
-		
 //////////////////////////////////////////// PROSES PAYMENT GET URL /////////////////////////////////////////////////
-		$url = $api_url."payment/pay?token=".$this->session->userdata('token');
+		$url = base_url("payment/pay?token=".$this->session->userdata('token'));
 		$data_string2 = array("id" => $booking_id);
 
 		$ch=curl_init($url);
@@ -112,30 +84,12 @@ class Payment extends CI_Controller {
 			curl_setopt($ch, CURLOPT_HTTPHEADER, array('Authorization: Bearer '.$this->session->userdata('token')));
 		}
 
-
 		$resultJson = curl_exec($ch);
 		$httpCode = curl_getinfo($ch);
 		curl_close($ch);
 
 		$resultArray2 = json_decode($resultJson);
 
-/*print "<pre>";	print_r($this->session->userdata());	print "</pre><hr/>";
-print "<pre>";	print_r($resultArray2);	print "</pre><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/>"; die();
-*/
 		redirect($resultArray2->payment_page_url);
-//////////////////////////////////////////// END PROSES PAYMENT GET URL /////////////////////////////////////////////////
-
-	
-//print "<pre>";	print_r($this->session->userdata());	print "</pre><hr/>";
-//print "<pre>";	print_r($resultArray2);	print "</pre><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/>";
-/*		$data['content'] = "";
-		$this->load->view("template", $data);*/
-
-
-	}
-
-	function result()
-	{
-		echo "keren";
 	}
 }
