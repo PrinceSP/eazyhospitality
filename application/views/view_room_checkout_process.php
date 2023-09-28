@@ -28,11 +28,6 @@ else
 					<h1><?=$datapost['prdprojnm'] ?></h1>
 					<span><?=$datapost['prdprojloc'] ?></span>
 				</div>
-				<div class="col-md-4">
-<!--					<div id="price_single_main" class="hotel">
-						<?=$project->room_type;?>
-					</div>-->
-				</div>
 			</div>
 		</div>
 	</div>
@@ -45,10 +40,6 @@ else
 			<div class="row">
 				<div class="col-lg-8">
 					<?php
-
-//					print "<pre>";	print_r($this->session->userdata());	print "</pre><hr/>";
-
-
 					if($this->session->userdata('token') == "")
 					{
 					?>
@@ -149,9 +140,6 @@ else
 											else
 											{
 												$ch = $additional_price->additional_charge;
-/*												print "<pre>";
-													print_r($additional_price);
-												print "</pre>";*/
 												for($ad=0; $ad < count($ch); $ad++)
 												{
 													echo '
@@ -233,23 +221,23 @@ else
 								</tr>
 								<tr>
 									<td>
-										Rooms
+										Room(s)
 									</td>
 									<td class="text-right">
-										<?=$datapost['room_count']?> Rooms
+										<?=$datapost['room_count']?>
 									</td>
 								</tr>
 								<tr>
 									<td>
-										Guests
+										Guest(s)
 									</td>
 									<td class="text-right">
-										<?=$datapost['adult']+$datapost['children']?> Person
+										<?=$datapost['adult']?>A - <?=$datapost['children']?>C
 									</td>
 								</tr>
 								<tr>
 									<td>
-										Nights
+										Night(s)
 									</td>
 									<td class="text-right">
 										<?=$jarak->d?>
@@ -326,7 +314,6 @@ else
 						<h3 class="inner"> Important </h3>
 						<table class="table table_summary">
 							<tbody>
-
 								<tr>
 									<td>
 										<label style="color:red">**)</label> The refund process takes 14 days from the date the submission is received. For your information, for refunds to credit card limits, you can check the billing statement for the following month.
