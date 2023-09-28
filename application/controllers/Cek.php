@@ -114,7 +114,7 @@ class Cek extends CI_Controller {
 		$api_url = $this->config->item('api_url');
 		$url = $api_url."booking/get_room/".$datapost['prdproj']."?start_date=".$datapost['start_date']."&end_date=".$datapost['end_date']."&guest=".($datapost['adult']+$datapost['children'])."&room_count=".$datapost['room_count'];
 		$ch=curl_init($url);
-
+    
 		curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, 0);
 		curl_setopt($ch, CURLOPT_CUSTOMREQUEST, "GET");
 		curl_setopt($ch, CURLOPT_POST, 0);
@@ -258,92 +258,49 @@ class Cek extends CI_Controller {
 		$data['content'] = $this->load->view("view_room_detail", $data, TRUE);
 		$this->load->view("template", $data);
 	}
-	public function checkout(){
-		$roomid = $this->uri->segment('3');
 
-		$api_url = $this->config->item('api_url');
+  public function checkout()
+  {
+    $roomid = $this->uri->segment('3');
+    $api_url = $this->config->item('api_url');
+    $datapost = $this->session->userdata('datapost');
 
-		$datapost_sess = $this->session->userdata();
-		$datapost = $datapost_sess['datapost'];
+    $makeApiRequest = function ($url, $token = '') {
+      $ch = curl_init($url);
+      curl_setopt_array($ch, [
+        CURLOPT_SSL_VERIFYPEER => 0,
+        CURLOPT_CUSTOMREQUEST => "GET",
+        CURLOPT_POST => 0,
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_FOLLOWLOCATION => true,
+        CURLOPT_HTTPHEADER => ($token !== "") ? ['Authorization: Bearer ' . $token] : [],
+      ]);
+      return json_decode(curl_exec($ch))->data ?? [];
+    };
 
-		$url = $api_url."booking/get_room/".$datapost['prdproj']."?start_date=".$datapost['start_date']."&end_date=".$datapost['end_date']."&guest=".$datapost['guest']."&room_count=".$datapost['room_count'];
-		$ch=curl_init($url);
+    $roomUrl = "{$api_url}booking/get_room/{$datapost['prdproj']}?start_date={$datapost['start_date']}&end_date={$datapost['end_date']}&guest=" . ($datapost['adult'] + $datapost['children']) . "&room_count={$datapost['room_count']}";
+    $roomData = $makeApiRequest($roomUrl, $this->session->userdata('token'));
 
-		curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, 0);
-		curl_setopt($ch, CURLOPT_CUSTOMREQUEST, "GET");
-		curl_setopt($ch, CURLOPT_POST, 0);
-		curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-		curl_setopt($ch, CURLOPT_FOLLOWLOCATION, true);
-		if($this->session->userdata('token') != "")
-		{
-			curl_setopt($ch, CURLOPT_HTTPHEADER, array('Authorization: Bearer '.$this->session->userdata('token')));
-		}
+    $room_data = null;
+    foreach ($roomData as $room) {
+      if ($room->id == $roomid) {
+        $room_data = $room;
+        break;
+      }
+    }
 
+    $data['datapost'] = $datapost;
+    $data['project'] = $room_data;
 
-		$resultJson = curl_exec($ch);
-		$httpCode = curl_getinfo($ch);
-		curl_close($ch);
+    if ($this->session->userdata('token') != "") {
+        $additionalUrl = "{$api_url}setting/additional?id_room={$roomid}&start_date={$datapost['start_date']}&end_date={$datapost['end_date']}&room_count={$datapost['room_count']}";
+        $data['additional'] = $makeApiRequest($additionalUrl, $this->session->userdata('token'));
 
-		$resultArray = json_decode($resultJson);
-		$datares = $resultArray->data;
+        $profileUrl = "{$api_url}users/profile";
+        $data['profile'] = $makeApiRequest($profileUrl, $this->session->userdata('token'));
+    }
 
-		$room_data = "";
-		for ($i=0; $i < count($datares); $i++) {
-			if ($datares[$i]->id == $roomid) {
-				$room_data = $datares[$i];
-			}
-		}
-
-		$data['datapost'] = $datapost;
-		$data['project'] = $room_data;
-
-		if($this->session->userdata('token') != "")
-		{
-			$url = $api_url."setting/additional?id_room=".$roomid."&start_date=".$datapost['start_date']."&end_date=".$datapost['end_date']."&room_count=".$datapost['room_count'];
-
-			$ch=curl_init($url);
-
-			curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, 0);
-			curl_setopt($ch, CURLOPT_CUSTOMREQUEST, "GET");
-			curl_setopt($ch, CURLOPT_POST, 0);
-			curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-			curl_setopt($ch, CURLOPT_FOLLOWLOCATION, true);
-			curl_setopt($ch, CURLOPT_HTTPHEADER, array('Authorization: Bearer '.$this->session->userdata('token')));
-
-			$resultJson = curl_exec($ch);
-			$httpCode = curl_getinfo($ch);
-			curl_close($ch);
-
-			$resultArray = json_decode($resultJson);
-			$datares = $resultArray->data;
-			$data['additional'] = $datares;
-
-		}
-
-		if($this->session->userdata('token') != "")
-		{
-			$url = $api_url."users/profile";
-
-			$ch=curl_init($url);
-
-			curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, 0);
-			curl_setopt($ch, CURLOPT_CUSTOMREQUEST, "GET");
-			curl_setopt($ch, CURLOPT_POST, 0);
-			curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-			curl_setopt($ch, CURLOPT_FOLLOWLOCATION, true);
-			curl_setopt($ch, CURLOPT_HTTPHEADER, array('Authorization: Bearer '.$this->session->userdata('token')));
-
-			$resultJson = curl_exec($ch);
-			$httpCode = curl_getinfo($ch);
-			curl_close($ch);
-
-			$resultArray = json_decode($resultJson);
-			$datares = $resultArray->data;
-			$data['profile'] = $datares;
-		}
-
-		$data["js"] = '
-		<script type="text/javascript">
+    $data["js"] = '<script type="text/javascript">
 		$(document).ready(function ($) {
 
 			$( "#otherbook_form" ).hide( "slow" );
@@ -368,53 +325,31 @@ class Cek extends CI_Controller {
 		</script>
 		';
 
-		$datapostsubmit = $this->input->post();
-		$datapost_n = array_merge($datapost,$datapostsubmit);
-		/*$this->session->set_userdata(array("datapost" => $datapost_n));*/
-		$data['datapost'] = $datapost_n;
+    $datapostsubmit = $this->input->post();
+    $datapost_n = array_merge($datapost, $datapostsubmit);
+    $data['datapost'] = $datapost_n;
 
-		$this->session->unset_userdata("datapost2");
+    $this->session->unset_userdata("datapost2");
 
-		if($datapostsubmit)
-		{
-			$datapostsubmit['roomid'] = $roomid;
-			$this->session->set_userdata('datapost2', $datapostsubmit);
+    if ($datapostsubmit) {
+        $datapostsubmit['roomid'] = $roomid;
+        $this->session->set_userdata('datapost2', $datapostsubmit);
 
-		if($this->session->userdata('token') != "")
-		{
-			$url = $api_url."booking/display_price?id_room=".$roomid."&start_date=".$datapost['start_date']."&end_date=".$datapost['end_date']."&room_count=".$datapost['room_count']."&upgrade_to_family_suite=".@$datapostsubmit['upgrade_to_family_suite']."&basic=".@$datapostsubmit['basic']."&basic_with_amenities=".@$datapostsubmit['basic_with_amenities']."&basic_complete=".@$datapostsubmit['basic_complete']."&breakfast=".@$datapostsubmit['breakfast']."&laundry=".@$datapostsubmit['laundry']."&airport_transfer=".@$datapostsubmit['airport_transfer']."&watersport_package=".@$datapostsubmit['watersport_package']."&free_night=".@$datapostsubmit['free_night']."&extra_bed=".@$datapostsubmit['extra_bed'];
-			$ch=curl_init($url);
+      if ($this->session->userdata('token') != "") {
+        $additionalPriceUrl = "{$api_url}booking/display_price?id_room={$roomid}&start_date={$datapost['start_date']}&end_date={$datapost['end_date']}&room_count={$datapost['room_count']}&upgrade_to_family_suite=" . @$datapostsubmit['upgrade_to_family_suite'] . "&basic=" . @$datapostsubmit['basic'] . "&basic_with_amenities=" . @$datapostsubmit['basic_with_amenities'] . "&basic_complete=" . @$datapostsubmit['basic_complete'] . "&breakfast=" . @$datapostsubmit['breakfast'] . "&laundry=" . @$datapostsubmit['laundry'] . "&airport_transfer=" . @$datapostsubmit['airport_transfer'] . "&watersport_package=" . @$datapostsubmit['watersport_package'] . "&free_night=" . @$datapostsubmit['free_night'] . "&extra_bed=" . @$datapostsubmit['extra_bed'];
+        $additionalPriceResponse = $makeApiRequest($additionalPriceUrl, $this->session->userdata('token'));
 
-			curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, 0);
-			curl_setopt($ch, CURLOPT_CUSTOMREQUEST, "GET");
-			curl_setopt($ch, CURLOPT_POST, 0);
-			curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-			curl_setopt($ch, CURLOPT_FOLLOWLOCATION, true);
-			curl_setopt($ch, CURLOPT_HTTPHEADER, array('Authorization: Bearer '.$this->session->userdata('token')));
+        if (isset($additionalPriceResponse)) {
+          $data['additional_price'] = $additionalPriceResponse;
+        } else {
+          $data['additional_price_message'] = $additionalPriceResponse->message;
+        }
+      }
 
-			$resultJson = curl_exec($ch);
-			$httpCode = curl_getinfo($ch);
-			curl_close($ch);
-
-			$resultArray = json_decode($resultJson);
-			if(isset($resultArray->data))
-			{
-				$datares = $resultArray->data;
-			}
-			else
-			{
-				$datares = "0";
-				$data['additional_price_message'] = $resultArray->message;
-			}
-			$data['additional_price'] = $datares;
-		}
-
-			$data['content'] = $this->load->view("view_room_checkout_process", $data, TRUE);
-		}
-		else
-		{
-			$data['content'] = $this->load->view("view_room_checkout", $data, TRUE);
-		}
-		$this->load->view("template", $data);
-	}
+      $data['content'] = $this->load->view("view_room_checkout_process", $data, TRUE);
+    } else {
+      $data['content'] = $this->load->view("view_room_checkout", $data, TRUE);
+    }
+    $this->load->view("template", $data);
+  }
 }
