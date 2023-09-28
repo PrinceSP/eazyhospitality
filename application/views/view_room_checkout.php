@@ -212,7 +212,6 @@ else
   						</thead>
   						<tbody>
   							<?php
-  //							print "<pre>"; print_r($additional);print "</pre>";
   							for($ad=0; $ad < count($additional); $ad++)
   							{
   								echo '
@@ -238,9 +237,6 @@ else
   						</tbody>
   					</table>
   					<?php } ?>
-
-  <!--					<div class="add_bottom_15"><small>* Prices for person.</small>
-  					</div>-->
   				</div>
   				<!-- End col-lg-8 -->
 
@@ -280,16 +276,16 @@ else
   									</td>
   								</tr>
   								<tr>
-  									<td>Rooms</td>
-  									<td class="text-right"> <?=$datapost['room_count']?> Rooms </td>
+  									<td>Room(s)</td>
+  									<td class="text-right"> <?=$datapost['room_count']?></td>
   								</tr>
   								<tr>
-  									<td>Guest</td>
-  									<td class="text-right"> <?=$datapost['adult']+$datapost['children']?> Person </td>
+  									<td>Guest(s)</td>
+  									<td class="text-right"> <?=$datapost['adult']?>A - <?=$datapost['children']?>C </td>
   								</tr>
   								<tr>
   									<td>
-  										Nights
+  										Night(s)
   									</td>
   									<td class="text-right">
   										<?=$jarak->d?>
@@ -320,7 +316,6 @@ else
   										Total Price
   									</td>
   									<td class="text-right">
-  <!--										Rp. <?=number_format((($harga) + 100000),0,',','.') ?>-->
   										Rp. <?=number_format(($harga),0,',','.') ?>
   									</td>
   								</tr>
