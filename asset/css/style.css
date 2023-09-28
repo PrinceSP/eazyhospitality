@@ -398,29 +398,29 @@ header.sticky #logo_home h1{
 	padding:0;
 }
 header.sticky #logo_home h1 a{
-	background-image:url(../img/logo_sticky.png);
+	background-image:url(../img/mhi.png);
 }
 header#plain #logo_home h1 a{
-	background-image:url(../img/logo_sticky.png);
+	background-image:url(../img/mhi.png);
 }
 header.sticky#colored #logo_home h1 a{
-	background-image:url(../img/logo_sticky.png);
+	background-image:url(../img/mhi.png);
 }
 @media only screen and (min--moz-device-pixel-ratio: 2),
 only screen and (-o-min-device-pixel-ratio: 2/1),
 only screen and (-webkit-min-device-pixel-ratio: 2),
 only screen and (min-device-pixel-ratio: 2) {
 #logo_home h1 a, header#colored #logo_home h1 a{
-    background-image: url(../img/logo_sticky.png);
-	background-size: 160px 34px;
+    background-image: url(../img/mhi.png);
+		background-size: 55px 55px;
 }
 header.sticky #logo_home h1 a, header#plain #logo_home h1 a{
-    background-image: url(../img/logo_sticky.png);
-	background-size: 160px 34px;
+    background-image: url(../img/mhi.png);
+		background-size: 55px 55px;
 }
 header.sticky#colored #logo_home h1 a{
-    background-image: url(../img/logo_sticky.png);
-	background-size: 160px 34px;
+    background-image: url(../img/mhi.png);
+		background-size: 55px 55px;
 }
 }
 
@@ -3195,6 +3195,8 @@ ul.list_order li span {
 	min-height: 470px;
 	background: transparent;
 	position: relative;
+	background-position: center;
+	background-size:cover;
 }
 
 .parallax-content-1 {
