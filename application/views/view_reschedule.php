@@ -29,22 +29,22 @@
             <p class="col-6 text-right"><?= $room->room_type?></p>
           </section>
           <section class="row justify-content-between">
-            <p class="col-3"><strong>No. of Rooms</strong></p>
+            <p class="col-3"><strong>Room(s)</strong></p>
             <p class="col-1"><strong>:</strong></p>
             <p class="col-6 text-right"><?= $reschedule_data->room_count ?></p>
           </section>
           <section class="row justify-content-between">
-            <p class="col-3"><strong>Guests per room</strong></p>
+            <p class="col-3"><strong>Guest(s)</strong></p>
             <p class="col-1"><strong>:</strong></p>
-            <p class="col-6 text-right"><?= $room->adult ?></p>
+            <p class="col-6 text-right"><?= $room->adult ?>A - <?= $room->adult ?>C</p>
           </section>
           <section class="row justify-content-between">
-            <p class="col-3"><strong>Special Request</strong></p>
+            <p class="col-3"><strong>Special Request(s)</strong></p>
             <p class="col-1"><strong>:</strong></p>
             <p class="col-6 text-right">-</p>
           </section>
           <section class="row justify-content-between">
-            <p class="col-3"><strong>Additional Request</strong></p>
+            <p class="col-3"><strong>Additional Request(s)</strong></p>
             <p class="col-1"><strong>:</strong></p>
             <p class="col-6 text-right">-</p>
           </section>
