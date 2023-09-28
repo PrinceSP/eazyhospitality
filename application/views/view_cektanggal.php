@@ -124,13 +124,13 @@ else
 							</div>
 						</div>
 						<div class="form-group row align-items-center justify-content-between">
-							<label>Adult</label>
+							<label>Adult (age 13+)</label>
 							<div class="numbers-row">
 								<input type="text" value="1" id="adults" class="qty2 form-control" name="adult">
 							</div>
 						</div>
 						<div class="form-group row align-items-center justify-content-between">
-							<label>Children</label>
+							<label>Children (until 12 years)</label>
 							<div class="numbers-row">
 								<input type="text" value="1" id="children" class="qty2 form-control" name="children">
 							</div>
@@ -148,15 +148,13 @@ else
 				<div class="box_style_1 expose">
 					<h3 class="inner">Information</h3>
 					+ No durian allowed
-					<br/>+ Parking (TBC)
-					<br/>+ Safe deposit box
-					<br/>+ Hairdryer
-					<br/>+ Seating area
-					<br/>+ Electronic kettle
-					<br/>+ Cable channels
-					<br/>+ Dining table
-					<br/>+ Dressing table
-					<br/>+ Kids pool
+					<br/>+ Designated Smoking Area
+					<br/>+ Available Parking Space
+					<br/>+ Drop-off Lobby
+					<br/>+ Adults & Kids Pool
+					<br/>+ Seating Area
+					<br/>+ Cable TV
+					<br/>+ Baby Crib (available based on request)
 				</div>
 			</aside>
 		</div>
