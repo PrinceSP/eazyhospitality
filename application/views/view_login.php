@@ -8,8 +8,8 @@
 		                      <hr>
 		                      <form method="post" action="<?=base_url('login/logpros')?>">
 		                          <div class="form-group">
-		                              <label>Email/ID Card</label>
-		                              <input type="text" class=" form-control " name="email" placeholder="Enter your Email or ID number">
+		                              <label>Email/Phone Number</label>
+		                              <input type="text" class=" form-control " name="email" placeholder="Enter your Email or Phone Number">
 		                          </div>
 		                          <div class="form-group">
 		                              <label>Password</label>
