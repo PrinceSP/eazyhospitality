@@ -14,28 +14,28 @@
 ?>
                             <form method="post" >
                                 <div class="form-group">
-                                    <label>KTP*</label>
+                                    <label>*ID Card No.</label>
                                     <input type="text" class=" form-control " name="id_ktp" placeholder="Enter your KTP" autocomplete="off" required="">
                                 </div>
                                 <div class="form-group">
-                                    <label>Name*</label>
+                                    <label>*Name</label>
                                     <input type="text" class=" form-control " name="customer_name" placeholder="Enter your Name" autocomplete="off" required="">
                                 </div>
                                 <div class="form-group">
-                                    <label>Email*</label>
+                                    <label>*Email</label>
                                     <input type="text" class=" form-control " name="email" placeholder="Enter your Email" autocomplete="off" required="">
                                 </div>
                                 <div class="form-group">
-                                    <label>Phone Number*</label>
+                                    <label>*Phone Number</label>
                                     <input type="text" class=" form-control " name="phone_number_1" placeholder="Enter your Phone" autocomplete="off" required="">
                                 </div>
                                 <div class="form-group">
-                                    <label>Password*</label>
+                                    <label>*Password</label>
                                     <input type="password" class=" form-control" name="password" placeholder="Enter your Password" autocomplete="off" required="">
                                     <?php echo form_error('password'); ?>
                                 </div>
                                 <div class="form-group">
-                                    <label>Retype your Password*</label>
+                                    <label>*Retype your Password</label>
                                     <input type="password" class=" form-control" name="repassword" placeholder="Enter your Password" autocomplete="off">
                                     <?php echo form_error('repassword'); ?>
                                 </div>
