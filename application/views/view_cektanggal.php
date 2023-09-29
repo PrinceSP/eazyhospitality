@@ -1,6 +1,6 @@
 <?php
 $api_img = $this->config->item('api_img');
-
+// print_r($project->cover_web[0]);
 if($project->id == 4)
 {
 	$banner_proj = 'Royal Tulip';
@@ -38,7 +38,7 @@ else
 }
  ?>
 
-<section class="parallax-window" data-parallax="scroll" data-image-src="<?=$api_img.$banner_proj?>_1400x470.jpg" data-natural-width="1400" data-natural-height="470">
+<section class="parallax-window" data-parallax="scroll" data-image-src="<?=$project->cover_web[0]?>" data-natural-width="1400" data-natural-height="470">
 	<div class="parallax-content-2">
 		<div class="container">
 			<div class="row">
@@ -57,9 +57,7 @@ else
 	<div class="container margin_60">
 		<div class="row">
 			<div class="col-lg-8" id="single_tour_desc">
-				<div id="single_tour_feat">
-					<?=$fac?>
-				</div>
+
 				<!-- Map button for tablets/mobiles -->
 				<div id="Img_carousel" class="slider-pro">
 					<div class="sp-slides">
@@ -83,8 +81,10 @@ else
 						<?=$thumb?>
 					</div>
 				</div>
-
-				<hr>
+				<br/>
+				<div id="single_tour_feat">
+					<?=$fac?>
+				</div>
 
 				<div class="row">
 					<div class="col-lg-3">
@@ -118,19 +118,19 @@ else
 					</div>
 					<div class="col-md-12">
 						<div class="form-group row align-items-center justify-content-between">
-							<label>Rooms</label>
+							<label>Room(s)</label>
 							<div class="numbers-row">
 								<input type="text" value="1" id="room_count" class="qty2 form-control" name="room_count">
 							</div>
 						</div>
 						<div class="form-group row align-items-center justify-content-between">
-							<label>Adult (age 13+)</label>
+							<label>Adult(s) (age 13+)</label>
 							<div class="numbers-row">
 								<input type="text" value="1" id="adults" class="qty2 form-control" name="adult">
 							</div>
 						</div>
 						<div class="form-group row align-items-center justify-content-between">
-							<label>Children (until 12 years)</label>
+							<label>Children(s) (until 12 years)</label>
 							<div class="numbers-row">
 								<input type="text" value="1" id="children" class="qty2 form-control" name="children">
 							</div>
@@ -138,6 +138,7 @@ else
 					</div>
 					<br>
 
+					<input type="hidden" name="coverImage" value="<?=$project->cover_web[0] ?>"/>
 					<input type="hidden" name="prdproj" value="<?=$project->id ?>"/>
 					<input type="hidden" name="prdprojnm" value="<?=$project->name ?>"/>
 					<input type="hidden" name="prdprojloc" value="<?=$project->location ?>"/>
