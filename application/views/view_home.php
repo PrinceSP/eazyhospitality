@@ -1,6 +1,5 @@
  <?php
-$api_img = $this->config->item('api_img');
-// print_r($project);
+  $api_img = $this->config->item('api_img');
  ?>
 
  <div id="carousel-home">
