@@ -5,10 +5,7 @@
             	<div class="col-lg-12 col-md-12 col-sm-12">
 					<div id="login" style="margin-top: 100px">
 					<?php
-/*print "<pre>";	print_r($this->session->userdata());	print "</pre><hr/>";
-print "<pre>";	print_r($profile);	print "</pre>";
-*/
-					if($this->session->userdata('token') != "")
+						if($this->session->userdata('token') != "")
 					{
 					?>
 							<h6><strong>Contact Details</strong></h6>
@@ -101,10 +98,10 @@ print "<pre>";	print_r($profile);	print "</pre>";
 							</div>
 
 					<?php } ?>
-					
+
 
 					</div>
-					
+
                 </div>
             </div>
         </div>
