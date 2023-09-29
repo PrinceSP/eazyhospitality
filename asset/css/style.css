@@ -1789,6 +1789,10 @@ a#filters_col_bt .icon_set_1_icon-65 {
 	padding: 0 10px 20px 10px;
 	white-space: nowrap;
 }
+/* #single_tour_feat ul li img {
+	width:5px;
+	height:10px;
+} */
 
 #single_tour_feat ul li:last-child {
 	margin-right: 0;
@@ -3195,8 +3199,8 @@ ul.list_order li span {
 	min-height: 470px;
 	background: transparent;
 	position: relative;
-	background-position: center;
-	background-size:cover;
+	background-position: center !important;
+	background-size:cover !important;
 }
 
 .parallax-content-1 {
