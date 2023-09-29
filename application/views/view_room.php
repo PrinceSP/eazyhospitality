@@ -13,7 +13,7 @@ else
 	$banner_proj = 'Tamora';
 }
  ?>
- <section class="parallax-window" data-parallax="scroll" data-image-src="<?=$api_img.$banner_proj?>_1400x470.jpg" data-natural-width="1400" data-natural-height="470">
+ <section class="parallax-window" data-parallax="scroll" data-image-src="<?=$datapost['coverImage']?>" data-natural-width="1400" data-natural-height="470">
 	<div class="parallax-content-2">
 		<div class="container">
 			<div class="row">
@@ -138,7 +138,7 @@ else
 								<div class="col-lg-6 col-md-6">
 									<div class="tour_list_desc">
 										<h3><strong>'.$room[$i]->room_type.'</strong></h3>
-										<p>'.$room[$i]->mode.'</p>
+										<p>'.$room[$i]->description.'</p>
 										<ul class="add_info">
 											'.$facil.'
 										</ul>
