@@ -35,6 +35,7 @@ class Cek extends CI_Controller {
 			}
 		}
 		$data['project'] = $project_data;//init awal
+    // print_r($project_data);
 
 		$data["js"] = '
 		<script src="'.base_url().'/asset/js/jquery.sliderPro.min.js"> </script>
@@ -114,7 +115,7 @@ class Cek extends CI_Controller {
 		$api_url = $this->config->item('api_url');
 		$url = $api_url."booking/get_room/".$datapost['prdproj']."?start_date=".$datapost['start_date']."&end_date=".$datapost['end_date']."&guest=".($datapost['adult']+$datapost['children'])."&room_count=".$datapost['room_count'];
 		$ch=curl_init($url);
-    
+
 		curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, 0);
 		curl_setopt($ch, CURLOPT_CUSTOMREQUEST, "GET");
 		curl_setopt($ch, CURLOPT_POST, 0);
@@ -131,6 +132,7 @@ class Cek extends CI_Controller {
 
     //data dalam bentuk array
 		$resultArray = json_decode($resultJson);
+    // print_r($datapost['coverImage']);
 
 		$data['js'] = '
 		<script src="'.base_url().'js/infobox.js"></script>
