@@ -84,6 +84,7 @@
            waktu Bali. Kamu akan terpesona oleh keindahan mentari
            terbit yang mengubah langit menjadi kanvas warna yang
            memukau.</p>
+           <img style="width:100%;height:auto;" src="<?= base_url() ?>/asset/img/article2.jpg" alt="article image"> 
        </div>
    </div>
    <!-- End container -->
