@@ -18,7 +18,7 @@ class Register extends CI_Controller {
 		{
 			$this->form_validation->set_rules('password', 'Password', 'trim|required|min_length[8]|xss_clean');
 			$this->form_validation->set_rules('repassword', 'Confirm Password', 'trim|required|matches[password]|xss_clean');
-			
+
 			if ($this->form_validation->run() == FALSE)
 			{
 				$this->form_validation->set_error_delimiters('<div class="error">', '</div>');
@@ -27,7 +27,7 @@ class Register extends CI_Controller {
 			{
 				$pass = new Loginen();
 				$password = $pass->endect('encrypt', $datapost['password']);
-		
+
 				$api_url = $this->config->item('api_url');
 
 				$url = $api_url."users/register";
@@ -46,9 +46,6 @@ class Register extends CI_Controller {
 
 				curl_close($ch);
 
-/*				print "<pre>"; print_r($resultJson); print "</pre>"; print "<hr>";
-				print "<pre>"; print_r($data_string); print "</pre>"; print "<hr>";*/
-
 				$status = $result->status;
 				if($status == "1" || $status == "true")
 				{
@@ -61,8 +58,6 @@ class Register extends CI_Controller {
 					$data['alert'] =$result->message;
 					$data['content'] = $this->load->view("view_register", $data, TRUE);
 				}
-//				print "<pre>"; print_r($result); print "</pre>"; print "<hr>";
-
 			}
 		}
 		else
@@ -121,7 +116,7 @@ class Register extends CI_Controller {
 	function logpros()
 	{
 		$datapost = $this->input->post();
-		
+
 		$api_url = $this->config->item('api_url');
 
 		$url = $api_url."users/login";
@@ -139,7 +134,7 @@ class Register extends CI_Controller {
 		$result = json_decode($resultJson);
 
 		curl_close($ch);
-		
+
 		$status = $result->status;
 		if($status == "1")
 		{
@@ -176,7 +171,7 @@ class Register extends CI_Controller {
 /*		print "<pre>"; print_r($result); print "</pre>"; print "<hr>";
 		print "Status = ".$result->status;
 		print "<hr>Token = ".@$result->token;*/
-		
+
 	}
 	function logout()
 	{
