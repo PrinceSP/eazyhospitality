@@ -372,7 +372,7 @@ header{
 	z-index:99999;
 	padding:10px 0;
 }
-header#plain{background-color:#fff;}
+/* header#plain{background-color:#fff;} */
 
 header #logo .logo_sticky{ display:none;}
 header.sticky #logo .logo_normal{ display:none;}
@@ -439,7 +439,7 @@ header.sticky{
 	-webkit-box-shadow: 0px 2px 10px -2px rgba(0, 0, 0, 0.41);
 	-moz-box-shadow:0px 2px 10px -2px rgba(0, 0, 0, 0.41);
 	box-shadow:0px 2px 10px -2px rgba(0, 0, 0, 0.41);
-	background-color:#fff;
+	/* background-color:#fff; */
 	padding-bottom:0;
 }
 
@@ -2412,16 +2412,22 @@ ul#contact-info {
 
 /*-------- 2.7 Login --------*/
 #hero.login {
-	height: auto;
+	height: 100vh;
+	max-height:auto;
 	display: block;
 	text-transform: none;
 	font-size: 12px;
-	background: url(../img/bg_login.jpg) no-repeat center center;
-	background-size: cover;
+	/* background: url(https://dev-eazy.ipnet.co.id/images/project/Cover0.jpg) no-repeat center center; */
+	/* background-size: cover; */
+	/* opacity:0.3; */
+	/* filter: blur(4px);
+	-webkit-filter: blur(4px); */
+	/* overflow-y: hidden !important; */
+	/* overflow-x: hidden !important; */
 }
 
 #login {
-	margin: 170px 0 60px;
+	margin: 60px 0 60px;
 	color: #333;
 	text-align: left;
 	background-color: #fff;
@@ -2429,6 +2435,11 @@ ul#contact-info {
     -moz-box-shadow: 0px 0px 15px 0px rgba(0, 0, 0, 0.2);
     box-shadow: 0px 0px 15px 0px rgba(0, 0, 0, 0.2);
 	padding: 30px;
+	/* height: 600px; */
+	max-height: auto;
+	z-index: 999;
+	/* overflow-y: hidden !important; */
+	/* overflow-x: hidden !important; */
 }
 
 #pass-info {
@@ -2911,7 +2922,7 @@ ul.list_icons li i {
 .form-control {
 	font-size: 13px;
 	color: #333;
-	height: 40px;
+	height: 50px;
 	border-radius: 3px;
 }
 
