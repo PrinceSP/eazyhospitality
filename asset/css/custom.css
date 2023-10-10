@@ -155,7 +155,7 @@ a#share > .share-text {
   top: 0;
   /* max-height:auto; */
   width: 100%;
-  z-index: 999;
+  z-index: 3;
 }
 
 .menu {
@@ -164,7 +164,7 @@ a#share > .share-text {
   list-style-type: none;
   margin: 0;
   padding: 0;
-  z-index: 999;
+  z-index: 99;
 }
 
 .menu > li {
@@ -193,11 +193,12 @@ a#share > .share-text {
   display: block;
   background-color: #fff;
   position: absolute;
+  right: 0;
   height: 4px;
   width: 30px;
   transition: transform 400ms cubic-bezier(0.23, 1, 0.32, 1);
   border-radius: 2px;
-  z-index: 999;
+  z-index: 99;
 }
 
 .menu-button::before {
@@ -239,12 +240,13 @@ a#share > .share-text {
     width: 100%;
     justify-content: center;
     align-items: center;
-    z-index: 999;
+    z-index: 99;
   }
   #menu-toggle:checked ~ .menu {
     height:100%;
     background-color: #222;
-    z-index: 999;
+    z-index: 99;
+    overflow: hidden;
   }
   #menu-toggle ~ .menu li {
     height: 0;
@@ -288,7 +290,7 @@ a#share > .share-text {
 .modal {
   display: none; /* Hidden by default */
   position: fixed; /* Stay in place */
-  z-index: 9999; /* Sit on top */
+  z-index: 99 !important; /* Sit on t op */
   padding-top: 100px; /* Location of the box */
   left: 0;
   top: 0;
@@ -299,32 +301,28 @@ a#share > .share-text {
   background-color: rgba(0,0,0,0.9); /* Black w/ opacity */
 }
 
+.modalcustom{
+  display: none; /* Hidden by default */
+  position: fixed; /* Stay in place */
+  z-index: 99 !important; /* Sit on t op */
+  padding-top: 100px; /* Location of the box */
+  left: 0;
+  top: 0;
+  width: 100%; /* Full width */
+  height: 100%; /* Full height */
+  overflow: auto; /* Enable scroll if needed */
+  background-color: rgb(0,0,0); /* Fallback color */
+  background-color: rgba(0,0,0,0.8); /* Black w/ opacity */
+}
+
 /* Modal Content (image) */
 .modal-content {
   margin: auto;
   display: block;
   width: 80%;
+  height: auto;
+  overflow: auto;
   max-width: 700px;
-}
-
-/* Caption of Modal Image */
-#caption {
-  margin: auto;
-  display: block;
-  width: 80%;
-  max-width: 700px;
-  text-align: center;
-  color: #ccc;
-  padding: 10px 0;
-  height: 150px;
-}
-
-/* Add Animation */
-.modal-content, #caption {
-  -webkit-animation-name: zoom;
-  -webkit-animation-duration: 0.6s;
-  animation-name: zoom;
-  animation-duration: 0.6s;
 }
 
 @-webkit-keyframes zoom {
@@ -346,6 +344,7 @@ a#share > .share-text {
   font-size: 40px;
   font-weight: bold;
   transition: 0.3s;
+  z-index: 999 !important; /* Sit on top */
 }
 
 .close:hover,
@@ -353,6 +352,7 @@ a#share > .share-text {
   color: #fff;
   text-decoration: none;
   cursor: pointer;
+  z-index: 999 !important; /* Sit on top */
 }
 
 /* 100% Image Width on Smaller Screens */
@@ -360,4 +360,290 @@ a#share > .share-text {
   .modal-content {
     width: 100%;
   }
+}
+
+.nextContent{
+  display: none;
+}
+
+.readMoreBtn,.detailsInfo{
+  font-size: 1rem;
+  color:rgba(1,148,243,1.00);
+  position: relative;
+}
+.detailsInfo{
+  position: absolute;
+  right:15px;
+  top:0;
+}
+.readMoreBtn:hover,
+.detailsInfo:hover
+{
+  text-decoration:underline;
+  cursor:pointer;
+}
+.readMoreBtn:focus,
+.detailsInfo:focus{
+  outline:none;
+}
+
+.readMoreBtn::after,
+.detailsInfo::after{
+  content:"\f054";
+  font-family: FontAwesome;
+  position:absolute;
+  right:0;
+}
+.modal-body{
+  height: auto;
+  overflow-y: auto;
+  margin:0;
+  padding-bottom: 0 !important;
+}
+
+.containerDesc{
+  width: 100%;
+  /* background: red; */
+  height: 375px;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+}
+
+.description{
+  background-color:#fff;
+  border-radius:5px;
+  box-shadow: rgba(157, 170, 250, 0.15) 0px 2px 5px 0px;
+}
+
+.aboutTheHotel{
+  padding: 15px!important;
+  margin-bottom:20px;
+}
+
+.aboutTheHotel:nth-last-of-type(1){
+  margin-bottom:0;
+}
+
+.facilities {
+  margin:0;
+  padding:0;
+  width: 100%;
+  display: grid;
+  grid-template-columns: auto auto auto;
+  column-gap: 10px;
+  row-gap: 15px;
+}
+
+.facilities > li{
+  margin:0;
+  padding:0;
+  width: auto;
+  height: auto;
+  list-style: none;
+  display: flex;
+  align-self: center !important;
+  align-items: center !important;
+  justify-content: flex-start;
+  flex-direction:row;
+}
+
+.facilities > li > img{
+  width: 30px;
+  height:30px;
+  margin-right:10px;
+}
+
+.facilities > li > p{
+  font-size:0.875rem;
+  margin:0;
+  padding:0;
+}
+
+.leftDesc,.rightDesc{
+  height:100%;
+  width:48%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.rightDesc{
+  background-color:#fff;
+  padding:15px;
+  border-radius:5px;
+  box-shadow: rgba(157, 170, 250, 0.15) 0px 2px 5px 0px;
+}
+
+.mores{
+  display: flex;
+  flex-direction:row;
+  align-items:center;
+  justify-content:space-between;
+  margin:0;
+  padding:0;
+}
+.mores > p,
+.mores > h4{
+  padding:0;
+  margin:0;
+}
+
+.mores > p{
+  padding-right:20px;
+}
+
+@media screen and (max-width: 700px){
+  .containerDesc{
+    display: flex;
+    flex-direction:column;
+  }
+}
+
+.firstParag{
+  font-family:MuseoSans,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica,Arial,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol !important;
+  font-size:1rem;
+  text-align:justify;
+  padding:0;
+  margin:0;
+}
+
+.cross-stand-alone {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  position: relative;
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+  transition: transform 150ms; /* Add a transition for a smooth effect */
+}
+
+.cross-stand-alone:before,
+.cross-stand-alone:after {
+  content: '';
+  position: absolute;
+  top: 18px;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background-color: #000;
+  border-radius: 4px;
+  z-index: 9999;
+}
+
+.cross-stand-alone:before {
+  transform: rotate(45deg);
+}
+
+.cross-stand-alone:after {
+  transform: rotate(-45deg);
+}
+
+.cross-stand-alone:hover {
+  transform: rotate(90deg);
+}
+
+.pinpoint {
+  position: relative;
+  margin-left:20px;
+  font-size: 0.875rem;
+}
+
+/*replace the content value with the
+corresponding value from the list below*/
+
+.pinpoint:before {
+  content: "\f276";
+  font-family: FontAwesome;
+  font-style: normal;
+  font-weight: normal;
+  text-decoration: inherit;
+/*--adjust as necessary--*/
+  color: #000;
+  font-size: 18px;
+  position: absolute;
+  /* top: 10px; */
+  left: -20px;
+}
+
+.pinpointContainer{
+  display:grid;
+  grid-template-columns: repeat(2, auto); /* Two equal-width columns */
+  gap: 10px; /* Gap between grid items */
+}
+
+.mapsBg{
+  background-image: url("../img/MAPS_2.jpeg");
+  background-size: cover;
+  height:100%;
+  width:100%;
+}
+
+.detailsInfo{
+  width:100px;
+  max-width:100px;
+}
+
+.img-size{
+	height: 450px;
+	width: 700px;
+	background-size: cover;
+	overflow: hidden;
+}
+.modal-images {
+  width: 700px;
+  max-width: auto;
+  height: auto;
+  border:none;
+
+}
+
+#projectMaps{
+  z-index:4;
+  padding:0;
+}
+
+#gmp-container{
+  width:100%;
+  height:100%;
+  display: flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:row;
+  border-radius:5px;
+  background: red;
+}
+
+#gmp-desc {
+  height: 100%;
+  width: 30%;
+  background-color:#fff;
+}
+#gmp-map {
+  height: 100%;
+  width: 70%;
+}
+
+#exitMaps{
+  outline:none;
+  text-decoration:none;
+  width:auto;
+  height:40px;
+  position:absolute;
+  top:3%;
+  right:1%;
+  background-color:#000;
+  border:none;
+  border-color:#fff;
+  border-style:solid;
+  border-radius:10px;
+  color:#fff;
+  padding:0 20px;
+  opacity:.8;
+  z-index:5;
+}
+#exitMaps:hover{
+  opacity:1;
 }
