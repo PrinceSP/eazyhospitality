@@ -1638,8 +1638,8 @@ ul.add_info li {
 	margin-right: 5px;
 	border: 1px solid #ededed;
 	text-align: center;
-	width: 35px;
-	height: 35px;
+	width: 45px;
+	height: 45px;
 	-webkit-border-radius: 3px;
 	-moz-border-radius: 3px;
 	border-radius: 3px;
@@ -1647,8 +1647,8 @@ ul.add_info li {
 
 ul.add_info li a {
 	color: #555;
-	width: 35px;
-	height: 35px;
+	width: 45px;
+	height: 45px;
 	display: block;
 }
 
@@ -1715,12 +1715,12 @@ a#filters_col_bt .icon_set_1_icon-65 {
 	position: absolute;
 	left: 0;
 	bottom: 0;
-	z-index: 999;
+	z-index: 1;
 	padding: 25px 0 20px 0;
 	color: #fff;
 	font-size: 13px;
 	background: -webkit-linear-gradient(top,transparent,#000);
-    background: linear-gradient(to bottom,transparent,#000);
+  background: linear-gradient(to bottom,transparent,#000);
 	width: 100%;
 }
 
@@ -2820,10 +2820,11 @@ ul.list_icons li i {
 	-moz-border-radius: 3px;
 	border-radius: 3px;
 	border: 1px solid #ddd;
-	margin-bottom: 25px;
-	padding: 30px;
+	margin-top: 29px;
+	padding: 0 30px;
 	position: relative;
 	color: #666;
+	height:auto;
 }
 
 .box_style_3 {
