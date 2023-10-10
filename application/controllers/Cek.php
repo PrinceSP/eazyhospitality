@@ -66,9 +66,10 @@ class Cek extends CI_Controller {
 		</script>
 
 		<!-- Map -->
-		<script src="http://maps.googleapis.com/maps/api/js"> </script>
 		<script src="'.base_url().'/asset/js/map.js"> </script>
 		<script src="'.base_url().'/asset/js/infobox.js"> </script>
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=default"></script>
+    <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCVc_GacSPnRmWmk6kLkgatL3kmE_Pvh40&callback=initMap&libraries=places&v=weekly" defer></script>
 
 		<!-- Carousel -->
 		<script>
@@ -103,6 +104,7 @@ class Cek extends CI_Controller {
 
 		<!--Review modal validation -->
 		<script src="'.base_url().'/asset/assets/validate.js"> </script>
+
 		';
 		$data['content'] = $this->load->view("view_cektanggal", $data, TRUE);
 		$this->load->view("template", $data);
@@ -132,7 +134,6 @@ class Cek extends CI_Controller {
 
     //data dalam bentuk array
 		$resultArray = json_decode($resultJson);
-    // print_r($datapost['coverImage']);
 
 		$data['js'] = '
 		<script src="'.base_url().'js/infobox.js"></script>
@@ -144,10 +145,6 @@ class Cek extends CI_Controller {
     </script>
 		<!-- Check box and radio style iCheck -->
 		<script>
-		$("input").iCheck({
-			checkboxClass: "icheckbox_square-grey",
-			radioClass: "iradio_square-grey"
-		});
     $("#tekan").click(function(){
       if($("#checkout").val() != $("#checkin").val()){
         $("#myform").submit();
@@ -228,7 +225,6 @@ class Cek extends CI_Controller {
 		</script>
 
 		<!-- Map -->
-		<script src="http://maps.googleapis.com/maps/api/js"> </script>
 		<script src="'.base_url().'/asset/js/map.js"> </script>
 		<script src="'.base_url().'/asset/js/infobox.js"> </script>
 
@@ -295,11 +291,11 @@ class Cek extends CI_Controller {
     $data['project'] = $room_data;
 
     if ($this->session->userdata('token') != "") {
-        $additionalUrl = "{$api_url}setting/additional?id_room={$roomid}&start_date={$datapost['start_date']}&end_date={$datapost['end_date']}&room_count={$datapost['room_count']}";
-        $data['additional'] = $makeApiRequest($additionalUrl, $this->session->userdata('token'));
+      $additionalUrl = "{$api_url}setting/additional?id_room={$roomid}&start_date={$datapost['start_date']}&end_date={$datapost['end_date']}&room_count={$datapost['room_count']}";
+      $data['additional'] = $makeApiRequest($additionalUrl, $this->session->userdata('token'));
 
-        $profileUrl = "{$api_url}users/profile";
-        $data['profile'] = $makeApiRequest($profileUrl, $this->session->userdata('token'));
+      $profileUrl = "{$api_url}users/profile";
+      $data['profile'] = $makeApiRequest($profileUrl, $this->session->userdata('token'));
     }
 
     $data["js"] = '<script type="text/javascript">
@@ -338,7 +334,31 @@ class Cek extends CI_Controller {
         $this->session->set_userdata('datapost2', $datapostsubmit);
 
       if ($this->session->userdata('token') != "") {
-        $additionalPriceUrl = "{$api_url}booking/display_price?id_room={$roomid}&start_date={$datapost['start_date']}&end_date={$datapost['end_date']}&room_count={$datapost['room_count']}&upgrade_to_family_suite=" . @$datapostsubmit['upgrade_to_family_suite'] . "&basic=" . @$datapostsubmit['basic'] . "&basic_with_amenities=" . @$datapostsubmit['basic_with_amenities'] . "&basic_complete=" . @$datapostsubmit['basic_complete'] . "&breakfast=" . @$datapostsubmit['breakfast'] . "&laundry=" . @$datapostsubmit['laundry'] . "&airport_transfer=" . @$datapostsubmit['airport_transfer'] . "&watersport_package=" . @$datapostsubmit['watersport_package'] . "&free_night=" . @$datapostsubmit['free_night'] . "&extra_bed=" . @$datapostsubmit['extra_bed'];
+        // $additionalPriceUrl = "{$api_url}booking/display_price?id_room={$roomid}&start_date={$datapost['start_date']}&end_date={$datapost['end_date']}&room_count={$datapost['room_count']}&upgrade_to_family_suite=" . @$datapostsubmit['upgrade_to_family_suite'] . "&basic=" . @$datapostsubmit['basic'] . "&basic_with_amenities=" . @$datapostsubmit['basic_with_amenities'] . "&basic_complete=" . @$datapostsubmit['basic_complete'] . "&breakfast=" . @$datapostsubmit['breakfast'] . "&laundry=" . @$datapostsubmit['laundry'] . "&airport_transfer=" . @$datapostsubmit['airport_transfer'] . "&watersport_package=" . @$datapostsubmit['watersport_package'] . "&free_night=" . @$datapostsubmit['free_night'] . "&extra_bed=" . @$datapostsubmit['extra_bed'];
+
+        // Initialize the additionalPriceUrl
+        $additionalPriceUrl = "{$api_url}booking/display_price?id_room={$roomid}&start_date={$datapost['start_date']}&end_date={$datapost['end_date']}&room_count={$datapost['room_count']}";
+
+        // Define an array to hold the optional parameters
+        $optionalParams = [
+            'upgrade_to_family_suite',
+            'basic',
+            'basic_with_amenities',
+            'basic_complete',
+            'breakfast',
+            'laundry',
+            'airport_transfer',
+            'watersport_package',
+            'free_night',
+            'extra_bed'
+        ];
+
+        // Loop through the optional parameters and add them to the URL if they exist
+        foreach ($optionalParams as $param) {
+          if (isset($datapostsubmit[$param])) {
+            $additionalPriceUrl .= "&{$param}=" . $datapostsubmit[$param];
+          }
+        }
         $additionalPriceResponse = $makeApiRequest($additionalPriceUrl, $this->session->userdata('token'));
 
         if (isset($additionalPriceResponse)) {
