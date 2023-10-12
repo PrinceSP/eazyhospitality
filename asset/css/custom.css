@@ -75,8 +75,7 @@ a#share > .share-text {
   height:0.575rem;
   width:1.25rem;
   border-radius:0 0 0.625rem 0.625rem;
-
-  background-color: #e5e5e5;
+  background-color: #4d536d;
 }
 .preview-container::before{
   /* border-radius:0.625rem 0.625rem 0 0; */
@@ -394,11 +393,15 @@ a#share > .share-text {
   position:absolute;
   right:0;
 }
-.modal-body{
+.modal-body-custom{
   height: auto;
   overflow-y: auto;
-  margin:0;
-  padding-bottom: 0 !important;
+  margin:auto;
+}
+
+.modal-dialogCustom{
+  background: transparent;
+  position:relative;
 }
 
 .containerDesc{
@@ -593,11 +596,14 @@ corresponding value from the list below*/
 	overflow: hidden;
 }
 .modal-images {
-  width: 700px;
+  width:700px;
+  margin:auto !important;
   max-width: auto;
-  height: auto;
+  max-height: auto;
   border:none;
-
+  /* background: red; */
+  padding:0 !important;
+  position:relative;
 }
 
 #projectMaps{
@@ -609,21 +615,62 @@ corresponding value from the list below*/
   width:100%;
   height:100%;
   display: flex;
-  align-items:center;
-  justify-content:center;
+  justify-content: space-between;
   flex-direction:row;
   border-radius:5px;
-  background: red;
+  position:relative;
 }
 
 #gmp-desc {
   height: 100%;
   width: 30%;
   background-color:#fff;
+  position:relative;
 }
 #gmp-map {
   height: 100%;
   width: 70%;
+  transition: all 250ms ease-in-out;
+}
+
+.fullMap{
+  width: 100% !important;
+}
+
+#gmp-arrow{
+  position: absolute;
+  top:50%;
+  right:-70px;
+  display: flex;
+  align-items:center;
+  justify-content:center;
+  height:50px;
+  width:50px;
+  background-color: #fff !important;
+  border:1px solid #ddd !important;
+  border-radius:4px;
+  z-index: 9999;
+  cursor:pointer;
+}
+
+/* .toggleMapDescLeft,
+.toggleMapDescRight{
+
+} */
+
+.toggleMapDescLeft::after,
+.toggleMapDescRight::after{
+  font-family:FontAwesome;
+  font-size:2rem;
+  color:#000;
+  z-index:99;
+}
+
+.toggleMapDescLeft::after{
+  content:"\f053";
+}
+.toggleMapDescRight::after{
+  content:"\f054";
 }
 
 #exitMaps{
