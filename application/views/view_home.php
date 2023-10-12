@@ -15,7 +15,6 @@
                   <img id="coverZeroLogo1"style="height:125px;width:125px;position:absolute;top:1%;left:40%;"src="<?= base_url() ?>/asset/img/Eazy_Property_1x1.png"/>
                   <img id="coverZeroLogo2"style="height:125px;width:125px;position:absolute;top:1%;left:50%;"src="<?= base_url() ?>/asset/img/Hotbiz_1x1.png"/>
                 </div>
-                <!-- <h2 class="titleMainhehe owl-slide-animated owl-slide-title">dfdf</h2> -->
               </div>
             </div>
           </div>
@@ -64,36 +63,8 @@
         </div>
       </div>
     </div>
-
-
-		<?php
-    // $img = "";
-    // $name = array("Anagata Tanjung Benoa Bali","Royal Tulip Springhill Jimbaran Bali","Anagata Canggu Bali");
-		// for($i=0; $i < count($project); $i++)
-		// {
-    //   print_r($project);
-    //   $img = $i == 1 ? '<img class="royalTulip" style="height:160px;width:160px;position:absolute;top:-10px;left:45%;"src="'.$project[1]->icon_web[0].'"/>' : '<img style="height:125px;width:125px;position:absolute;top:1%;left:45%;"src="'.$project[$i]->icon_web[0].'"/>';
-		// 	echo '
-		// 	<div class="owl-slide cover" style="background-image: url('.$project[$i]->cover_web[0].');">
-		// 		<div class="opacity-mask d-flex align-items-center" data-opacity-mask="rgba(0, 0, 0, 0.5)">
-		// 			<div class="container">
-		// 				<div class="row justify-content-center justify-content-md-start">
-		// 					<div class="col-lg-12 static">
-		// 						<div class="slide-text text-center white">
-    //               '.$img.'
-		// 							<h2 id=" class="owl-slide-animated owl-slide-title">'.$name[$i].'</h2>
-		// 						</div>
-		// 					</div>
-		// 				</div>
-		// 			</div>
-		// 		</div>
-		// 	</div>
-		// 	';
-		// }
-		?>
-
 	</div>
-	<div id="icon_drag_mobile"></div>
+	<!-- <div id="icon_drag_mobile"></div> -->
 </div>
 <!--/carousel-->
 <main>
@@ -111,7 +82,7 @@
 					for($i=0; $i < count($project); $i++)
 					{
             $img = $i == 1 ? '<img style="height:100px;width:100px;position:absolute;top:-70%;left:37%;" src="'.$project[1]->icon_web[0].'"/>' : '<img style="height:80px;width:80px;position:absolute;top:-65%;left:37%;"src="'.$project[$i]->icon_web[0].'"/>';
-
+            $sementara = $i == 1 || $i == 2 ? "javascript:void(0)" : base_url('cek/index/'.$project[0]->id);
 						if($project[$i]->id == 4)
 						{
 							$banner_proj = 'Royal Tulip';
@@ -126,7 +97,7 @@
 						}
 						echo '
 							<div class="col-sm-4">
-								<a href="'.base_url('cek/index/'.$project[$i]->id).'">
+								<a href="'.$sementara.'">
 									<img src="'.$api_img.$banner_proj.'_560x480.jpg" alt="" class="img-fluid">
 									<div class="wrapper">
                   '.$img.'
