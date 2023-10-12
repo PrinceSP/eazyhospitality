@@ -1,7 +1,7 @@
 <?php
 $api_img = $this->config->item('api_img');
 ?>
-<section class="parallax-window" data-parallax="scroll" data-image-src="<?=$api_img."Royal Tulip";?>_1400x470.jpg" data-natural-width="1400" data-natural-height="470">
+<section class="parallax-window" data-parallax="scroll" data-image-src="https://dev-eazy.ipnet.co.id/images/project/Cover0.jpg" data-natural-width="1400" data-natural-height="570">
 </section>
 <!-- End section -->
 
@@ -230,7 +230,7 @@ $api_img = $this->config->item('api_img');
 
 					</div>
 					<!--end tentang hotbiz-->
-					
+
 					<br/>
 					<h3>Tentang ketentuan penitipan tiket menginap </h3>
 					<div id="tkptm" class="accordion_styled">
@@ -354,7 +354,7 @@ $api_img = $this->config->item('api_img');
 						</div>
 						<div id="collapseOne_tipss" class="collapse" data-parent="#payment">
 						  <div class="card-body">
-								Check-out lebih lambat bisa dilakukan dengan mengajukan permintaan khusus dan dengan melihat kondisi occupancy pada hari itu. 
+								Check-out lebih lambat bisa dilakukan dengan mengajukan permintaan khusus dan dengan melihat kondisi occupancy pada hari itu.
 						  </div>
 						</div>
 					  </div>
@@ -378,7 +378,7 @@ $api_img = $this->config->item('api_img');
 						</div>
 						<div id="collapseThree_tips" class="collapse" data-parent="#payment">
 						  <div class="card-body">
-								Bisa, dengan menunjukkan booking confirmation pemesanan tersebut. 
+								Bisa, dengan menunjukkan booking confirmation pemesanan tersebut.
 						  </div>
 						</div>
 					  </div>
@@ -390,7 +390,7 @@ $api_img = $this->config->item('api_img');
 						</div>
 						<div id="collapseThree_tips4" class="collapse" data-parent="#payment">
 						  <div class="card-body">
-								Pihak ketiga melakukan pembayaran langsung kepada anggota yang menyewakan. 
+								Pihak ketiga melakukan pembayaran langsung kepada anggota yang menyewakan.
 						  </div>
 						</div>
 					  </div>
@@ -402,7 +402,7 @@ $api_img = $this->config->item('api_img');
 						</div>
 						<div id="collapseThree_tips3" class="collapse" data-parent="#payment">
 						  <div class="card-body">
-								 Untuk mengajukan permintaan khusus saat Anda melakukan pemesanan, ikuti langkah berikut: 
+								 Untuk mengajukan permintaan khusus saat Anda melakukan pemesanan, ikuti langkah berikut:
 								<ol>
 								<li>Buka aplikasi&nbsp;</li>
 								<li>Klik salah satu pilihan gambar property untuk menginap (Royal Tulip Springhill Resort &ndash; Jimbaran, Lavaya &ndash; Nusa Dua, The Tamora &ndash; Canggu)</li>
@@ -413,9 +413,9 @@ $api_img = $this->config->item('api_img');
 								<li>Klik Tambah Permintaan Khusus, kemudian pilih permintaan khusus Anda dan isi detailnya. Klik Selesai untuk mengajukan permintaan khusus Anda.&nbsp;</li>
 								<li>Lalu, klik Lanjutkan untuk menyelesaikan proses booking Anda.</li>
 								</ol>
-								
-								Untuk mengajukan permintaan khusus setelah voucher Anda terbit, ikuti langkah berikut: 
-								
+
+								Untuk mengajukan permintaan khusus setelah voucher Anda terbit, ikuti langkah berikut:
+
 								<ol>
 								<li>Masuk ke menu Orders&nbsp;</li>
 								<li>Pilih booking confirmation yang ingin Anda ajukan permintaan khusus.</li>
@@ -423,7 +423,7 @@ $api_img = $this->config->item('api_img');
 								<li>Klik selesai untuk mengajukan permintaan khusus Anda.&nbsp;</li>
 								</ol>
 
-								Setelah pengajuan terkirim, pihak hotel akan memproses permintaan khusus Anda. Kami akan memberitahu Anda via email jika hotel dapat memenuhi permintaan Anda. Jika Anda ingin menambah sarapan pagi setelah voucher Anda terbit, mohon hubungi langsung bagian front desk tempat Anda menginap. 
+								Setelah pengajuan terkirim, pihak hotel akan memproses permintaan khusus Anda. Kami akan memberitahu Anda via email jika hotel dapat memenuhi permintaan Anda. Jika Anda ingin menambah sarapan pagi setelah voucher Anda terbit, mohon hubungi langsung bagian front desk tempat Anda menginap.
 						  </div>
 						</div>
 					  </div>
@@ -436,7 +436,7 @@ $api_img = $this->config->item('api_img');
 						</div>
 						<div id="collapseOne_tips1" class="collapse" data-parent="#payment">
 						  <div class="card-body">
-								Saat ini kami tidak memiliki fasilitas kamar boleh merokok. 
+								Saat ini kami tidak memiliki fasilitas kamar boleh merokok.
 						  </div>
 						</div>
 					  </div>
@@ -449,7 +449,7 @@ $api_img = $this->config->item('api_img');
 						</div>
 						<div id="collapseOne_tips2" class="collapse" data-parent="#payment">
 						  <div class="card-body">
-								Fasilitas tempat tidur tambahan hanya tersedia di program HOTBIZ dengan harga  IDR 500.000,-/bed (incl. breakfast untuk 1 orang) **harga sewaktu-waktu bisa berubah. 
+								Fasilitas tempat tidur tambahan hanya tersedia di program HOTBIZ dengan harga  IDR 500.000,-/bed (incl. breakfast untuk 1 orang) **harga sewaktu-waktu bisa berubah.
 						  </div>
 						</div>
 					  </div>
@@ -556,7 +556,7 @@ $api_img = $this->config->item('api_img');
 						</div>
 						<div id="collapseOne_tips9" class="collapse" data-parent="#payment">
 						  <div class="card-body">
-								 Saat ini semua transaksi dilakukan secara non-tunai. 
+								 Saat ini semua transaksi dilakukan secara non-tunai.
 						  </div>
 						</div>
 					  </div>
@@ -569,7 +569,7 @@ $api_img = $this->config->item('api_img');
 						</div>
 						<div id="collapseOne_tips7" class="collapse" data-parent="#payment">
 						  <div class="card-body">
-								 Nominal diskon akan langsung tertera pada rincian pemesanan Anda. 
+								 Nominal diskon akan langsung tertera pada rincian pemesanan Anda.
 						  </div>
 						</div>
 					  </div>
@@ -631,7 +631,7 @@ $api_img = $this->config->item('api_img');
 						  </div>
 						</div>
 					  </div>
-			
+
 					  <div class="card">
 						<div class="card-header">
 						  <h4>
@@ -644,7 +644,7 @@ $api_img = $this->config->item('api_img');
 						  </div>
 						</div>
 					  </div>
-			
+
 					  <div class="card">
 						<div class="card-header">
 						  <h4>
@@ -657,7 +657,7 @@ $api_img = $this->config->item('api_img');
 						  </div>
 						</div>
 					  </div>
-			
+
 					  <div class="card">
 						<div class="card-header">
 						  <h4>
@@ -670,7 +670,7 @@ $api_img = $this->config->item('api_img');
 						  </div>
 						</div>
 					  </div>
-					  
+
 					</div>
 					<!--End tips -->
 
@@ -750,5 +750,3 @@ $api_img = $this->config->item('api_img');
 	<!-- Mask on input focus -->
 
 </main>
-
-
