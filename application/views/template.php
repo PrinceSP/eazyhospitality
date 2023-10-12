@@ -4,33 +4,26 @@
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="indonesia jaman sekarang - Premium site template for INDONESIA JAMAN SEKARANG agencies, transfers, and tickets.">
+    <meta name="description" content="Eazy Hospitality">
     <meta name="author" content="Prince Siachin Pasombaran">
     <title>Eazy Hospitality</title>
 
     <!-- Favicons -->
     <link rel="shortcut icon" href="<?= base_url() ?>/asset/img/singlemhi.png" type="image/x-icon">
-    <link rel="apple-touch-icon" type="image/x-icon" href="<?= base_url() ?>/asset/img/apple-touch-icon-57x57-precomposed.png">
-    <link rel="apple-touch-icon" type="image/x-icon" sizes="72x72" href="<?= base_url() ?>/asset/img/apple-touch-icon-72x72-precomposed.png">
-    <link rel="apple-touch-icon" type="image/x-icon" sizes="114x114" href="<?= base_url() ?>/asset/img/apple-touch-icon-114x114-precomposed.png">
-    <link rel="apple-touch-icon" type="image/x-icon" sizes="144x144" href="<?= base_url() ?>/asset/img/apple-touch-icon-144x144-precomposed.png">
     <link href='https://fonts.googleapis.com/css?family=Quicksand' rel='stylesheet'>
-    <!-- GOOGLE WEB FONT -->
     <link href="https://fonts.googleapis.com/css?family=Gochi+Hand|Montserrat:300,400,700" rel="stylesheet">
 
     <!-- COMMON CSS -->
     <link href="<?= base_url() ?>/asset/css/bootstrap.min.css" rel="stylesheet">
-    <!-- <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" integrity="sha384-rbsA2VBKQhggwzxH7pPCaAqO46MgnOM80zW1RWuH61DGLwZJEdK2Kadq2F9CUG65" crossorigin="anonymous"> -->
-
     <link href="<?= base_url() ?>/asset/css/style.css" rel="stylesheet">
     <link href="<?= base_url() ?>/asset/css/vendors.css" rel="stylesheet">
-    <!-- <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.min.js" integrity="sha384-cuYeSxntonz0PPNlHhBs68uyIAVpIIOZZ5JqeqvYYIcEL727kskC66kF92t6Xl2V" crossorigin="anonymous"></script> -->
-    <!-- <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-kenU1KFdBIe4zVF0s0G1M5b4hcpxyD9F7jL+jjXkk+Q2h455rYXK/7HAuoJl+0I4" crossorigin="anonymous"></script> -->
     <!-- CUSTOM CSS -->
     <link href="<?= base_url() ?>/asset/css/custom.css" type="text/css" rel="stylesheet">
 
     <script type="text/javascript" defer>
-      document.addEventListener("DOMContentLoaded", function() {
+      document.addEventListener("DOMContentLoaded", function(e) {
+        e.preventDefault();
+
         const logo1 = document.getElementById("coverZeroLogo1");
         const logo2 = document.getElementById("coverZeroLogo2");
         const navbar = document.getElementById("headerHome");
@@ -85,7 +78,8 @@
     </script>
 
     <script defer>
-    document.addEventListener("DOMContentLoaded", function() {
+    document.addEventListener("DOMContentLoaded", function(e) {
+      e.preventDefault();
       const navbar = document.getElementById("headerHome");
       const imgLogo = document.getElementById("imgLogo");
       const itemMenu = document.getElementsByClassName("nav-link");
@@ -116,7 +110,6 @@
     });
     </script>
 </head>
-<?php flush(); ?>
 <body>
     <div id="preloader">
       <div class="sk-spinner sk-spinner-wave">
@@ -128,37 +121,35 @@
       </div>
     </div><!-- End Preload -->
 
-    <div class="layer"></div><!-- Mobile menu overlay mask -->
-
     <!-- <header > -->
         <!-- <nav class="navbar navbar-expand-lg navbar-dark"> -->
-          <section id="headerHome" class="top-nav">
-            <a id="logoImg" href="<?= base_url() ?>">
-              <img id="imgLogo" style="height:60px;width:100px;margin-left:70px;z-index:1000;" alt="EAZY HOSPITALITY" data-retina="true">
-            </a>
-            <input id="menu-toggle" type="checkbox" />
-            <label class='menu-button-container' for="menu-toggle">
-              <div class='menu-button'></div>
-            </label>
-            <ul class="menu">
-              <?php
-              if ($this->session->userdata('token') != "") {
-                echo '
-                  <li class="submenu"><a style="font-family:Quicksand !important; font-size:1rem; font-weight:700 !important;" class="nav-link" href="' . base_url() . '">Home</a></li>
-                  <li class="submenu"><a style="font-family:Quicksand !important; font-size:1rem; font-weight:700 !important;" class="nav-link" href="' . base_url('myproperty') . '">My Property</a></li>
-                  <li class="submenu"><a style="font-family:Quicksand !important; font-size:1rem; font-weight:700 !important;" class="nav-link" href="' . base_url('profile') . '">Profile</a></li>
-                  <li class="submenu"><a style="font-family:Quicksand !important; font-size:1rem; font-weight:700 !important;" class="nav-link" href="' . base_url('mybooking') . '">My Booking</a></li>
-                  <li class="submenu"><a style="font-family:Quicksand !important; font-size:1rem; font-weight:700 !important;" class="nav-link" href="' . base_url("login/logout") . '">Sign Out</a></li>
-                ';
-              } else {
-                echo '
-                  <li class="dropdown submenu"><a style="font-family:Quicksand !important; font-size:1rem; font-weight:700 !important;" class="nav-link" href="' . base_url('login') . '">Member</a></li>
-                  <li class="dropdown submenu"><a style="font-family:Quicksand !important; font-size:1rem; font-weight:700 !important;" class="nav-link" href="' . base_url('register') . '">Non Member</a></li>
-                ';
-              }
-              ?>
-            </ul>
-          </section>
+        <section id="headerHome" class="top-nav">
+          <a id="logoImg" href="<?= base_url() ?>">
+            <img id="imgLogo" style="height:60px;width:100px;margin-left:70px;z-index:1000;" alt="EAZY HOSPITALITY" data-retina="true">
+          </a>
+          <input id="menu-toggle" type="checkbox" />
+          <label class='menu-button-container' for="menu-toggle">
+            <div class='menu-button'></div>
+          </label>
+          <ul class="menu">
+            <?php
+            if ($this->session->userdata('token') != "") {
+              echo '
+                <li class="submenu"><a style="font-family:Quicksand !important; font-size:1rem; font-weight:700 !important;" class="nav-link" href="' . base_url() . '">Home</a></li>
+                <li class="submenu"><a style="font-family:Quicksand !important; font-size:1rem; font-weight:700 !important;" class="nav-link" href="' . base_url('myproperty') . '">My Property</a></li>
+                <li class="submenu"><a style="font-family:Quicksand !important; font-size:1rem; font-weight:700 !important;" class="nav-link" href="' . base_url('profile') . '">Profile</a></li>
+                <li class="submenu"><a style="font-family:Quicksand !important; font-size:1rem; font-weight:700 !important;" class="nav-link" href="' . base_url('mybooking') . '">My Booking</a></li>
+                <li class="submenu"><a style="font-family:Quicksand !important; font-size:1rem; font-weight:700 !important;" class="nav-link" href="' . base_url("login/logout") . '">Sign Out</a></li>
+              ';
+            } else {
+              echo '
+                <li class="dropdown submenu"><a style="font-family:Quicksand !important; font-size:1rem; font-weight:700 !important;" class="nav-link" href="' . base_url('login') . '">Member</a></li>
+                <li class="dropdown submenu"><a style="font-family:Quicksand !important; font-size:1rem; font-weight:700 !important;" class="nav-link" href="' . base_url('register') . '">Non Member</a></li>
+              ';
+            }
+            ?>
+          </ul>
+        </section>
         <!-- </nav> -->
     <!-- </header> -->
 
@@ -167,7 +158,7 @@
 
     <!-- End main -->
 
-    <footer class="revealed">
+    <footer>
         <div class="container">
             <div class="row">
                 <div class="col-md-6">
@@ -258,36 +249,160 @@
     <script src="<?= base_url() ?>/asset/js/common_scripts_min.js"></script>
     <script src="<?= base_url() ?>/asset/js/functions.js"></script>
     <script src="https://kit.fontawesome.com/ae07725800.js" crossorigin="anonymous"></script>
+
     <script>
       // Get the modal
       const modal = document.getElementById("myModal");
+      const descModal = document.getElementById("descModal");
+      const inTheArea = document.getElementById("inTheArea");
+      const projectMaps = document.getElementById("projectMaps");
       const img = document.getElementsByClassName("myImg");
+      const detailsInfo = document.getElementsByClassName("detailsInfo");
       const modalImg = document.getElementById("img01");
-      const captionText = document.getElementById("caption");
+      const modelContent = document.getElementsByClassName("modal-content");
+      const modalImage = document.getElementsByClassName("modal-dialogCustom");
       const imageRoom = [].slice.call(img);
+      const modalImages = [].slice.call(modalImage);
+      const infos = [].slice.call(detailsInfo);
+      const mmodel = [].slice.call(modelContent);
+      const span = document.getElementsByClassName("cross-stand-alone");
+      const spans =[].slice.call(span);
+      infos.map(detailsDesc=>{
+        detailsDesc.addEventListener("click", function(){
+          document.getElementById('mainContent').style.zIndex=5;
+          descModal.style.display = "block";
+          mmodel.map(items=>{
+            if (items.id===this.id) {
+              spans.map(spanItem=>{
+                spanItem.onclick = function() {
+                  descModal.style.display = "none";
+                  document.getElementById('mainContent').style.zIndex=5;
+                };
+              })
+              items.style.display = "block";
+            }else{
+              items.style.display = "none";
+            }
+          })
+        });
+      })
       imageRoom.map(item=>{
         item.addEventListener("click", function(){
           modal.style.display = "block";
-          modalImg.src = this.src;
-          
+          document.getElementById('mainContent').style.zIndex=5;
+          modalImages.map(items=>{
+            if (items.id===this.id) {
+              spans.map(spanItem=>{
+                spanItem.onclick = function() {
+                  modal.style.display = "none";
+                  document.getElementById('mainContent').style.zIndex=5;
+                };
+              })
+              items.style.display = "block";
+            }else{
+              items.style.display = "none";
+            }
+          })
         });
       })
 
-      // Get the <span> element that closes the modal
-      const span = document.getElementsByClassName("close")[0];
-
-      // When the user clicks on <span> (x), close the modal
-      span.onclick = function() {
-        modal.style.display = "none";
-      };
     </script>
+    <script>
+      document.getElementsByClassName("readMoreBtn")[0].addEventListener("click", function(e){
+        e.preventDefault()
+        modal.style.display = "block";
+        document.getElementById('mainContent').style.zIndex=5;
+      })
+      document.getElementsByClassName("readMoreBtn")[1].addEventListener("click", function(e){
+        e.preventDefault()
+        inTheArea.style.display = "block";
+        document.getElementById('mainContent').style.zIndex=5;
+      })
+      document.getElementsByClassName("readMoreBtn")[2].addEventListener("click", function(e){
+        e.preventDefault()
+        projectMaps.style.display = "block";
+        document.getElementById('mainContent').style.zIndex=5;
+      })
+      document.getElementById("exitMaps").addEventListener("click", function(e){
+        e.preventDefault()
+        projectMaps.style.display = "none";
+        document.getElementById('mainContent').style.zIndex=1;
+      })
+      span[0].onclick = function() {
+        modal.style.display = "none";
+        document.getElementById('mainContent').style.zIndex=1;
+      };
+      span[1].onclick = function() {
+        inTheArea.style.display = "none";
+        document.getElementById('mainContent').style.zIndex=1;
+      };
 
+      document.getElementById("gmp-arrow").addEventListener('click',function(e){
+        if(this.dataset.clicked){
+          this.removeAttribute("data-clicked");
+          this.classList.add('toggleMapDescRight')
+          this.classList.remove('toggleMapDescLeft')
+          document.getElementById('gmp-desc').style.width="0%";
+          document.getElementById('gmp-map').style.width="100%"
+        }else{
+          this.setAttribute("data-clicked", "true");
+          this.classList.remove('toggleMapDescRight')
+          this.classList.add('toggleMapDescLeft')
+          document.getElementById('gmp-desc').style.width="30%";
+          document.getElementById('gmp-map').style.width="70%"
+        }
+      })
+      // }));
+    </script>
     <!-- NOTIFY BUBBLES -->
     <!-- <script src="<?= base_url() ?>/asset/js/notify_func.js"></script> -->
+    <script>
+      "use strict";
 
-    <?= @$is ?>
+      function initMap() {
+        const locationDatas=[
+          [
+            {
+              latitude: -8.769568163534485,
+              longitude: 115.22124184413133,
+            },
+            // places?.results
+          ],
+          [
+            {
+              latitude: -8.792544577009146,
+              longitude: 115.14486590822939,
+            },
+            // places?.results
+          ],
+          [
+            {
+              latitude: -8.769568163534485,
+              longitude: 115.22124184413133,
+            },
+            // places?.results
+          ],
+        ]
+        const myLatLng = {
+          lat: -8.769568163534485,
+          lng: 115.22124184413133
+        };
+        const map = new google.maps.Map(document.getElementById("gmp-map"), {
+          zoom: 14,
+          center: myLatLng,
+          fullscreenControl: false,
+          zoomControl: true,
+          streetViewControl: false
+        });
+        new google.maps.Marker({
+          position: myLatLng,
+          map,
+          title: "My location"
+        });
+      }
+    </script>
+    <?= @$js ?>
     <!-- dibawah untuk page 2 -->
-
     <!-- end dibawah untuk page 2 -->
 </body>
 </html>
