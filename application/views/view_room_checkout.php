@@ -1,7 +1,7 @@
  <?php
 $api_img = $this->config->item('api_img');
 $lot_arr = $this->session->userdata('lot');
-
+// print_r($lot_arr);
 if($datapost['prdproj'] == 4)
 {
 	$banner_proj = 'Royal Tulip';
@@ -18,18 +18,12 @@ else
 	$lot = @$lot_arr[1][1];
 }
  ?>
- <section class="parallax-window" data-parallax="scroll" data-image-src="<?=$api_img.$banner_proj?>_1400x470.jpg" data-natural-width="1400" data-natural-height="470">
+ <section class="parallax-window" data-parallax="scroll" data-image-src="<?=$datapost['coverImage']?>" data-natural-width="1400" data-natural-height="470">
 	<div class="parallax-content-2">
 		<div class="container">
 			<div class="row">
 				<div class="col-md-8">
 					<h1><?=$datapost['prdprojnm'] ?></h1>
-					<span><?=$datapost['prdprojloc'] ?></span>
-				</div>
-				<div class="col-md-4">
-<!--					<div id="price_single_main" class="hotel">
-						<?=$project->room_type;?>
-					</div>-->
 				</div>
 			</div>
 		</div>
@@ -47,9 +41,11 @@ else
   					{
   					?>
   					<div class="alert alert-info" role="alert">
-  					To proceed please login or register
+  					<p style="padding:0;margin:0;font-size:18px;">To proceed please click</p>
   					<br/><br/>
-  					<a href="<?=base_url('login')?>"><strong>Login</strong></a>
+  					<a href="<?=base_url('login')?>" style="font-size:18px;"><strong>Member</strong></a>
+            <a style="font-size:18px;margin:0 10px;">or</a>
+  					<a href="<?=base_url('register')?>" style="font-size:18px;"><strong>Non Member</strong></a>
   					</div>
   					<?php } ?>
 
@@ -57,13 +53,6 @@ else
   					if($this->session->userdata('token') != "")
   					{
   					?>
-  <!--					<div class="feature" style="padding: 20px">
-  						<div class="row">
-  							<div class="col-md-12 col-sm-12 col-12">
-  								<h3 style="margin: 0px !important;"><?=$project->name;?></h3>
-  							</div>
-  						</div>
-  					</div>-->
   					<div class="feature" style="padding: 20px">
   					<div class="row">
   						<div class="col-md-12 col-sm-12 col-12">
@@ -78,7 +67,7 @@ else
   								</div>
   								<div class="col-sm-6">
   									<div class="form-group">
-  										<label><strong>Username</strong></label>
+  										<label><strong>ID Card No.</strong></label>
   										<br/><?=$this->session->userdata('username')?>
   									</div>
   								</div>
@@ -92,7 +81,7 @@ else
   								</div>
   								<div class="col-sm-6">
   									<div class="form-group">
-  										<label><strong>Phone</strong></label>
+  										<label><strong>Mobile No.</strong></label>
   										<br/><?=$profile->phone_number_1?>
   									</div>
   								</div>
@@ -101,9 +90,11 @@ else
   								<div class="col-sm-12">
   									<div class="form-group">
   										<br/>
-  										<label><input type="radio" id="selfbook" name="bookfor" value="1" checked=""> I'm booking for my self </label>
+  										<label><input type="radio" id="selfbook" name="bookfor" value="1" checked=""> I'm booking for myself </label>
   										<br/>
-  										<label><input type="radio" id="otherbook" name="bookfor" value="2"> I'm booking for other person </label>
+  										<label>
+                        <input type="radio" id="otherbook" name="bookfor" value="2"> I'm booking for another person (this booking will automatically charge amenities for 2 persons)
+                      </label>
 
   										<div class="row" id="otherbook_form">
   											<div class="col-sm-6">
@@ -120,8 +111,8 @@ else
   											</div>
   											<div class="col-sm-6">
   												<div class="form-group">
-  													<label>Telpon</label>
-  													<input type="text" id="street_2" name="email" class="form-control" autocomplete="off">
+  													<label>Mobile No.</label>
+  													<input type="text" id="street_2" name="mobile" class="form-control" autocomplete="off">
   												</div>
   											</div>
   										</div>
@@ -166,8 +157,8 @@ else
   								<div class="row">
   									<div class="col-sm-6">
   										<div class="form-group">
+                        <label style="color:#f00;">*You have 8 available free night(s)</label>
   											<label>Use your free night(s) benefits</label>
-
   											<div class="numbers-row">
   												<input type="text" value="0" id="quantity_1" class="qty2 form-control" name="free_night">
   												<div class="inc button_inc">+</div><div class="dec button_inc">-</div>
@@ -242,7 +233,7 @@ else
 
   				<aside class="col-lg-4">
   					<div class="box_style_1">
-  						<h3 class="inner"> Summary</h3>
+  						<h3 class="inner">Booking Summary</h3>
   							<?php
   							$date_1=date_create($datapost['start_date']);
   							$date_2=date_create($datapost['end_date']);
@@ -281,7 +272,7 @@ else
   								</tr>
   								<tr>
   									<td>Guest(s)</td>
-  									<td class="text-right"> <?=$datapost['adult']?>A - <?=$datapost['children']?>C </td>
+  									<td class="text-right"> <?=$datapost['adult']?> Adult(s) - <?=$datapost['children']?> Children </td>
   								</tr>
   								<tr>
   									<td>
@@ -321,9 +312,8 @@ else
   								</tr>
   							</tbody>
   						</table>
-  						<input type="submit"  class="btn_full" value="Continue">
+  						<input type="submit" class="btn_full" style="font-size:1rem;" value="Continue to review">
   					</div>
-
   				</aside>
   				<!-- End aside -->
 
