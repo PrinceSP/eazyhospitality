@@ -36,7 +36,12 @@
           <section class="row justify-content-between">
             <p class="col-3"><strong>Guest(s)</strong></p>
             <p class="col-1"><strong>:</strong></p>
-            <p class="col-6 text-right"><?= $room->adult ?>A - <?= $room->adult ?>C</p>
+            <p class="col-6 text-right"><?= $room->adult ?> Adult(s) - <?= $room->adult ?> Children</p>
+          </section>
+          <section class="row justify-content-between">
+            <p class="col-3"><strong>Night(s)</strong></p>
+            <p class="col-1"><strong>:</strong></p>
+            <p class="col-6 text-right">0</p>
           </section>
           <section class="row justify-content-between">
             <p class="col-3"><strong>Special Request(s)</strong></p>
