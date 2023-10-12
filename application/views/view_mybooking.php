@@ -19,7 +19,7 @@ $facilities = [];
             'Smart TV' => 'smarttv.png',
             'Pool' => 'pool.png',
             'Bathroom' => 'shower.png',
-            'No Smoking & Vaping Area' => 'nosmok.png',
+            'No Smoking & Vaping Area' => 'nosmoking.png',
             'No Pet Allowed' => 'nopet.png',
         ];
     }
@@ -34,12 +34,12 @@ $facilities = [];
     }
   }
  ?>
-<main>
-  <section id="hero" class="login">
-    <div class="container">
+<main style="overflow-x: hidden;height:100%;background:#4d536d url(../img/slide_hero.jpg) no-repeat center center;">
+  <!-- <section id="hero" class="login"> -->
+    <!-- <div class="container"> -->
       <div  class="row justify-content-center">
-        <div class="col-lg-12 col-md-12 col-sm-12">
-          <div id="login" style="margin-top: 100px;background-color:#e5e5e5;">
+        <div class="col-lg-12 col-md-12 col-sm-12" style="width:100%;height:100%;padding:40px;">
+          <div style="margin-top: 100px;">
             <?php
             if ($this->session->userdata('token') != "") {
             ?>
@@ -93,6 +93,6 @@ $facilities = [];
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    <!-- </div> -->
+  <!-- </section> -->
 </main><!-- End main -->
