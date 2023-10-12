@@ -354,8 +354,20 @@
       })
       // }));
     </script>
-    <!-- NOTIFY BUBBLES -->
-    <!-- <script src="<?= base_url() ?>/asset/js/notify_func.js"></script> -->
+
+    <script>
+      document.querySelector('[name="other"]').addEventListener('change',function(e){
+        e.preventDefault();
+        const textArea = document.getElementById("message_contact")
+        // console.log(this.checked);
+        if (this.checked===true) {
+          textArea.style.display = "block"
+        }else{
+          textArea.style.display = "none"
+        }
+      })
+    </script>
+
     <script>
       "use strict";
 

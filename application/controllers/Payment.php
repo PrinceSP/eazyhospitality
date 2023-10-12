@@ -86,7 +86,6 @@ class Payment extends CI_Controller {
 
 		curl_close($ch);
 		$resultArray2 = json_decode($resultJson);
-		$this->session->set_userdata('previous_page', $_SERVER['HTTP_REFERER']);
 		redirect($resultArray2->payment_page_url);
 	}
 }

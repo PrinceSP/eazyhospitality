@@ -1,6 +1,6 @@
 <?php
 $api_img = $this->config->item('api_img');
-
+$this->load->library('user_agent');
 if($project->id == 4)
 {
 	$banner_proj = 'Royal Tulip';

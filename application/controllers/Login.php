@@ -2,9 +2,13 @@
 defined('BASEPATH') OR exit('No direct script access allowed');
 
 class Login extends CI_Controller {
-
+	public function __construct() {
+      parent::__construct();
+      $this->load->library('session');
+  }
 	public function index()
 	{
+		$this->session->set_userdata('previous_page', $_SERVER['HTTP_REFERER']);
 		$api_url = $this->config->item('api_url');
 		$url = $api_url."booking/get_project";
 		$ch=curl_init($url);
@@ -85,8 +89,10 @@ class Login extends CI_Controller {
 			$this->session->set_userdata(array("token" => $result->token));
 			$this->session->set_userdata(array("lot" => $resultArray->lot));
 			$this->session->set_userdata(array("free_lot_remaining" => $resultArray->free_lot_remaining));
+
 			$previousPage = $this->session->userdata('previous_page');
-			if ($previousPage) {
+			if ($previousPage==TRUE) {
+				$this->session->unset_userdata('previous_page');
 		    redirect($previousPage);
 			} else {
 		    // If the previous page is not available, you can redirect to a default page

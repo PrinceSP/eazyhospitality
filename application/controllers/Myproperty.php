@@ -103,11 +103,6 @@ class Myproperty extends CI_Controller {
 			});
 		</script>
 
-		<!-- Map -->
-		<script src="http://maps.googleapis.com/maps/api/js"> </script>
-		<script src="'.base_url().'/asset/js/map.js"> </script>
-		<script src="'.base_url().'/asset/js/infobox.js"> </script>
-
 		<!-- Carousel -->
 		<script>
 		$(".carousel-thumbs-2").owlCarousel({
@@ -133,7 +128,6 @@ class Myproperty extends CI_Controller {
 		<!--Review modal validation -->
 		<script src="'.base_url().'/asset/assets/validate.js"> </script>
 		';
-		$this->session->set_userdata('previous_page', $_SERVER['HTTP_REFERER']);
 		$data['content'] = $this->load->view("view_myproperty", $data, TRUE);
 		$this->load->view("template", $data);
 
@@ -177,7 +171,6 @@ class Myproperty extends CI_Controller {
 		';
 		$data['datapost'] = $datapost;
 		$data['room'] = $resultArray->data;
-		$this->session->set_userdata('previous_page', $_SERVER['HTTP_REFERER']);
 		$data['content'] = $this->load->view("view_room", $data, TRUE);
 		$this->load->view("template", $data);
 	}

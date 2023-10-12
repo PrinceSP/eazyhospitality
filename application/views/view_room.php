@@ -127,11 +127,11 @@ else
             $facil = '
             <ul class="add_info">
               <li>
-              <a href="javascript:void(0);" class="tooltip-1" data-placement="top" title="AC_BLK">
+              <a href="javascript:void(0);" class="tooltip-1" data-placement="top" title="AC">
                 <img style="padding:5px;width: 33px" src="'.base_url().'/asset/img/icons/AC_BLK.png" /></a>
               </li>
               <li>
-              <a href="javascript:void(0);" class="tooltip-1" data-placement="top" title="DEPOSIT">
+              <a href="javascript:void(0);" class="tooltip-1" data-placement="top" title="SAVE DEPOSIT BOX">
                 <img style="padding:5px;width: 33px" src="'.base_url().'/asset/img/icons/DEPOSIT_BOX.png" /></a>
               </li>
               <li>
@@ -144,20 +144,20 @@ else
               </li>
 
               <li>
-              <a href="javascript:void(0);" class="tooltip-1" data-placement="top" title="SMART_TV">
+              <a href="javascript:void(0);" class="tooltip-1" data-placement="top" title="SMART TV">
                 <img style="padding:5px;width: 33px" src="'.base_url().'/asset/img/icons/SMART_TV.png" /></a>
               </li>
               <li>
-              <a href="javascript:void(0);" class="tooltip-1" data-placement="top" title="TV_CABLE">
+              <a href="javascript:void(0);" class="tooltip-1" data-placement="top" title="TV CABLE">
                 <img style="padding:5px;width: 33px" src="'.base_url().'/asset/img/icons/CABLE_TV.png" /></a>
               </li>
               <li>
-              <a href="javascript:void(0);" class="tooltip-1" data-placement="top" title="EXTRA_BED_DOUBLE">
+              <a href="javascript:void(0);" class="tooltip-1" data-placement="top" title="EXTRA BED DOUBLE">
                 <img style="padding:5px;width: 33px" src="'.base_url().'/asset/img/icons/EXTRA_BED_DOUBLE.png" /></a>
               </li>
               '.$onlyPremium.'
               <li>
-              <a href="javascript:void(0);" class="tooltip-1" data-placement="top" title="KETTLE_BLK">
+              <a href="javascript:void(0);" class="tooltip-1" data-placement="top" title="KETTLE">
                 <img style="padding:5px;width: 33px" src="'.base_url().'/asset/img/icons/KETTLE_BLK.png" /></a>
               </li>
               <li>
@@ -165,7 +165,7 @@ else
                 <img style="padding:5px;width: 33px" src="'.base_url().'/asset/img/icons/SHOWCASE.png" /></a>
               </li>
               <li>
-              <a href="javascript:void(0);" class="tooltip-1" data-placement="top" title="BABY_CRIB_BLK">
+              <a href="javascript:void(0);" class="tooltip-1" data-placement="top" title="BABY CRIB">
                 <img style="padding:5px;width: 33px" src="'.base_url().'/asset/img/icons/BABY_CRIB_BLK_1.png" /></a>
               </li>
             </ul>

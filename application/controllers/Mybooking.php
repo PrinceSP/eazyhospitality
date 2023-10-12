@@ -33,9 +33,7 @@ class Mybooking extends CI_Controller {
     $resultArray = json_decode($resultJson);
     // Prepare data for the view
     $data['room'] = $resultArray->data;
-		$this->session->set_userdata('previous_page', $_SERVER['HTTP_REFERER']);
     $data['content'] = $this->load->view("view_mybooking", $data, TRUE);
-
     // Load the template view
     $this->load->view("template", $data);
 	}
@@ -89,7 +87,6 @@ class Mybooking extends CI_Controller {
 
     $data['reschedule_data'] = $reschedule;
     $data['room'] = $resultArray->data;
-		$this->session->set_userdata('previous_page', $_SERVER['HTTP_REFERER']);
     $data['content'] = $this->load->view("view_reschedule", $data, TRUE);
     $this->load->view("template", $data);
 	}

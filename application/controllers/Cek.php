@@ -4,7 +4,7 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 class Cek extends CI_Controller {
   public function __construct()
   {
-      parent::__construct();
+    parent::__construct();
   	$this->load->library('loginen');
   }
 
@@ -66,7 +66,6 @@ class Cek extends CI_Controller {
 		</script>
 
 		<!-- Map -->
-		<script src="'.base_url().'/asset/js/map.js"> </script>
 		<script src="'.base_url().'/asset/js/infobox.js"> </script>
     <script src="https://polyfill.io/v3/polyfill.min.js?features=default"></script>
     <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCVc_GacSPnRmWmk6kLkgatL3kmE_Pvh40&callback=initMap&libraries=places&v=weekly" defer></script>
@@ -106,7 +105,6 @@ class Cek extends CI_Controller {
 		<script src="'.base_url().'/asset/assets/validate.js"> </script>
 
 		';
-    $this->session->set_userdata('previous_page', $_SERVER['HTTP_REFERER']);
 		$data['content'] = $this->load->view("view_cektanggal", $data, TRUE);
 		$this->load->view("template", $data);
 	}
@@ -156,7 +154,6 @@ class Cek extends CI_Controller {
 		$data['datapost'] = $datapost;
 		$data['room'] = $resultArray->data;
 		$data['content'] = $this->load->view("view_room", $data, TRUE);
-    // $this->session->set_userdata('previous_page', $_SERVER['HTTP_REFERER']);
 		$this->load->view("template", $data);
 	}
 
@@ -270,10 +267,8 @@ class Cek extends CI_Controller {
           $data['additional_price_message'] = $additionalPriceResponse->message;
         }
       }
-      // $this->session->set_userdata('previous_page', $_SERVER['HTTP_REFERER']);
       $data['content'] = $this->load->view("view_room_checkout_process", $data, TRUE);
     } else {
-      // $this->session->set_userdata('previous_page', $_SERVER['HTTP_REFERER']);
       $data['content'] = $this->load->view("view_room_checkout", $data, TRUE);
     }
     $this->load->view("template", $data);

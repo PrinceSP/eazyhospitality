@@ -93,9 +93,8 @@ else
   										<label><input type="radio" id="selfbook" name="bookfor" value="1" checked=""> I'm booking for myself </label>
   										<br/>
   										<label>
-                        <input type="radio" id="otherbook" name="bookfor" value="2"> I'm booking for another person (this booking will automatically charge amenities for 2 persons)
+                        <input type="radio" id="otherbook" name="bookfor" value="2"> <span>I'm booking for another person</span><br/> <span>(this booking will automatically charge amenities for 2 persons)</span>
                       </label>
-
   										<div class="row" id="otherbook_form">
   											<div class="col-sm-6">
   												<div class="form-group">
@@ -128,13 +127,31 @@ else
   						<div class="row">
   							<div class="col-md-12 col-sm-12 col-12">
   								<h6><strong>Special Request</strong></h6>
-                  <small>**depends on availability <br/>	</small>
+                  <span>All request are subject to availibility.<br/>	</span>
   								<hr/>
   								<div class="row">
   									<div class="col-sm-12">
   										<div class="form-group">
-  											<!--<label>Special Request</label>-->
-  											<textarea rows="3" id="message_contact" name="notes" class="form-control" placeholder="Write your request" style="width: 100%"></textarea>
+                        <div class="specialCheck">
+                          <div class="specialCheck-item">
+                            <input type="time" aria-label="Early check in">
+                            <label for="early">Early Check-In ()</label>
+                          </div>
+                          <div class="specialCheck-item">
+                            <input type="time" aria-label="Late check out">
+                            <label for="late">Late Check-Out ()</label>
+                          </div>
+                          <div class="specialCheck-item">
+                            <input type="checkbox" aria-label="Baby crib">
+                            <label for="late">Baby Crib (Upon request)</label>
+                          </div>
+                          <div class="specialCheck-item">
+                            <input type="checkbox" aria-label="Other" name="other" for="other">
+                            <label for="other">Other:</label>
+                          </div>
+                        </div>
+                        <br>
+                        <textarea rows="3" id="message_contact" name="notes" class="form-control" placeholder="Write your request" style="width: 100%;display:none;"></textarea>
   										</div>
   									</div>
   								</div>
@@ -300,6 +317,38 @@ else
   										$harga = $project->price;
   										echo "Rp. ".number_format(($harga),0,',','.');
   										?>
+  									</td>
+  								</tr>
+  								<tr class="peak-season-charge">
+  									<td>
+  										Peak Season Charge (if any & refundable)
+  									</td>
+  									<td class="text-right">
+  										Rp. <?=number_format(($harga),0,',','.') ?>
+  									</td>
+  								</tr>
+  								<tr class="deposit">
+  									<td>
+  										Deposit Charge
+  									</td>
+  									<td class="text-right">
+  										Rp. <?=number_format(($harga),0,',','.') ?>
+  									</td>
+  								</tr>
+  								<tr class="amenities">
+  									<td>
+  										Amenities Charge
+  									</td>
+  									<td class="text-right">
+  										Rp. <?=number_format(($harga),0,',','.') ?>
+  									</td>
+  								</tr>
+  								<tr class="amenities">
+  									<td>
+  										Service Fee
+  									</td>
+  									<td class="text-right">
+  										Rp. <?=number_format(($harga),0,',','.') ?>
   									</td>
   								</tr>
   								<tr class="total">

@@ -24,7 +24,6 @@ class Profile extends CI_Controller {
 
 		$resultArray = json_decode($resultJson);
 		$datares = $resultArray->data;
-		$this->session->set_userdata('previous_page', $_SERVER['HTTP_REFERER']);
 		$data['profile'] = $datares;
 		$data['content'] = $this->load->view("view_profile", $data, TRUE);
 		$this->load->view("template", $data);
