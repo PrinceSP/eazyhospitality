@@ -1,25 +1,24 @@
- <?php
+<?php
 $api_img = $this->config->item('api_img');
 if($datapost['prdproj'] == 4)
 {
-	$banner_proj = 'Royal Tulip';
+ $banner_proj = 'Royal Tulip';
 }
 elseif($datapost['prdproj'] == 5)
 {
-	$banner_proj = 'Lavaya';
+ $banner_proj = 'Lavaya';
 }
 else
 {
-	$banner_proj = 'Tamora';
+ $banner_proj = 'Tamora';
 }
- ?>
+?>
  <section class="parallax-window" data-parallax="scroll" data-image-src="<?=$datapost['coverImage']?>" data-natural-width="1400" data-natural-height="470">
 	<div class="parallax-content-2">
 		<div class="container">
 			<div class="row">
 				<div class="col-md-8">
 					<h1><?=$datapost['prdprojnm'] ?></h1>
-					<span><?=$datapost['prdprojloc'] ?></span>
 				</div>
 			</div>
 		</div>
@@ -27,7 +26,7 @@ else
 </section>
 <!-- End section -->
 
- <main>
+ <main id=mainContent>
 	<div class="container margin_60">
 		<div class="row">
 			<div class="col-lg-12">
@@ -45,7 +44,7 @@ else
   							?>
                 <div class="dropdown show">
                   <a class="btn btn-primary dropdown-toggle" href="#" role="button" id="dropdownMenuLink" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                    <i class="icon-calendar"></i> <?=date_format($date_1,"Y-m-d")." s/d ".date_format($date_2,"Y-m-d")?>
+                    <i class="icon-calendar"></i> <span><?=date_format($date_1,"Y-M-d")." - ".date_format($date_2,"Y-M-d")?></span>
       							&nbsp;&nbsp;&nbsp;&nbsp;
                   </a>
                     <div class="dropdown-menu p-3 col-md-12" aria-labelledby="dropdownMenuLink">
@@ -70,32 +69,33 @@ else
                 <a class="btn btn-primary dropdown-toggle" href="#" role="button" id="dropdownMenuLink" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                   <i class="icon-moon"></i>  <?=$jarak->d?> Night(s)
                   &nbsp;&nbsp;&nbsp;&nbsp;
-                  <i class="icon-users"></i> <?=$datapost['adult']?> Adults, <?=$datapost['children']?> Childrens, <?=$datapost['room_count']?> Rooms
+                  <i class="icon-users"></i> <span id="adults" class="autoValue"><?=$datapost['adult']?></span> Adults, <span id="children" class="autoValue"><?=$datapost['children']?></span> Childrens, <span id="room_count" class="autoValue"><?=$datapost['room_count']?></span> Rooms
                 </a>
                 <div class="dropdown-menu box_style_1 col-md-12" aria-labelledby="dropdownMenuLink">
     							<div class="form-group row align-items-center justify-content-between">
     								<label>Rooms</label>
     								<div class="numbers-row">
-    									<input type="text" value=<?=$datapost['room_count']?> id="room_count" class="qty2 form-control" name="room_count">
+    									<input type="text" value=<?=$datapost['room_count']?> id="room_count" class="roomCountValue qty2 form-control" name="room_count">
     								</div>
     							</div>
     							<div class="form-group row align-items-center justify-content-between">
     								<label>Adult</label>
     								<div class="numbers-row">
-    									<input type="text" value=<?=$datapost['adult']?> id="adults" class="qty2 form-control" name="adult">
+    									<input type="text" value=<?=$datapost['adult']?> id="adults" class="adultValue qty2 form-control" name="adult">
     								</div>
     							</div>
     							<div class="form-group row align-items-center justify-content-between">
     								<label>Children</label>
     								<div class="numbers-row">
-    									<input type="text" value=<?=$datapost['children']?> id="children" class="qty2 form-control" name="children">
+    									<input type="text" value=<?=$datapost['children']?> id="children" class="childrenValue qty2 form-control" name="children">
     								</div>
     							</div>
                 </div>
               </section>
-              <input type="hidden" name="prdproj" value="<?=$datapost["prdproj"] ?>"/>
-    					<input type="hidden" name="prdprojnm" value="<?=$datapost["prdprojnm"] ?>"/>
-    					<input type="hidden" name="prdprojloc" value="<?=$datapost["prdprojloc"] ?>"/>
+              <input type="hidden" name="coverImage" id="coverImage" value="<?=$datapost["coverImage"] ?>"/>
+              <input type="hidden" name="prdproj" id="prdproj" value="<?=$datapost["prdproj"] ?>"/>
+    					<input type="hidden" name="prdprojnm" id="prdprojnm" value="<?=$datapost["prdprojnm"] ?>"/>
+    					<input type="hidden" name="prdprojloc" id="prdprojloc" value="<?=$datapost["prdprojloc"] ?>"/>
               <input type="button" class="btn btn-outline-primary " data-toggle="button" value="Update and Check" id="tekan" />
   					</section>
           </form>
@@ -117,41 +117,88 @@ else
 					for ($i=0; $i < count($room); $i++)
 					{
 						$photo = $room[$i]->photo;
-						$fac = $room[$i]->icon_facilities_web;
-						$facil = "";
-            $straighthrought = $room[$i]->mode == 1 ? '<span class="normal_price_list">Rp. ' . number_format($room[$i]->base_price, 0, ',', '.') . '</span>' : NULL;
+            $straighthrought = $room[$i]->mode == 1 ? '<span style="text-decoration: line-through;color:#444;font-size:1.125rem;.125rem;">Rp. ' . number_format($room[$i]->base_price, 0, ',', '.') . '</span>' : NULL;
 
-						for($f=0; $f<count($fac); $f++)
-						{
-							$facil .= '<li><a href="javascript:void(0);" class="tooltip-1" data-placement="top" title="'.$fac[$f].'"><img style="padding:5px; width: 33px" src="'.base_url().'/asset/facilities/'.$fac[$f].'.png" /></a></li>';
-						}
+            $onlyPremium = ($room[$i]->room_type == "Premium Room"|| $room[$i]->room_type == "Anagata Suite") ? NULL : '<li>
+              <a href="javascript:void(0);" class="tooltip-1" data-placement="top" title="EXTRA_BED_SINGLE">
+              <img style="width: 33px" src="'.base_url().'/asset/img/icons/EXTRA_BED_SINGLE.png" /></a>
+            </li>';
+
+            $facil = '
+            <ul class="add_info">
+              <li>
+              <a href="javascript:void(0);" class="tooltip-1" data-placement="top" title="AC_BLK">
+                <img style="padding:5px;width: 33px" src="'.base_url().'/asset/img/icons/AC_BLK.png" /></a>
+              </li>
+              <li>
+              <a href="javascript:void(0);" class="tooltip-1" data-placement="top" title="DEPOSIT">
+                <img style="padding:5px;width: 33px" src="'.base_url().'/asset/img/icons/DEPOSIT_BOX.png" /></a>
+              </li>
+              <li>
+              <a href="javascript:void(0);" class="tooltip-1" data-placement="top" title="NO SMOKING AND VAPING">
+                <img style="padding:5px;width: 33px" src="'.base_url().'/asset/img/icons/NO.png" /></a>
+              </li>
+              <li>
+              <a href="javascript:void(0);" class="tooltip-1" data-placement="top" title="WIFI">
+                <img style="padding:5px;width: 33px" src="'.base_url().'/asset/img/icons/WIFI.png" /></a>
+              </li>
+
+              <li>
+              <a href="javascript:void(0);" class="tooltip-1" data-placement="top" title="SMART_TV">
+                <img style="padding:5px;width: 33px" src="'.base_url().'/asset/img/icons/SMART_TV.png" /></a>
+              </li>
+              <li>
+              <a href="javascript:void(0);" class="tooltip-1" data-placement="top" title="TV_CABLE">
+                <img style="padding:5px;width: 33px" src="'.base_url().'/asset/img/icons/CABLE_TV.png" /></a>
+              </li>
+              <li>
+              <a href="javascript:void(0);" class="tooltip-1" data-placement="top" title="EXTRA_BED_DOUBLE">
+                <img style="padding:5px;width: 33px" src="'.base_url().'/asset/img/icons/EXTRA_BED_DOUBLE.png" /></a>
+              </li>
+              '.$onlyPremium.'
+              <li>
+              <a href="javascript:void(0);" class="tooltip-1" data-placement="top" title="KETTLE_BLK">
+                <img style="padding:5px;width: 33px" src="'.base_url().'/asset/img/icons/KETTLE_BLK.png" /></a>
+              </li>
+              <li>
+              <a href="javascript:void(0);" class="tooltip-1" data-placement="top" title="SHOWCASE">
+                <img style="padding:5px;width: 33px" src="'.base_url().'/asset/img/icons/SHOWCASE.png" /></a>
+              </li>
+              <li>
+              <a href="javascript:void(0);" class="tooltip-1" data-placement="top" title="BABY_CRIB_BLK">
+                <img style="padding:5px;width: 33px" src="'.base_url().'/asset/img/icons/BABY_CRIB_BLK_1.png" /></a>
+              </li>
+            </ul>
+            ';
+
 						echo '
 						<div class="rounded strip_all_tour_list wow fadeIn" data-wow-delay="0.1s">
 							<div class="row">
 								<div class="col-lg-3 col-md-3">
 									<div class="img_list">
-  									<a style="border-radius:10px;" href="single_hotel.html">
-                      <img src="'.$photo[0].'" alt="Image">
-  									</a>
+                    <img id="'.$room[$i]->id.'" class="myImg" src="'.$photo[0].'" alt="Image">
 									</div>
 								</div>
-								<div class="col-lg-6 col-md-6">
+								<div class="col-lg-7 col-md-7">
 									<div class="tour_list_desc">
-										<h3><strong>'.$room[$i]->room_type.'</strong></h3>
-										<p>'.$room[$i]->description.'</p>
-										<ul class="add_info">
-											'.$facil.'
-										</ul>
+										<div class="mt-2 col-lg-12 col-md-12 position-relative p-0 m-0">
+                      <h3>
+                        <strong>'.$room[$i]->room_type.'</strong>
+                      </h3>
+                      <span id="'.$room[$i]->id.'" class="detailsInfo">See Details</span>
+                    </div>
+										<p style="text-align:justify;">'.$room[$i]->info.'</p>
+                    '.$facil.'
 									</div>
 								</div>
-								<div class="col-lg-3 col-md-3">
+								<div class="col-lg-2 col-md-2">
 									<div class="price_list">
 										<div>
                       '.$straighthrought.'
-											<p>Rp.'.number_format($room[$i]->price,0,',','.').'</p>
-											<small>*) Total '.$jarak->d.' night <br/>	</small>
-											<small style="color: red">'.$room[$i]->room_remaining.' room available </small>
-                      <a href="'.base_url('cek/room_detail/'.$room[$i]->id).'" class="btn btn-outline-secondary">Details</a>
+											<p style="margin:10px 0;font-size:1.125rem;">Rp.'.number_format($room[$i]->price,0,',','.').'</p>
+                      <small>*) Total '.$jarak->d.' night <br/>	</small>
+											<small style="color: red">*'.$room[$i]->room_remaining.' room(s) available </small>
+                      <a href="'.base_url('cek/checkout/'.$room[$i]->id).'" class="btn btn-outline-primary" style="font-weight:500;font-size:1.125rem;">Book Now</a>
 										</div>
 									</div>
 								</div>
@@ -168,3 +215,83 @@ else
 	</div>
 	<!-- End container -->
 </main>
+
+<div id="descModal" class="modal">
+  <?php
+  for ($i=0; $i < count($room); $i++) {
+    echo '
+      <div id="'.$room[$i]->id.'" class="modal-content">
+        <div class="modal-header">
+          <h3 class="modal-title">Info</h3>
+          <span class="cross-stand-alone"></span>
+        </div>
+        <div class="modal-body">
+          <p style="font-size:1rem;text-align:justify;"">'.$room[$i]->info.'"</p>
+        </div>
+        <div class="modal-header">
+          <h3 class="modal-title">Bedroom</h3>
+        </div>
+        <div class="modal-body">
+          <p style="font-size:1rem;text-align:justify;"">'.$room[$i]->bed_size.'"</p>
+        </div>
+        <div class="modal-header">
+          <h3 class="modal-title">Bathroom</h3>
+        </div>
+        <div class="modal-body">
+          <p style="font-size:1rem;text-align:justify;"">'.$room[$i]->bathroom.'"</p>
+        </div>
+      </div>
+    ';
+  }
+   ?>
+</div>
+
+<div class="modalcustom" id="myModal" role="dialog" aria-labelledby="basicModal" aria-hidden="true">
+  <?php
+    for ($i = 0; $i < count($room); $i++) {
+      echo '
+      <div id="' . $room[$i]->id . '" class="modal-dialogCustom">
+       <div class="modal-images">
+        <span class="cross-stand-alone" style="z-index:9999;background-color:#fff !important;border-radius:10px;position:absolute !important;right:-20px;top-20px;"></span>
+        <div class="modal-body-custom">
+         <div id="carouselExampleIndicators' . $room[$i]->id . '" class="carousel slide" data-ride="carousel">
+          <ol class="carousel-indicators">
+      ';
+
+      for ($j = 0; $j < count($room[$i]->photo); $j++) {
+        $active = $j == 0 ? "active" : "";
+        echo '
+          <li data-target="#carouselExampleIndicators' . $room[$i]->id . '" data-slide-to="' . $j . '" class="' . $active . '"></li>
+        ';
+      }
+
+      echo '
+        </ol>
+        <div class="carousel-inner">';
+
+      for ($j = 0; $j < count($room[$i]->photo); $j++) {
+        $active = $j == 0 ? "active" : "";
+        echo '
+          <div class="carousel-item ' . $active . '">
+            <img class="img-size" src="' . $room[$i]->photo[$j] . '" alt="Image ' . $j . '" />
+          </div>';
+      }
+
+      echo '
+            </div>
+            <a style="z-index:999;"class="carousel-control-prev" href="#carouselExampleIndicators' . $room[$i]->id . '" role="button" data-slide="prev">
+              <span style="z-index:99;"class="carousel-control-prev-icon"></span>
+              <span style="z-index:99;"class="sr-only">Previous</span>
+            </a>
+            <a style="z-index:999;"class="carousel-control-next" href="#carouselExampleIndicators' . $room[$i]->id . '" role="button" data-slide="next">
+              <span style="z-index:99;"class="carousel-control-next-icon"></span>
+              <span style="z-index:99;"class="sr-only">Next</span>
+            </a>
+           </div>
+          </div>
+         </div>
+        </div>
+      ';
+    }
+    ?>
+</div>
