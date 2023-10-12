@@ -91,10 +91,6 @@ class Register extends CI_Controller {
 
 			curl_close($ch);
 
-/*			print "<pre>"; print_r($resultJson); print "</pre>"; print "<hr>";
-			print "<pre>"; print_r($data_string); print "</pre>"; print "<hr>";
-			print "<pre>"; print_r($this->session->userdata()); print "</pre>"; print "<hr>";
-*/
 			$status = $result->status;
 			if($status == "1" || $status == "true")
 			{
@@ -168,10 +164,6 @@ class Register extends CI_Controller {
 			$this->session->set_flashdata('logpros', 1);
 			redirect($this->agent->referrer());
 		}
-/*		print "<pre>"; print_r($result); print "</pre>"; print "<hr>";
-		print "Status = ".$result->status;
-		print "<hr>Token = ".@$result->token;*/
-
 	}
 	function logout()
 	{
