@@ -20,13 +20,12 @@ else
 
 
  ?>
- <section class="parallax-window" data-parallax="scroll" data-image-src="<?=$api_img.$banner_proj?>_1400x470.jpg" data-natural-width="1400" data-natural-height="470">
+ <section class="parallax-window" data-parallax="scroll" data-image-src="<?=$datapost['coverImage']?>" data-natural-width="1400" data-natural-height="470">
 	<div class="parallax-content-2">
 		<div class="container">
 			<div class="row">
 				<div class="col-md-8">
 					<h1><?=$datapost['prdprojnm'] ?></h1>
-					<span><?=$datapost['prdprojloc'] ?></span>
 				</div>
 			</div>
 		</div>
@@ -44,9 +43,11 @@ else
 					{
 					?>
 					<div class="alert alert-info" role="alert">
-					To proceed please login or register
+					To proceed please click
 					<br/><br/>
-					<a href="<?=base_url('login')?>"><strong>Login</strong></a>
+          <a href="<?=base_url('login')?>"><strong>Member</strong></a>
+          <p>or</p>
+          <a href="<?=base_url('register')?>"><strong>Non Member</strong></a>
 					</div>
 					<?php } ?>
 
@@ -54,29 +55,72 @@ else
 					if($this->session->userdata('token') != "")
 					{
 						$guestname = ($datapost['bookfor'] == 1) ? $this->session->userdata('customer_name') : $datapost['customer_name'];
+						$email = ($datapost['bookfor'] == 1) ? $this->session->userdata('email') : $datapost['email'];
+						$mobile = ($datapost['bookfor'] == 1) ? $this->session->userdata('mobile') : $datapost['mobile'];
 					?>
 					<div class="feature" style="padding: 20px">
-					<div class="row">
-						<div class="col-md-12 col-sm-12 col-12">
-							<h6><strong>Guest Details</strong></h6>
-							<hr/>
-							<div class="row">
-								<div class="col-sm-12">
-								<table>
-									<tr>
-										<td>Guest Name</td>
-										<td width="20px" align="center">:</td>
-										<td><?=$guestname?></td>
-									</tr>
-								</table>
+  					<div class="row">
+  						<div class="col-md-12 col-sm-12 col-12">
+  							<h6><strong>Member Details</strong></h6>
+  							<hr/>
+  							<div class="row">
+  								<div class="col-sm-12">
+  								<table>
+  									<tr>
+  										<td>Member Name</td>
+  										<td width="20px" align="center">:</td>
+  										<td><?=$guestname?></td>
+  									</tr>
+  									<tr>
+  										<td>Email</td>
+  										<td width="20px" align="center">:</td>
+  										<td><?=$email?></td>
+  									</tr>
+  									<tr>
+  										<td>Mobile No.</td>
+  										<td width="20px" align="center">:</td>
+  										<td><?=$mobile?></td>
+  									</tr>
+  								</table>
 
 
-								</div>
+  								</div>
 
-							</div>
-						</div>
-
+  							</div>
+  						</div>
+  					</div>
 					</div>
+					<div class="feature" style="padding: 20px">
+  					<div class="row">
+  						<div class="col-md-12 col-sm-12 col-12">
+  							<h6><strong>Guest Details</strong></h6>
+  							<hr/>
+  							<div class="row">
+  								<div class="col-sm-12">
+  								<table>
+  									<tr>
+  										<td>Guest Name</td>
+  										<td width="20px" align="center">:</td>
+  										<td><?=$guestname?></td>
+  									</tr>
+  									<tr>
+  										<td>Email</td>
+  										<td width="20px" align="center">:</td>
+  										<td><?=$email?></td>
+  									</tr>
+  									<tr>
+  										<td>Mobile No.</td>
+  										<td width="20px" align="center">:</td>
+  										<td><?=$mobile?></td>
+  									</tr>
+  								</table>
+
+
+  								</div>
+
+  							</div>
+  						</div>
+  					</div>
 					</div>
 
 					<div class="feature" style="padding: 20px">
@@ -186,7 +230,7 @@ else
 
 				<aside class="col-lg-4">
 					<div class="box_style_1">
-						<h3 class="inner"> Summary</h3>
+						<h3 class="inner">Booking Summary</h3>
 							<?php
 							$date_1=date_create($datapost['start_date']);
 							$date_2=date_create($datapost['end_date']);
@@ -232,7 +276,7 @@ else
 										Guest(s)
 									</td>
 									<td class="text-right">
-										<?=$datapost['adult']?>A - <?=$datapost['children']?>C
+										<?=$datapost['adult']?> Adult(s) - <?=$datapost['children']?> Children
 									</td>
 								</tr>
 								<tr>
@@ -247,7 +291,7 @@ else
 						</table>
 					</div>
 					<div class="box_style_1">
-						<h3 class="inner"> Price Details </h3>
+						<h3 class="inner">Total Price Details </h3>
 						<table class="table table_summary">
 							<tbody>
 
@@ -266,12 +310,10 @@ else
 								<?php
 								if(!is_numeric($additional_price))
 								{
-
-//									print "<pre>"; print_r($additional_price); print "</pre>";
 								?>
 								<tr>
 									<td>
-										Peak Season Charge (if any & refundable) <label style="color:red">**</label>
+										Deposit Charge (if any & refundable) <label style="color:red">**</label>
 									</td>
 									<td class="text-right">
 										<?=number_format(($additional_price->high_season_price),0,',','.')?>
@@ -279,18 +321,11 @@ else
 								</tr>
 								<tr>
 									<td>
-										Additional charge (if any)
+										Additional charge
+                    <label>(if any)</label>
 									</td>
 									<td class="text-right">
 										Rp. <?=number_format(($additional_price->total_additional),0,',','.') ?>
-									</td>
-								</tr>
-								<tr>
-									<td>
-										Taxes
-									</td>
-									<td class="text-right">
-										Rp. <?=number_format(($additional_price->tax),0,',','.') ?>
 									</td>
 								</tr>
 								<tr class="total">
@@ -306,21 +341,7 @@ else
 								?>
 							</tbody>
 						</table>
-						<a class="btn_full" style="color: white" onclick="myFunction()">Continue</a>
-						<!-- <a class="btn_full_outline" href="<?=base_url('cek/room_detail/'.$project->id_room)?>"><i class="icon-right"></i> Modify your search</a> -->
-					</div>
-
-					<div class="box_style_1">
-						<h3 class="inner"> Important </h3>
-						<table class="table table_summary">
-							<tbody>
-								<tr>
-									<td>
-										<label style="color:red">**)</label> The refund process takes 14 days from the date the submission is received. For your information, for refunds to credit card limits, you can check the billing statement for the following month.
-									</td>
-								</tr>
-							</tbody>
-						</table>
+						<a class="btn_full" style="color: #fff;font-size:1rem;" onclick="myFunction()">Pay Now</a>
 					</div>
 
 				</aside>
