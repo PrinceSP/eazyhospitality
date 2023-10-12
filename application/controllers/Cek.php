@@ -5,7 +5,7 @@ class Cek extends CI_Controller {
   public function __construct()
   {
       parent::__construct();
-	$this->load->library('loginen');
+  	$this->load->library('loginen');
   }
 
 	public function index(){
@@ -106,6 +106,7 @@ class Cek extends CI_Controller {
 		<script src="'.base_url().'/asset/assets/validate.js"> </script>
 
 		';
+    $this->session->set_userdata('previous_page', $_SERVER['HTTP_REFERER']);
 		$data['content'] = $this->load->view("view_cektanggal", $data, TRUE);
 		$this->load->view("template", $data);
 	}
@@ -155,6 +156,7 @@ class Cek extends CI_Controller {
 		$data['datapost'] = $datapost;
 		$data['room'] = $resultArray->data;
 		$data['content'] = $this->load->view("view_room", $data, TRUE);
+    // $this->session->set_userdata('previous_page', $_SERVER['HTTP_REFERER']);
 		$this->load->view("template", $data);
 	}
 	public function room_detail(){
@@ -198,7 +200,6 @@ class Cek extends CI_Controller {
 		$data['project'] = $room_data;
 
 		$data["js"] = '
-		<script src="'.base_url().'/asset/js/jquery.sliderPro.min.js"> </script>
 		<script type="text/javascript">
 		$(document).ready(function ($) {
 			$("#Img_carousel").sliderPro({
@@ -225,8 +226,6 @@ class Cek extends CI_Controller {
 		</script>
 
 		<!-- Map -->
-		<script src="'.base_url().'/asset/js/map.js"> </script>
-		<script src="'.base_url().'/asset/js/infobox.js"> </script>
 
 		<!-- Carousel -->
 		<script>
@@ -253,6 +252,7 @@ class Cek extends CI_Controller {
 		<!--Review modal validation -->
 		<script src="'.base_url().'/asset/assets/validate.js"> </script>
 		';
+    // $this->session->set_userdata('previous_page', $_SERVER['HTTP_REFERER']);
 		$data['content'] = $this->load->view("view_room_detail", $data, TRUE);
 		$this->load->view("template", $data);
 	}
@@ -367,9 +367,10 @@ class Cek extends CI_Controller {
           $data['additional_price_message'] = $additionalPriceResponse->message;
         }
       }
-
+      // $this->session->set_userdata('previous_page', $_SERVER['HTTP_REFERER']);
       $data['content'] = $this->load->view("view_room_checkout_process", $data, TRUE);
     } else {
+      // $this->session->set_userdata('previous_page', $_SERVER['HTTP_REFERER']);
       $data['content'] = $this->load->view("view_room_checkout", $data, TRUE);
     }
     $this->load->view("template", $data);
