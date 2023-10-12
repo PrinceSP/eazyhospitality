@@ -38,7 +38,6 @@ class Home extends CI_Controller {
 		$resultArray = json_decode($resultJson);
 		$datares = $resultArray->data;
 		$data['project'] = $datares;
-
 		$data['content'] = $this->load->view("view_home", $data, TRUE);
 		$this->load->view("template", $data);
 	}

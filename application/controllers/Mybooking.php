@@ -33,6 +33,7 @@ class Mybooking extends CI_Controller {
     $resultArray = json_decode($resultJson);
     // Prepare data for the view
     $data['room'] = $resultArray->data;
+		$this->session->set_userdata('previous_page', $_SERVER['HTTP_REFERER']);
     $data['content'] = $this->load->view("view_mybooking", $data, TRUE);
 
     // Load the template view
@@ -67,7 +68,7 @@ class Mybooking extends CI_Controller {
     $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
     curl_close($ch);
     $resultArray = json_decode($resultJson);
-		
+
     $data['js'] = '
       <script src="' . base_url() . 'js/infobox.js"></script>
       <!-- Date and time pickers -->
@@ -78,20 +79,17 @@ class Mybooking extends CI_Controller {
       </script>
       <!-- Check box and radio style iCheck -->
       <script>
-          $("input").iCheck({
-              checkboxClass: "icheckbox_square-grey",
-              radioClass: "iradio_square-grey"
-          });
-          $("#tekan").click(function(){
-              if($("#checkout").val() != $("#checkin").val()){
-                  $("#myform").submit();
-              }
-          });
+        $("#tekan").click(function(){
+          if($("#checkout").val() != $("#checkin").val()){
+            $("#myform").submit();
+          }
+        });
       </script>
     ';
 
     $data['reschedule_data'] = $reschedule;
     $data['room'] = $resultArray->data;
+		$this->session->set_userdata('previous_page', $_SERVER['HTTP_REFERER']);
     $data['content'] = $this->load->view("view_reschedule", $data, TRUE);
     $this->load->view("template", $data);
 	}

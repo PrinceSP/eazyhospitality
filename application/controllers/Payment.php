@@ -5,9 +5,10 @@ class Payment extends CI_Controller {
 
 	public function index()
 	{
+		$this->load->helper('url');
 		$api_url = $this->config->item('api_url');
 
-		$url = base_url("booking/create");
+		$url = $api_url."booking/create";
 
 		$datapost = $this->session->userdata("datapost");
 		$datapost2 = $this->session->userdata("datapost2");
@@ -24,7 +25,7 @@ class Payment extends CI_Controller {
 		"number_day" => $jarak->d,
 		"date_start" => $datapost['start_date'],
 		"date_end" => $datapost['end_date'],
-		"adult" => $datapost['guest'],
+		"adult" => $datapost['adult'],
 		"non_smoking" => "1",
 		"high_floor" => "1",
 		"connection_room" => (isset($datapost['connection_room'])) ? $datapost['connection_room'] : 0,
@@ -48,31 +49,27 @@ class Payment extends CI_Controller {
 		"pickup_date" => (isset($datapost2['pickup_date'])) ? $datapost2['pickup_date'] : 0,
 		"pickup_time" => "0",
 		);
-
 		$ch=curl_init($url);
-
 		curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, 0);
 		curl_setopt($ch, CURLOPT_CUSTOMREQUEST, "POST");
 		curl_setopt($ch, CURLOPT_POST, 1);
 		curl_setopt($ch, CURLOPT_POSTFIELDS, $data_string);
 		curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
 		curl_setopt($ch, CURLOPT_FOLLOWLOCATION, true);
-			curl_setopt($ch, CURLOPT_HTTPHEADER, array('Authorization: Bearer '.$this->session->userdata('token')));
+		curl_setopt($ch, CURLOPT_HTTPHEADER, array('Authorization: Bearer '.$this->session->userdata('token')));
 
 		$resultJson = curl_exec($ch);
 		$httpCode = curl_getinfo($ch);
 		curl_close($ch);
-
 		$resultArray = json_decode($resultJson);
 
 		$booking_id = $resultArray->id;
 
 //////////////////////////////////////////// PROSES PAYMENT GET URL /////////////////////////////////////////////////
-		$url = base_url("payment/pay?token=".$this->session->userdata('token'));
+		$url = $api_url."payment/pay?token=".$this->session->userdata('token');
 		$data_string2 = array("id" => $booking_id);
 
 		$ch=curl_init($url);
-
 		curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, 0);
 		curl_setopt($ch, CURLOPT_CUSTOMREQUEST, "POST");
 		curl_setopt($ch, CURLOPT_POST, 1);
@@ -86,10 +83,10 @@ class Payment extends CI_Controller {
 
 		$resultJson = curl_exec($ch);
 		$httpCode = curl_getinfo($ch);
+
 		curl_close($ch);
-
 		$resultArray2 = json_decode($resultJson);
-
+		$this->session->set_userdata('previous_page', $_SERVER['HTTP_REFERER']);
 		redirect($resultArray2->payment_page_url);
 	}
 }

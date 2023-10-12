@@ -26,7 +26,7 @@ class Myproperty extends CI_Controller {
 		$resultArray = json_decode($resultJson);
 		$datares = $resultArray->data;
 		$data['project'] = $datares;
-		
+
 //		print "<pre>";	print_r($datares);	print "</pre>";
 		/////////////// end banner top /////////////////////////////////////////////////////////////////
 
@@ -74,10 +74,9 @@ class Myproperty extends CI_Controller {
 //		$datares = $resultArray->data;
 
 //		print "========================================== <pre>";	print_r($resultJson);	print "</pre>"; die();
-		
+
 
 		$data["js"] = '
-		<script src="'.base_url().'/asset/js/jquery.sliderPro.min.js"> </script>
 		<script type="text/javascript">
 		$(document).ready(function ($) {
 			$("#Img_carousel").sliderPro({
@@ -99,8 +98,8 @@ class Myproperty extends CI_Controller {
 
 		<!-- Date and time pickers -->
 		<script>
-			$("input.date-pick").datepicker({ 
-			    startDate: "now()" 
+			$("input.date-pick").datepicker({
+			    startDate: "now()"
 			});
 		</script>
 
@@ -134,6 +133,7 @@ class Myproperty extends CI_Controller {
 		<!--Review modal validation -->
 		<script src="'.base_url().'/asset/assets/validate.js"> </script>
 		';
+		$this->session->set_userdata('previous_page', $_SERVER['HTTP_REFERER']);
 		$data['content'] = $this->load->view("view_myproperty", $data, TRUE);
 		$this->load->view("template", $data);
 
@@ -143,9 +143,9 @@ class Myproperty extends CI_Controller {
 	{
 		$datapost = $this->input->post();
 		$this->session->set_userdata(array("datapost" => $datapost));
-		
+
 		//print "<pre>";	print_r($this->session->userdata());	print "</pre>";
-		
+
 		$api_url = $this->config->item('api_url');
 		$url = $api_url."installment/detail";
 		$ch=curl_init($url);
@@ -166,7 +166,7 @@ class Myproperty extends CI_Controller {
 		curl_close($ch);
 
 		$resultArray = json_decode($resultJson);
-		
+
 //		print "<pre>";	print_r($httpCode);	print "</pre>";
 		print "<pre>";	print_r($resultArray);	print "</pre>"; die();
 
@@ -174,18 +174,11 @@ class Myproperty extends CI_Controller {
 		<script src="'.base_url().'js/infobox.js"></script>
 
 		<!-- Check box and radio style iCheck -->
-		<script>
-		$("input").iCheck({
-			checkboxClass: "icheckbox_square-grey",
-			radioClass: "iradio_square-grey"
-		});
-		</script>
 		';
 		$data['datapost'] = $datapost;
 		$data['room'] = $resultArray->data;
+		$this->session->set_userdata('previous_page', $_SERVER['HTTP_REFERER']);
 		$data['content'] = $this->load->view("view_room", $data, TRUE);
 		$this->load->view("template", $data);
-
-
 	}
 }
