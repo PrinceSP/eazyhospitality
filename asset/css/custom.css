@@ -694,3 +694,27 @@ corresponding value from the list below*/
 #exitMaps:hover{
   opacity:1;
 }
+
+.specialCheck{
+  display:grid;
+  grid-template-columns: repeat(2,minmax(200px,1fr));
+  row-gap: 20px;
+}
+.specialCheck-item{
+  display:flex;
+  flex-direction:row;
+  align-items:center !important;
+}
+
+.specialCheck-item input{
+  /* font-size: 1.5rem; */
+  min-width:20px;
+  max-width: auto;
+  min-height:20px;
+  max-height: auto;
+}
+.specialCheck-item label{
+  padding:0;
+  margin:0;
+  margin-left:10px;
+}
