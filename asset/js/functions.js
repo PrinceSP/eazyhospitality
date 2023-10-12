@@ -88,12 +88,12 @@ new WOW().init();
 $(function () {
 	'use strict';
 	$('.parallax-window').parallax({zIndex:1}); /* Parallax modal*/
-	
+
 	$('.video').magnificPopup({
 		type: 'iframe',
 		closeMarkup: '<button title="%title%" type="button" class="mfp-close" style="font-size:21px">&#215;</button>'
 	}); /* video modal*/
-	
+
 	/*  Image popups */
 	$('.magnific-gallery').each(function () {
 		$(this).magnificPopup({
@@ -106,7 +106,7 @@ $(function () {
 			removalDelay: 500, //delay removal by X to allow out-animation
 			callbacks: {
 				beforeOpen: function () {
-					// just a hack that adds mfp-anim class to markup 
+					// just a hack that adds mfp-anim class to markup
 					this.st.image.markup = this.st.image.markup.replace('mfp-figure', 'mfp-figure mfp-with-anim');
 					this.st.mainClass = this.st.el.attr('data-effect');
 				}
@@ -115,7 +115,7 @@ $(function () {
 			midClick: true // allow opening popup on middle mouse click. Always set it to true if you don't provide alternative source.
 		});
 	});
-	
+
 	/* Cart header drop down */
 	$('.dropdown-menu').on("click", function (e) {
 		e.stopPropagation();
@@ -156,25 +156,43 @@ $(function () {
 	 return false;
 	});
 
-	/* Input incrementer*/
+	// $(document).ready(function() {
 	$(".numbers-row").append('<div class="inc button_inc">+</div><div class="dec button_inc">-</div>');
-	$(".button_inc").on("click", function () {
+	$(".numbers-row input").on("input", function () {
+	  var $input = $(this);
+	  var id = $input.attr('id');
+	  var newVal = parseFloat($input.val());
 
-		var $button = $(this);
-		var oldValue = $button.parent().find("input").val();
-
-		if ($button.text() == "+") {
-			var newVal = parseFloat(oldValue) + 1;
-		} else {
-			// Don't allow decrementing below zero
-			if (oldValue > 1) {
-				var newVal = parseFloat(oldValue) - 1;
-			} else {
-				newVal = 0;
-			}
-		}
-		$button.parent().find("input").val(newVal);
+	  // Update the associated autoValue element
+	  $(".autoValue#" + id).text(newVal);
 	});
+	$(".button_inc").on("click", function () {
+		var $button = $(this);
+	  var $row = $button.closest(".numbers-row");
+	  var $input = $row.find("input");
+	  var id = $input.attr('id');
+	  var oldValue = parseFloat($input.val());
+
+	  if ($button.text() == "+") {
+	    var newVal = oldValue + 1;
+	  } else {
+	    // Don't allow decrementing below zero
+	    if (oldValue > 1) {
+	      var newVal = oldValue - 1;
+	    } else {
+	      newVal = 0;
+	    }
+	  }
+
+	  // Update the associated input field
+	  $input.val(newVal);
+
+	  // Update the associated autoValue element
+	  $(".autoValue#" + id).text(newVal);
+	});
+	// })
+	/* Input incrementer*/
+
 });
 
 /* Cat nav onclick active */
@@ -219,7 +237,7 @@ if ($(window).width() >= 768) {
 /* Search */
 $(".search-overlay-menu-btn").on("click", function (a) {
 $('body').addClass('has-fullscreen-modal')
-$(".search-overlay-menu").addClass("open"), $('.search-overlay-menu > form > input[type="search"]').focus()}), 
+$(".search-overlay-menu").addClass("open"), $('.search-overlay-menu > form > input[type="search"]').focus()}),
 $(".search-overlay-close").on("click", function (a) {
 $(".search-overlay-menu").removeClass("open")
 $('body').removeClass('has-fullscreen-modal')
@@ -374,7 +392,7 @@ $owlCarousel.on("resize.owl.carousel", function() {
 	$("body").mouseup(function(){
 	    if(! mouse_is_inside) close_panel_dropdown();
 	});
-	    
+
 /* JOY */
 $('.property_link').magnificPopup({
 	type: 'inline',
