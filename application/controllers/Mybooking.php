@@ -39,12 +39,12 @@ class Mybooking extends CI_Controller {
 	}
 
 
-	public function reschedule() {
-    $reschedule_session = $this->session->userdata();
+	public function booking_details() {
+    $bookingDetails_session = $this->session->userdata();
     $api_url = $this->config->item('api_url');
-    $reschedule = $reschedule_session['reschedule'];
+    $details = $bookingDetails_session['reschedule'];
 
-    $url = $api_url . "booking/".$reschedule->id."/detail";
+    $url = $api_url . "booking/".$details->id."/detail";
 
     $ch = curl_init($url);
 
@@ -67,27 +67,9 @@ class Mybooking extends CI_Controller {
     curl_close($ch);
     $resultArray = json_decode($resultJson);
 
-    $data['js'] = '
-      <script src="' . base_url() . 'js/infobox.js"></script>
-      <!-- Date and time pickers -->
-      <script>
-          $("input.date-pick").datepicker({
-              startDate: "now()"
-          });
-      </script>
-      <!-- Check box and radio style iCheck -->
-      <script>
-        $("#tekan").click(function(){
-          if($("#checkout").val() != $("#checkin").val()){
-            $("#myform").submit();
-          }
-        });
-      </script>
-    ';
-
-    $data['reschedule_data'] = $reschedule;
+    $data['bookingDetails'] = $details;
     $data['room'] = $resultArray->data;
-    $data['content'] = $this->load->view("view_reschedule", $data, TRUE);
+    $data['content'] = $this->load->view("view_booking_details", $data, TRUE);
     $this->load->view("template", $data);
 	}
 }
