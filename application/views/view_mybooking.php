@@ -34,7 +34,7 @@ $facilities = [];
     }
   }
  ?>
-<main style="overflow-x: hidden;height:100%;background:#4d536d url(../img/slide_hero.jpg) no-repeat center center;">
+<main style="overflow: auto;height:100%;background-color:#4d536d">
   <!-- <section id="hero" class="login"> -->
     <!-- <div class="container"> -->
       <div  class="row justify-content-center">
@@ -80,7 +80,7 @@ $facilities = [];
                       <section id="title">
                         <h3><strong>Rp.' .number_format(($room[$i]->price),0,',','.'). '</strong></h3>
                       </section>
-                      <a href="'.base_url().'mybooking/reschedule" class="btn btn-outline-primary btn-md">Room Details</a>
+                      <a href="'.base_url().'mybooking/booking_details" class="btn btn-outline-primary btn-md">Booking Details</a>
                     </div>
                   </section>
                 </div>
