@@ -54,8 +54,6 @@
             })
             imgs.map(item=>{
               item.style.cssText = "height:100px;width:100px;position:absolute;top:1%;left:40%;"
-              // item[1].style.cssText = "height:160px;width:160px;position:absolute;top:-10px;left:45%;"
-              // item[2].style.cssText = "height:160px;width:160px;position:absolute;top:-10px;left:45%;"
             })
             console.log("Viewport matches the media query.");
           } else {
@@ -78,16 +76,24 @@
     </script>
 
     <script defer>
-    document.addEventListener("DOMContentLoaded", function(e) {
+     document.addEventListener("DOMContentLoaded", function(e) {
       e.preventDefault();
       const navbar = document.getElementById("headerHome");
       const imgLogo = document.getElementById("imgLogo");
       const itemMenu = document.getElementsByClassName("nav-link");
       const sticky = navbar.offsetTop;
       const arr = [].slice.call(itemMenu);
+      const links = document.getElementsByClassName("nav-link");
+      const menuLinks = [].slice.call(links);
       imgLogo.src = "<?= base_url('asset') ?>/img/mhi_putih.png";
       arr.map(item=>{
         item.style.color="#fff";
+      })
+
+      menuLinks.forEach(item=>{
+        if (item.attributes.href.baseURI === window.location.href) {
+          item.setAttribute("aria-current","page")
+        }
       })
 
       window.addEventListener('scroll', () => {
@@ -270,7 +276,7 @@
       infos.map(detailsDesc=>{
         detailsDesc.addEventListener("click", function(){
           document.getElementById('mainContent').style.zIndex=5;
-          descModal.style.display = "block";
+          descModal.style.display = "flex";
           mmodel.map(items=>{
             if (items.id===this.id) {
               spans.map(spanItem=>{
@@ -279,7 +285,7 @@
                   document.getElementById('mainContent').style.zIndex=5;
                 };
               })
-              items.style.display = "block";
+              items.style.display = "flex";
             }else{
               items.style.display = "none";
             }
@@ -288,7 +294,7 @@
       })
       imageRoom.map(item=>{
         item.addEventListener("click", function(){
-          modal.style.display = "block";
+          modal.style.display = "flex";
           document.getElementById('mainContent').style.zIndex=5;
           modalImages.map(items=>{
             if (items.id===this.id) {
@@ -298,7 +304,7 @@
                   document.getElementById('mainContent').style.zIndex=5;
                 };
               })
-              items.style.display = "block";
+              items.style.display = "flex";
             }else{
               items.style.display = "none";
             }
@@ -310,12 +316,12 @@
     <script>
       document.getElementsByClassName("readMoreBtn")[0].addEventListener("click", function(e){
         e.preventDefault()
-        modal.style.display = "block";
+        modal.style.display = "flex";
         document.getElementById('mainContent').style.zIndex=5;
       })
       document.getElementsByClassName("readMoreBtn")[1].addEventListener("click", function(e){
         e.preventDefault()
-        inTheArea.style.display = "block";
+        inTheArea.style.display = "flex";
         document.getElementById('mainContent').style.zIndex=5;
       })
       document.getElementsByClassName("readMoreBtn")[2].addEventListener("click", function(e){
@@ -371,47 +377,129 @@
     <script>
       "use strict";
 
+      // function initMap() {
+      //   const locationDatas=[
+      //     [
+      //       {
+      //         latitude: -8.769956802643971,
+      //         longitude: 115.22000881487176,
+      //       },
+      //       // places?.results
+      //     ],
+      //     [
+      //       {
+      //         latitude: -8.792544577009146,
+      //         longitude: 115.14486590822939,
+      //       },
+      //       // places?.results
+      //     ],
+      //     [
+      //       {
+      //         latitude: -8.660499958857836,
+      //         longitude: 115.13947932734358
+      //       },
+      //       // places?.results
+      //     ],
+      //   ]
+      //   const myLatLng = {
+      //     lat: -8.769956802643971,
+      //     lng: 115.22000881487176
+      //   };
+      //   const map = new google.maps.Map(document.getElementById("gmp-map"), {
+      //     zoom: 14,
+      //     center: myLatLng,
+      //     fullscreenControl: false,
+      //     zoomControl: true,
+      //     streetViewControl: false
+      //   });
+      //   new google.maps.Marker({
+      //     position: myLatLng,
+      //     map,
+      //     title: "My location"
+      //   });
+      // }
+      let map;
+      let service;
+      let infowindow;
+
       function initMap() {
-        const locationDatas=[
-          [
-            {
-              latitude: -8.769568163534485,
-              longitude: 115.22124184413133,
-            },
-            // places?.results
-          ],
-          [
-            {
-              latitude: -8.792544577009146,
-              longitude: 115.14486590822939,
-            },
-            // places?.results
-          ],
-          [
-            {
-              latitude: -8.769568163534485,
-              longitude: 115.22124184413133,
-            },
-            // places?.results
-          ],
-        ]
-        const myLatLng = {
-          lat: -8.769568163534485,
-          lng: 115.22124184413133
+        let center = new google.maps.LatLng(-8.769956802643971, 115.22000881487176);
+
+        infowindow = new google.maps.InfoWindow();
+
+        map = new google.maps.Map(document.getElementById('gmp-map'), {center, zoom: 15});
+
+        let request = {
+          query: 'Museum of Contemporary Art Australia',
+          fields: ['name', 'geometry'],
         };
-        const map = new google.maps.Map(document.getElementById("gmp-map"), {
-          zoom: 14,
-          center: myLatLng,
-          fullscreenControl: false,
-          zoomControl: true,
-          streetViewControl: false
-        });
-        new google.maps.Marker({
-          position: myLatLng,
-          map,
-          title: "My location"
+
+        let service = new google.maps.places.PlacesService(map);
+
+        service.findPlaceFromQuery(request, function(results, status) {
+          if (status === google.maps.places.PlacesServiceStatus.OK) {
+            for (let i = 0; i < results.length; i++) {
+              createMarker(results[i]);
+            }
+            map.setCenter(results[0].geometry.location);
+          }
         });
       }
+    </script>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.8/css/intlTelInput.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.8/js/intlTelInput.min.js"></script>
+
+    <script>
+      // Fetch and populate the country codes
+      const countryCodeSelect = document.getElementById("countryCodeSelect");
+      const allCountries = window.intlTelInputGlobals.getCountryData();
+
+      allCountries.forEach(country => {
+        const option = document.createElement("option");
+        option.value = `${country.dialCode}`;
+        option.text = `+${country.dialCode}`;
+        countryCodeSelect.appendChild(option);
+      });
+    </script>
+
+    <script>
+      let months = [
+        "Jan", "Feb", "Mar", "Apr", "May", "Jun",
+        "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"
+      ];
+      function splitGetMonth(e){
+        const values = e.target.value.split("-")
+        const getMonths = Number(values[1])
+        // console.log(getMonths);
+        values.splice(1,1,months[getMonths-1])
+        const result = values.join('-')
+        // console.log(result);
+        return result;
+      }
+      document.getElementsByClassName("checkInInput")[0].onchange = function(e){
+        document.getElementById("checkinLabel").textContent =splitGetMonth(e)
+      }
+      document.getElementsByClassName("checkoutInput")[0].onchange = function(e){
+        document.getElementById("checkoutLabel").textContent = splitGetMonth(e)
+      }
+    </script>
+
+    <script>
+      const tabs = document.getElementsByClassName("tab-toggle")
+      const tabArray = [].slice.call(tabs)
+      tabArray.forEach(item=>{
+        item.addEventListener("click",function(){
+          console.log(true);
+          // if (this.parentNode.id===this.id) {
+            // console.log(item.parentNode);
+            // this.parentNode.classList.add("activeTab")
+          // }else{
+            // console.log(false);
+            // this.parentNode.classList.remove("activeTab")
+          // }
+        })
+      })
     </script>
     <?= @$js ?>
     <!-- dibawah untuk page 2 -->
