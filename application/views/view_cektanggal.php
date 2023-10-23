@@ -5,14 +5,35 @@ if($project->id == 4)
 {
 	$banner_proj = 'Royal Tulip';
 	$fac = '
-		<ul class="description facilities">
-			<li><img style="width: 20px;height:20px;" src="'.base_url().'asset/facilities/ac.png" alt="" /><br/>AC</li>
-			<li><img style="width: 20px;height:20px;" src="'.base_url().'asset/facilities/wifi.png" alt="" /><br/>Wifi</li>
-			<li><img style="width: 20px;height:20px;" src="'.base_url().'asset/facilities/ledtv.png" alt="" /><br/>LED TV</li>
-			<li><img style="width: 20px;height:20px;" src="'.base_url().'asset/facilities/breakfast.png" alt="" /><br/>Breakfast</li>
-			<li><img style="width: 20px;height:20px;" src="'.base_url().'asset/facilities/pool.png" alt="" /><br/>Pool</li>
-			<li><img style="width: 20px;height:20px;" src="'.base_url().'asset/facilities/playground.png" alt="" /><br/>Kids Playground</li>
-			<li><img style="width: 20px;height:20px;" src="'.base_url().'asset/facilities/bathtub.png" alt="" /><br/>Pool</li>
+		<ul class="facilities">
+			<li>
+				<img src="'.base_url().'asset/img/icons/AC_BLK.png" alt="AC_BLK" />
+				<p>AC</p>
+			</li>
+			<li>
+				<img src="'.base_url().'/asset/img/icons/WIFI.png" alt="Wifi" />
+				<p>Wifi</p>
+			</li>
+			<li>
+				<img src="'.base_url().'asset/facilities/ledtv.png" alt="TV" />
+				<p>Led TV</p>
+			</li>
+			<li>
+				<img src="'.base_url().'asset/facilities/breakfast.png" alt="Breakfast" />
+				<p>Breakfast</p>
+			</li>
+			<li>
+				<img src="'.base_url().'asset/img/icons/SWIMMING_POOL_BLK.png" alt="SWIMMING_POOL_BLK" />
+				<p>Swimming Pool</p>
+			</li>
+			<li>
+				<img src="'.base_url().'asset/facilities/playground.png" alt="Playground" />
+				<p>Kids Playground</p>
+			</li>
+			<li>
+				<img src="'.base_url().'asset/facilities/bathtub.png" alt="Pool" />
+				<p>Pool</p>
+			</li>
 		</ul>
 	';
 }
@@ -22,78 +43,78 @@ elseif($project->id == 5)
 	$fac = '
 		<ul class="facilities">
 			<li>
-				<img src="'.base_url().'asset/img/icons/AC_BLK.png" alt="" />
+				<img src="'.base_url().'asset/img/icons/AC_BLK.png" alt="AC_BLK" />
 				<p>AC</p>
 			</li>
 			<li>
-				<img src="'.base_url().'asset/img/icons/AIRPORT_TRANSFER_BLK.png" alt="" />
+				<img src="'.base_url().'asset/img/icons/AIRPORT_TRANSFER_BLK.png" alt="AIRPORT_TRANSFER_BLK" />
 				<p>Airport Transfer</p>
 			</li>
 			<li>
-				<img src="'.base_url().'asset/img/icons/ASSEMBLY_POINT_BLK.png" alt="" />
+				<img src="'.base_url().'asset/img/icons/ASSEMBLY_POINT_BLK.png" alt="ASSEMBLY_POINT_BLK" />
 				<p>Assembly Point</p>
 			</li>
 			<li>
-				<img src="'.base_url().'asset/img/icons/BABY_CRIB_BLK_1.png" alt="" />
+				<img src="'.base_url().'asset/img/icons/BABY_CRIB_BLK_1.png" alt="BABY_CRIB_BLK_1" />
 				<div style="padding:0;margin:0;">
 					<p style="padding:0;margin:0;">Baby Crib</p>
 					<p style="padding:0;margin:0;">(upon request)</p>
 				<div>
 			</li>
 			<li>
-				<img src="'.base_url().'asset/img/icons/CONCIERGE_BLK.png" alt="" />
+				<img src="'.base_url().'asset/img/icons/CONCIERGE_BLK.png" alt="CONCIERGE_BLK" />
 				<p>24-Hour Front Office</p>
 			</li>
 			<li>
-				<img src="'.base_url().'asset/img/icons/ELEVATOR_BLK.png" alt="" />
+				<img src="'.base_url().'asset/img/icons/ELEVATOR_BLK.png" alt="ELEVATOR_BLK" />
 				<p>Elevator</p>
 			</li>
 			<li>
-				<img src="'.base_url().'asset/img/icons/GUEST_SERVICE_BLK.png" alt="" />
+				<img src="'.base_url().'asset/img/icons/GUEST_SERVICE_BLK.png" alt="GUEST_SERVICE_BLK" />
 				<p>Guest Service</p>
 			</li>
 			<li>
-				<img src="'.base_url().'asset/img/icons/KETTLE_BLK.png" alt="" />
+				<img src="'.base_url().'asset/img/icons/KETTLE_BLK.png" alt="KETTLE_BLK" />
 				<p>Kettle</p>
 			</li>
 			<li>
-				<img src="'.base_url().'asset/img/icons/KIDS_POOL_BLK.png" alt="" />
+				<img src="'.base_url().'asset/img/icons/KIDS_POOL_BLK.png" alt="KIDS_POOL_BLK" />
 				<p>Kids Pool</p>
 			</li>
 			<li>
-				<img src="'.base_url().'asset/img/icons/LUGGAGE_ROOM_BLK.png" alt="" />
+				<img src="'.base_url().'asset/img/icons/LUGGAGE_ROOM_BLK.png" alt="LUGGAGE_ROOM_BLK" />
 				<p>Luggage Room</p>
 			</li>
 			<li>
-				<img src="'.base_url().'asset/img/icons/LUGGAGE_SERVICE_BLK.png" alt="" />
+				<img src="'.base_url().'asset/img/icons/LUGGAGE_SERVICE_BLK.png" alt="LUGGAGE_SERVICE_BLK" />
 				<p>Luggage Service</p>
 			</li>
 			<li>
-				<img src="'.base_url().'asset/img/icons/NO_DURIAN_BLK_1.png" alt="" />
+				<img src="'.base_url().'asset/img/icons/NO_DURIAN_BLK_1.png" alt="NO_DURIAN_BLK_1" />
 				<p>No Durian</p>
 			</li>
 			<li>
-				<img src="'.base_url().'asset/img/icons/NO_PET_BLK_1.png" alt="" />
+				<img src="'.base_url().'asset/img/icons/NO_PET_BLK_1.png" alt="NO_PET_BLK_1" />
 				<p>No Pet Allowed</p>
 			</li>
 			<li>
-				<img src="'.base_url().'asset/img/icons/NO_SMOKING_BLK.png" alt="" />
+				<img src="'.base_url().'asset/img/icons/NO_SMOKING_BLK.png" alt="NO_SMOKING_BLK" />
 				<p>No Smoking</p>
 			</li>
 			<li>
-				<img src="'.base_url().'asset/img/icons/NO_VAPING_BLK_1.png" alt="" />
+				<img src="'.base_url().'asset/img/icons/NO_VAPING_BLK_1.png" alt="NO_VAPING_BLK_1" />
 				<p>No Vaping</p>
 			</li>
 			<li>
-				<img src="'.base_url().'asset/img/icons/PARKING_BLK.png" alt="" />
+				<img src="'.base_url().'asset/img/icons/PARKING_BLK.png" alt="PARKING_BLK" />
 				<p>Parking</p>
 			</li>
 			<li>
-				<img src="'.base_url().'asset/img/icons/SWIMMING_POOL_BLK.png" alt="" />
+				<img src="'.base_url().'asset/img/icons/SWIMMING_POOL_BLK.png" alt="SWIMMING_POOL_BLK" />
 				<p>Swimming Pool</p>
 			</li>
 			<li>
-				<img src="'.base_url().'asset/img/icons/VIDEO_SURVEILLANCE_BLK.png" alt="" />
+				<img src="'.base_url().'asset/img/icons/VIDEO_SURVEILLANCE_BLK.png" alt="VIDEO_SURVEILLANCE_BLK" />
 				<p>CCTV Monitoring</p>
 			</li>
 		</ul>
@@ -156,13 +177,13 @@ else
 					<div class="row">
 						<div class="col-md-6">
 							<div class="form-group">
-								<label style="font-size:1rem;"><i class="icon-calendar-7"></i> Check in</label>
+								<label style="font-size:1rem;"><i class="icon-calendar-7"></i> Check-In</label>
 								<input style="font-size:1rem;" class="date-pick form-control" id="checkin" data-date-format="yyyy-mm-dd" name="start_date" type="text" autocomplete="off" value="<?=date("Y-m-d")?>">
 							</div>
 						</div>
 						<div class="col-md-6">
 							<div class="form-group">
-								<label style="font-size:1rem;"><i class="icon-calendar-7"></i> Check out</label>
+								<label style="font-size:1rem;"><i class="icon-calendar-7"></i> Check-Out</label>
 								<input style="font-size:1rem;" class="date-pick form-control" id="checkout" data-date-format="yyyy-mm-dd" name="end_date" type="text" autocomplete="off" value="<?=date("Y-m-d", strtotime(' +1 day'))?>">
 							</div>
 						</div>
