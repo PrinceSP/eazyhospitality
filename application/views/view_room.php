@@ -12,6 +12,7 @@ else
 {
  $banner_proj = 'Tamora';
 }
+// print_r($room[3])
 ?>
  <section class="parallax-window" data-parallax="scroll" data-image-src="<?=$datapost['coverImage']?>" data-natural-width="1400" data-natural-height="470">
 	<div class="parallax-content-2">
@@ -44,21 +45,21 @@ else
   							?>
                 <div class="dropdown show">
                   <a class="btn btn-primary dropdown-toggle" href="#" role="button" id="dropdownMenuLink" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                    <i class="icon-calendar"></i> <span><?=date_format($date_1,"Y-M-d")." - ".date_format($date_2,"Y-M-d")?></span>
+                    <i class="icon-calendar"></i> <span id="checkinLabel"><?=date_format($date_1,"d-M-Y")?></span> - <span id="checkoutLabel"><?=date_format($date_2,"d-M-Y")?></span>
       							&nbsp;&nbsp;&nbsp;&nbsp;
                   </a>
                     <div class="dropdown-menu p-3 col-md-12" aria-labelledby="dropdownMenuLink">
                       <div class="row">
             						<div class="col-md-6">
             							<div class="form-group">
-            								<label><i class="icon-calendar-7"></i> Check in</label>
-            								<input class="date-pick form-control" id="checkin" data-date-format="yyyy-mm-dd" name="start_date" type="text" autocomplete="off" value="<?=$datapost["start_date"]?>">
+            								<label><i class="icon-calendar-7"></i> Check-In</label>
+            								<input class="date-pick form-control checkInInput" id="checkin" data-date-format="yyyy-mm-dd" name="start_date" type="text" value="<?=$datapost["start_date"]?>">
             							</div>
             						</div>
             						<div class="col-md-6">
             							<div class="form-group">
-            								<label><i class="icon-calendar-7"></i> Check out</label>
-            								<input class="date-pick form-control" id="checkout" data-date-format="yyyy-mm-dd" name="end_date" type="text" autocomplete="off" value="<?=$datapost["end_date"]?>">
+            								<label><i class="icon-calendar-7"></i> Check-Out</label>
+            								<input class="date-pick form-control checkoutInput" id="checkout" data-date-format="yyyy-mm-dd" name="end_date" type="text" value="<?=$datapost["end_date"]?>">
             							</div>
             						</div>
             					</div>
@@ -96,7 +97,7 @@ else
               <input type="hidden" name="prdproj" id="prdproj" value="<?=$datapost["prdproj"] ?>"/>
     					<input type="hidden" name="prdprojnm" id="prdprojnm" value="<?=$datapost["prdprojnm"] ?>"/>
     					<input type="hidden" name="prdprojloc" id="prdprojloc" value="<?=$datapost["prdprojloc"] ?>"/>
-              <input type="button" class="btn btn-outline-primary " data-toggle="button" value="Update and Check" id="tekan" />
+              <input type="submit" class="btn btn-outline-primary " data-toggle="button" value="Update and Check" id="tekan" />
   					</section>
           </form>
 				</div>
@@ -118,9 +119,8 @@ else
 					{
 						$photo = $room[$i]->photo;
             $straighthrought = $room[$i]->mode == 1 ? '<span style="text-decoration: line-through;color:#444;font-size:1.125rem;.125rem;">Rp. ' . number_format($room[$i]->base_price, 0, ',', '.') . '</span>' : NULL;
-
             $onlyPremium = ($room[$i]->room_type == "Premium Room"|| $room[$i]->room_type == "Anagata Suite") ? NULL : '<li>
-              <a href="javascript:void(0);" class="tooltip-1" data-placement="top" title="EXTRA_BED_SINGLE">
+              <a href="javascript:void(0);" class="tooltip-1" data-placement="top" title="EXTRA BED SINGLE">
               <img style="width: 33px" src="'.base_url().'/asset/img/icons/EXTRA_BED_SINGLE.png" /></a>
             </li>';
 
@@ -131,7 +131,7 @@ else
                 <img style="padding:5px;width: 33px" src="'.base_url().'/asset/img/icons/AC_BLK.png" /></a>
               </li>
               <li>
-              <a href="javascript:void(0);" class="tooltip-1" data-placement="top" title="SAVE DEPOSIT BOX">
+              <a href="javascript:void(0);" class="tooltip-1" data-placement="top" title="SAFE DEPOSIT BOX">
                 <img style="padding:5px;width: 33px" src="'.base_url().'/asset/img/icons/DEPOSIT_BOX.png" /></a>
               </li>
               <li>
@@ -161,7 +161,7 @@ else
                 <img style="padding:5px;width: 33px" src="'.base_url().'/asset/img/icons/KETTLE_BLK.png" /></a>
               </li>
               <li>
-              <a href="javascript:void(0);" class="tooltip-1" data-placement="top" title="SHOWCASE">
+              <a href="javascript:void(0);" class="tooltip-1" data-placement="top" title="MINI SHOWCASE">
                 <img style="padding:5px;width: 33px" src="'.base_url().'/asset/img/icons/SHOWCASE.png" /></a>
               </li>
               <li>
@@ -219,6 +219,9 @@ else
 <div id="descModal" class="modal">
   <?php
   for ($i=0; $i < count($room); $i++) {
+    $sentences = explode('.', $room[$i]->english_description);
+    $sentences = array_filter($sentences, 'strlen');
+    // print_r($sentences);
     echo '
       <div id="'.$room[$i]->id.'" class="modal-content">
         <div class="modal-header">
@@ -233,6 +236,12 @@ else
         </div>
         <div class="modal-body">
           <p style="font-size:1rem;text-align:justify;"">'.$room[$i]->bed_size.'"</p>
+        </div>
+        <div class="modal-header">
+          <h3 class="modal-title">Multifunction Room</h3>
+        </div>
+        <div class="modal-body">
+          <p style="font-size:1rem;text-align:justify;"">'.$sentences[2].'"</p>
         </div>
         <div class="modal-header">
           <h3 class="modal-title">Bathroom</h3>
