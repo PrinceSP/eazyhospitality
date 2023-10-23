@@ -5,30 +5,25 @@ class Profile extends CI_Controller {
 
 	public function index()
 	{
-
 		$api_url = $this->config->item('api_url');
-		$url = $api_url."users/profile";
+		$profile_url = $api_url."users/profile";
+		$memberId_url = $api_url."installment/detail";
 
-		$ch=curl_init($url);
-
-		curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, 0);
-		curl_setopt($ch, CURLOPT_CUSTOMREQUEST, "GET");
-		curl_setopt($ch, CURLOPT_POST, 0);
-		curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-		curl_setopt($ch, CURLOPT_FOLLOWLOCATION, true);
-		curl_setopt($ch, CURLOPT_HTTPHEADER, array('Authorization: Bearer '.$this->session->userdata('token')));
-
-		$resultJson = curl_exec($ch);
-		$httpCode = curl_getinfo($ch);
-		curl_close($ch);
-
-		$resultArray = json_decode($resultJson);
-		$datares = $resultArray->data;
-		$data['profile'] = $datares;
+		$makeApiRequest = function ($url, $token = '') {
+      $ch = curl_init($url);
+      curl_setopt_array($ch, [
+        CURLOPT_SSL_VERIFYPEER => 0,
+        CURLOPT_CUSTOMREQUEST => "GET",
+        CURLOPT_POST => 0,
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_FOLLOWLOCATION => true,
+        CURLOPT_HTTPHEADER => ($token !== "") ? ['Authorization: Bearer ' . $token] : [],
+      ]);
+      return json_decode(curl_exec($ch))->data ?? [];
+    };
+		$data['profile'] = $makeApiRequest($profile_url,$this->session->userdata('token'));
+		$data['member_id'] = $makeApiRequest($memberId_url,$this->session->userdata('token'));
 		$data['content'] = $this->load->view("view_profile", $data, TRUE);
 		$this->load->view("template", $data);
-
-
 	}
-
 }
