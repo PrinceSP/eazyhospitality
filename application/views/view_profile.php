@@ -1,109 +1,86 @@
-	<main>
-    <section id="hero" class="login">
-    	<div class="container">
-        	<div class="row justify-content-center">
-            	<div class="col-lg-12 col-md-12 col-sm-12">
-					<div id="login" style="margin-top: 100px">
-					<?php
-						if($this->session->userdata('token') != "")
-					{
-					?>
-							<h6><strong>Contact Details</strong></h6>
-							<hr/>
-							<div class="row">
-								<div class="col-sm-6">
-									<div class="form-group">
-										<label><strong>Customer Name</strong></label>
-										<br/><?=$this->session->userdata('customer_name')?>
-									</div>
-								</div>
-								<div class="col-sm-6">
-									<div class="form-group">
-										<label><strong>ID Card No</strong></label>
-										<br/><?=$this->session->userdata('username')?>
-									</div>
-								</div>
-								<div class="col-sm-6">
-									<div class="form-group">
-										<label><strong>KTP</strong></label>
-										<br/><?=$profile->id_ktp;?>
-									</div>
-								</div>
-								<div class="col-sm-6">
-									<div class="form-group">
-										<label><strong>NPWP</strong></label>
-										<br/><?=$profile->npwp;?>
-									</div>
-								</div>
-								<div class="col-sm-6">
-									<div class="form-group">
-										<label><strong>KTP Address</strong></label>
-										<br/><?=$profile->ktp_address;?>
-									</div>
-								</div>
-								<div class="col-sm-6">
-									<div class="form-group">
-										<label><strong>Place Of Birth</strong></label>
-										<br/><?=$profile->place_of_birth;?>
-									</div>
-								</div>
-								<div class="col-sm-6">
-									<div class="form-group">
-										<label><strong>Date Of Birth</strong></label>
-										<br/><?=$profile->date_of_birth;?>
-									</div>
-								</div>
-								<div class="col-sm-6">
-									<div class="form-group">
-										<label><strong>Job</strong></label>
-										<br/><?=$profile->job;?>
-									</div>
-								</div>
-								<div class="col-sm-6">
-									<div class="form-group">
-										<label><strong>Phone Number 1</strong></label>
-										<br/><?=$profile->phone_number_1?>
-									</div>
-								</div>
-								<div class="col-sm-6">
-									<div class="form-group">
-										<label><strong>Phone Number 2</strong></label>
-										<br/><?=$profile->phone_number_2?>
-									</div>
-								</div>
-								<div class="col-sm-6">
-									<div class="form-group">
-										<label><strong>Mail Address</strong></label>
-										<br/><?=$profile->mail_address?>
-									</div>
-								</div>
-								<div class="col-sm-6">
-									<div class="form-group">
-										<label><strong>Email</strong></label>
-										<br/><?=$profile->email?>
-									</div>
-								</div>
-								<div class="col-sm-6">
-									<div class="form-group">
-										<label><strong>ID KTP Pewaris</strong></label>
-										<br/><?=$profile->id_ktp_pewaris?>
-									</div>
-								</div>
-								<div class="col-sm-6">
-									<div class="form-group">
-										<label><strong>Customer Name Pewaris</strong></label>
-										<br/><?=$profile->customer_name_pewaris?>
-									</div>
-								</div>
+<main>
+	<section id="hero" class="login">
+		<div class="row justify-content-center">
+			<div class="col-lg-12 col-md-12 col-sm-12">
+				<div id="user-profile" class="col-lg-12" style="margin-top: 100px;">
+				<?php
+					if($this->session->userdata('token') != "")
+				{
+				?>
+						<div class="menu-tabs-profile">
+							<div class="tab-menu">
+								<label for="tab1">General Information</label>
+								<input type="radio" class="tab-toggle" name="tabs" checked/>
 							</div>
+							<div class="tab-menu">
+								<label for="tab2">Password</label>
+								<input type="radio" class="tab-toggle" name="tabs"/>
+							</div>
+							<div class="tab-menu">
+								<label for="tab3">Membership</label>
+								<input type="radio" class="tab-toggle" name="tabs"/>
+							</div>
+						</div>
+				<?php } ?>
+				</div>
+			</div>
+		</div>
+	</section>
+</main>
 
-					<?php } ?>
-
-
+<!-- <div class="right-content">
+	<div class="title">
+		<div class="align-items-start">
+			<h1>User Profile</h1>
+			<p>Manage your details, view your membership status  and change password.</p>
+		</div>
+		<button type="button" name="button">Save Changes</button>
+	</div>
+	<div id="user-content">
+		<div class="general-information">
+			<div class="userInfo content-items">
+				<img style="width: 122px; height: 122px; background: linear-gradient(0deg, #D9D9D9 0%, #D9D9D9 100%); border-radius: 9999px" src="https://via.placeholder.com/122x122" />
+				<p>Prince Siachin Pasombaran</p>
+				<p>+6281213507373</p>
+			</div>
+			<div class="personalInfo content-items">
+				<h1>Personal Information</h1>
+				<div class="col-sm-12">
+					<div>
+						<select id="countryCodeSelect">
+							<option value="62">+62</option>
+						</select>
+						<label style="left:26.5%;">Phone Number</label>
+						<input type="text" id="phoneNumber" placeholder="81213507373">
+					</div>
+					<div>
+						<label>Email</label>
+						<input value="princepasombaran@gmail.com" name="email"/>
+					</div>
+					<div>
+						<label>Gender</label>
+						<input value="Male" name="ID Card Number"/>
+					</div>
+					<div>
+						<label>Date of Birth</label>
+						<input value="28-08-2001" name="Date of Birth"/>
 					</div>
 
-                </div>
-            </div>
-        </div>
-    </section>
-	</main><!-- End main -->
+				</div>
+			</div>
+		</div>
+		<div class="membership content-items">
+			<h1>Membership Details</h1>
+			<div class="col-lg-12">
+
+				<div>
+					<label>Fullname</label>
+					<input id="phone" type="tel" name="additional phone number" />
+				</div>
+			</div>
+		</div>
+		<div class="security content-items">
+			<h1>Security</h1>
+		</div>
+	</div>
+</div> -->
