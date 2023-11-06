@@ -8,33 +8,6 @@ $(window).load(function () { // makes sure the whole site is loaded
 	$(window).scroll();
 })
 
-/* Sticky nav */
-$(window).scroll(function () {
-	'use strict';
-	if ($(this).scrollTop() > 1) {
-		$('header').addClass("sticky");
-	} else {
-		$('header').removeClass("sticky");
-	}
-});
-
-/* Menu */
-$('a.open_close').on("click", function () {
-	$('.main-menu').toggleClass('show');
-	$('.layer').toggleClass('layer-is-visible');
-});
-$('a.show-submenu').on("click", function () {
-	$(this).next().toggleClass("show_normal");
-});
-$('a.show-submenu-mega').on("click", function () {
-	$(this).next().toggleClass("show_mega");
-});
-if ($(window).width() <= 480) {
-	$('a.open_close').on("click", function () {
-		$('.cmn-toggle-switch').removeClass('active')
-	});
-}
-
 /* Collapse filters */
 if ($(this).width() < 991) {
 	$('.collapse#collapseFilters').removeClass('show');
@@ -69,10 +42,10 @@ $('.tooltip-1').tooltip({
 	}
 	$('.accordion_styled').on('hidden.bs.collapse shown.bs.collapse', toggleChevron);
 		function toggleIcon(e) {
-        $(e.target)
-            .prev('.card-header')
-            .find(".indicator")
-            .toggleClass('icon-minus icon-plus');
+      $(e.target)
+      .prev('.card-header')
+      .find(".indicator")
+      .toggleClass('icon-minus icon-plus');
     }
 
 /* Button show/hide map */
@@ -127,17 +100,17 @@ $(function () {
 	});
 
 	/* Hamburger icon */
-	var toggles = document.querySelectorAll(".cmn-toggle-switch");
-	for (var i = toggles.length - 1; i >= 0; i--) {
-		var toggle = toggles[i];
-		toggleHandler(toggle);
-	};
-	function toggleHandler(toggle) {
-		toggle.addEventListener("click", function (e) {
-			e.preventDefault();
-			(this.classList.contains("active") === true) ? this.classList.remove("active"): this.classList.add("active");
-		});
-	};
+	// var toggles = document.querySelectorAll(".cmn-toggle-switch");
+	// for (var i = toggles.length - 1; i >= 0; i--) {
+	// 	var toggle = toggles[i];
+	// 	toggleHandler(toggle);
+	// };
+	// function toggleHandler(toggle) {
+	// 	toggle.addEventListener("click", function (e) {
+	// 		e.preventDefault();
+	// 		(this.classList.contains("active") === true) ? this.classList.remove("active"): this.classList.add("active");
+	// 	});
+	// };
 
 	/* Scroll to top*/
 	var pxShow = 800; // height on which the button will show
@@ -166,32 +139,174 @@ $(function () {
 	  // Update the associated autoValue element
 	  $(".autoValue#" + id).text(newVal);
 	});
+	// $(".button_inc").on("click", function () {
+	// 	let $button = $(this);
+	//   let $row = $button.closest(".numbers-row");
+	//   let $input = $row.find("input");
+	//   let id = $input.attr('id');
+	//   let oldValue = parseFloat($input.val());
+	// 	let free_night = parseFloat($(".freeNightValue").text());
+	// 	let breakfast = parseFloat($(".breakfast").text());
+	// 	let double_bed = parseFloat($(".double_bed").text());
+	// 	let single_bed = parseFloat($(".single_bed").text());
+	//
+	//   if ($button.text() == "+") {
+	//     var newVal = oldValue + 1;
+	// 		var remainFree = free_night - 1;
+	// 		var breakfastValue = breakfast + 175000;
+	// 		var double_bedValue = double_bed + 400000;
+	// 		var single_bedValue = single_bed + 250000;
+	//   } else {
+	//     // Don't allow decrementing below zero
+	// 		if (oldValue > 0) { // Changed from `oldValue > 1` to prevent going below zero
+	//       var newVal = oldValue - 1;
+	// 			remainFree = free_night + 1;
+	// 			breakfastValue = breakfast - 175000;
+	// 			double_bedValue = double_bed - 400000;
+	// 			single_bedValue = single_bed - 250000;
+	//     } else {
+	// 			breakfastValue = breakfast;
+	// 			double_bedValue = double_bed;
+	// 			single_bedValue = single_bed;
+	// 			remainFree = free_night;
+	//       newVal = 0;
+	//     }
+	//   }
+	//
+	//   // Update the associated input field
+	//   $input.val(newVal);
+	//
+	//   // Update the associated autoValue element
+	// 	$(".freeNightValue#"+id).text(remainFree)
+	// 	$(".breakfast#"+id).text(breakfastValue)
+	// 	$(".double_bed#"+id).text(double_bedValue)
+	// 	$(".single_bed#"+id).text(single_bedValue)
+	//   $(".autoValue#" + id).text(newVal);
+	// });
+	// $(".button_inc").on("click", function () {
+	//     let $button = $(this);
+	//     let $row = $button.closest(".numbers-row");
+	//     let $input = $row.find("input");
+	//     let id = $input.attr('id');
+	//     let oldValue = parseFloat($input.val());
+	//     let free_night = parseFloat($(".freeNightValue").text());
+	//     let breakfast = parseFloat($(".breakfast").text());
+	//     let double_bed = parseFloat($(".double_bed").text());
+	//     let single_bed = parseFloat($(".single_bed").text());
+	//
+	//     let remainFree, breakfastValue, double_bedValue, single_bedValue;
+	//
+	//     if ($button.text() == "+") {
+	//         if (oldValue < 1) {
+	//             var newVal = oldValue + 1;
+	//             remainFree = free_night - 1;
+	//             breakfastValue = breakfast + 175000;
+	//             double_bedValue = double_bed + 400000;
+	//             single_bedValue = single_bed + 250000;
+	//         } else {
+	//             // Do nothing if the value is already 1
+	//             return;
+	//         }
+	//     } else {
+	//         if (oldValue > 0) {
+	//             var newVal = oldValue - 1;
+	//             remainFree = free_night + 1;
+	//             breakfastValue = breakfast - 175000;
+	//             double_bedValue = double_bed - 400000;
+	//             single_bedValue = single_bed - 250000;
+	//         } else {
+	//             breakfastValue = breakfast;
+	//             double_bedValue = double_bed;
+	//             single_bedValue = single_bed;
+	//             remainFree = free_night;
+	//             newVal = 0;
+	//         }
+	//     }
+	//
+	//     // Update the associated input field
+	//     $input.val(newVal);
+	//
+	//     // Update the associated autoValue element
+	//     $(".freeNightValue#" + id).text(remainFree)
+	//     $(".breakfast#" + id).text(breakfastValue)
+	//     $(".double_bed#" + id).text(double_bedValue)
+	//     $(".single_bed#" + id).text(single_bedValue)
+	//     $(".autoValue#" + id).text(newVal);
+	// });
+	// Function to format numbers for display
+	function formatNumberForDisplay(number) {
+	    const numberFormatOptions = {
+	        // minimumFractionDigits: 2,
+	        useGrouping: true,
+	        maximumFractionDigits: 2, // Optional, limits decimal places
+	    };
+	    return number.toLocaleString('en-US', numberFormatOptions);
+	}
+
 	$(".button_inc").on("click", function () {
-		var $button = $(this);
-	  var $row = $button.closest(".numbers-row");
-	  var $input = $row.find("input");
-	  var id = $input.attr('id');
-	  var oldValue = parseFloat($input.val());
+	    let $button = $(this);
+	    let $row = $button.closest(".numbers-row");
+	    let $input = $row.find("input");
+	    let id = $input.attr('id');
+	    let oldValue = parseFloat($input.val());
+	    let free_night = parseFloat($(".freeNightValue").text().replace(/,/g, ''));
+	    let breakfast = parseFloat($(".breakfast").text().replace(/,/g, ''));
+	    let breakfast_canggu = parseFloat($(".breakfast_canggu").text().replace(/,/g, ''));
+	    let double_bed = parseFloat($(".double_bed").text().replace(/,/g, ''));
+	    let single_bed = parseFloat($(".single_bed").text().replace(/,/g, ''));
+	    let free_night_value = parseFloat($(".free_night_value").text().replace(/,/g, ''));
 
-	  if ($button.text() == "+") {
-	    var newVal = oldValue + 1;
-	  } else {
-	    // Don't allow decrementing below zero
-	    if (oldValue > 1) {
-	      var newVal = oldValue - 1;
+	    let remainFree, breakfastValue, breakfast_cangguValue,double_bedValue, single_bedValue,free_night_result;
+
+	    if ($button.text() == "+") {
+        if (oldValue < $input.attr('max')) {
+          var newVal = oldValue + 1;
+          remainFree = free_night - 1;
+          breakfastValue = breakfast + 175000;
+          breakfast_cangguValue = breakfast_canggu + 175000;
+          double_bedValue = double_bed + 400000;
+          single_bedValue = single_bed + 250000;
+            // free_night_result = free_night_value - free_night_value;
+        }else{
+					return
+				}
 	    } else {
-	      newVal = 0;
+        if (oldValue > 0) {
+          var newVal = oldValue - 1;
+          remainFree = free_night + 1;
+          breakfastValue = breakfast - 175000;
+					breakfast_cangguValue = breakfast_canggu + 175000;
+          double_bedValue = double_bed - 400000;
+          single_bedValue = single_bed - 250000;
+        } else {
+          breakfastValue = breakfast;
+					breakfast_cangguValue = breakfast_canggu;
+          double_bedValue = double_bed;
+          single_bedValue = single_bed;
+          remainFree = free_night;
+          newVal = 0;
+        }
 	    }
-	  }
 
-	  // Update the associated input field
-	  $input.val(newVal);
+	    // Update the input field without formatting
+	    $input.val(newVal);
 
-	  // Update the associated autoValue element
-	  $(".autoValue#" + id).text(newVal);
+	    // Format the numbers for display
+	    remainFree = formatNumberForDisplay(remainFree);
+	    breakfastValue = formatNumberForDisplay(breakfastValue);
+	    breakfast_cangguValue = formatNumberForDisplay(breakfast_cangguValue);
+	    double_bedValue = formatNumberForDisplay(double_bedValue);
+	    single_bedValue = formatNumberForDisplay(single_bedValue);
+
+	    // Update the associated autoValue element
+	    $(".freeNightValue#" + id).text(remainFree);
+	    $(".breakfast#" + id).text(breakfastValue);
+	    $(".breakfast_canggu#" + id).text(breakfastValue);
+	    $(".double_bed#" + id).text(double_bedValue);
+	    $(".single_bed#" + id).text(single_bedValue);
+	    $(".autoValue#" + id).text(newVal);
 	});
-	// })
-	/* Input incrementer*/
+
 
 });
 
