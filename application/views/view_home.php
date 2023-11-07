@@ -97,7 +97,7 @@
 						}
 						echo '
 							<div class="col-sm-4">
-								<a href="'.$sementara.'">
+								<a href="'.base_url('cek/index/'.$project[$i]->id).'">
 									<img src="'.$api_img.$banner_proj.'_560x480.jpg" alt="" class="img-fluid">
 									<div class="wrapper">
                   '.$img.'
