@@ -183,64 +183,13 @@ $(function () {
 	// 	$(".single_bed#"+id).text(single_bedValue)
 	//   $(".autoValue#" + id).text(newVal);
 	// });
-	// $(".button_inc").on("click", function () {
-	//     let $button = $(this);
-	//     let $row = $button.closest(".numbers-row");
-	//     let $input = $row.find("input");
-	//     let id = $input.attr('id');
-	//     let oldValue = parseFloat($input.val());
-	//     let free_night = parseFloat($(".freeNightValue").text());
-	//     let breakfast = parseFloat($(".breakfast").text());
-	//     let double_bed = parseFloat($(".double_bed").text());
-	//     let single_bed = parseFloat($(".single_bed").text());
-	//
-	//     let remainFree, breakfastValue, double_bedValue, single_bedValue;
-	//
-	//     if ($button.text() == "+") {
-	//         if (oldValue < 1) {
-	//             var newVal = oldValue + 1;
-	//             remainFree = free_night - 1;
-	//             breakfastValue = breakfast + 175000;
-	//             double_bedValue = double_bed + 400000;
-	//             single_bedValue = single_bed + 250000;
-	//         } else {
-	//             // Do nothing if the value is already 1
-	//             return;
-	//         }
-	//     } else {
-	//         if (oldValue > 0) {
-	//             var newVal = oldValue - 1;
-	//             remainFree = free_night + 1;
-	//             breakfastValue = breakfast - 175000;
-	//             double_bedValue = double_bed - 400000;
-	//             single_bedValue = single_bed - 250000;
-	//         } else {
-	//             breakfastValue = breakfast;
-	//             double_bedValue = double_bed;
-	//             single_bedValue = single_bed;
-	//             remainFree = free_night;
-	//             newVal = 0;
-	//         }
-	//     }
-	//
-	//     // Update the associated input field
-	//     $input.val(newVal);
-	//
-	//     // Update the associated autoValue element
-	//     $(".freeNightValue#" + id).text(remainFree)
-	//     $(".breakfast#" + id).text(breakfastValue)
-	//     $(".double_bed#" + id).text(double_bedValue)
-	//     $(".single_bed#" + id).text(single_bedValue)
-	//     $(".autoValue#" + id).text(newVal);
-	// });
-	// Function to format numbers for display
 	function formatNumberForDisplay(number) {
-	    const numberFormatOptions = {
-	        // minimumFractionDigits: 2,
-	        useGrouping: true,
-	        maximumFractionDigits: 2, // Optional, limits decimal places
-	    };
-	    return number.toLocaleString('en-US', numberFormatOptions);
+    const numberFormatOptions = {
+        // minimumFractionDigits: 2,
+      useGrouping: true,
+      maximumFractionDigits: 2, // Optional, limits decimal places
+    };
+    return number.toLocaleString('en-US', numberFormatOptions);
 	}
 
 	$(".button_inc").on("click", function () {
@@ -254,19 +203,17 @@ $(function () {
 	    let breakfast_canggu = parseFloat($(".breakfast_canggu").text().replace(/,/g, ''));
 	    let double_bed = parseFloat($(".double_bed").text().replace(/,/g, ''));
 	    let single_bed = parseFloat($(".single_bed").text().replace(/,/g, ''));
-	    let free_night_value = parseFloat($(".free_night_value").text().replace(/,/g, ''));
 
 	    let remainFree, breakfastValue, breakfast_cangguValue,double_bedValue, single_bedValue,free_night_result;
 
 	    if ($button.text() == "+") {
         if (oldValue < $input.attr('max')) {
-          var newVal = oldValue + 1;
-          remainFree = free_night - 1;
+					var newVal = oldValue + 1;
+					remainFree = free_night - 1;
           breakfastValue = breakfast + 175000;
           breakfast_cangguValue = breakfast_canggu + 175000;
           double_bedValue = double_bed + 400000;
           single_bedValue = single_bed + 250000;
-            // free_night_result = free_night_value - free_night_value;
         }else{
 					return
 				}
@@ -288,8 +235,8 @@ $(function () {
         }
 	    }
 
-	    // Update the input field without formatting
-	    $input.val(newVal);
+			//update input
+			$input.val(newVal);
 
 	    // Format the numbers for display
 	    remainFree = formatNumberForDisplay(remainFree);
@@ -306,7 +253,6 @@ $(function () {
 	    $(".single_bed#" + id).text(single_bedValue);
 	    $(".autoValue#" + id).text(newVal);
 	});
-
 
 });
 
