@@ -88,13 +88,24 @@ class Login extends CI_Controller {
 			$this->session->set_userdata(array("email" => $datares->email));
 			$this->session->set_userdata(array("token" => $result->token));
 			$this->session->set_userdata(array("lot" => $resultArray->lot));
+			$this->session->set_userdata(array("lot_entrusted" => $resultArray->lot_entrusted));
+			$this->session->set_userdata(array("free_lot_total" => $resultArray->free_lot_total));
+			$this->session->set_userdata(array("free_lot_used" => $resultArray->free_lot_used));
 			$this->session->set_userdata(array("free_lot_remaining" => $resultArray->free_lot_remaining));
 
 			$previousPage = $this->session->userdata('previous_page');
-			if ($previousPage==TRUE) {
+			$truest = $previousPage == base_url("cek/room");
+			// print_r($previousPage);
+			if ($truest == 1) {
+				$this->session->unset_userdata('previous_page');
+				redirect(base_url());
+				// print_r($previousPage);
+			}
+			elseif ($previousPage==TRUE && ($previousPage != "http://localhost/eazyhospitality/register/aktifasi" && $previousPage != "https://eazyhospitality.com/register/aktifasi")) {
 				$this->session->unset_userdata('previous_page');
 		    redirect($previousPage);
-			} else {
+			}
+			else {
 		    // If the previous page is not available, you can redirect to a default page
 		    redirect(base_url());
 			}
