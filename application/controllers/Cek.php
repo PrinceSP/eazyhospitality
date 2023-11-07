@@ -34,8 +34,7 @@ class Cek extends CI_Controller {
 				$project_data = $datares[$i];
 			}
 		}
-		$data['project'] = $project_data;//init awal
-    // print_r($project_data);
+		$data['project'] = $project_data;
 
 		$data["js"] = '
 		<script src="'.base_url().'/asset/js/jquery.sliderPro.min.js"> </script>
@@ -112,29 +111,21 @@ class Cek extends CI_Controller {
 	public function room(){
 		$datapost = $this->input->post();
 		$this->session->set_userdata(array("datapost" => $datapost));
-    // print_r($datapost["end_date"]);
 		$api_url = $this->config->item('api_url');
 		$url = $api_url."booking/get_room/".$datapost['prdproj']."?start_date=".$datapost["start_date"]."&end_date=".$datapost["end_date"]."&guest=".($datapost['adult']+$datapost['children'])."&room_count=".$datapost['room_count'];
-    // echo($url);
-		$ch=curl_init($url);
 
-		curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, 0);
-		curl_setopt($ch, CURLOPT_CUSTOMREQUEST, "GET");
-		curl_setopt($ch, CURLOPT_POST, 0);
-		curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-		curl_setopt($ch, CURLOPT_FOLLOWLOCATION, true);
-		if($this->session->userdata('token') != "")
-		{
-			curl_setopt($ch, CURLOPT_HTTPHEADER, array('Authorization: Bearer '.$this->session->userdata('token')));
-		}
-
-		$resultJson = curl_exec($ch);
-		$httpCode = curl_getinfo($ch);
-		curl_close($ch);
-
-    //data dalam bentuk array
-		$resultArray = json_decode($resultJson);
-    // print_r($resultArray);
+    $makeApiRequest = function ($url, $token = '') {
+      $ch = curl_init($url);
+      curl_setopt_array($ch, [
+        CURLOPT_SSL_VERIFYPEER => 0,
+        CURLOPT_CUSTOMREQUEST => "GET",
+        CURLOPT_POST => 0,
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_FOLLOWLOCATION => true,
+        CURLOPT_HTTPHEADER => ($token !== "") ? ['Authorization: Bearer ' . $token] : [],
+      ]);
+      return json_decode(curl_exec($ch))->data ?? [];
+    };
 
 		$data['js'] = '
     <!-- Date and time pickers -->
@@ -153,7 +144,7 @@ class Cek extends CI_Controller {
 		</script>
 		';
 		$data['datapost'] = $datapost;
-		$data['room'] = $resultArray->data;
+		$data['room'] = $makeApiRequest($url,$this->session->userdata('token'));
 		$data['content'] = $this->load->view("view_room", $data, TRUE);
 		$this->load->view("template", $data);
 	}
@@ -162,7 +153,6 @@ class Cek extends CI_Controller {
     $roomid = $this->uri->segment('3');
     $api_url = $this->config->item('api_url');
     $datapost = $this->session->userdata('datapost');
-
     $makeApiRequest = function ($url, $token = '') {
       $ch = curl_init($url);
       curl_setopt_array($ch, [
@@ -189,14 +179,12 @@ class Cek extends CI_Controller {
 
     $data['datapost'] = $datapost;
     $data['project'] = $room_data;
-    // print_r($datapost);
-    if ($this->session->userdata('token') != "") {
-      $additionalUrl = "{$api_url}setting/additional?id_room={$roomid}&start_date={$datapost['start_date']}&end_date={$datapost['end_date']}&room_count={$datapost['room_count']}";
-      $data['additional'] = $makeApiRequest($additionalUrl, $this->session->userdata('token'));
 
-      $profileUrl = "{$api_url}users/profile";
-      $data['profile'] = $makeApiRequest($profileUrl, $this->session->userdata('token'));
-    }
+    $additionalUrl = "{$api_url}setting/additional?id_room={$roomid}&start_date={$datapost['start_date']}&end_date={$datapost['end_date']}&room_count={$datapost['room_count']}";
+    $data['additional'] = $makeApiRequest($additionalUrl, $this->session->userdata('token'));
+
+    $profileUrl = "{$api_url}users/profile";
+    $data['profile'] = $makeApiRequest($profileUrl, $this->session->userdata('token'));
 
     $data["js"] = '
     <script type="text/javascript">
@@ -224,47 +212,39 @@ class Cek extends CI_Controller {
     $datapostsubmit = $this->input->post();
     $datapost_n = array_merge($datapost, $datapostsubmit);
     $data['datapost'] = $datapost_n;
-    // print_r($datapost_n);
     $this->session->unset_userdata("datapost2");
-
     if ($datapostsubmit) {
+      // print_r($datapostsubmit);
       $datapostsubmit['roomid'] = $roomid;
       $this->session->set_userdata('datapost2', $datapostsubmit);
 
-      if ($this->session->userdata('token') != "") {
-        // Initialize the additionalPriceUrl
-        $additionalPriceUrl = "{$api_url}booking/display_price?id_room={$roomid}&start_date={$datapost['start_date']}&end_date={$datapost['end_date']}&room_count={$datapost['room_count']}";
+      $displayPriceUrl = "{$api_url}booking/display_price?id_room={$roomid}&start_date={$datapost['start_date']}&end_date={$datapost['end_date']}&room_count={$datapost['room_count']}&free_night={$datapostsubmit["free_night"]}";
 
-        // Define an array to hold the optional parameters
-        $optionalParams = [
-          'upgrade_to_family_suite',
-          'basic',
-          'basic_with_amenities',
-          'basic_complete',
-          'breakfast',
-          'laundry',
-          'airport_transfer',
-          'watersport_package',
-          'free_night',
-          'extra_bed'
-        ];
+      $optionalParams = [
+        'breakfast',
+        'extra_bed',
+        'extra_single_bed',
+        'upgrade_to_family_suite'
+      ];
 
-        // Loop through the optional parameters and add them to the URL if they exist
-        foreach ($optionalParams as $param) {
-          if (isset($datapostsubmit[$param])) {
-            $additionalPriceUrl .= "&{$param}=" . $datapostsubmit[$param];
-          }
+      // Loop through the optional parameters and add them to the URL if they exist
+      foreach ($optionalParams as $param) {
+        if (isset($datapostsubmit[$param])) {
+          $displayPriceUrl .= "&{$param}=" . $datapostsubmit[$param];
         }
-        $additionalPriceResponse = $makeApiRequest($additionalPriceUrl, $this->session->userdata('token'));
+      }
+      $additionalPriceResponse = $makeApiRequest($displayPriceUrl, $this->session->userdata('token'));
 
-        if (isset($additionalPriceResponse)) {
-          $data['additional_price'] = $additionalPriceResponse;
-        } else {
-          $data['additional_price_message'] = $additionalPriceResponse->message;
-        }
+      // print_r($displayPriceUrl);
+      if (isset($additionalPriceResponse)) {
+        $data['additional_price'] = $additionalPriceResponse;
+      } else {
+        $data['additional_price_message'] = $additionalPriceResponse->message;
       }
       $data['content'] = $this->load->view("view_room_checkout_process", $data, TRUE);
     } else {
+      $displayPriceUrl = "{$api_url}booking/display_price?id_room={$roomid}&start_date={$datapost['start_date']}&end_date={$datapost['end_date']}&room_count={$datapost['room_count']}";
+      $data['adds'] = $makeApiRequest($displayPriceUrl, $this->session->userdata('token'));
       $data['content'] = $this->load->view("view_room_checkout", $data, TRUE);
     }
     $this->load->view("template", $data);
