@@ -17,8 +17,7 @@ else
 	$banner_proj = 'Tamora';
 	$lot = $lot_arr[1][1];
 }
-
-
+// print_r(@$additional_price);
  ?>
  <section class="parallax-window" data-parallax="scroll" data-image-src="<?=$datapost['coverImage']?>" data-natural-width="1400" data-natural-height="470">
 	<div class="parallax-content-2">
@@ -31,7 +30,6 @@ else
 		</div>
 	</div>
 </section>
-<!-- End section -->
 
 	<main>
 		<form method="post">
@@ -54,11 +52,12 @@ else
 					<?php
 					if($this->session->userdata('token') != "")
 					{
-						$guestname = ($datapost['bookfor'] == 1) ? $this->session->userdata('customer_name') : $datapost['customer_name'];
-						$email = ($datapost['bookfor'] == 1) ? $this->session->userdata('email') : $datapost['email'];
-						$mobile = ($datapost['bookfor'] == 1) ? $this->session->userdata('mobile') : $datapost['mobile'];
+						$guestname = ($datapost['bookfor'] == 1) ? $profile->customer_name : $datapost['customer_name'];
+						$email = ($datapost['bookfor'] == 1) ? $profile->email : $datapost['email'];
+						$mobile = ($datapost['bookfor'] == 1) ? $profile->phone_number_1 : $datapost['mobile'];
+						$id_card = ($datapost['bookfor'] == 1) ? $this->session->userdata('username') : $datapost['id_card'];
 					?>
-					<div class="feature" style="padding: 20px">
+					<div class="feature" style="padding: 20px; border-left:2px solid #CD5C08;">
   					<div class="row">
   						<div class="col-md-12 col-sm-12 col-12">
   							<h6><strong>Member Details</strong></h6>
@@ -69,28 +68,30 @@ else
   									<tr>
   										<td>Member Name</td>
   										<td width="20px" align="center">:</td>
-  										<td><?=$guestname?></td>
+  										<td><?=$profile->customer_name?></td>
+  									</tr>
+  									<tr>
+  										<td>ID Card</td>
+  										<td width="20px" align="center">:</td>
+  										<td><?=$this->session->userdata('username')?></td>
   									</tr>
   									<tr>
   										<td>Email</td>
   										<td width="20px" align="center">:</td>
-  										<td><?=$email?></td>
+  										<td><?=$profile->email?></td>
   									</tr>
   									<tr>
   										<td>Mobile No.</td>
   										<td width="20px" align="center">:</td>
-  										<td><?=$mobile?></td>
+  										<td><?=$profile->phone_number_1?></td>
   									</tr>
   								</table>
-
-
   								</div>
-
   							</div>
   						</div>
   					</div>
 					</div>
-					<div class="feature" style="padding: 20px">
+					<div class="feature" style="padding: 20px; border-left:1.5px solid #B15EFF;border-left:2px solid #FFA33C;">
   					<div class="row">
   						<div class="col-md-12 col-sm-12 col-12">
   							<h6><strong>Guest Details</strong></h6>
@@ -103,6 +104,11 @@ else
   										<td width="20px" align="center">:</td>
   										<td><?=$guestname?></td>
   									</tr>
+                    <tr>
+  										<td>ID Card</td>
+  										<td width="20px" align="center">:</td>
+  										<td><?=$id_card?></td>
+  									</tr>
   									<tr>
   										<td>Email</td>
   										<td width="20px" align="center">:</td>
@@ -114,119 +120,51 @@ else
   										<td><?=$mobile?></td>
   									</tr>
   								</table>
-
-
   								</div>
-
   							</div>
   						</div>
   					</div>
 					</div>
-
-					<div class="feature" style="padding: 20px">
+          <div class="feature" style="padding: 20px;border-left:2px solid #3D30A2;">
+            <div class="row">
+              <div class="col-md-12 col-sm-12 col-12">
+                <h6><strong>Membership Benefit</strong></h6>
+                <hr/>
+                <div class="row">
+                  <div class="col-sm-6">
+                    <div class="form-group">
+                      <label>Free Night(s)</label>
+                      : <?=@$datapost['free_night']?>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+					<div class="feature" style="padding: 20px;border-left:2px solid #F4CE14;">
 						<div class="row">
 							<div class="col-md-12 col-sm-12 col-12">
 								<h6><strong>Special Request</strong></h6>
 								<hr/>
 								<div class="row">
 									<div class="col-sm-6">
-										<div class="form-group">
-											<?=@$datapost['notes']?>
-										</div>
+                    <div class="form-group">
+                      <p><?= @$datapost['check_in']; ?></p>
+                      <p><?= @$datapost['check_out']; ?></p>
+                      <p><?= @$datapost['crib']; ?></p>
+                      <p><?= @$datapost['birthday']; ?></p>
+                      <p><?= @$datapost['arrive']; ?></p>
+                      <p><?= @$datapost['honeymoon']; ?></p>
+                      <p><?= @$datapost['closeLift']; ?></p>
+                    </div>
 									</div>
 								</div>
 							</div>
 
 						</div>
 					</div>
-
-					<div class="feature" style="padding: 20px">
-						<div class="row">
-							<div class="col-md-12 col-sm-12 col-12">
-								<h6><strong>Membership Benefit</strong></h6>
-								<hr/>
-								<div class="row">
-									<div class="col-sm-6">
-										<div class="form-group">
-											<label>Free Night(s)</label>
-											: <?=@$datapost['free_night']?>
-										</div>
-									</div>
-								</div>
-							</div>
-
-						</div>
-					</div>
-					<div class="feature" style="padding: 20px">
-						<div class="row">
-							<div class="col-md-12 col-sm-12 col-12">
-								<h6><strong>Additional Charges</strong></h6>
-								<hr/>
-								<div class="row">
-									<div class="col-sm-12">
-
-										<table>
-											<?php
-											if(is_numeric($additional_price))
-											{
-												echo '
-													<tr class="total">
-														<td>
-															<strong>Message</strong>
-														</td>
-														<td width="20px" align="center">:</td>
-														<td class="text-right" style="color:red">
-															'.$additional_price_message.'
-														</td>
-													</tr>
-												';
-											}
-											else
-											{
-												$ch = $additional_price->additional_charge;
-												for($ad=0; $ad < count($ch); $ad++)
-												{
-													echo '
-														<tr>
-															<td>'.ucfirst(str_replace("_", " ",  $ch[$ad]->name)).'</td>
-															<td width="20px" align="center">:</td>
-															<td>Rp. '.number_format($ch[$ad]->price,0,',','.').'</td>
-														</tr>
-
-													';
-												}
-
-												echo '
-													<tr class="total">
-														<td>
-															<strong>Total Additional Charge</strong>
-														</td>
-														<td width="20px" align="center">:</td>
-														<td class="text-right">
-															Rp. '.number_format(($additional_price->total_additional),0,',','.') .'
-														</td>
-													</tr>
-												';
-											}
-											?>
-
-										</table>
-
-
-									</div>
-								</div>
-							</div>
-
-						</div>
-					</div>
-
-
 					<?php } ?>
-
-<!--					<div class="add_bottom_15"><small>* Prices for person.</small>
-					</div>-->
 				</div>
-				<!-- End col-lg-8 -->
 
 				<aside class="col-lg-4">
 					<div class="box_style_1">
@@ -294,16 +232,15 @@ else
 						<h3 class="inner">Total Price Details </h3>
 						<table class="table table_summary">
 							<tbody>
-
 								<tr>
 									<td>
 										<?=$datapost['room_count']?>x <?=$project->room_type;?>
+                    <label>(<?=$jarak->d?> night)</label>
 									</td>
 									<td class="text-right">
 										<?php
-										$hari = $jarak->d;
 										$harga = $additional_price->price;
-										echo "Rp. ".number_format(($harga),0,',','.');
+										echo "RP. ".number_format(($harga),0,',','.');
 										?>
 									</td>
 								</tr>
@@ -312,28 +249,50 @@ else
 								{
 								?>
 								<tr>
-									<td>
-										Deposit Charge (if any & refundable) <label style="color:red">**</label>
-									</td>
+									<td>Peak Season Charge</td>
 									<td class="text-right">
 										<?=number_format(($additional_price->high_season_price),0,',','.')?>
 									</td>
 								</tr>
 								<tr>
 									<td>
-										Additional charge
-                    <label>(if any)</label>
+										Deposit Charge <br/>(refundable)
 									</td>
 									<td class="text-right">
-										Rp. <?=number_format(($additional_price->total_additional),0,',','.') ?>
+										<?=number_format(($additional_price->deposit_charge),0,',','.')?>
 									</td>
 								</tr>
+								<tr>
+									<td>Amenities Charge</td>
+									<td class="text-right">
+										<?=number_format(($additional_price->amenities_charge),0,',','.')?>
+									</td>
+								</tr>
+                <?php
+                  $ch = @$additional_price->additional_charge;
+                  for($ad=0; $ad < count($ch); $ad++)
+                  {
+                    // print_r($ch[$ad])
+                    echo '
+                      <tr>
+                       <td>'.ucfirst(str_replace("_", " ",  $ch[$ad]->name)).'</td>
+                       <td class="text-right">RP. '.number_format($ch[$ad]->price,0,',','.').'</td>
+                      </tr>
+                    ';
+                  }
+                 ?>
+                <tr>
+ 								 <td>Service Fee</td>
+ 								 <td class="text-right">
+ 									 RP. <?=number_format(($additional_price->service_charge),0,',','.') ?>
+ 								 </td>
+ 								</tr>
 								<tr class="total">
 									<td>
 										Total Price
 									</td>
 									<td class="text-right">
-										Rp. <?=number_format(($additional_price->total),0,',','.') ?>
+										RP. <?=number_format(($additional_price->total),0,',','.') ?>
 									</td>
 								</tr>
 								<?php
@@ -343,14 +302,9 @@ else
 						</table>
 						<a class="btn_full" style="color: #fff;font-size:1rem;" onclick="myFunction()">Pay Now</a>
 					</div>
-
 				</aside>
-				<!-- End aside -->
-
 			</div>
-			<!--End row -->
 		</div>
-		<!--End container -->
-		</form>
+   </form>
 	</main>
 	<!-- End main -->
