@@ -6,7 +6,7 @@ class Register extends CI_Controller {
     public function __construct()
     {
         parent::__construct();
-		$this->load->library('loginen');
+        $this->load->library('loginen');
         $this->load->library('form_validation');
         $this->load->helper('security');
     }
@@ -47,6 +47,7 @@ class Register extends CI_Controller {
 				curl_close($ch);
 
 				$status = $result->status;
+        // echo $status;
 				if($status == "1" || $status == "true")
 				{
 					$this->session->set_userdata(array("request" => $datapost['id_ktp']));
@@ -74,7 +75,6 @@ class Register extends CI_Controller {
 		$datapost = $this->input->post();
 		if(count($datapost) > 0)
 		{
-
 			$url = $api_url."users/register";
 			$data_string = array("otp" => $datapost['otp'], "request" => $this->session->userdata('request'));
 			$ch=curl_init($url);
@@ -108,66 +108,5 @@ class Register extends CI_Controller {
 			$data['content'] = $this->load->view("view_register_success", $data, TRUE);
 		}
 		$this->load->view("template", $data);
-	}
-	function logpros()
-	{
-		$datapost = $this->input->post();
-
-		$api_url = $this->config->item('api_url');
-
-		$url = $api_url."users/login";
-		$data_string = array("email" => $datapost['email'], "password" => $datapost['password']);
-		$ch=curl_init($url);
-
-		curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, 0);
-		curl_setopt($ch, CURLOPT_CUSTOMREQUEST, "PATCH");
-		curl_setopt($ch, CURLOPT_POST, 1);
-		curl_setopt($ch, CURLOPT_POSTFIELDS, $data_string);
-		curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-
-		$resultJson = curl_exec($ch);
-		$httpCode = curl_getinfo($ch);
-		$result = json_decode($resultJson);
-
-		curl_close($ch);
-
-		$status = $result->status;
-		if($status == "1")
-		{
-			$url = $api_url."users/profile";
-
-			$ch=curl_init($url);
-
-			curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, 0);
-			curl_setopt($ch, CURLOPT_CUSTOMREQUEST, "GET");
-			curl_setopt($ch, CURLOPT_POST, 0);
-			curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-			curl_setopt($ch, CURLOPT_FOLLOWLOCATION, true);
-			curl_setopt($ch, CURLOPT_HTTPHEADER, array('Authorization: Bearer '.$result->token));
-
-			$resultJson = curl_exec($ch);
-			$httpCode = curl_getinfo($ch);
-			curl_close($ch);
-
-			$resultArray = json_decode($resultJson);
-			$datares = $resultArray->data;
-
-			$this->session->set_userdata(array("username" => $datares->username));
-			$this->session->set_userdata(array("customer_name" => $datares->customer_name));
-			$this->session->set_userdata(array("ktp" => $datares->id_ktp));
-			$this->session->set_userdata(array("email" => $datares->email));
-			$this->session->set_userdata(array("token" => $result->token));
-			redirect(base_url());
-		}
-		else
-		{
-			$this->session->set_flashdata('logpros', 1);
-			redirect($this->agent->referrer());
-		}
-	}
-	function logout()
-	{
-		$this->session->sess_destroy();
-		redirect(site_url());
 	}
 }
