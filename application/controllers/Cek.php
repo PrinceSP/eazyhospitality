@@ -67,7 +67,7 @@ class Cek extends CI_Controller {
 		<!-- Map -->
 		<script src="'.base_url().'/asset/js/infobox.js"> </script>
     <script src="https://polyfill.io/v3/polyfill.min.js?features=default"></script>
-    <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCVc_GacSPnRmWmk6kLkgatL3kmE_Pvh40&libraries=places&v=weekly&callback=initMap" defer/>
+    <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCVc_GacSPnRmWmk6kLkgatL3kmE_Pvh40&libraries=places&v=weekly&callback=initMap('.$projectid.')" async defer/>
 
 		<!-- Carousel -->
 		<script>
