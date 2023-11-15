@@ -46,10 +46,14 @@
                     <div class="form-group">
                     <!-- <input type="checkbox" name="tnc" required/> Accept Terms & Conditions -->
                     </div>
-                    <button style="font-family:Quicksand;font-size:1.187rem;font-weight:900;margin-top:10px;" type="button" class="btn_full">
+                    <button style="font-family:Quicksand;font-size:1.187rem;font-weight:900;margin-top:10px;" type="submit" class="btn_full">
 											Register
 										</button>
 	                </form>
+									<hr>
+									<label>
+										Already have an account? <a href="<?=base_url("non_member"); ?>" style="color:#00f;font-weight:600;">Sign in</a>
+									</label>
 		            </div>
               </div>
           </div>
