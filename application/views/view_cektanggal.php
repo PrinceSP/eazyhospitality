@@ -4,6 +4,14 @@ $this->load->library('user_agent');
 if($project->id == 4)
 {
 	$banner_proj = 'Royal Tulip';
+	$locations = array(
+	    "Sidewalk Jimbaran",
+	    "Kubu Beach",
+			"Rock Bar",
+	    "Samasta Lifestyle Village",
+	    "Ngurah Rai International Airport"
+	);
+
 	$fac = '
 		<ul class="facilities">
 			<li>
@@ -11,28 +19,72 @@ if($project->id == 4)
 				<p>AC</p>
 			</li>
 			<li>
-				<img src="'.base_url().'/asset/img/icons/WIFI.png" alt="Wifi" />
-				<p>Wifi</p>
+				<img src="'.base_url().'asset/img/icons/SPA.png" alt="SPA" />
+				<p>Spa</p>
 			</li>
 			<li>
-				<img src="'.base_url().'asset/facilities/ledtv.png" alt="TV" />
-				<p>Led TV</p>
+				<img src="'.base_url().'asset/img/icons/KIDSPLAYAREA.png" alt="KIDSPLAYAREA" />
+				<p>Kids Play Area</p>
 			</li>
 			<li>
 				<img src="'.base_url().'asset/facilities/breakfast.png" alt="Breakfast" />
 				<p>Breakfast</p>
 			</li>
 			<li>
+				<img src="'.base_url().'asset/img/icons/NO_SMOKING_BLK.png" alt="NO_SMOKING_BLK" />
+				<p>No Smoking</p>
+			</li>
+			<li>
+				<img src="'.base_url().'asset/img/icons/NO_VAPING_BLK_1.png" alt="NO_VAPING_BLK_1" />
+				<p>No Vaping</p>
+			</li>
+			<li>
+				<img src="'.base_url().'asset/facilities/bathtub.png" alt="Pool" />
+				<p>Bathtub</p>
+			</li>
+			<li>
 				<img src="'.base_url().'asset/img/icons/SWIMMING_POOL_BLK.png" alt="SWIMMING_POOL_BLK" />
 				<p>Swimming Pool</p>
 			</li>
 			<li>
-				<img src="'.base_url().'asset/facilities/playground.png" alt="Playground" />
-				<p>Kids Playground</p>
+				<img src="'.base_url().'asset/img/icons/AIRPORT_TRANSFER_BLK.png" alt="AIRPORT_TRANSFER_BLK" />
+				<p>Airport Transfer</p>
 			</li>
 			<li>
-				<img src="'.base_url().'asset/facilities/bathtub.png" alt="Pool" />
-				<p>Pool</p>
+				<img src="'.base_url().'asset/img/icons/CONCIERGE_BLK.png" alt="CONCIERGE_BLK" />
+				<p>24-Hour Front Office</p>
+			</li>
+			<li>
+				<img src="'.base_url().'asset/img/icons/ELEVATOR_BLK.png" alt="ELEVATOR_BLK" />
+				<p>Elevator</p>
+			</li>
+			<li>
+				<img src="'.base_url().'asset/img/icons/GUEST_SERVICE_BLK.png" alt="GUEST_SERVICE_BLK" />
+				<p>Guest Service</p>
+			</li>
+			<li>
+				<img src="'.base_url().'asset/img/icons/KIDS_POOL_BLK.png" alt="KIDS_POOL_BLK" />
+				<p>Kids Pool</p>
+			</li>
+			<li>
+				<img src="'.base_url().'asset/img/icons/LUGGAGE_SERVICE_BLK.png" alt="LUGGAGE_SERVICE_BLK" />
+				<p>Luggage Service</p>
+			</li>
+			<li>
+				<img src="'.base_url().'asset/img/icons/NO_DURIAN_BLK_1.png" alt="NO_DURIAN_BLK_1" />
+				<p>No Durian</p>
+			</li>
+			<li>
+				<img src="'.base_url().'asset/img/icons/NO_PET_BLK_1.png" alt="NO_PET_BLK_1" />
+				<p>No Pet Allowed</p>
+			</li>
+			<li>
+				<img src="'.base_url().'asset/img/icons/PARKING_BLK.png" alt="PARKING_BLK" />
+				<p>Parking</p>
+			</li>
+			<li>
+				<img src="'.base_url().'asset/img/icons/GYM.png" alt="GYM" />
+				<p>Gym</p>
 			</li>
 		</ul>
 	';
@@ -40,6 +92,14 @@ if($project->id == 4)
 elseif($project->id == 5)
 {
 	$banner_proj = 'Lavaya';
+	$locations = array(
+	    "Ngurah Rai International Airport",
+	    "Kuta Beach",
+	    "Bali International Convention Center",
+	    "Tegal Wangi Beach",
+	    "Garuda Wisnu Kencana"
+	);
+
 	$fac = '
 		<ul class="facilities">
 			<li>
@@ -123,7 +183,89 @@ elseif($project->id == 5)
 else
 {
 	$banner_proj = 'Tamora';
-	$fac = "";
+	$locations = array(
+	  "Finns Beach Club",
+	  "Atlas Beach Club",
+	  "Finns Recreation Club",
+	  "Berawa Beach",
+		"Love Anchor Store"
+	);
+	$fac = '
+		<ul class="facilities">
+			<li>
+				<img src="'.base_url().'asset/img/icons/AC_BLK.png" alt="AC_BLK" />
+				<p>AC</p>
+			</li>
+			<li>
+				<img src="'.base_url().'asset/img/icons/VIDEO_SURVEILLANCE_BLK.png" alt="VIDEO_SURVEILLANCE_BLK" />
+				<p>CCTV Monitoring</p>
+			</li>
+			<li>
+				<img src="'.base_url().'asset/img/icons/LUGGAGE_ROOM_BLK.png" alt="LUGGAGE_ROOM_BLK" />
+				<p>Luggage Room</p>
+			</li>
+			<li>
+				<img src="'.base_url().'asset/facilities/breakfast.png" alt="Breakfast" />
+				<p>Breakfast</p>
+			</li>
+			<li>
+				<img src="'.base_url().'asset/img/icons/NO_SMOKING_BLK.png" alt="NO_SMOKING_BLK" />
+				<p>No Smoking</p>
+			</li>
+			<li>
+				<img src="'.base_url().'asset/img/icons/NO_VAPING_BLK_1.png" alt="NO_VAPING_BLK_1" />
+				<p>No Vaping</p>
+			</li>
+			<li>
+				<img src="'.base_url().'asset/img/icons/OFURO.png" alt="OFURO" />
+				<p>Ofuro Bathtub</p>
+			</li>
+			<li>
+				<img src="'.base_url().'asset/img/icons/SWIMMING_POOL_BLK.png" alt="SWIMMING_POOL_BLK" />
+				<p>Swimming Pool</p>
+			</li>
+			<li>
+				<img src="'.base_url().'asset/img/icons/AIRPORT_TRANSFER_BLK.png" alt="AIRPORT_TRANSFER_BLK" />
+				<p>Airport Transfer</p>
+			</li>
+			<li>
+				<img src="'.base_url().'asset/img/icons/CONCIERGE_BLK.png" alt="CONCIERGE_BLK" />
+				<p>24-Hour Front Office</p>
+			</li>
+			<li>
+				<img src="'.base_url().'asset/img/icons/ELEVATOR_BLK.png" alt="ELEVATOR_BLK" />
+				<p>Elevator</p>
+			</li>
+			<li>
+				<img src="'.base_url().'asset/img/icons/GUEST_SERVICE_BLK.png" alt="GUEST_SERVICE_BLK" />
+				<p>Guest Service</p>
+			</li>
+			<li>
+				<img src="'.base_url().'asset/img/icons/KIDSPLAYAREA.png" alt="KIDSPLAYAREA" />
+				<p>Kids Play Area</p>
+			</li>
+			<li>
+				<img src="'.base_url().'asset/img/icons/LUGGAGE_SERVICE_BLK.png" alt="LUGGAGE_SERVICE_BLK" />
+				<p>Luggage Service</p>
+			</li>
+			<li>
+				<img src="'.base_url().'asset/img/icons/NO_DURIAN_BLK_1.png" alt="NO_DURIAN_BLK_1" />
+				<p>No Durian</p>
+			</li>
+			<li>
+				<img src="'.base_url().'asset/img/icons/NO_PET_BLK_1.png" alt="NO_PET_BLK_1" />
+				<p>No Pet Allowed</p>
+			</li>
+			<li>
+				<img src="'.base_url().'asset/img/icons/PARKING_BLK.png" alt="PARKING_BLK" />
+				<p>Parking</p>
+			</li>
+			<li>
+				<img src="'.base_url().'asset/img/icons/RESTAURANT.png" alt="RESTAURANT" />
+				<p>Restaurant</p>
+			</li>
+		</ul>
+	';
 }
  ?>
 
@@ -137,7 +279,7 @@ else
 </section>
 <!-- End section -->
 
- <main id="mainContent" style="font-family:MuseoSans,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica,Arial,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol;">
+ <main id="mainContent" style="font-family:MuseoSans,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica,Arial,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol;height:100%;">
 	<div class="container margin_60">
 		<div class="row">
 			<div class="col-lg-8" id="single_tour_desc">
@@ -192,19 +334,19 @@ else
 						<div class="form-group row align-items-center justify-content-between">
 							<label style="font-size:1rem;">Room(s)</label>
 							<div class="numbers-row">
-								<input style="font-size:1rem;" type="text" value="1" id="room_count" class="qty2 form-control" name="room_count">
+								<input style="font-size:1rem;" type="number" min="0" max="10" value="1" id="room_count" class="qty2 form-control" name="room_count">
 							</div>
 						</div>
 						<div class="form-group row align-items-center justify-content-between">
 							<label style="font-size:1rem;">Adult(s) (age 10+)</label>
 							<div class="numbers-row">
-								<input style="font-size:1rem;" type="text" value="2" id="adults" class="qty2 form-control" name="adult">
+								<input style="font-size:1rem;" type="number" min="0" max="10" value="2" id="adults" class="qty2 form-control" name="adult">
 							</div>
 						</div>
 						<div class="form-group row align-items-center justify-content-between">
 								<label style="font-size:1rem;">Children (10 years old)</label>
 							<div class="numbers-row">
-								<input style="font-size:1rem;" type="text" value="0" id="children" class="qty2 form-control" name="children">
+								<input style="font-size:1rem;" type="number" min="0" max="10" value="0" id="children" class="qty2 form-control" name="children">
 							</div>
 						</div>
 					</div>
@@ -247,20 +389,22 @@ else
 				<div class="description aboutTheHotel mapsBg">
 					<div class="mores">
 						<h4 style="font-weight:700;">Nearest Location</h4>
-						<p class="readMoreBtn">Open Maps</p>
+						<!-- <p class="readMoreBtn">Open Maps</p> -->
+						<a href="<?php
+							if ($this->uri->segment('3')==5) {
+								echo "http://maps.google.com?q=-8.769854439850779,115.21999729914522";
+							}elseif ($this->uri->segment('3')==4) {
+								echo "http://maps.google.com?q=-8.79255909487456,115.14486252736965";
+							}else {
+								echo "http://maps.google.com?q=-8.660694788321207,115.13940745807355";
+							}
+						 ?>" class="readMoreBtn" target="_blank">Open Maps</a>
 					</div>
 					<br>
 					<div class="pinpointContainer">
 						<?php
-							$locations = array(
-								"Ngurah Rai Internasional Airport",
-								"Kuta Beach",
-								"Bali International Convention Center",
-								"Tegal Wangi Beach",
-								"Garuda Wisnu Kencana"
-							);
-							for ($i=0; $i < count($locations); $i++) {
-								echo'<span class="pinpoint">'.$locations[$i].'</span>';
+							for ($i = 0; $i < count($locations); $i++) {
+							  echo '<span class="pinpoint">' . $locations[$i] . '</span>';
 							}
 						 ?>
 					</div>
@@ -285,15 +429,11 @@ else
 				<span class="cross-stand-alone"></span>
       </div>
       <div class="modal-body">
-				<p style="font-size:1rem;text-align:justify;">Anagata Tanjung Benoa Bali is the latest luxury hotel destination in Tanjung Benoa, Nusa Dua, Bali. Located on the beautiful and tranquil beachfront, we offer serenity, comfort, peaceful and breathtaking views. We offer a variety of luxurious and comfortable room types options to suit your needs. All of the room has a minimalist and multifunctional living room that can be transform into a dining room or a bedroom. Each room is equipped with a private en-suite bathroom, complimentary Wi-Fi, and a 43-inch smart TV where you can access your Netflix, Disney, YouTube, etc. We also provide cable TV with more than 50 channels (domestic & international).</p>
-				<p style="font-size:1rem;text-align:justify;">Our hotel also provides a 24-hour receptionist, lobby and drop off area, outdoor seating area, designated smoking area and spacious parking area for cars and motorcycle. Airport transfer available upon request with surcharge.</p>
-				<p style="font-size:1rem;text-align:justify;">At Anagata Tanjung Benoa Bali your comfort and relaxation are our top priorities. Our facilities include a spacious swimming pool and kids pool with a slide and also easy access to Telaga Waja beach. As you walk out of the Telaga Waja street, you will find a passageway just on the opposite side that has access to Tanjung Benoa Beach and you can walk along the coast of Benoa Bay Beach while enjoying the beauty of Bali sea and blue sky. This location is the perfect place to enjoy the beautiful sunrise. Meanwhile, if you walk further down the Telaga Waja street, you will find The Mangrove Conservation Benoa and Telaga Waja Beach in just 3 minutes. At Telaga Waja Beach, you will be able to see and enjoy the mesmerizing sunset of Bali.</p>
-
+				<p style="font-size:1rem;text-align:justify;"><?=$project->description?></p>
       </div>
     </div>
   </div>
 	<div id="inTheArea" class="modal">
-
 		<div class="modal-content">
       <div class="modal-header">
         <h3 class="modal-title">In The Area</h3>
