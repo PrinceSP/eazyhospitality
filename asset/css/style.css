@@ -683,7 +683,7 @@ ul#cart_items li:last-child span{
 
 /* Footer */
 footer {
-	background: #222 url(../img/pattern.png) repeat 0 0;
+	background: #222;
 	color: #fff;
 	padding: 30px 0 10px 0;
 }
@@ -1197,7 +1197,7 @@ a#close_in {display:block;position:absolute;right:15px;top:10px;width:20px;heigh
 .header-video {
 	position: relative;
 	overflow: hidden;
-	background: #4d536d url(../img/slide_hero.jpg) no-repeat center center;
+	background: #4d536d no-repeat center center;
 	background-size: cover;
 }
 
@@ -1965,7 +1965,7 @@ a#filters_col_bt .icon_set_1_icon-65 {
 #hero_2 {
 	position: relative;
 	height: 470px;
-	background: #4d536d url(../img/slide_hero_2.jpg) no-repeat center center;
+	background: #4d536d no-repeat center center;
 	background-size: cover;
 	color: #fff;
 	width: 100%;
@@ -1976,7 +1976,7 @@ a#filters_col_bt .icon_set_1_icon-65 {
 }
 
 #hero_2.restaurant_bg {
-	background: #4d536d url(../img/restaurant_top_in.jpg) no-repeat center center;
+	background: #4d536d no-repeat center center;
 	background-size: cover;
 }
 
@@ -2309,7 +2309,6 @@ input.qty2 {
 .features-bg {
 	position: relative;
 	min-height: 400px;
-	background: url(../img/features-intro-01.jpg) no-repeat center center;
 	background-size: cover;
 }
 
@@ -2407,7 +2406,6 @@ ul#contact-info {
 	top: -20px;
 	height: 45px;
 	width: 100%;
-	background: url(../img/tape.png) no-repeat center top;
 	display: block;
 }
 
@@ -3743,7 +3741,7 @@ ul.list_order li span {
 /*Banners*/
 .banner {
 	position: relative;
-	background: #fff url(../img/banner_bg.png) no-repeat center bottom;
+	background: #fff;
 	-webkit-border-radius: 3px;
 	-moz-border-radius: 3px;
 	border-radius: 3px;
@@ -3801,7 +3799,7 @@ ul.list_order li span {
 }
 
 .banner.colored {
-	background: #e04f67 url(../img/banner_bg_colored.png) no-repeat center bottom;
+	background: #e04f67;
 	color: #fff;
 }
 
@@ -3999,7 +3997,7 @@ blockquote.styled {
 #search_container {
 	position: relative;
 	height: 700px;
-	background: #4d536d url(../img/slide_hero.jpg) no-repeat center top;
+	background: #4d536d;
 	background-size: cover;
 	color: #fff;
 	width: 100%;
@@ -4516,7 +4514,6 @@ ul.plan-features {
 	color: #fff;
 	text-align: center;
 	text-transform: uppercase;
-	background: url(../img/badge_save.png);
 	font-size: 11px;
 	line-height: 12px;
 	padding-top: 32px;
@@ -4540,7 +4537,6 @@ ul.plan-features {
 /* Promo_full */
 .promo_full {
 	height: auto;
-	background: url(../img/home_bg_2.jpg) no-repeat center center;
 	background-attachment: fixed;
 	background-size: cover;
 	-webkit-background-size: cover;
@@ -4733,9 +4729,6 @@ ul.plan-features {
 
 /*-------- 5.2 Footer styles --------*/
 /* Footer 3 */
-footer#pattern_2 {
-	background: #222 url(../img/pattern_3.png) repeat 0 0;
-}
 
 footer #logo {
 	margin-top: 20px;
@@ -4831,9 +4824,6 @@ a.bx-next:hover, a.bx-prev:hover{
 }
 
 /* Footer 6 */
-footer#pattern_3 {
-	background: #222 url(../img/pattern_4.png) repeat 0 0;
-}
 footer .post{
 	position:relative;
 	min-height:62px;
@@ -4866,9 +4856,6 @@ footer.post i{
 }
 
 /* Footer 7 */
-footer#pattern_4 {
-	background: #2a2a2a url(../img/pattern_5.png) repeat 0 0;
-}
 
 footer .gallery-image {
   overflow: hidden;
@@ -6322,7 +6309,6 @@ a.social_bt.linkedin:before {
 }
 
 .banner_2 {
-  background: url(../img/banner_bg_desktop.jpg) center center no-repeat;
   -webkit-background-size: cover;
   -moz-background-size: cover;
   -o-background-size: cover;
@@ -6516,7 +6502,7 @@ a.box_news ul li:after {
 #search_container_2 {
 	position: relative;
 	height: 580px;
-	background: #ccc url(../img/hero_3.jpg) no-repeat center top;
+	background: #ccc;
 	background-size: cover;
 	color: #fff;
 	width: 100%;
@@ -7086,10 +7072,6 @@ only screen and (-webkit-min-device-pixel-ratio: 2) and (max-width: 991px),
 only screen and (min-device-pixel-ratio: 2) and (max-width: 991px) {
 
 	#logo_home h1 a,
-	header#colored #logo_home h1 a {
-		background-image: url(../img/logo_2x.png);
-		background-size: auto 30px;
-	}
 
 	header.sticky #logo_home h1 a,
 	header#plain #logo_home h1 a {
@@ -7886,7 +7868,7 @@ only screen and (min-device-pixel-ratio: 2) and (max-width: 991px) {
     border-radius: 4px;
 }
 
-#property-dialog .mfp-close,
+#property-dialog- .mfp-close,
 #small-dialog .mfp-close {
   color: #666;
   background-color: #e4e4e4;
@@ -7899,13 +7881,13 @@ only screen and (min-device-pixel-ratio: 2) and (max-width: 991px) {
   height: 32px;
   line-height: 32px;
 }
-#property-dialog .mfp-close:hover,
+#property-dialog- .mfp-close:hover,
 #small-dialog .mfp-close:hover {
   color: #fff;
   background-color: #66676b;
 }
 
-#property-dialog .mfp-close:before {
+#property-dialog- .mfp-close:before {
   font-size: 24px;
   font-family: 'ElegantIcons';
   content: "\4d";
@@ -7932,19 +7914,19 @@ only screen and (min-device-pixel-ratio: 2) and (max-width: 991px) {
   font-weight: 400;
 }
 
-#property-dialog .mfp-close:hover,
+#property-dialog- .mfp-close:hover,
 #small-dialog .mfp-close:hover {
   color: #fff;
   background-color: #66676b;
 }
 
-#property-dialog .form-group {
+#property-dialog- .form-group {
   position: relative;
 }
-#property-dialog .form-group input.form-control {
+#property-dialog- .form-group input.form-control {
   padding-left: 40px;
 }
-#property-dialog .form-group i {
+#property-dialog- .form-group i {
   font-size: 21px;
   font-size: 1.3125rem;
   position: absolute;
@@ -7956,7 +7938,7 @@ only screen and (min-device-pixel-ratio: 2) and (max-width: 991px) {
   display: block;
   font-weight: 400 !important;
 }
-#property-dialog .form-group i.icon_lock_alt {
+#property-dialog- .form-group i.icon_lock_alt {
   top: 37px;
 }
 
