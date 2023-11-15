@@ -7,7 +7,7 @@
                     		<div class="text-center"><img width="100%" src="<?=base_url('asset')?>/img/logo_sticky.png" alt="Image" data-retina="true" ></div>
                             <hr>
 							<?php
-								echo "<div width='100%' style='background-color: #00aaff; padding: 10px; font-weight: bold; text-align: center; margin-bottom: 20px'><i class=\"fa fa-fw fa-check\"></i> 
+								echo "<div width='100%' style='background-color: #00aaff; padding: 10px; font-weight: bold; text-align: center; margin-bottom: 20px'><i class=\"fa fa-fw fa-check\"></i>
 								Check your Email for get OTP
 								</div>";
 
