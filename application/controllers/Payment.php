@@ -8,7 +8,7 @@ class Payment extends CI_Controller {
 		$this->load->helper('url');
 		$api_url = $this->config->item('api_url');
 
-		$url = $api_url."booking/create";
+		$bookingCreateURL = $api_url."booking/create";
 
 		$datapost = $this->session->userdata("datapost");
 		$datapost2 = $this->session->userdata("datapost2");
@@ -26,30 +26,17 @@ class Payment extends CI_Controller {
 		"date_start" => $datapost['start_date'],
 		"date_end" => $datapost['end_date'],
 		"adult" => $datapost['adult'],
-		"non_smoking" => "1",
-		"high_floor" => "1",
-		"connection_room" => (isset($datapost['connection_room'])) ? $datapost['connection_room'] : 0,
-		"bedtype" => (isset($datapost['bedtype'])) ? $datapost['bedtype'] : 0,
-		"notes" => $datapost2['notes'],
-		"checkin" => (isset($datapost['checkin'])) ? $datapost['checkin'] : 0,
-		"checkout" => (isset($datapost['checkout'])) ? $datapost['checkout'] : 0,
-		"extra_bed" => (isset($datapost2['extra_bed'])) ? $datapost2['extra_bed'] : 0,
-		"airport_shuttle" => (isset($datapost2['airport_shuttle'])) ? $datapost2['airport_shuttle'] : 0,
-		"free_night" => (isset($datapost['free_night'])) ? $datapost['free_night'] : 0,
+		"children" => $datapost['children'],
 		"room_count" => $datapost['room_count'],
+		"extra_single_bed" => (isset($datapost2['extra_single_bed'])) ? $datapost2['extra_single_bed'] : 0,
+		"extra_bed" => (isset($datapost2['extra_bed'])) ? $datapost2['extra_bed'] : 0,
+		"free_night" => (isset($datapost2['free_night'])) ? $datapost2['free_night'] : 0,
 		"upgrade_to_family_suite" => (isset($datapost2['upgrade_to_family_suite'])) ? $datapost2['upgrade_to_family_suite'] : 0,
-		"basic" => (isset($datapost2['basic'])) ? $datapost2['basic'] : 0,
-		"basic_with_amenities" => (isset($datapost2['basic_with_amenities'])) ? $datapost2['basic_with_amenities'] : 0,
-		"basic_complete" => (isset($datapost2['basic_complete'])) ? $datapost2['basic_complete'] : 0,
 		"breakfast" => (isset($datapost2['breakfast'])) ? $datapost2['breakfast'] : 0,
-		"laundry" => (isset($datapost2['laundry'])) ? $datapost2['laundry'] : 0,
-		"airport_transfer" => (isset($datapost2['airport_transfer'])) ? $datapost2['airport_transfer'] : 0,
-		"watersport_package" => (isset($datapost2['watersport_package'])) ? $datapost2['watersport_package'] : 0,
-		"flight_number" => (isset($datapost2['flight_number'])) ? $datapost2['flight_number'] : 0,
-		"pickup_date" => (isset($datapost2['pickup_date'])) ? $datapost2['pickup_date'] : 0,
-		"pickup_time" => "0",
 		);
-		$ch=curl_init($url);
+		// print_r($data_string);
+		// die(0);
+		$ch=curl_init($bookingCreateURL);
 		curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, 0);
 		curl_setopt($ch, CURLOPT_CUSTOMREQUEST, "POST");
 		curl_setopt($ch, CURLOPT_POST, 1);
@@ -62,14 +49,16 @@ class Payment extends CI_Controller {
 		$httpCode = curl_getinfo($ch);
 		curl_close($ch);
 		$resultArray = json_decode($resultJson);
-
+		// print_r($resultArray);
+		// die(0);
 		$booking_id = $resultArray->id;
+		// print_r($resultArray);
+		// die(0);
 
-//////////////////////////////////////////// PROSES PAYMENT GET URL /////////////////////////////////////////////////
-		$url = $api_url."payment/pay?token=".$this->session->userdata('token');
+		$paymentURL = $api_url."payment/pay?token=".$this->session->userdata('token');
 		$data_string2 = array("id" => $booking_id);
 
-		$ch=curl_init($url);
+		$ch=curl_init($paymentURL);
 		curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, 0);
 		curl_setopt($ch, CURLOPT_CUSTOMREQUEST, "POST");
 		curl_setopt($ch, CURLOPT_POST, 1);
