@@ -12,7 +12,6 @@ else
 {
  $banner_proj = 'Tamora';
 }
-// print_r($room);
 ?>
  <section class="parallax-window" data-parallax="scroll" data-image-src="<?=$datapost['coverImage']?>" data-natural-width="1400" data-natural-height="470">
 	<div class="parallax-content-2">
@@ -25,7 +24,6 @@ else
 		</div>
 	</div>
 </section>
-<!-- End section -->
 
 <?php
 if($this->session->userdata('token') == "")
@@ -139,13 +137,78 @@ if($this->session->userdata('token') == "")
                <a href="javascript:void(0);" class="tooltip-1" data-placement="top" title="EXTRA BED SINGLE">
                <img style="width: 33px" src="'.base_url().'/asset/img/icons/EXTRA_BED_SINGLE.png" /></a>
              </li>';
-             $onlyBenoa = $datapost["prdproj"] == 5 ? NULL : '<li>
+
+             $showCase = $onlyDeluxeSuite = $datapost["prdproj"] == 5 ? '<li>
+               <a href="javascript:void(0);" class="tooltip-1" data-placement="top" title="EXTRA BED SINGLE">
+               <img style="width: 33px" src="'.base_url().'/asset/img/icons/EXTRA_BED_SINGLE.png" /></a>
+             </li>
+             <li>
+               <a href="javascript:void(0);" class="tooltip-1" data-placement="top" title="MINI SHOWCASE">
+               <img style="padding:5px;width: 33px" src="'.base_url().'/asset/img/icons/SHOWCASE.png" /></a>
+             </li>' : '<li>
+               <a href="javascript:void(0);" class="tooltip-1" data-placement="top" title="MINI FRIDGE">
+               <img style="padding:5px;width: 33px" src="'.base_url().'/asset/img/icons/SHOWCASE.png" /></a>
+             </li>';
+             $poolStudio = $room[$i]->room_type == "Pool Studio" ? '<li>
+               <a href="javascript:void(0);" class="tooltip-1" data-placement="top" title="PLUNGE POOL">
+               <img style="padding:5px;width: 44px" src="'.base_url().'/asset/img/icons/PLUNGE.png" /></a>
+             </li>
+             <li>
+               <a href="javascript:void(0);" class="tooltip-1" data-placement="top" title="OUTDOOR SEATING AREA">
+               <img style="padding:5px;width: 44px" src="'.base_url().'/asset/img/icons/OUTDOOR.png" /></a>
+             </li>' : NULL;
+             $premierPlus = $room[$i]->room_type == "Premiere Suite Plus" ? '<li>
+               <a href="javascript:void(0);" class="tooltip-1" data-placement="top" title="KITCHENETE">
+               <img style="padding:5px;width: 44px" src="'.base_url().'/asset/img/icons/KITCHEN.png" /></a>
+             </li>
+             <li>
+               <a href="javascript:void(0);" class="tooltip-1" data-placement="top" title="DINING TABLE">
+               <img style="padding:5px;width: 44px" src="'.base_url().'/asset/img/icons/DININGTABLE.png" /></a>
+             </li>' : NULL;
+             $babyCrib = $datapost["prdproj"] == 7 ? '
+             <li>
+               <a href="javascript:void(0);" class="tooltip-1" data-placement="top" title="OFURO">
+               <img style="padding:5px;width: 33px" src="'.base_url().'/asset/img/icons/OFURO.png" /></a>
+             </li>
+             <li>
+               <a href="javascript:void(0);" class="tooltip-1" data-placement="top" title="BALCONY">
+               <img style="padding:5px;width: 33px" src="'.base_url().'/asset/img/icons/BALCONY.png" /></a>
+             </li>
+             <li>
+               <a href="javascript:void(0);" class="tooltip-1" data-placement="top" title="FIRE ALARM & SPRINKLER">
+               <img style="padding:5px;width: 44px" src="'.base_url().'/asset/img/icons/FIRE.png" /></a>
+             </li>
+             '.$poolStudio.'
+             '.$premierPlus.'
+             ' : '<li>
+               <a href="javascript:void(0);" class="tooltip-1" data-placement="top" title="BABY CRIB">
+               <img style="padding:5px;width: 33px" src="'.base_url().'/asset/img/icons/BABY_CRIB_BLK_1.png" /></a>
+             </li>';
+             $onlyDeluxeSuite = $datapost["prdproj"] == 4 ? '
+             <li>
+               <a href="javascript:void(0);" class="tooltip-1" data-placement="top" title="BALCONY">
+               <img style="padding:5px;width: 33px" src="'.base_url().'/asset/img/icons/BALCONY.png" /></a>
+             </li>
+             ' : $babyCrib;
+
+             $onlyBenoa = $datapost["prdproj"] == 5 ? NULL : ($datapost["prdproj"] == 4 ? '<li>
+               <a href="javascript:void(0);" class="tooltip-1" data-placement="top" title="BREAKFAST">
+               <img style="padding:5px;width: 33px" src="'.base_url().'/asset/img/icons/BREAKFAST.png" /></a>
+             </li>' : '<li>
                <a href="javascript:void(0);" class="tooltip-1" data-placement="top" title="SMART TV">
                <img style="padding:5px;width: 33px" src="'.base_url().'/asset/img/icons/SMART_TV.png" /></a>
-             </li>';
-             $onlyCanggu = $datapost["prdproj"] == 7 ? NULL : '
+             </li>' );
+
+             $onlyCanggu = $datapost["prdproj"] == 7 ? NULL : ($datapost["prdproj"]==4 ? '<li>
+               <a href="javascript:void(0);" class="tooltip-1" data-placement="top" title="CABLE TV">
+               <img style="padding:5px;width: 33px" src="'.base_url().'/asset/img/icons/CABLE_TV.png" /></a>
+             </li>
              <li>
-               <a href="javascript:void(0);" class="tooltip-1" data-placement="top" title="TV CABLE">
+               <a href="javascript:void(0);" class="tooltip-1" data-placement="top" title="BATHTUB">
+               <img style="padding:5px;width: 33px" src="'.base_url().'/asset/img/icons/BATHTUB.png" /></a>
+             </li>' : '
+             <li>
+               <a href="javascript:void(0);" class="tooltip-1" data-placement="top" title="CABLE TV">
                <img style="padding:5px;width: 33px" src="'.base_url().'/asset/img/icons/CABLE_TV.png" /></a>
              </li>
              <li>
@@ -153,17 +216,19 @@ if($this->session->userdata('token') == "")
                <img style="padding:5px;width: 33px" src="'.base_url().'/asset/img/icons/EXTRA_BED_DOUBLE.png" /></a>
              </li>
              '.$onlyPremium.'
-             ';
+             ');
+             $safeDeposit = $datapost["prdproj"] == 7 ? NULL : '<li>
+               <a href="javascript:void(0);" class="tooltip-1" data-placement="top" title="SAFE DEPOSIT BOX">
+               <img style="padding:5px;width: 33px" src="'.base_url().'/asset/img/icons/DEPOSIT_BOX.png" /></a>
+             </li>';
+
              $facil = '
              <ul class="add_info">
                <li>
                  <a href="javascript:void(0);" class="tooltip-1" data-placement="top" title="AC">
                  <img style="padding:5px;width: 33px" src="'.base_url().'/asset/img/icons/AC_BLK.png" /></a>
                </li>
-               <li>
-                 <a href="javascript:void(0);" class="tooltip-1" data-placement="top" title="SAFE DEPOSIT BOX">
-                 <img style="padding:5px;width: 33px" src="'.base_url().'/asset/img/icons/DEPOSIT_BOX.png" /></a>
-               </li>
+               '.$safeDeposit.'
                <li>
                  <a href="javascript:void(0);" class="tooltip-1" data-placement="top" title="NO SMOKING AND VAPING">
                  <img style="padding:5px;width: 33px" src="'.base_url().'/asset/img/icons/NO.png" /></a>
@@ -174,18 +239,12 @@ if($this->session->userdata('token') == "")
                </li>
                '.$onlyBenoa.'
                '.$onlyCanggu.'
+               '.$showCase.'
                <li>
                  <a href="javascript:void(0);" class="tooltip-1" data-placement="top" title="KETTLE">
                  <img style="padding:5px;width: 33px" src="'.base_url().'/asset/img/icons/KETTLE_BLK.png" /></a>
                </li>
-               <li>
-                 <a href="javascript:void(0);" class="tooltip-1" data-placement="top" title="MINI SHOWCASE">
-                 <img style="padding:5px;width: 33px" src="'.base_url().'/asset/img/icons/SHOWCASE.png" /></a>
-               </li>
-               <li>
-                 <a href="javascript:void(0);" class="tooltip-1" data-placement="top" title="BABY CRIB">
-                 <img style="padding:5px;width: 33px" src="'.base_url().'/asset/img/icons/BABY_CRIB_BLK_1.png" /></a>
-               </li>
+               '.$onlyDeluxeSuite.'
              </ul>
              ';
 
