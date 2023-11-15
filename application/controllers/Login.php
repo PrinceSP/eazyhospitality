@@ -9,35 +9,8 @@ class Login extends CI_Controller {
 	public function index()
 	{
 		$this->session->set_userdata('previous_page', $_SERVER['HTTP_REFERER']);
-		$api_url = $this->config->item('api_url');
-		$url = $api_url."booking/get_project";
-		$ch=curl_init($url);
-
-		curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, 0);
-		curl_setopt($ch, CURLOPT_CUSTOMREQUEST, "GET");
-		curl_setopt($ch, CURLOPT_POST, 0);
-		curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-		curl_setopt($ch, CURLOPT_FOLLOWLOCATION, true);
-
-		$resultJson = curl_exec($ch);
-		$httpCode = curl_getinfo($ch);
-		curl_close($ch);
-
-		$resultArray = json_decode($resultJson);
-		$datares = $resultArray->data;
-		$projectid = $this->uri->segment('3');
-
-		$project_data = "";
-		for ($i=0; $i < count($datares); $i++)
-		{
-			if($datares[$i]->id == $projectid)
-			{
-				$project_data = $datares[$i];
-			}
-		}
-		$data['project'] = $project_data;
-		$data['content'] = $this->load->view("view_login", $data, TRUE);
-		$this->load->view("template", $data);
+		// $data['content'] = ;
+		$this->load->view("template",$this->load->view("view_login"));
 	}
 	function logpros()
 	{
@@ -55,9 +28,12 @@ class Login extends CI_Controller {
 		curl_setopt($ch, CURLOPT_POSTFIELDS, $data_string);
 		curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
 
+
 		$resultJson = curl_exec($ch);
 		$httpCode = curl_getinfo($ch);
 		$result = json_decode($resultJson);
+		// print_r($result);
+		// die(0);
 
 		curl_close($ch);
 
@@ -70,7 +46,6 @@ class Login extends CI_Controller {
 
 			curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, 0);
 			curl_setopt($ch, CURLOPT_CUSTOMREQUEST, "GET");
-			curl_setopt($ch, CURLOPT_POST, 0);
 			curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
 			curl_setopt($ch, CURLOPT_FOLLOWLOCATION, true);
 			curl_setopt($ch, CURLOPT_HTTPHEADER, array('Authorization: Bearer '.$result->token));
@@ -92,16 +67,18 @@ class Login extends CI_Controller {
 			$this->session->set_userdata(array("free_lot_total" => $resultArray->free_lot_total));
 			$this->session->set_userdata(array("free_lot_used" => $resultArray->free_lot_used));
 			$this->session->set_userdata(array("free_lot_remaining" => $resultArray->free_lot_remaining));
+			$this->session->set_userdata("tnc",$datares->tnc);
 
 			$previousPage = $this->session->userdata('previous_page');
 			$truest = $previousPage == base_url("cek/room");
 			// print_r($previousPage);
-			if ($truest == 1) {
+			if ($previousPage==TRUE && $truest == 1) {
 				$this->session->unset_userdata('previous_page');
 				redirect(base_url());
 				// print_r($previousPage);
 			}
-			elseif ($previousPage==TRUE && ($previousPage != "http://localhost/eazyhospitality/register/aktifasi" && $previousPage != "https://eazyhospitality.com/register/aktifasi")) {
+			// elseif ($previousPage==TRUE && ($previousPage != "http://localhost/eazyhospitality/register/aktifasi" && $previousPage != "https://eazyhospitality.com/register/aktifasi")) {
+			elseif ($previousPage==TRUE && ($previousPage != base_url("/register/aktifasi") && $previousPage != base_url("/register") && $previousPage != base_url("/non_member") && $previousPage != base_url("/login"))) {
 				$this->session->unset_userdata('previous_page');
 		    redirect($previousPage);
 			}
@@ -113,7 +90,7 @@ class Login extends CI_Controller {
 		else
 		{
 			$this->session->set_flashdata('logpros', 1);
-			redirect($this->agent->referrer());
+			redirect("login");
 		}
 	}
 	function logout()
