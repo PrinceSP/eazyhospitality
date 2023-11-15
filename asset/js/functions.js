@@ -99,19 +99,6 @@ $(function () {
 		$(this).find('.dropdown-menu').stop(true, true).delay(50).fadeOut(300);
 	});
 
-	/* Hamburger icon */
-	// var toggles = document.querySelectorAll(".cmn-toggle-switch");
-	// for (var i = toggles.length - 1; i >= 0; i--) {
-	// 	var toggle = toggles[i];
-	// 	toggleHandler(toggle);
-	// };
-	// function toggleHandler(toggle) {
-	// 	toggle.addEventListener("click", function (e) {
-	// 		e.preventDefault();
-	// 		(this.classList.contains("active") === true) ? this.classList.remove("active"): this.classList.add("active");
-	// 	});
-	// };
-
 	/* Scroll to top*/
 	var pxShow = 800; // height on which the button will show
 	var scrollSpeed = 500; // how slow / fast you want the button to scroll to top.
@@ -135,54 +122,8 @@ $(function () {
 	  var $input = $(this);
 	  var id = $input.attr('id');
 	  var newVal = parseFloat($input.val());
-
-	  // Update the associated autoValue element
 	  $(".autoValue#" + id).text(newVal);
 	});
-	// $(".button_inc").on("click", function () {
-	// 	let $button = $(this);
-	//   let $row = $button.closest(".numbers-row");
-	//   let $input = $row.find("input");
-	//   let id = $input.attr('id');
-	//   let oldValue = parseFloat($input.val());
-	// 	let free_night = parseFloat($(".freeNightValue").text());
-	// 	let breakfast = parseFloat($(".breakfast").text());
-	// 	let double_bed = parseFloat($(".double_bed").text());
-	// 	let single_bed = parseFloat($(".single_bed").text());
-	//
-	//   if ($button.text() == "+") {
-	//     var newVal = oldValue + 1;
-	// 		var remainFree = free_night - 1;
-	// 		var breakfastValue = breakfast + 175000;
-	// 		var double_bedValue = double_bed + 400000;
-	// 		var single_bedValue = single_bed + 250000;
-	//   } else {
-	//     // Don't allow decrementing below zero
-	// 		if (oldValue > 0) { // Changed from `oldValue > 1` to prevent going below zero
-	//       var newVal = oldValue - 1;
-	// 			remainFree = free_night + 1;
-	// 			breakfastValue = breakfast - 175000;
-	// 			double_bedValue = double_bed - 400000;
-	// 			single_bedValue = single_bed - 250000;
-	//     } else {
-	// 			breakfastValue = breakfast;
-	// 			double_bedValue = double_bed;
-	// 			single_bedValue = single_bed;
-	// 			remainFree = free_night;
-	//       newVal = 0;
-	//     }
-	//   }
-	//
-	//   // Update the associated input field
-	//   $input.val(newVal);
-	//
-	//   // Update the associated autoValue element
-	// 	$(".freeNightValue#"+id).text(remainFree)
-	// 	$(".breakfast#"+id).text(breakfastValue)
-	// 	$(".double_bed#"+id).text(double_bedValue)
-	// 	$(".single_bed#"+id).text(single_bedValue)
-	//   $(".autoValue#" + id).text(newVal);
-	// });
 	function formatNumberForDisplay(number) {
     const numberFormatOptions = {
         // minimumFractionDigits: 2,
@@ -200,37 +141,55 @@ $(function () {
 	    let oldValue = parseFloat($input.val());
 	    let free_night = parseFloat($(".freeNightValue").text().replace(/,/g, ''));
 	    let breakfast = parseFloat($(".breakfast").text().replace(/,/g, ''));
-	    let breakfast_canggu = parseFloat($(".breakfast_canggu").text().replace(/,/g, ''));
+	    let breakfast_sh = parseFloat($(".breakfast_sh").text().replace(/,/g, ''));
 	    let double_bed = parseFloat($(".double_bed").text().replace(/,/g, ''));
+	    let single_bed_sh = parseFloat($(".single_bed_sh").text().replace(/,/g, ''));
+	    let single_bed_canggu = parseFloat($(".single_bed_canggu").text().replace(/,/g, ''));
 	    let single_bed = parseFloat($(".single_bed").text().replace(/,/g, ''));
+	    let upgrade_to_family_suite = parseFloat($(".upgrade_to_family_suite").text().replace(/,/g, ''));
 
-	    let remainFree, breakfastValue, breakfast_cangguValue,double_bedValue, single_bedValue,free_night_result;
+			let values = {
+				remainFree:0,
+				breakfastValue:0,
+				breakfastValue_sh:0,
+				double_bedValue:0,
+				upgrade_to_family_suiteValue:0,
+				single_bedValue:0,
+				single_bedValue_sh:0,
+				free_night_result:0,
+			}
 
 	    if ($button.text() == "+") {
         if (oldValue < $input.attr('max')) {
 					var newVal = oldValue + 1;
-					remainFree = free_night - 1;
-          breakfastValue = breakfast + 175000;
-          breakfast_cangguValue = breakfast_canggu + 175000;
-          double_bedValue = double_bed + 400000;
-          single_bedValue = single_bed + 250000;
+					values.remainFree = free_night - 1;
+          values.breakfastValue = breakfast + 175000;
+          values.breakfastValue_sh = breakfast_sh + 200000;
+          values.double_bedValue = double_bed + 400000;
+          values.single_bedValue = single_bed + 250000;
+          values.single_bedValue_sh = single_bed_sh + 500000;
+          values.upgrade_to_family_suiteValue = upgrade_to_family_suite + 750000;
         }else{
 					return
 				}
 	    } else {
         if (oldValue > 0) {
           var newVal = oldValue - 1;
-          remainFree = free_night + 1;
-          breakfastValue = breakfast - 175000;
-					breakfast_cangguValue = breakfast_canggu + 175000;
-          double_bedValue = double_bed - 400000;
-          single_bedValue = single_bed - 250000;
+          values.remainFree = free_night + 1;
+          values.breakfastValue = breakfast - 175000;
+					values.breakfastValue_sh = breakfast_sh - 200000;
+          values.double_bedValue = double_bed - 400000;
+          values.single_bedValue = single_bed - 250000;
+					values.single_bedValue_sh = single_bed_sh - 500000;
+					values.upgrade_to_family_suiteValue = upgrade_to_family_suite - 750000;
         } else {
-          breakfastValue = breakfast;
-					breakfast_cangguValue = breakfast_canggu;
-          double_bedValue = double_bed;
-          single_bedValue = single_bed;
-          remainFree = free_night;
+          values.breakfastValue = breakfast;
+          values.breakfastValue_sh = breakfast_sh;
+          values.double_bedValue = double_bed;
+          values.single_bedValue = single_bed;
+					values.single_bedValue_sh = single_bed_sh;
+          values.remainFree = free_night;
+					values.upgrade_to_family_suiteValue = upgrade_to_family_suite
           newVal = 0;
         }
 	    }
@@ -239,18 +198,22 @@ $(function () {
 			$input.val(newVal);
 
 	    // Format the numbers for display
-	    remainFree = formatNumberForDisplay(remainFree);
-	    breakfastValue = formatNumberForDisplay(breakfastValue);
-	    breakfast_cangguValue = formatNumberForDisplay(breakfast_cangguValue);
-	    double_bedValue = formatNumberForDisplay(double_bedValue);
-	    single_bedValue = formatNumberForDisplay(single_bedValue);
+	    values.remainFree = formatNumberForDisplay(values.remainFree);
+	    values.breakfastValue = formatNumberForDisplay(values.breakfastValue);
+	    values.breakfastValue_sh = formatNumberForDisplay(values.breakfastValue_sh);
+	    values.double_bedValue = formatNumberForDisplay(values.double_bedValue);
+	    values.single_bedValue = formatNumberForDisplay(values.single_bedValue);
+	    values.single_bedValue_sh = formatNumberForDisplay(values.single_bedValue_sh);
+	    values.upgrade_to_family_suiteValue = formatNumberForDisplay(values.upgrade_to_family_suiteValue);
 
 	    // Update the associated autoValue element
-	    $(".freeNightValue#" + id).text(remainFree);
-	    $(".breakfast#" + id).text(breakfastValue);
-	    $(".breakfast_canggu#" + id).text(breakfastValue);
-	    $(".double_bed#" + id).text(double_bedValue);
-	    $(".single_bed#" + id).text(single_bedValue);
+	    $(".freeNightValue#" + id).text(values.remainFree);
+	    $(".upgrade_to_family_suite#" + id).text(values.upgrade_to_family_suiteValue);
+	    $(".breakfast#" + id).text(values.breakfastValue);
+	    $(".breakfast_sh#" + id).text(values.breakfastValue_sh);
+	    $(".double_bed#" + id).text(values.double_bedValue);
+	    $(".single_bed#" + id).text(values.single_bedValue);
+	    $(".single_bed_sh#" + id).text(values.single_bedValue_sh);
 	    $(".autoValue#" + id).text(newVal);
 	});
 
