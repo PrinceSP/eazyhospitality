@@ -272,10 +272,10 @@ else
                   $ch = @$additional_price->additional_charge;
                   for($ad=0; $ad < count($ch); $ad++)
                   {
-                    // print_r($ch[$ad])
+                    // print_r($ch[$ad]->display);
                     echo '
                       <tr>
-                       <td>'.ucfirst(str_replace("_", " ",  $ch[$ad]->name)).'</td>
+                       <td>'.ucfirst(str_replace("_", " ",  $ch[$ad]->display)).'</td>
                        <td class="text-right">RP. '.number_format($ch[$ad]->price,0,',','.').'</td>
                       </tr>
                     ';
