@@ -20,7 +20,6 @@ else
 	$lot = @$lot_arr[1][1];
   $remaining = @$remaining_arr[1][1];
 }
-// print_r($project);
  ?>
  <section class="parallax-window" data-parallax="scroll" data-image-src="<?=$datapost['coverImage']?>" data-natural-width="1400" data-natural-height="470">
 	<div class="parallax-content-2">
@@ -173,13 +172,8 @@ else
                             <input type="checkbox" name="closeLift" id="closeLift" aria-label="closeLift" value="Close to lift">
                             <label for="closeLift">Close to lift</label>
                           </div>
-                          <!-- <div class="specialCheck-item">
-                            <input type="checkbox" aria-label="Other" name="other" for="other">
-                            <label for="other">Other:</label>
-                          </div> -->
                         </div>
                         <br>
-                        <!-- <textarea rows="3" id="message_contact" name="notes" class="form-control" placeholder="Write your request" style="width: 100%;display:none;"></textarea> -->
   										</div>
   									</div>
   								</div>
@@ -231,18 +225,15 @@ else
               $tgl1 = new DateTime($datapost['start_date']);
               $tgl2 = new DateTime($datapost['end_date']);
               $jarak = $tgl2->diff($tgl1);
+
               $singleBed = ($project->room_type=="Family Room" && $project->room_type=="Family Suite") ? "single_bed" : NULL;
               $benoa = array("breakfast", "single_bed", "double_bed");
-              $springhill = array("family", "single_bed", "double_bed");
-              $canggu = array("breakfast_canggu");
+              $springhill = array( "single_bed_sh", "upgrade_to_family_suite", "breakfast_sh");
+              $canggu = array("breakfast,single_bed_canggu");
               $id = $datapost['prdproj'] == 4 ? $springhill : ($datapost['prdproj'] == 5 ? $benoa : $canggu);
-
               for ($ad = 0; $ad < count($id); $ad++) {
-                  // Define an array of IDs that should have a max value of 10
-                  $breakfastIds = ["breakfast", "breakfast_canggu"];
-                  // Check if the current $id value is in the $breakfastIds array
-                  $maxValue = in_array($id[$ad], $breakfastIds) ? 10 : $jarak->format('%a'); // Change the 10 on the right side if you have a different default value
-                  // print_r($additional[$ad]->name);
+                // print_r($id[$ad]);
+                  $maxValue = $id[$ad] == "breakfast" ? 10 : $jarak->format('%a');
                   echo '
                   <tr>
                       <td><img style="padding:5px; width: 45px" src="../../asset/facilities/' . $additional[$ad]->icon . '.png" /></td>
@@ -260,14 +251,11 @@ else
                   </tr>
                   ';
               }
-
               ?>
-              </tbody>
-
+            </tbody>
   					</table>
   					<?php } ?>
   				</div>
-  				<!-- End col-lg-8 -->
 
   				<aside class="col-lg-4">
   					<div class="box_style_1">
@@ -349,16 +337,35 @@ else
                     <td style="font-size:0.75rem" class="text-right row justify-content-end">RP. <?= isset($adds->amenities_charge) ? number_format($adds->amenities_charge, 0, ',', '.') : 0; ?></td>
   								</tr>
                   <?php
+                  // print_r($adds);
                     $breakfast = isset($adds->breakfast) ? number_format($adds->breakfast, 0, ',', '.') : 0;
+                    $upgrade_to_family_suite = isset($adds->upgrade_to_family_suite) ? number_format($adds->upgrade_to_family_suite, 0, ',', '.') : 0;
                     $extra_bed_single = isset($adds->extra_bed_single) ? number_format($adds->extra_bed_single, 0, ',', '.') : 0;
                     $extra_double_bed = isset($adds->extra_bed) ? number_format($adds->extra_bed, 0, ',', '.') : 0;
+
                     if ($datapost["prdproj"] == 4) {
                       echo '
                       <tr class="Breakfast col-12">
                         <td>Breakfast</td>
                         <td style="font-size:0.75rem" class="text-right row justify-content-end">
-                          RP.<label id="breakfast_canggu" class="breakfast_canggu">
+                          RP.<label id="breakfast_sh" class="breakfast_sh">
                             '.$breakfast.'
+                          </label>
+                        </td>
+                      </tr>
+                      <tr class="Breakfast col-12">
+                        <td>Extra Single Bed</td>
+                        <td style="font-size:0.75rem" class="text-right row justify-content-end">
+                          RP.<label id="single_bed_sh" class="single_bed_sh">
+                            '.$extra_bed_single.'
+                          </label>
+                        </td>
+                      </tr>
+                      <tr class="Breakfast col-12">
+                        <td>Upgrade to Family Suite</td>
+                        <td style="font-size:0.75rem" class="text-right row justify-content-end">
+                          RP.<label id="upgrade_to_family_suite" class="upgrade_to_family_suite">
+                            '.$upgrade_to_family_suite.'
                           </label>
                         </td>
                       </tr>
@@ -402,6 +409,15 @@ else
                             '.$breakfast.'
                           </label>
                           <input type="hidden" id="breakfast" value="0"/>
+                        </td>
+                      </tr>
+                      <tr class="Breakfast col-12">
+                        <td>Extra Single Bed</td>
+                        <td style="font-size:0.75rem" class="text-right row justify-content-end">
+                          RP.<label id="single_bed_canggu" class="single_bed_canggu">
+                            '.$extra_bed_single.'
+                          </label>
+                          <input type="hidden" id="single_bed_canggu" value="0"/>
                         </td>
                       </tr>
                       ';
