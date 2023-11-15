@@ -42,9 +42,8 @@ class Mybooking extends CI_Controller {
 	public function booking_details() {
     $bookingDetails_session = $this->session->userdata();
     $api_url = $this->config->item('api_url');
-    $details = $bookingDetails_session['reschedule'];
-
-    $url = $api_url . "booking/".$details->id."/detail";
+    $id = $this->uri->segment(3);
+    $url = $api_url . "booking/".$id."/detail";
 
     $ch = curl_init($url);
 
@@ -60,14 +59,12 @@ class Mybooking extends CI_Controller {
     // Set Authorization header if token is available
     $token = $this->session->userdata('token');
     if (!empty($token)) {
-        curl_setopt($ch, CURLOPT_HTTPHEADER, ['Authorization: Bearer ' . $token]);
+      curl_setopt($ch, CURLOPT_HTTPHEADER, ['Authorization: Bearer ' . $token]);
     }
     $resultJson = curl_exec($ch);
     $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
     curl_close($ch);
     $resultArray = json_decode($resultJson);
-
-    $data['bookingDetails'] = $details;
     $data['room'] = $resultArray->data;
     $data['content'] = $this->load->view("view_booking_details", $data, TRUE);
     $this->load->view("template", $data);
