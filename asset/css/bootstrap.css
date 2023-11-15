@@ -3037,6 +3037,7 @@ input[type="button"].btn-block {
 
 .dropdown-toggle {
   white-space: nowrap;
+  margin:10px 0;
 }
 
 .dropdown-toggle::after {
@@ -3085,6 +3086,9 @@ input[type="button"].btn-block {
 }
 
 @media (min-width: 576px) {
+  .dropdown{
+    margin:10px 0;
+  }
   .dropdown-menu-sm-left {
     right: auto;
     left: 0;
@@ -5855,8 +5859,7 @@ a.close.disabled {
   align-items: flex-start;
   -ms-flex-pack: justify;
   justify-content: space-between;
-  padding: 1rem 1rem;
-  border-bottom: 1px solid #dee2e6;
+  padding: 0 1rem;
   border-top-left-radius: 0.3rem;
   border-top-right-radius: 0.3rem;
 }
@@ -5876,6 +5879,7 @@ a.close.disabled {
   -ms-flex: 1 1 auto;
   flex: 1 1 auto;
   padding: 1rem;
+  /* border-bottom: 1px solid #dee2e6; */
 }
 
 .modal-footer {
