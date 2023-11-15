@@ -23,6 +23,5 @@ class Article extends CI_Controller {
 		$data['project'] = $datares;
 		$data['content'] = $this->load->view("view_article", $data, TRUE);
 		$this->load->view("template", $data);
-		$this->session->set_userdata('previous_page', $_SERVER['HTTP_REFERER']);
 	}
 }
