@@ -13,6 +13,9 @@ class Cek extends CI_Controller {
 		$url = $api_url."booking/get_project";
 		$ch=curl_init($url);
 
+    $data["num_rooms"] = $this->input->post('room_count');
+    $data["num_adults"] = $this->input->post('adult');
+
 		curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, 0);
 		curl_setopt($ch, CURLOPT_CUSTOMREQUEST, "GET");
 		curl_setopt($ch, CURLOPT_POST, 0);
@@ -233,6 +236,7 @@ class Cek extends CI_Controller {
           $displayPriceUrl .= "&{$param}=" . $datapostsubmit[$param];
         }
       }
+      // print_r($displayPriceUrl);
       $additionalPriceResponse = $makeApiRequest($displayPriceUrl, $this->session->userdata('token'));
 
       // print_r($displayPriceUrl);
