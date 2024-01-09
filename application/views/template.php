@@ -569,7 +569,7 @@
     })
     $("#agreeBtn").click(function(){
       $("#tncSubmit").submit();
-      console.log(true);
+      // console.log(true);
     });
   </script>
 
