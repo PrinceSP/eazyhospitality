@@ -17,7 +17,6 @@ else
 	$banner_proj = 'Tamora';
 	$lot = $lot_arr[1][1];
 }
-// print_r(@$additional_price);
  ?>
  <section class="parallax-window" data-parallax="scroll" data-image-src="<?=$datapost['coverImage']?>" data-natural-width="1400" data-natural-height="470">
 	<div class="parallax-content-2">
@@ -270,9 +269,7 @@ else
 								</tr>
                 <?php
                   $ch = @$additional_price->additional_charge;
-                  for($ad=0; $ad < count($ch); $ad++)
-                  {
-                    // print_r($ch[$ad]->display);
+                  for($ad=0; $ad < count($ch); $ad++){
                     echo '
                       <tr>
                        <td>'.ucfirst(str_replace("_", " ",  $ch[$ad]->display)).'</td>
