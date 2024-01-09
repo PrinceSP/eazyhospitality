@@ -138,10 +138,7 @@ if($this->session->userdata('token') == "")
                <img style="width: 33px" src="'.base_url().'/asset/img/icons/EXTRA_BED_SINGLE.png" /></a>
              </li>';
 
-             $showCase = $onlyDeluxeSuite = $datapost["prdproj"] == 5 ? '<li>
-               <a href="javascript:void(0);" class="tooltip-1" data-placement="top" title="EXTRA BED SINGLE">
-               <img style="width: 33px" src="'.base_url().'/asset/img/icons/EXTRA_BED_SINGLE.png" /></a>
-             </li>
+             $showCase = $onlyDeluxeSuite = $datapost["prdproj"] == 5 ? '
              <li>
                <a href="javascript:void(0);" class="tooltip-1" data-placement="top" title="MINI SHOWCASE">
                <img style="padding:5px;width: 33px" src="'.base_url().'/asset/img/icons/SHOWCASE.png" /></a>
