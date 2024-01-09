@@ -232,7 +232,6 @@ else
               $canggu = array("breakfast,single_bed_canggu");
               $id = $datapost['prdproj'] == 4 ? $springhill : ($datapost['prdproj'] == 5 ? $benoa : $canggu);
               for ($ad = 0; $ad < count($id); $ad++) {
-                // print_r($id[$ad]);
                   $maxValue = $id[$ad] == "breakfast" ? 10 : $jarak->format('%a');
                   echo '
                   <tr>
