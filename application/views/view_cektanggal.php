@@ -314,7 +314,6 @@ else
 			<aside class="col-lg-4">
 				<div class="box_style_1 expose">
 					<h3 class="inner">Check Availability</h3>
-					<!-- <form method="" action=""  id="myform"> -->
 					<form method="post" action="<?=base_url('cek/room') ?>"  id="myform">
 					<div class="row">
 						<div class="col-md-6">
@@ -346,7 +345,7 @@ else
 						<div class="form-group row align-items-center justify-content-between">
 								<label style="font-size:1rem;">Children (10 years old)</label>
 							<div class="numbers-row">
-								<input style="font-size:1rem;" type="number" min="0" max="10" value="0" id="children" class="qty2 form-control" name="children">
+								<input style="font-size:1rem;" type="number" min="0" max="2" value="0" id="children" class="qty2 form-control" name="children">
 							</div>
 						</div>
 					</div>
@@ -362,9 +361,8 @@ else
 			 </div>
 			</aside>
 		</div>
-
-		<!-- <p id="seeMaps">See Maps</p> -->
 		<!--End row -->
+
 		<br>
 		<div class="containerDesc">
 			<div class="leftDesc">
