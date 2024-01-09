@@ -22,21 +22,15 @@
       <div class="hotel-details-content">
         <div class="hotel-info-title">
           <h6>ID Member</h6>
-          <h6>ID KTP</h6>
           <h6>Customer Name</h6>
           <h6>Purchased On</h6>
           <h6>Room Type</h6>
-          <h6>Bed Size</h6>
-          <h6>Notes</h6>
         </div>
         <div class="hotel-info-data">
           <h6><?=$room->id_member?></h6>
-          <h6><?=@$bookingDetails->id_ktp?></h6>
           <h6><?=$room->customer_name?></h6>
           <h6><?=$room->purchased_on?></h6>
           <h6><?=$room->room_type?></h6>
-          <h6><?=@$bookingDetails->bed_size?></h6>
-          <h6><?php echo @$bookingDetails->notes == '' ? "-" : @$bookingDetails->notes?></h6>
         </div>
       </div>
     </div>
@@ -75,8 +69,8 @@
         </div>
         <hr>
         <div class="booking-details-content">
-          <button type="button" name="buttonReceipt" class="btn btn-primary">Receipt</button>
-          <button type="button" name="buttonConfirmation" class="btn btn-primary">Booking Confirmation</button>
+          <a type="button" name="buttonReceipt" class="btn btn-primary text-light" href="https://dev-eazy.ipnet.co.id/download/receipt/<?=$room->id?>?token=<?=$this->session->userdata('token')?>">Receipt</a>
+          <a type="button" name="buttonConfirmation" class="btn btn-primary text-light" href="https://dev-eazy.ipnet.co.id/download/confirmation/<?=$room->id?>?token=<?=$this->session->userdata('token')?>">Booking Confirmation</a>
         </div>
         <br>
       </div>
