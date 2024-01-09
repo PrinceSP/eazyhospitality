@@ -56,7 +56,7 @@ class Login extends CI_Controller {
 
 			$resultArray = json_decode($resultJson);
 			$datares = $resultArray->data;
-
+			
 			$this->session->set_userdata(array("username" => $datares->username));
 			$this->session->set_userdata(array("customer_name" => $datares->customer_name));
 			$this->session->set_userdata(array("ktp" => $datares->id_ktp));
