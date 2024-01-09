@@ -1259,7 +1259,10 @@ corresponding value from the list below*/
   padding:10px auto;
 }
 
-/* .cardInformation{
-  display: flex;
-  flex-direction:column;
-} */
+.car-carousel{
+  background: hsla(217, 100%, 50%, 1);
+  background: linear-gradient(0deg, hsla(217, 100%, 50%, 1) 0%, hsla(205, 100%, 73%, 1) 100%);
+  background: -moz-linear-gradient(0deg, hsla(217, 100%, 50%, 1) 0%, hsla(205, 100%, 73%, 1) 100%);
+  background: -webkit-linear-gradient(0deg, hsla(217, 100%, 50%, 1) 0%, hsla(205, 100%, 73%, 1) 100%);
+  filter: progid: DXImageTransform.Microsoft.gradient( startColorstr="#0061ff", endColorstr="#73C5FF", GradientType=1 );
+}
