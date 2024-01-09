@@ -1,4 +1,4 @@
-<!-- <?php print_r($success); ?> -->
+
 <main style="height:100%;">
 	<div class="justify-content-center">
 		<div id="user-profile" style="height:100%;margin-top: 100px;padding:40px;overflow-x:hidden;">
