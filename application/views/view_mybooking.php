@@ -9,6 +9,9 @@
           <div class="col-sm-12">
             <?php
             for ($i = 0; $i < count($room); $i++) {
+              // print_r($room[$i]);
+              $transactionStatus = $room[$i]->active==="Open" ? "Pending" : ($room[$i]->active==="Cancelled" ? "Cancelled" : ($room[$i]->active==="Settled" ? "Paid" : "Expired"));
+              $color = $room[$i]->active==="Open" ? "#5BB73A" : ($room[$i]->active==="Cancelled" ? "#FF0000" : ($room[$i]->active==="Settled" ? "#5BB73A" : "#000"));
             echo '
             <div class="strip_all_tour_list wow fadeIn" data-wow-delay="0.1s" style="visibility: visible; animation-delay: 0.1s; animation-name: fadeIn; box-shadow:none !important;">
               <section class="row custom-row">
@@ -30,8 +33,11 @@
                 <div class="col-md-5 tour_list_desc preview-container">
                   <section id="title">
                     <h3><strong>' . $room[$i]->name . '</strong></h3>
-                    <p class="room_type_callout">' . $room[$i]->room_type . '</p>
+                    <p class="room_type_callout" style="background-color:'.$color.'">' . $transactionStatus . '</p>
                   </section>
+                  <p style="min-width:100px;width:130px;max-width:200px;padding:4px 8px;
+                background-color:#444;
+                  color:#fff;">'.$room[$i]->room_type.'</p>
                   </br>
                   <h6>Guest Name</h6>
                   <p>'.$room[$i]->customer_name.'</p>
