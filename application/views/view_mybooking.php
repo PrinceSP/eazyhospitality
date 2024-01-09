@@ -39,8 +39,8 @@
                 background-color:#444;
                   color:#fff;">'.$room[$i]->room_type.'</p>
                   </br>
-                  <h6>Guest Name</h6>
-                  <p>'.$room[$i]->customer_name.'</p>
+                  <h6>Guest Name: '.$room[$i]->customer_name.'</h6>
+                  <h6>Purchased On: '.$room[$i]->purchased_on.'</h6>
                 </div>
                 <div class="col-lg-3" style="display:flex;flex-direction:column;align-items:center;justify-content:center;">
                   <section id="title">
