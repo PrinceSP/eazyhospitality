@@ -52,8 +52,8 @@
             <p class="content-detail"><?=$room->date_end?></p>
           </div>
         </div>
-        <hr>
-        <div class="booking-details-content">
+        <!-- <hr>
+         <div class="booking-details-content">
           <div class="booking-item">
             <p class="content-label">Payment Method</p>
             <p class="content-detail"><?=@$json->payment_method?></p>
@@ -66,7 +66,7 @@
             <p class="content-label">Transaction Status</p>
             <p class="content-detail payment-status"><?=@$bookingDetails->transaction_status?></p>
           </div>
-        </div>
+        </div> -->
         <hr>
         <div class="booking-details-content">
           <a type="button" name="buttonReceipt" class="btn btn-primary text-light" href="https://dev-eazy.ipnet.co.id/download/receipt/<?=$room->id?>?token=<?=$this->session->userdata('token')?>">Receipt</a>
