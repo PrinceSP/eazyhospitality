@@ -142,6 +142,7 @@ $(function () {
 	    let free_night = parseFloat($(".freeNightValue").text().replace(/,/g, ''));
 	    let breakfast = parseFloat($(".breakfast").text().replace(/,/g, ''));
 	    let breakfast_sh = parseFloat($(".breakfast_sh").text().replace(/,/g, ''));
+	    let upgrade_charge = parseFloat($(".upgrade_charge").text().replace(/,/g, ''));
 	    let double_bed = parseFloat($(".double_bed").text().replace(/,/g, ''));
 	    let single_bed_sh = parseFloat($(".single_bed_sh").text().replace(/,/g, ''));
 	    let single_bed_canggu = parseFloat($(".single_bed_canggu").text().replace(/,/g, ''));
@@ -152,6 +153,7 @@ $(function () {
 				remainFree:0,
 				breakfastValue:0,
 				breakfastValue_sh:0,
+				upgrade_chargeValue:0,
 				double_bedValue:0,
 				upgrade_to_family_suiteValue:0,
 				single_bedValue:0,
@@ -163,12 +165,17 @@ $(function () {
         if (oldValue < $input.attr('max')) {
 					var newVal = oldValue + 1;
 					values.remainFree = free_night - 1;
-          values.breakfastValue = breakfast + 175000;
+          values.breakfastValue = breakfast + 151250;
           values.breakfastValue_sh = breakfast_sh + 200000;
           values.double_bedValue = double_bed + 400000;
           values.single_bedValue = single_bed + 250000;
           values.single_bedValue_sh = single_bed_sh + 500000;
           values.upgrade_to_family_suiteValue = upgrade_to_family_suite + 750000;
+					if ($input.attr('name')==="free_night") {
+						if ($( "input[name='free_night']" ).val() + 1 > 0) {
+							values.upgrade_chargeValue = upgrade_charge + 500000
+						}
+					}
         }else{
 					return
 				}
@@ -176,12 +183,18 @@ $(function () {
         if (oldValue > 0) {
           var newVal = oldValue - 1;
           values.remainFree = free_night + 1;
-          values.breakfastValue = breakfast - 175000;
+          values.breakfastValue = breakfast - 151250;
 					values.breakfastValue_sh = breakfast_sh - 200000;
           values.double_bedValue = double_bed - 400000;
           values.single_bedValue = single_bed - 250000;
 					values.single_bedValue_sh = single_bed_sh - 500000;
 					values.upgrade_to_family_suiteValue = upgrade_to_family_suite - 750000;
+					if ($input.attr('name')==="free_night") {
+						if ($( "input[name='free_night']" ).val() + 1 > 0) {
+							values.upgrade_chargeValue = upgrade_charge - 500000
+						}
+					}
+
         } else {
           values.breakfastValue = breakfast;
           values.breakfastValue_sh = breakfast_sh;
@@ -190,6 +203,7 @@ $(function () {
 					values.single_bedValue_sh = single_bed_sh;
           values.remainFree = free_night;
 					values.upgrade_to_family_suiteValue = upgrade_to_family_suite
+					values.upgrade_chargeValue = upgrade_charge
           newVal = 0;
         }
 	    }
@@ -201,16 +215,20 @@ $(function () {
 	    values.remainFree = formatNumberForDisplay(values.remainFree);
 	    values.breakfastValue = formatNumberForDisplay(values.breakfastValue);
 	    values.breakfastValue_sh = formatNumberForDisplay(values.breakfastValue_sh);
+	    values.upgrade_chargeValue = formatNumberForDisplay(values.upgrade_chargeValue);
 	    values.double_bedValue = formatNumberForDisplay(values.double_bedValue);
 	    values.single_bedValue = formatNumberForDisplay(values.single_bedValue);
 	    values.single_bedValue_sh = formatNumberForDisplay(values.single_bedValue_sh);
 	    values.upgrade_to_family_suiteValue = formatNumberForDisplay(values.upgrade_to_family_suiteValue);
+
+			// console.log(upgrade_charge,values.upgrade_chargeValue,$(".upgrade_charge#" + id));
 
 	    // Update the associated autoValue element
 	    $(".freeNightValue#" + id).text(values.remainFree);
 	    $(".upgrade_to_family_suite#" + id).text(values.upgrade_to_family_suiteValue);
 	    $(".breakfast#" + id).text(values.breakfastValue);
 	    $(".breakfast_sh#" + id).text(values.breakfastValue_sh);
+	    $(".upgrade_charge#upgrade_charge").text(values.upgrade_chargeValue);
 	    $(".double_bed#" + id).text(values.double_bedValue);
 	    $(".single_bed#" + id).text(values.single_bedValue);
 	    $(".single_bed_sh#" + id).text(values.single_bedValue_sh);
