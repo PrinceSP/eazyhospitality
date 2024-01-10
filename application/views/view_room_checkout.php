@@ -56,82 +56,82 @@ else
   					{
   					?>
   					<div class="feature" style="padding: 20px">
-  					<div class="row">
-  						<div class="col-md-12 col-sm-12 col-12">
-  							<h6><strong>Member Details</strong></h6>
-  							<hr/>
-  							<div class="row">
-  								<div class="col-sm-6">
-  									<div class="form-group">
-  										<label><strong>Customer Name</strong></label>
-  										<br/><?=$this->session->userdata('customer_name')?>
-  									</div>
-  								</div>
-  								<div class="col-sm-6">
-  									<div class="form-group">
-  										<label><strong>ID Card No.</strong></label>
-  										<br/><?=$this->session->userdata('username')?>
-  									</div>
-  								</div>
-  							</div>
-  							<div class="row">
-  								<div class="col-sm-6">
-  									<div class="form-group">
-  										<label><strong>Email</strong></label>
-  										<br/><?=$this->session->userdata('email')?>
-  									</div>
-  								</div>
-  								<div class="col-sm-6">
-  									<div class="form-group">
-  										<label><strong>Mobile No.</strong></label>
-  										<br/><?=$profile->phone_number_1?>
-  									</div>
-  								</div>
-  							</div>
-  							<div class="row">
-  								<div class="col-sm-12">
-  									<div class="form-group">
-  										<br/>
-  										<label>
-                        <input type="radio" id="selfbook" name="bookfor" value="1" checked>
-                        <span>I'm booking for myself</span>
-                      </label>
-  										<br/>
-  										<label>
-                        <input type="radio" id="otherbook" name="bookfor" value="2">
-                        <span>I'm booking for another person</span>
-                      </label>
-  										<div class="row" id="otherbook_form">
-  											<div class="col-sm-6">
-  												<div class="form-group">
-  													<label>Name</label>
-  													<input type="text" id="customer_name" name="customer_name" class="form-control" autocomplete="off">
-  												</div>
-  											</div>
-                        <div class="col-sm-6">
-  												<div class="form-group">
-  													<label>ID Card</label>
-  													<input type="text" id="id_card" name="id_card" class="form-control" autocomplete="off">
-  												</div>
-  											</div>
-  											<div class="col-sm-6">
-  												<div class="form-group">
-  													<label>Email</label>
-  													<input type="text" id="email" name="email" class="form-control" autocomplete="off">
-  												</div>
-  											</div>
-  											<div class="col-sm-6">
-  												<div class="form-group">
-  													<label>Mobile No.</label>
-  													<input type="text" id="mobile" name="mobile" class="form-control" autocomplete="off">
-  												</div>
-  											</div>
-  										</div>
-  									</div>
-  								</div>
-  							</div>
-  						</div>
-  					</div>
+    					<div class="row">
+    						<div class="col-md-12 col-sm-12 col-12">
+    							<h6><strong>Member Details</strong></h6>
+    							<hr/>
+    							<div class="row">
+    								<div class="col-sm-6">
+    									<div class="form-group">
+    										<label><strong>Customer Name</strong></label>
+    										<br/><?=$this->session->userdata('customer_name')?>
+    									</div>
+    								</div>
+    								<div class="col-sm-6">
+    									<div class="form-group">
+    										<label><strong>ID Card No.</strong></label>
+    										<br/><?=$this->session->userdata('username')?>
+    									</div>
+    								</div>
+    							</div>
+    							<div class="row">
+    								<div class="col-sm-6">
+    									<div class="form-group">
+    										<label><strong>Email</strong></label>
+    										<br/><?=$this->session->userdata('email')?>
+    									</div>
+    								</div>
+    								<div class="col-sm-6">
+    									<div class="form-group">
+    										<label><strong>Mobile No.</strong></label>
+    										<br/><?=$profile->phone_number_1?>
+    									</div>
+    								</div>
+    							</div>
+    							<div class="row">
+    								<div class="col-sm-12">
+    									<div class="form-group">
+    										<br/>
+    										<label>
+                          <input type="radio" id="selfbook" name="bookfor" value="1" checked>
+                          <span>I'm booking for myself</span>
+                        </label>
+    										<br/>
+    										<label>
+                          <input type="radio" id="otherbook" name="bookfor" value="2">
+                          <span>I'm booking for another person</span>
+                        </label>
+    										<div class="row" id="otherbook_form">
+    											<div class="col-sm-6">
+    												<div class="form-group">
+    													<label>Name</label>
+    													<input type="text" id="customer_name" name="customer_name" class="form-control" autocomplete="off">
+    												</div>
+    											</div>
+                          <div class="col-sm-6">
+    												<div class="form-group">
+    													<label>ID Card</label>
+    													<input type="text" id="id_card" name="id_card" class="form-control" autocomplete="off">
+    												</div>
+    											</div>
+    											<div class="col-sm-6">
+    												<div class="form-group">
+    													<label>Email</label>
+    													<input type="text" id="email" name="email" class="form-control" autocomplete="off">
+    												</div>
+    											</div>
+    											<div class="col-sm-6">
+    												<div class="form-group">
+    													<label>Mobile No.</label>
+    													<input type="text" id="mobile" name="mobile" class="form-control" autocomplete="off">
+    												</div>
+    											</div>
+    										</div>
+    									</div>
+    								</div>
+    							</div>
+    						</div>
+    					</div>
   					</div>
 
   					<div class="feature" style="padding: 20px">
@@ -218,40 +218,40 @@ else
   							</tr>
   						</thead>
               <tbody>
-              <?php
-              $date_1 = date_create($datapost['start_date']);
-              $date_2 = date_create($datapost['end_date']);
+                <?php
+                $date_1 = date_create($datapost['start_date']);
+                $date_2 = date_create($datapost['end_date']);
 
-              $tgl1 = new DateTime($datapost['start_date']);
-              $tgl2 = new DateTime($datapost['end_date']);
-              $jarak = $tgl2->diff($tgl1);
+                $tgl1 = new DateTime($datapost['start_date']);
+                $tgl2 = new DateTime($datapost['end_date']);
+                $jarak = $tgl2->diff($tgl1);
 
-              $singleBed = ($project->room_type=="Family Room" && $project->room_type=="Family Suite") ? "single_bed" : NULL;
-              $benoa = array("breakfast", "single_bed", "double_bed");
-              $springhill = array( "single_bed_sh", "upgrade_to_family_suite", "breakfast_sh");
-              $canggu = array("breakfast,single_bed_canggu");
-              $id = $datapost['prdproj'] == 4 ? $springhill : ($datapost['prdproj'] == 5 ? $benoa : $canggu);
-              for ($ad = 0; $ad < count($id); $ad++) {
+                $singleBed = ($project->room_type=="Family Room" && $project->room_type=="Family Suite") ? "single_bed" : NULL;
+                $benoa = array("breakfast", "single_bed", "double_bed");
+                $springhill = array( "single_bed_sh", "upgrade_to_family_suite", "breakfast_sh");
+                $canggu = array("breakfast,single_bed_canggu");
+                $id = $datapost['prdproj'] == 4 ? $springhill : ($datapost['prdproj'] == 5 ? $benoa : $canggu);
+                for ($ad = 0; $ad < count($id); $ad++) {
                   $maxValue = $id[$ad] == "breakfast" ? 10 : $jarak->format('%a');
                   echo '
                   <tr>
-                      <td><img style="padding:5px; width: 45px" src="../../asset/facilities/' . $additional[$ad]->icon . '.png" /></td>
-                      <td>
-                          ' . ucfirst(str_replace("_", " ", $additional[$ad]->display)) . '
-                          <br/>
-                          <small>' . $additional[$ad]->description . '</small>
-                      </td>
-                      <td width="120px">RP. ' . number_format($additional[$ad]->price, 0, ',', '.') . '</td>
-                      <td>
-                          <div class="numbers-row">
-                              <input type="number" value="0" min="0" max="' . $maxValue . '" id="' . $id[$ad] . '" class="qty2 form-control" name="'.$additional[$ad]->name.'" >
-                          </div>
-                      </td>
+                    <td><img style="padding:5px; width: 45px" src="../../asset/facilities/' . $additional[$ad]->icon . '.png" /></td>
+                    <td>
+                      ' . ucfirst(str_replace("_", " ", $additional[$ad]->display)) . '
+                      <br/>
+                      <small>' . $additional[$ad]->description . '</small>
+                    </td>
+                    <td width="120px">Rp. ' . number_format($additional[$ad]->price, 0, ',', '.') . '</td>
+                    <td>
+                      <div class="numbers-row">
+                        <input type="number" value="0" min="0" max="' . $maxValue . '" id="' . $id[$ad] . '" class="qty2 form-control" name="'.$additional[$ad]->name.'" >
+                      </div>
+                    </td>
                   </tr>
                   ';
-              }
-              ?>
-            </tbody>
+                  }
+                ?>
+              </tbody>
   					</table>
   					<?php } ?>
   				</div>
@@ -260,13 +260,12 @@ else
   					<div class="box_style_1">
   						<h3 class="inner">Booking Summary</h3>
   							<?php
-  							$date_1=date_create($datapost['start_date']);
-  							$date_2=date_create($datapost['end_date']);
+    							$date_1=date_create($datapost['start_date']);
+    							$date_2=date_create($datapost['end_date']);
 
-  							$tgl1 = new DateTime($datapost['start_date']);
-  							$tgl2 = new DateTime($datapost['end_date']);
-  							$jarak = $tgl2->diff($tgl1);
-
+    							$tgl1 = new DateTime($datapost['start_date']);
+    							$tgl2 = new DateTime($datapost['end_date']);
+    							$jarak = $tgl2->diff($tgl1);
   							?>
   						<table class="table table_summary">
   							<tbody>
@@ -276,17 +275,13 @@ else
   									</td>
   								</tr>
   								<tr>
-  									<td>
-  										Check-In
-  									</td>
+  									<td>Check-In</td>
   									<td class="text-right">
   										<?=date_format($date_1,"d F Y")?>
   									</td>
   								</tr>
   								<tr>
-  									<td>
-  										Check-Out
-  									</td>
+  									<td>Check-Out</td>
   									<td class="text-right">
   										<?=date_format($date_2,"d F Y")?>
   									</td>
@@ -300,9 +295,7 @@ else
   									<td class="text-right"> <?=$datapost['adult']?> Adult(s) - <?=$datapost['children']?> Children </td>
   								</tr>
   								<tr>
-  									<td>
-  										Night(s)
-  									</td>
+  									<td>Night(s)</td>
   									<td class="text-right">
   										<?=$jarak->d?>
   									</td>
@@ -319,21 +312,33 @@ else
   									<td style="font-size:0.75rem" class="text-right row justify-content-end">
   										<?php
   										$harga = $project->price;
-  										echo "RP. ".number_format(($harga),0,',','.');
+  										echo "Rp. ".number_format(($harga),0,',','.');
   										?>
   									</td>
   								</tr>
   								<tr class="peak-season-charge">
   									<td>Peak Season Charge</td>
-  									<td style="font-size:0.75rem" class="text-right row justify-content-end">RP. <?=number_format(($project->high_season),0,',','.')?></td>
+  									<td style="font-size:0.75rem" class="text-right row justify-content-end">Rp. <?=number_format(($project->high_season),0,',','.')?></td>
   								</tr>
   								<tr class="deposit">
   									<td>Deposit Charge <br/>(refundable)</td>
-                    <td style="font-size:0.75rem" class="text-right row justify-content-end">RP. <?= isset($adds->deposit_charge) ? number_format($adds->deposit_charge, 0, ',', '.') : 0; ?></td>
+                    <td style="font-size:0.75rem" class="text-right row justify-content-end">Rp. <?= isset($adds->deposit_charge) ? number_format($adds->deposit_charge, 0, ',', '.') : 0; ?></td>
   								</tr>
+                  <?php
+                  $upgradeCharge = ($project->room_type === "Anagata Suite") ? '<tr class="upgrade-charge">
+                      <td>Upgrade Charge</td>
+                      <td style="font-size:0.75rem" class="text-right row justify-content-end">
+                          Rp.<label id="upgrade_charge" class="upgrade_charge">' .
+                              (isset($adds->upgrade_charge) ? number_format($adds->upgrade_charge, 0, ',', '.') : 0) .
+                          '</label>
+                      </td>
+                  </tr>' : NULL;
+                  ?>
+                  <?= $upgradeCharge ?>
+
   								<tr class="amenities">
   									<td>Amenities Charge</td>
-                    <td style="font-size:0.75rem" class="text-right row justify-content-end">RP. <?= isset($adds->amenities_charge) ? number_format($adds->amenities_charge, 0, ',', '.') : 0; ?></td>
+                    <td style="font-size:0.75rem" class="text-right row justify-content-end">Rp. <?= isset($adds->amenities_charge) ? number_format($adds->amenities_charge, 0, ',', '.') : 0; ?></td>
   								</tr>
                   <?php
                   // print_r($adds);
@@ -347,7 +352,7 @@ else
                       <tr class="Breakfast col-12">
                         <td>Breakfast</td>
                         <td style="font-size:0.75rem" class="text-right row justify-content-end">
-                          RP.<label id="breakfast_sh" class="breakfast_sh">
+                          Rp.<label id="breakfast_sh" class="breakfast_sh">
                             '.$breakfast.'
                           </label>
                         </td>
@@ -355,7 +360,7 @@ else
                       <tr class="Breakfast col-12">
                         <td>Extra Single Bed</td>
                         <td style="font-size:0.75rem" class="text-right row justify-content-end">
-                          RP.<label id="single_bed_sh" class="single_bed_sh">
+                          Rp.<label id="single_bed_sh" class="single_bed_sh">
                             '.$extra_bed_single.'
                           </label>
                         </td>
@@ -363,7 +368,7 @@ else
                       <tr class="Breakfast col-12">
                         <td>Upgrade to Family Suite</td>
                         <td style="font-size:0.75rem" class="text-right row justify-content-end">
-                          RP.<label id="upgrade_to_family_suite" class="upgrade_to_family_suite">
+                          Rp.<label id="upgrade_to_family_suite" class="upgrade_to_family_suite">
                             '.$upgrade_to_family_suite.'
                           </label>
                         </td>
@@ -374,7 +379,7 @@ else
                       <tr class="Breakfast col-12">
                         <td>Breakfast</td>
                         <td style="font-size:0.75rem" class="text-right row justify-content-end">
-                          RP.<label id="breakfast" class="breakfast">
+                          Rp.<label id="breakfast" class="breakfast">
                             '.$breakfast.'
                           </label>
                           <input type="hidden" id="breakfast" value="0"/>
@@ -383,7 +388,7 @@ else
                       <tr class="Single_Bed col-12">
                         <td>Extra Single Bed <br/>(Family Type Only)</td>
                         <td style="font-size:0.75rem" class="text-right row justify-content-end">
-                          RP.<label id="single_bed" class="single_bed">
+                          Rp.<label id="single_bed" class="single_bed">
                             '.$extra_bed_single.'
                           </label>
                           <input type="hidden" id="single_bed" value="0"/>
@@ -392,7 +397,7 @@ else
                       <tr class="Double_Bed col-12">
                         <td>Extra Double Bed</td>
                         <td style="font-size:0.75rem" class="text-right row justify-content-end">
-                          RP.<label id="double_bed" class="double_bed">
+                          Rp.<label id="double_bed" class="double_bed">
                             '.$extra_double_bed.'
                           </label>
                           <input type="hidden" id="double_bed" value="0"/>
@@ -404,7 +409,7 @@ else
                       <tr class="Breakfast col-12">
                         <td>Breakfast</td>
                         <td style="font-size:0.75rem" class="text-right row justify-content-end">
-                          RP.<label id="breakfast" class="breakfast">
+                          Rp.<label id="breakfast" class="breakfast">
                             '.$breakfast.'
                           </label>
                           <input type="hidden" id="breakfast" value="0"/>
@@ -413,7 +418,7 @@ else
                       <tr class="Breakfast col-12">
                         <td>Extra Single Bed</td>
                         <td style="font-size:0.75rem" class="text-right row justify-content-end">
-                          RP.<label id="single_bed_canggu" class="single_bed_canggu">
+                          Rp.<label id="single_bed_canggu" class="single_bed_canggu">
                             '.$extra_bed_single.'
                           </label>
                           <input type="hidden" id="single_bed_canggu" value="0"/>
@@ -425,12 +430,8 @@ else
                    ?>
   								<tr class="service_charge">
   									<td>Service Fee</td>
-                    <td style="font-size:0.75rem" class="text-right row justify-content-end">RP. <?= isset($adds->service_charge) ? number_format($adds->service_charge, 0, ',', '.') : 0; ?></td>
+                    <td style="font-size:0.75rem" class="text-right row justify-content-end">Rp. <?= isset($adds->service_charge) ? number_format($adds->service_charge, 0, ',', '.') : 0; ?></td>
   								</tr>
-  								<!-- <tr class="total">
-  									<td>Total Price</td>
-  									<td class="text-right">RP. <?=number_format(($harga),0,',','.') ?></td>
-  								</tr> -->
   							</tbody>
   						</table>
   						<input type="submit" class="btn_full" style="font-size:1rem;" value="Continue to review">
