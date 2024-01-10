@@ -246,25 +246,30 @@ else
 								<?php
 								if(!is_numeric($additional_price))
 								{
+                  // print_r($additional_price);
 								?>
 								<tr>
 									<td>Peak Season Charge</td>
 									<td class="text-right">
-										<?=number_format(($additional_price->high_season_price),0,',','.')?>
+										Rp <?=number_format(($additional_price->high_season_price),0,',','.')?>
 									</td>
 								</tr>
 								<tr>
-									<td>
-										Deposit Charge <br/>(refundable)
-									</td>
+									<td>Deposit Charge <br/>(refundable)</td>
 									<td class="text-right">
-										<?=number_format(($additional_price->deposit_charge),0,',','.')?>
+										Rp <?=number_format(($additional_price->deposit_charge),0,',','.')?>
+									</td>
+								</tr>
+								<tr>
+									<td>Upgrade Charge</td>
+									<td class="text-right">
+										Rp <?=number_format(($additional_price->upgrade_charge),0,',','.')?>
 									</td>
 								</tr>
 								<tr>
 									<td>Amenities Charge</td>
 									<td class="text-right">
-										<?=number_format(($additional_price->amenities_charge),0,',','.')?>
+										Rp <?=number_format(($additional_price->amenities_charge),0,',','.')?>
 									</td>
 								</tr>
                 <?php
@@ -273,7 +278,7 @@ else
                     echo '
                       <tr>
                        <td>'.ucfirst(str_replace("_", " ",  $ch[$ad]->display)).'</td>
-                       <td class="text-right">RP. '.number_format($ch[$ad]->price,0,',','.').'</td>
+                       <td class="text-right">Rp. '.number_format($ch[$ad]->price,0,',','.').'</td>
                       </tr>
                     ';
                   }
@@ -281,7 +286,7 @@ else
                 <tr>
  								 <td>Service Fee</td>
  								 <td class="text-right">
- 									 RP. <?=number_format(($additional_price->service_charge),0,',','.') ?>
+ 									 Rp <?=number_format(($additional_price->service_charge),0,',','.') ?>
  								 </td>
  								</tr>
 								<tr class="total">
@@ -289,7 +294,7 @@ else
 										Total Price
 									</td>
 									<td class="text-right">
-										RP. <?=number_format(($additional_price->total),0,',','.') ?>
+										Rp <?=number_format(($additional_price->total),0,',','.') ?>
 									</td>
 								</tr>
 								<?php
