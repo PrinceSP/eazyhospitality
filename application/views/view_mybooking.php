@@ -9,7 +9,6 @@
           <div class="col-sm-12">
             <?php
             for ($i = 0; $i < count($room); $i++) {
-              // print_r($room[$i]);
               $transactionStatus = $room[$i]->active==="Open" ? "Pending" : ($room[$i]->active==="Cancelled" ? "Cancelled" : ($room[$i]->active==="Settled" ? "Paid" : "Expired"));
               $color = $room[$i]->active==="Open" ? "#5BB73A" : ($room[$i]->active==="Cancelled" ? "#FF0000" : ($room[$i]->active==="Settled" ? "#5BB73A" : "#000"));
             echo '
@@ -46,7 +45,7 @@
                   <section id="title">
                     <h3><strong>Rp.' .number_format(($room[$i]->price),0,',','.'). '</strong></h3>
                   </section>
-                  <a href="'.base_url().'mybooking/booking_details/'.$room[$i]->id.'" class="btn btn-outline-primary btn-md">Booking Details</a>
+                  <a href="'.base_url().'mybooking/booking_details/'.$room[$i]->id.'/'.$room[$i]->active.'" class="btn btn-outline-primary btn-md">Booking Details</a>
                 </div>
               </section>
             </div>
