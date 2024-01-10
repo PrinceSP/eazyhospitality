@@ -260,12 +260,13 @@ else
 										Rp <?=number_format(($additional_price->deposit_charge),0,',','.')?>
 									</td>
 								</tr>
-								<tr>
-									<td>Upgrade Charge</td>
-									<td class="text-right">
-										Rp <?=number_format(($additional_price->upgrade_charge),0,',','.')?>
-									</td>
-								</tr>
+                <?php echo ($project->room_type == "Anagata Suite") ? '<tr>
+                    <td>Upgrade Charge</td>
+                    <td class="text-right">
+                        Rp ' . number_format($additional_price->upgrade_charge, 0, ',', '.') . '
+                    </td>
+                </tr>' : NULL; ?>
+
 								<tr>
 									<td>Amenities Charge</td>
 									<td class="text-right">
