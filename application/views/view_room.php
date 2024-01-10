@@ -90,19 +90,19 @@ if($this->session->userdata('token') == "")
                    <div class="form-group row align-items-center justify-content-between">
                      <label>Rooms</label>
                      <div class="numbers-row">
-                       <input type="number" max="10" value=<?=$datapost['room_count']?> id="room_count" class="roomCountValue qty2 form-control" name="room_count">
+                       <input type="number" min="0" max="10" value=<?=$datapost['room_count']?> id="room_count" class="roomCountValue qty2 form-control" name="room_count">
                      </div>
                    </div>
                    <div class="form-group row align-items-center justify-content-between">
                      <label>Adult</label>
                      <div class="numbers-row">
-                       <input type="number" max="10" value=<?=$datapost['adult']?> id="adults" class="adultValue qty2 form-control" name="adult">
+                       <input type="number" min="0" max="10" value=<?=$datapost['adult']?> id="adults" class="adultValue qty2 form-control" name="adult">
                      </div>
                    </div>
                    <div class="form-group row align-items-center justify-content-between">
                      <label>Children</label>
                      <div class="numbers-row">
-                       <input type="number" max="10" value=<?=$datapost['children']?> id="children" class="childrenValue qty2 form-control" name="children">
+                       <input type="number" min="0" max="2" value=<?=$datapost['children']?> id="children" class="childrenValue qty2 form-control" name="children">
                      </div>
                    </div>
                  </div>
