@@ -29,7 +29,6 @@
       const navbar = document.getElementById("headerHome");
       const elementToRemove = document.getElementById("logoImg");
       const menuToggle = document.getElementById("menu-toggle");
-      const menuDropdown = document.getElementsByClassName("menu");
       const titleMain = document.getElementsByClassName("titleMainhehe");
       const royalTulip = document.getElementsByClassName("royalTulip");
       const coverWeb = document.getElementById("coverWeb");
@@ -136,18 +135,19 @@
     </label>
     <ul class="menu">
       <?php
+      $fontFamily= "font-family: Optimistic Text,-apple-system,ui-sans-serif,system-ui,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica Neue,Arial,Noto Sans,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;";
       if ($this->session->userdata('token') != "") {
         echo '
-          <li class="submenu"><a style="font-family:Quicksand !important; font-size:1rem; font-weight:700 !important;" class="nav-link" href="' . base_url() . '">Home</a></li>
-          <li class="submenu"><a style="font-family:Quicksand !important; font-size:1rem; font-weight:700 !important;" class="nav-link" href="' . base_url('myproperty') . '">My Property</a></li>
-          <li class="submenu"><a style="font-family:Quicksand !important; font-size:1rem; font-weight:700 !important;" class="nav-link" href="' . base_url('profile') . '">Profile</a></li>
-          <li class="submenu"><a style="font-family:Quicksand !important; font-size:1rem; font-weight:700 !important;" class="nav-link" href="' . base_url('mybooking') . '">My Booking</a></li>
-          <li class="submenu"><a style="font-family:Quicksand !important; font-size:1rem; font-weight:700 !important;" class="nav-link" href="' . base_url("login/logout") . '">Sign Out</a></li>
+          <li class="submenu"><a style="'.$fontFamily.' font-size:1rem; !important;" class="nav-link" href="' . base_url() . '">Home</a></li>
+          <li class="submenu"><a style="'.$fontFamily.' font-size:1rem; !important;" class="nav-link" href="' . base_url('myproperty') . '">My Property</a></li>
+          <li class="submenu"><a style="'.$fontFamily.' font-size:1rem; !important;" class="nav-link" href="' . base_url('profile') . '">Profile</a></li>
+          <li class="submenu"><a style="'.$fontFamily.' font-size:1rem; !important;" class="nav-link" href="' . base_url('mybooking') . '">My Booking</a></li>
+          <li class="submenu"><a style="'.$fontFamily.' font-size:1rem; !important;" class="nav-link btn btn-outline-primary rounded" href="' . base_url("login/logout") . '">Sign Out</a></li>
         ';
       } else {
         echo '
-          <li class="dropdown submenu"><a style="font-family:Quicksand !important; font-size:1rem; font-weight:700 !important;" class="nav-link" href="' . base_url('login') . '">Member</a></li>
-          <li class="dropdown submenu"><a style="font-family:Quicksand !important; font-size:1rem; font-weight:700 !important;" class="nav-link" href="' . base_url('register') . '">Non Member</a></li>
+          <li class="dropdown submenu"><a style="'.$fontFamily.' font-size:1rem; !important;" class="nav-link" href="' . base_url('login') . '">Member</a></li>
+          <li class="dropdown submenu"><a style="'.$fontFamily.' font-size:1rem; !important;" class="nav-link" href="' . base_url('register') . '">Non Member</a></li>
         ';
       }
       ?>

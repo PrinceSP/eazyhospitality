@@ -163,6 +163,7 @@ a#share > .share-text {
   list-style-type: none;
   margin: 0;
   padding: 0;
+  padding-right:30px;
   z-index: 99;
 }
 
