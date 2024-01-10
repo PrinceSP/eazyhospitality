@@ -43,6 +43,7 @@ class Mybooking extends CI_Controller {
     $bookingDetails_session = $this->session->userdata();
     $api_url = $this->config->item('api_url');
     $id = $this->uri->segment(3);
+    $data["status"] = $this->uri->segment(4);
     $url = $api_url . "booking/".$id."/detail";
 
     $ch = curl_init($url);
@@ -61,12 +62,15 @@ class Mybooking extends CI_Controller {
     if (!empty($token)) {
       curl_setopt($ch, CURLOPT_HTTPHEADER, ['Authorization: Bearer ' . $token]);
     }
+
     $resultJson = curl_exec($ch);
     $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
     curl_close($ch);
+
     $resultArray = json_decode($resultJson);
     $data['room'] = $resultArray->data;
     $data['content'] = $this->load->view("view_booking_details", $data, TRUE);
+
     $this->load->view("template", $data);
 	}
 }
