@@ -5,7 +5,7 @@
       $buttons = '
           <hr>
           <div class="booking-details-content">
-            <a type="button" name="buttonReceipt" class="btn btn-success text-light" href="#">Pay Now</a>
+            <a type="button" name="buttonReceipt" class="btn btn-success text-light" href="'.$room->payment_page_url.'">Pay Now</a>
           </div>
           <br>
         </div>
@@ -93,33 +93,6 @@
             <p class="content-detail"><?=$room->date_end?></p>
           </div>
         </div>
-        <!-- <hr>
-         <div class="booking-details-content">
-          <div class="booking-item">
-            <p class="content-label">Payment Method</p>
-            <p class="content-detail"><?=@$json->payment_method?></p>
-          </div>
-          <div class="booking-item">
-            <p class="content-label">Payment Status</p>
-            <p class="content-detail payment-status"><?=@$json->payment_status?></p>
-          </div>
-          <div class="booking-item">
-            <p class="content-label">Transaction Status</p>
-            <p class="content-detail payment-status"><?=@$bookingDetails->transaction_status?></p>
-          </div>
-        </div> -->
-        <!-- <hr>
-        <div class="booking-details-content">
-          <a type="button" name="buttonReceipt" class="btn btn-primary text-light" href="https://dev-eazy.ipnet.co.id/download/receipt/<?=$room->id?>?token=<?=$this->session->userdata('token')?>">Receipt</a>
-          <a type="button" name="buttonConfirmation" class="btn btn-primary text-light" href="https://dev-eazy.ipnet.co.id/download/confirmation/<?=$room->id?>?token=<?=$this->session->userdata('token')?>">Booking Confirmation</a>
-        </div>
-        <br>
-      </div>
-      <br>
-      <div>
-        <p>By clicking this button, you acknowledge that you have read and agreed the Terms & Condition of Eazy Hospitality.</p>
-        <button type="Submit" name="cancellation" class="btn btn-danger">Cancel</button>
-      </div> -->
       <?=$buttons ?>
     </div>
   </div>
