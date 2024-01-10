@@ -1,3 +1,44 @@
+<?php
+  $buttons = "";
+  switch ($status) {
+    case 'Open':
+      $buttons = '
+          <hr>
+          <div class="booking-details-content">
+            <a type="button" name="buttonReceipt" class="btn btn-success text-light" href="#">Pay Now</a>
+          </div>
+          <br>
+        </div>
+        <br>
+        <div>
+          <p>By clicking this button, you acknowledge that you have read and agreed the Terms & Condition of Eazy Hospitality.</p>
+          <button type="Submit" name="cancellation" class="btn btn-danger">Cancel</button>
+        </div>
+      ';
+      break;
+    case 'Expired':
+      $buttons = NULL;
+      break;
+    case 'Cancelled':
+      $buttons = NULL;
+      break;
+    case 'Settled':
+      $buttons = '
+        <hr>
+        <div class="booking-details-content">
+            <a type="button" name="buttonReceipt" class="btn btn-primary text-light" href="https://dev-eazy.ipnet.co.id/download/receipt/' . $room->id . '?token=' . $this->session->userdata('token') . '">Receipt</a>
+            <a type="button" name="buttonConfirmation" class="btn btn-primary text-light" href="https://dev-eazy.ipnet.co.id/download/confirmation/' . $room->id . '?token=' . $this->session->userdata('token') . '">Booking Confirmation</a>
+        </div>
+        <br>
+      </div>';
+
+      break;
+
+    default:
+      // code...
+      break;
+  }
+ ?>
 <main>
   <div class="booking-container">
     <div class="hotel-content">
@@ -67,7 +108,7 @@
             <p class="content-detail payment-status"><?=@$bookingDetails->transaction_status?></p>
           </div>
         </div> -->
-        <hr>
+        <!-- <hr>
         <div class="booking-details-content">
           <a type="button" name="buttonReceipt" class="btn btn-primary text-light" href="https://dev-eazy.ipnet.co.id/download/receipt/<?=$room->id?>?token=<?=$this->session->userdata('token')?>">Receipt</a>
           <a type="button" name="buttonConfirmation" class="btn btn-primary text-light" href="https://dev-eazy.ipnet.co.id/download/confirmation/<?=$room->id?>?token=<?=$this->session->userdata('token')?>">Booking Confirmation</a>
@@ -78,7 +119,8 @@
       <div>
         <p>By clicking this button, you acknowledge that you have read and agreed the Terms & Condition of Eazy Hospitality.</p>
         <button type="Submit" name="cancellation" class="btn btn-danger">Cancel</button>
-      </div>
+      </div> -->
+      <?=$buttons ?>
     </div>
   </div>
 </main>
