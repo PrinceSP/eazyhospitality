@@ -263,6 +263,7 @@ if($this->session->userdata('token') == "")
                      </div>
                      <p style="text-align:justify;">'.$room[$i]->info.'</p>
                      '.$facil.'
+                     <p style="text-align:justify;margin-top:20px;font-style:italic;color:#777;">if more than 2 people please add an extra bed</p>
                    </div>
                  </div>
                  <div class="col-lg-2 col-md-2">
