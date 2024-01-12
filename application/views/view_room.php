@@ -261,7 +261,7 @@ if($this->session->userdata('token') == "")
                        </h3>
                        <span id="'.$room[$i]->id.'" class="detailsInfo">See Details</span>
                      </div>
-                     <p style="text-align:justify;">'.$room[$i]->info.'</p>
+                     <p style="text-align:justify;">'.mb_strimwidth($room[$i]->info, 0, 200, "...").'</p>
                      '.$facil.'
                      <p style="text-align:justify;margin-top:20px;font-style:italic;color:#777;">if more than 2 people please add an extra bed</p>
                    </div>
