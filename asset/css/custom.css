@@ -1267,3 +1267,10 @@ corresponding value from the list below*/
   background: -webkit-linear-gradient(0deg, hsla(217, 100%, 50%, 1) 0%, hsla(205, 100%, 73%, 1) 100%);
   filter: progid: DXImageTransform.Microsoft.gradient( startColorstr="#0061ff", endColorstr="#73C5FF", GradientType=1 );
 }
+
+.password-toggle {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  cursor: pointer;
+}
