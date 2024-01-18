@@ -5,7 +5,16 @@
 <section class="parallax-window" data-parallax="scroll" data-image-src="<?=$projectResult[0]->cover_property_web[0]?>" data-natural-width="1400" data-natural-height="470">
 	<div class="parallax-content-2"></div>
 </section>
+<script>
+function validateInput(inputElement) {
+    var maxValue = parseFloat(inputElement.getAttribute('max'));
+    var enteredValue = parseFloat(inputElement.value);
 
+    if (enteredValue > maxValue) {
+        inputElement.value = maxValue; // Set the value to the maximum if it exceeds the limit
+    }
+}
+</script>
 <main>
  <div class="white_bg">
 	<div class="container margin_60">
@@ -38,7 +47,7 @@
 									<p style="margin:0;padding:0;">Ticket(s) to Entrust:</p>
 									<div class="row justify-content-center">
 										<button type="button" id="decrementButton5" class="btn btn-outline-primary btn-sm">-</button>
-										<input type="number" max="<?= $installmentResult5[3] ?>" id="numberInput5" name="numberInput5" value="0" class="text-center mr-2 ml-2" style="width:25%;">
+										<input type="number" max="<?= $installmentResult5[3] ?>" oninput="validateInput(this)" id="numberInput5" name="numberInput5" value="0" class="text-center mr-2 ml-2" style="width:25%;">
 										<input type="hidden" value="5" name="id_project5"/>
 										<button type="button" id="incrementButton5" class="btn btn-outline-primary btn-sm">+</button>
 									</div>
@@ -73,7 +82,7 @@
 									<p style="margin:0;padding:0;">Ticket(s) to Entrust:</p>
 									<div class="row justify-content-center">
 										<button type="button" id="decrementButton4" class="btn btn-outline-primary btn-sm">-</button>
-										<input type="number" max="<?= $installmentResult4[3] ?>" id="numberInput4" name="numberInput4" value="0" class="text-center mr-2 ml-2" style="width:25%;">
+										<input type="number" max="<?= $installmentResult4[3] ?>" oninput="validateInput(this)" id="numberInput4" name="numberInput4" value="0" class="text-center mr-2 ml-2" style="width:25%;">
 										<input type="hidden" value="4" name="id_project4"/>
 										<button type="button" id="incrementButton4" class="btn btn-outline-primary btn-sm">+</button>
 									</div>
@@ -109,7 +118,7 @@
 									<p style="margin:0;padding:0;">Ticket(s) to Entrust:</p>
 									<div class="row justify-content-center">
 										<button type="button" id="decrementButton7" class="btn btn-outline-primary btn-sm">-</button>
-										<input type="number" max="<?= $installmentResult7[3] ?>" id="numberInput7" name="numberInput7" value="0" class="text-center mr-2 ml-2" style="width:25%;">
+										<input type="number" max="<?= $installmentResult7[3] ?>" oninput="validateInput(this)" id="numberInput7" name="numberInput7" value="0" class="text-center mr-2 ml-2" style="width:25%;">
 										<input type="hidden" value="7" name="id_project7"/>
 										<button type="button" id="incrementButton7" class="btn btn-outline-primary btn-sm">+</button>
 									</div>
