@@ -9,8 +9,8 @@ class Login extends CI_Controller {
 	public function index()
 	{
 		$this->session->set_userdata('previous_page', $_SERVER['HTTP_REFERER']);
-		// $data['content'] = ;
-		$this->load->view("template",$this->load->view("view_login"));
+		$data['content'] = $this->load->view("view_login",[],TRUE);
+		$this->load->view("template",$data);
 	}
 	function logpros()
 	{
@@ -56,7 +56,7 @@ class Login extends CI_Controller {
 
 			$resultArray = json_decode($resultJson);
 			$datares = $resultArray->data;
-			
+
 			$this->session->set_userdata(array("username" => $datares->username));
 			$this->session->set_userdata(array("customer_name" => $datares->customer_name));
 			$this->session->set_userdata(array("ktp" => $datares->id_ktp));
