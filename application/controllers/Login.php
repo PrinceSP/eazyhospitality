@@ -78,7 +78,7 @@ class Login extends CI_Controller {
 				// print_r($previousPage);
 			}
 			// elseif ($previousPage==TRUE && ($previousPage != "http://localhost/eazyhospitality/register/aktifasi" && $previousPage != "https://eazyhospitality.com/register/aktifasi")) {
-			elseif ($previousPage==TRUE && ($previousPage != base_url("/register/aktifasi") && $previousPage != base_url("/register") && $previousPage != base_url("/non_member") && $previousPage != base_url("/login"))) {
+			elseif ($previousPage==TRUE && ($previousPage != base_url("/register/aktifasi") && $previousPage != base_url("/register") && $previousPage != base_url("/non_member") && $previousPage != base_url("/login") && $previousPage != base_url("/forgotpassword") && $previousPage != base_url("/forgotpassword/otp"))) {
 				$this->session->unset_userdata('previous_page');
 		    redirect($previousPage);
 			}
