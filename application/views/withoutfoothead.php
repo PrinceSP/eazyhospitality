@@ -9,6 +9,7 @@
   <title>Eazy Hospitality</title>
   <link rel="shortcut icon" href="<?= base_url() ?>/asset/img/singlemhi.png" type="image/x-icon">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="<?= base_url() ?>/asset/css/custom.css" type="text/css" rel="stylesheet">
 
 </head>
 <body>
