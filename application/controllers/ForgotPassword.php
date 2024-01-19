@@ -9,7 +9,6 @@
       $data_string = array("request" => $forgotPasswordemail);
 
       // Clear session data before API request
-      // $this->session->unset_userdata('usernameForgot');
       $this->session->set_flashdata('success_message', ''); // Clear existing flashdata
 
       $makeApiRequest = function ($url, $updateValue) {
@@ -47,10 +46,6 @@
       $newPassword = $this->input->post('newPassword');
       $url = $api_url."users/forgot_password";
       $data_string = array("otp" => implode($otp),"request"=>$this->session->userdata("usernameForgot"),"password"=>$newPassword);
-      print_r($data_string);
-      // die(0);
-      // $this->session->unset_userdata('usernameForgot');
-      // $this->session->set_flashdata('success_message', ''); // Clear existing flashdata
 
       $makeApiRequest = function ($url, $updateValue) {
         $ch = curl_init($url);
@@ -66,15 +61,16 @@
       };
 
       $result = $makeApiRequest($url, $data_string);
-      print_r($result);
 
       // Check for success message in the API response
       if (isset($result->message) && $result->message == "OTP not valid") {
         $this->input->post('otp', null);
         $this->input->post('newPassword', null);
         $this->session->set_flashdata('success_message', 'Request not success.');
+      }else{
+        $this->session->set_flashdata('success_message', 'Password successfully reset');
+        $this->session->unset_userdata('usernameForgot');
       }
-      $this->session->set_flashdata('success_message', 'Password successfully reset');
 
       // Load the view
       $data['content'] = $this->load->view("view_otp", [], TRUE);
