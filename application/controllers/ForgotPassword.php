@@ -6,10 +6,10 @@
       $api_url = $this->config->item('api_url');
       $forgotPasswordemail = $this->input->post('forgotPasswordemail');
       $url = $api_url . "users/forgot_password/request";
-      $data_string = array("username" => $forgotPasswordemail);
+      $data_string = array("request" => $forgotPasswordemail);
 
       // Clear session data before API request
-      $this->session->unset_userdata('usernameForgot');
+      // $this->session->unset_userdata('usernameForgot');
       $this->session->set_flashdata('success_message', ''); // Clear existing flashdata
 
       $makeApiRequest = function ($url, $updateValue) {
@@ -43,13 +43,14 @@
     }
     public function otp() {
       $api_url = $this->config->item('api_url');
-      $otp = $this->input->post('otp');
+      $otp = array($this->input->post('otp1'),$this->input->post('otp2'),$this->input->post('otp3'),$this->input->post('otp4'));
       $newPassword = $this->input->post('newPassword');
       $url = $api_url."users/forgot_password";
-      $data_string = array("otp" => $otp,"username"=>$this->session->userdata("usernameForgot"),"password"=>$newPassword);
-
-      $this->session->unset_userdata('usernameForgot');
-      $this->session->set_flashdata('success_message', ''); // Clear existing flashdata
+      $data_string = array("otp" => implode($otp),"request"=>$this->session->userdata("usernameForgot"),"password"=>$newPassword);
+      print_r($data_string);
+      // die(0);
+      // $this->session->unset_userdata('usernameForgot');
+      // $this->session->set_flashdata('success_message', ''); // Clear existing flashdata
 
       $makeApiRequest = function ($url, $updateValue) {
         $ch = curl_init($url);
@@ -65,16 +66,15 @@
       };
 
       $result = $makeApiRequest($url, $data_string);
-
-      $this->session->set_userdata("usernameForgot", $otp);
+      print_r($result);
 
       // Check for success message in the API response
       if (isset($result->message) && $result->message == "OTP not valid") {
         $this->input->post('otp', null);
         $this->input->post('newPassword', null);
-        $this->session->set_flashdata('success_message', 'Password reset information has been sent successfully to the associated email.');
+        $this->session->set_flashdata('success_message', 'Request not success.');
       }
-      $this->session->set_flashdata('success_message', 'Request not success.');
+      $this->session->set_flashdata('success_message', 'Password successfully reset');
 
       // Load the view
       $data['content'] = $this->load->view("view_otp", [], TRUE);
