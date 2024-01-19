@@ -1274,3 +1274,37 @@ corresponding value from the list below*/
   top: 10px;
   cursor: pointer;
 }
+
+.css-1ueqzyg {
+  position: absolute;
+  -webkit-transform: translate(-50%, -50%);
+  -moz-transform: translate(-50%, -50%);
+  -ms-transform: translate(-50%, -50%);
+  transform: translate(-50%, -50%);
+  top: 80%;
+  left: 10%;
+  width: 300px;
+  height: 300px;
+  -webkit-filter: blur(80px);
+  filter: blur(80px);
+  background: radial-gradient(circle at 50% 50%, #444bf7, #444bf700);
+  opacity: 0.7;
+  border-radius:"50% 200% 40% 80%"
+}
+
+.css-10gqqxt {
+  position: absolute;
+  -webkit-transform: translate(-50%, -50%);
+  -moz-transform: translate(-50%, -50%);
+  -ms-transform: translate(-50%, -50%);
+  transform: translate(-50%, -50%);
+  top: 20%;
+  left: 90%;
+  width: 200px;
+  height: 200px;
+  -webkit-filter: blur(80px);
+  filter: blur(80px);
+  background: radial-gradient(circle at 50% 50%, rgba(76, 0, 255, 1), #4c00ff00);
+  opacity: .7;
+  border-radius:"50% 200% 40% 80%"
+}
