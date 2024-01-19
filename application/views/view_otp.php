@@ -1,6 +1,8 @@
 <div class="container d-flex flex-column">
   <div class="row align-items-center justify-content-center min-vh-100 g-0">
-    <div class="col-12 col-md-8 col-lg-4 border-top border-3 border-primary">
+    <div class="col-12 col-md-8 col-lg-5 border-top border-3 border-primary position-relative">
+      <div class="css-1ueqzyg"></div>
+      <div class="css-10gqqxt"></div>
       <div class="card shadow-sm">
         <div class="card-body">
           <?php
@@ -14,6 +16,7 @@
                 setTimeout(function () {
                   document.getElementById("successMessage").style.display = "none";
                   <?php echo json_encode($this->session->set_flashdata('success_message', null)); ?>;
+                  window.location.href = '<?= base_url('login') ?>';
                 }, 5000);
               </script>
           <?php endif; ?>
