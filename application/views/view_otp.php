@@ -21,10 +21,10 @@
           <form id="otpForm" method="post" action="<?= base_url('forgotpassword/otp')?>">
             <div class="form-group">
               <div class="d-flex mb-4">
-                <input type="text" name="otp1" class="form-control text-center" id="otp1" maxlength="1" pattern="\d" placeholder="0" oninput="moveNextInput(this,'otp2')" required>
-                <input type="text" name="otp2" class="form-control text-center" id="otp2" maxlength="1" pattern="\d" placeholder="0" oninput="moveNextInput(this,'otp3')" required>
-                <input type="text" name="otp3" class="form-control text-center" id="otp3" maxlength="1" pattern="\d" placeholder="0" oninput="moveNextInput(this,'otp4')" required>
-                <input type="text" name="otp4" class="form-control text-center" id="otp4" maxlength="1" pattern="\d" placeholder="0" oninput="moveNextInput(this,null)" required>
+                <input type="text" name="otp1" class="form-control text-center" id="otp1" maxlength="1" placeholder="0" oninput="moveNextInput(this,'otp2')" required>
+                <input type="text" name="otp2" class="form-control text-center" id="otp2" maxlength="1" placeholder="0" oninput="moveNextInput(this,'otp3')" required>
+                <input type="text" name="otp3" class="form-control text-center" id="otp3" maxlength="1" placeholder="0" oninput="moveNextInput(this,'otp4')" required>
+                <input type="text" name="otp4" class="form-control text-center" id="otp4" maxlength="1" placeholder="0" oninput="moveNextInput(this,null)" required>
               </div>
             </div>
             <!-- New Password and Verify Password Fields -->
