@@ -16,7 +16,7 @@
   <?= @$js ?>
   <script type="text/javascript">
     function moveNextInput(currentInput,nextInput){
-      const maxLength = Number(currentInput.getAttribute('maxLength'))
+      const maxLength = currentInput.getAttribute('maxLength').length
       const currentLength = currentInput.value.length
       if (currentLength === maxLength && nextInput) {
         document.getElementById(nextInput).focus()
