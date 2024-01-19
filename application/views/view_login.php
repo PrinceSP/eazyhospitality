@@ -22,7 +22,7 @@
                   <input style="font-family:Quicksand;" type="password" class="form-control" name="password" placeholder="Enter your Password">
                 </div>
 								<p class="small">
-									<a style="font-family:Quicksand;font-size:0.875rem;" href="<?=base_url()?>forgotpassword">Forgot Password?</a>
+									<a style="font-family:Quicksand;font-size:0.875rem;" href="<?=base_url("forgotpassword")?>">Forgot Password?</a>
 								</p>
 								<br/>
                 <input style="font-family:Quicksand;font-size:1.187rem;font-weight:900;margin-top:10px;" type="submit" class="btn btn-primary col-12" value="Log in">
