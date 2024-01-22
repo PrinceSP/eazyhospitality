@@ -78,7 +78,6 @@ a#share > .share-text {
   background-color: #4d536d;
 }
 .preview-container::before{
-  /* border-radius:0.625rem 0.625rem 0 0; */
   top:0;
 }
 .preview-container::after{
@@ -102,7 +101,6 @@ a#share > .share-text {
 #title .room_type_callout{
   width: auto;
   padding:4px 8px;
-  /* background-color:#789bfa; */
   background-color:#444;
   color:#fff;
   margin-left:15px;
@@ -152,7 +150,6 @@ a#share > .share-text {
   overflow: hidden;
   position: fixed;
   top: 0;
-  /* max-height:auto; */
   width: 100%;
   z-index: 3;
 }
@@ -316,11 +313,10 @@ a#share > .share-text {
 
 /* The Modal (background) */
 .modal {
-  display: none; /* Hidden by default */
-  position: fixed; /* Stay in place */
+  display: none;
+  position: fixed;
   align-items: center;
-  z-index: 99 !important; /* Sit on t op */
-  /* padding-top: 100px; */
+  z-index: 99 !important;
   left: 0;
   top: 0;
   width: 100%; /* Full width */
@@ -336,7 +332,6 @@ a#share > .share-text {
   align-items: center;
   justify-content: center;
   z-index: 99 !important; /* Sit on t op */
-  /* padding-top: 100px;  */
   left: 0;
   top: 0;
   width: 100%; /* Full width */
@@ -438,7 +433,6 @@ a#share > .share-text {
 
 .containerDesc{
   width: 100%;
-  /* background: red; */
   height: 375px;
   display: flex;
   flex-direction: row;
@@ -786,7 +780,6 @@ corresponding value from the list below*/
 
 #menu-tabs-profile{
   width:18.75rem;
-  /* background-color: #CDF5FE; */
   display: flex;
   flex-direction:column;
   padding:20px 22px;
@@ -809,16 +802,60 @@ corresponding value from the list below*/
   display: none;
 }
 
-#content-details .tabs__content {
+#content-details .tabs__content{
   display: none;
+}
+
+#submitChangePassword{
+  display:flex;
+  flex-direction:column;
+  gap:0;
+}
+#submitChangePassword > *{
+  gap:0;
+}
+#submitChangePassword button{
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  font-size: 1.25rem;
+  font-weight: 400;
+  line-height: 1.5;
+  color: #fff;
+  text-align: center;
+  text-decoration: none;
+  vertical-align: middle;
+  cursor: pointer;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  user-select: none;
+  border: 1 solid ##0d6efd;
+  border-radius: 0.5rem;
+  background-color: #0d6efd;
+  transition: color .15s ease-in-out,background-color .15s ease-in-out,border-color .15s ease-in-out,box-shadow .15s ease-in-out;
+}
+
+#submitChangePassword input{
+  display: block;
+  width: 100%;
+  height:50px;
+  padding: 0.375rem 0.75rem;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.5;
+  color: #212529;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  background-color: #fff;
+  background-clip: padding-box;
+  border: 1px solid #dee2e6;
+  border-radius: 0.375rem;
+  transition: border-color .15s ease-in-out,box-shadow .15s ease-in-out;
 }
 
 .tabs__radio:checked + .tabs__label {
   font-weight: bold;
-  /* color: #009578; */
   color: #0071E1;
-
-  /* border-left: 2px solid #009578; */
   background-color:#E9F0FF;
   border-radius:20px;
 }
@@ -976,16 +1013,6 @@ corresponding value from the list below*/
   grid-gap: 10px; /* Adjust the gap as needed */
 }
 
-
-#countryCodeSelect{
-  width:70px !important;
-  display: flex;
-  align-items:center;
-  justify-content: center;
-  height: 100%;
-  font-size:0.875rem;
-}
-
 .userInfo{
   align-items: flex-start;
   flex-direction:row;
@@ -1045,7 +1072,8 @@ corresponding value from the list below*/
   flex-direction: column;
 }
 
-.membership{
+/* membership styles start */
+.membership,#submitChangePassword{
   display:flex;
   flex-direction:column;
   max-height:auto;
@@ -1054,7 +1082,6 @@ corresponding value from the list below*/
 #tabs2 {
   display: flex;
   flex-wrap: wrap;
-  /* max-width: 400px; */
   font-family: sans-serif;
   gap:10px;
 }
@@ -1123,7 +1150,6 @@ corresponding value from the list below*/
 
 #tabs2 table tbody {
   flex-direction: column;
-  /* min-height: 150px; */
   height: auto;
   max-height: 400px;
   border-bottom: 2px solid #009879;
@@ -1146,7 +1172,9 @@ corresponding value from the list below*/
 #tabs2 table tbody tr:nth-of-type(even){
   background-color: #f3f3f3;
 }
+/* membership styles end*/
 
+/* Bank account styles start*/
 #editBankBtn,
 #editProfileBtn{
   width:80px;
@@ -1172,6 +1200,7 @@ corresponding value from the list below*/
 #editProfileBtn svg{
   gap:0;
 }
+/* Bank account styles end*/
 
 .booking-container{
   padding-top:120px;
