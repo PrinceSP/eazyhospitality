@@ -12,21 +12,23 @@
               <hr>
               <br/>
               <br/>
+							<?php
+							$fontFamily= "font-family: Optimistic Text,-apple-system,ui-sans-serif,system-ui,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica Neue,Arial,Noto Sans,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;";
+							 ?>
               <form method="post" action="<?=base_url('non_member/lognonmember')?>">
                 <div class="form-group">
-                  <label style="font-family:Quicksand;font-size:0.875rem;font-weight:700;">Email / Mobile Number</label>
-                  <input style="font-family:Quicksand;" type="text" class="form-control " name="email" placeholder="Enter your Email or Mobile Number">
+                  <label style="<?=$fontFamily ?>font-size:0.875rem;font-weight:700;">Email / Mobile Number</label>
+                  <input style="<?=$fontFamily ?>" type="text" class="form-control " name="email" placeholder="Enter your Email or Mobile Number">
                 </div>
                 <div class="form-group">
-                  <label style="font-family:Quicksand;font-size:0.875rem;font-weight:700;">Password</label>
-                  <input style="font-family:Quicksand;" type="password" class="form-control " name="password" placeholder="Enter your Password">
+                  <label style="<?=$fontFamily ?>font-size:0.875rem;font-weight:700;">Password</label>
+                  <input style="<?=$fontFamily ?>" type="password" class="form-control " name="password" placeholder="Enter your Password">
                 </div>
 								<p class="small">
-									<a style="font-family:Quicksand;font-size:0.875rem;" href="#">Forgot Password?</a>
+									<a style="<?=$fontFamily ?>font-size:0.875rem;" href="<?=base_url("forgotpassword")?>">Forgot Password?</a>
 								</p>
 								<br/>
-
-                <input style="font-family:Quicksand;font-size:1.187rem;font-weight:900;margin-top:10px;" type="submit" class="btn_full" value="Sign IN">
+                <input style="<?=$fontFamily ?>font-size:1.187rem;font-weight:900;margin-top:10px;" type="submit" class="btn_full" value="Sign IN">
               </form>
             </div>
           </div>
