@@ -17,8 +17,8 @@
 							 ?>
               <form method="post" action="<?=base_url('non_member/lognonmember')?>">
                 <div class="form-group">
-                  <label style="<?=$fontFamily ?>font-size:0.875rem;font-weight:700;">Email / Mobile Number</label>
-                  <input style="<?=$fontFamily ?>" type="text" class="form-control " name="email" placeholder="Enter your Email or Mobile Number">
+                  <label style="<?=$fontFamily ?>font-size:0.875rem;font-weight:700;">Username</label>
+                  <input style="<?=$fontFamily ?>" type="text" class="form-control " name="email" placeholder="Email / Mobile Number / NIK">
                 </div>
                 <div class="form-group">
                   <label style="<?=$fontFamily ?>font-size:0.875rem;font-weight:700;">Password</label>

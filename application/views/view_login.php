@@ -17,8 +17,8 @@
 							 ?>
               <form method="post" action="<?=base_url('login/logpros')?>">
                 <div class="form-group">
-                  <label style="<?=$fontFamily ?>font-size:0.875rem;">Email / Mobile Number</label>
-                  <input style="<?=$fontFamily ?>" type="text" class="form-control " name="email" placeholder="Enter your Email or Mobile Number">
+                  <label style="<?=$fontFamily ?>font-size:0.875rem;">Username</label>
+                  <input style="<?=$fontFamily ?>" type="text" class="form-control " name="email" placeholder="Email / Mobile Number / NIK">
                 </div>
                 <div class="form-group">
                   <label style="<?=$fontFamily ?>font-size:0.875rem;">Password</label>
