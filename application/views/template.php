@@ -10,9 +10,6 @@
 
   <!-- Favicons -->
   <link rel="shortcut icon" href="<?= base_url() ?>/asset/img/singlemhi.png" type="image/x-icon">
-  <link href='https://fonts.googleapis.com/css?family=Quicksand' rel='stylesheet'>
-  <link href="https://fonts.googleapis.com/css?family=Gochi+Hand|Montserrat:300,400,700" rel="stylesheet">
-
   <!-- COMMON CSS -->
   <link href="<?= base_url() ?>/asset/css/bootstrap.min.css" rel="stylesheet">
   <link href="<?= base_url() ?>/asset/css/style.css" rel="stylesheet">
@@ -158,7 +155,6 @@
 
     <!-- End main -->
   <?php
-  // var_dump($this->uri->segment('3'));
     if (current_url() == base_url('profile') || current_url() == base_url('login')) {
       echo NULL;
    } else{?>
@@ -266,7 +262,6 @@
     <script src="https://kit.fontawesome.com/ae07725800.js" crossorigin="anonymous"></script>
 
     <script>
-      // Get the modal
       const modal = document.getElementById("myModal");
       const descModal = document.getElementById("descModal");
       const inTheArea = document.getElementById("inTheArea");
@@ -332,16 +327,6 @@
         inTheArea.style.display = "flex";
         document.getElementById('mainContent').style.zIndex=5;
       })
-      // document.getElementsByClassName("readMoreBtn")[2].addEventListener("click", function(e){
-      //   e.preventDefault()
-      //   projectMaps.style.display = "block";
-      //   document.getElementById('mainContent').style.zIndex=5;
-      // })
-      // document.getElementById("exitMaps").addEventListener("click", function(e){
-      //   e.preventDefault()
-      //   projectMaps.style.display = "none";
-      //   document.getElementById('mainContent').style.zIndex=1;
-      // })
       span[0].onclick = function() {
         modal.style.display = "none";
         extrustProperty.style.display = "none";
@@ -351,37 +336,7 @@
         inTheArea.style.display = "none";
         document.getElementById('mainContent').style.zIndex=1;
       };
-
-      // document.getElementById("gmp-arrow").addEventListener('click',function(e){
-      //   if(this.dataset.clicked){
-      //     this.removeAttribute("data-clicked");
-      //     this.classList.add('toggleMapDescRight')
-      //     this.classList.remove('toggleMapDescLeft')
-      //     document.getElementById('gmp-desc').style.width="0%";
-      //     document.getElementById('gmp-map').style.width="100%"
-      //   }else{
-      //     this.setAttribute("data-clicked", "true");
-      //     this.classList.remove('toggleMapDescRight')
-      //     this.classList.add('toggleMapDescLeft')
-      //     document.getElementById('gmp-desc').style.width="30%";
-      //     document.getElementById('gmp-map').style.width="70%"
-      //   }
-      // })
-      // }));
     </script>
-
-    <!-- <script>
-      document.querySelector('[name="other"]').addEventListener('change',function(e){
-        e.preventDefault();
-        const textArea = document.getElementById("message_contact")
-        // console.log(this.checked);
-        if (this.checked===true) {
-          textArea.style.display = "block"
-        }else{
-          textArea.style.display = "none"
-        }
-      })
-    </script> -->
 
     <script>
       "use strict";
@@ -407,13 +362,10 @@
             },
           ],
         ]
-        // console.log("lat:",locationDatas[id==5 ? 0 : (id==4?1:2)][0].latitude,"long",locationDatas[id==5 ? 0 : (id==4?1:2)][0].longitude);
         const myLatLng = {
           lat: locationDatas[id == 5 ? 0 : (id == 4 ? 1: 2)][0].latitude,
           lng: locationDatas[id == 5 ? 0 : (id == 4 ? 1: 2)][0].longitude
         };
-        // console.log("asdfsadflkasdf",id);
-        // console.log(myLatLng);
         const mapView = new google.maps.Map(document.getElementById("gmp-map"), {
           zoom: 14,
           center: myLatLng,
@@ -427,22 +379,6 @@
           title: "My location"
         });
       }
-    </script>
-
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.8/css/intlTelInput.css">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.8/js/intlTelInput.min.js"></script>
-
-    <script>
-      // Fetch and populate the country codes
-      const countryCodeSelect = document.getElementById("countryCodeSelect");
-      const allCountries = window.intlTelInputGlobals.getCountryData();
-
-      allCountries.forEach(country => {
-        const option = document.createElement("option");
-        option.value = `${country.dialCode}`;
-        option.text = `+${country.dialCode}`;
-        countryCodeSelect.appendChild(option);
-      });
     </script>
 
     <script>
