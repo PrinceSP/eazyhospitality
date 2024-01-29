@@ -7773,6 +7773,7 @@ button.bg-dark:focus {
 
 .position-absolute {
   position: absolute !important;
+  right:5% !important;
 }
 
 .position-fixed {
