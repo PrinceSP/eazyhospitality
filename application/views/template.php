@@ -14,6 +14,8 @@
   <link href="<?= base_url() ?>/asset/css/bootstrap.min.css" rel="stylesheet">
   <link href="<?= base_url() ?>/asset/css/style.css" rel="stylesheet">
   <link href="<?= base_url() ?>/asset/css/vendors.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
   <!-- CUSTOM CSS -->
   <link href="<?= base_url() ?>/asset/css/custom.css" type="text/css" rel="stylesheet">
 
@@ -336,6 +338,22 @@
         inTheArea.style.display = "none";
         document.getElementById('mainContent').style.zIndex=1;
       };
+    </script>
+
+    <script type="text/javascript">
+      const togglePassword = document.querySelector('#togglePassword');
+      const password = document.querySelector('#passwords');
+      togglePassword.addEventListener('click', function() {
+        console.log(this);
+          // Toggle the type attribute using
+          // getAttribure() method
+          const type = password
+              .getAttribute('type') === 'password' ?
+              'text' : 'password';
+          password.setAttribute('type', type);
+          // Toggle the eye and bi-eye icon
+          this.classList.toggle('bi-eye');
+      });
     </script>
 
     <script>
