@@ -28,7 +28,7 @@
 									<a style="<?=$fontFamily ?>font-size:0.875rem;" href="<?=base_url("forgotpassword")?>">Forgot Password?</a>
 								</p>
 								<br/>
-                <input style="<?=$fontFamily ?>font-size:1.187rem;font-weight:900;margin-top:10px;" type="submit" class="btn_full" value="Sign IN">
+                <input style="<?=$fontFamily ?>font-size:1.187rem;font-weight:900;margin-top:10px;" type="submit" class="btn_full" value="Log in">
               </form>
             </div>
           </div>
