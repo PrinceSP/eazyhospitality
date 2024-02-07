@@ -779,7 +779,7 @@ corresponding value from the list below*/
 }
 
 #menu-tabs-profile{
-  width:18.75rem;
+  width:21.875rem;
   display: flex;
   flex-direction:column;
   padding:20px 22px;
@@ -800,6 +800,10 @@ corresponding value from the list below*/
 
 #menu-tabs-profile .tabs__radio {
   display: none;
+}
+
+#content-details{
+  width:100%;
 }
 
 #content-details .tabs__content{
@@ -858,10 +862,6 @@ corresponding value from the list below*/
   color: #0071E1;
   background-color:#E9F0FF;
   border-radius:20px;
-}
-
-#user-profile{
-  display: flex;
 }
 
 #user-profile .title {
@@ -927,9 +927,11 @@ corresponding value from the list below*/
 }
 
 #contents_info{
-  display: flex;
-  flex-direction:column;
+  display: grid;
+  grid-template-columns: repeat(2,250px);
+  grid-template-rows: auto;
 }
+
 #contents_info > div{
   /* gap:0; */
   display: flex;
@@ -1055,22 +1057,6 @@ corresponding value from the list below*/
   display: flex;
   flex-direction:column;
 }
-#bank-information .personalInfo #contents_info,
-#general-information .personalInfo #contents_info{
-  display: grid;
-  grid-template-columns: repeat(2,250px);
-  grid-template-rows: auto;
-}
-
-#user-content{
-  padding:0;
-  margin:0;
-  margin-top:40px;
-  width:100%;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-}
 
 /* membership styles start */
 .membership,#submitChangePassword{
@@ -1163,7 +1149,6 @@ corresponding value from the list below*/
 #tabs2 table tbody tr td,
 #tabs2 table thead tr th {
   width: 100%;
-  /* border: 1px solid #ddd; */
   text-align: left !important;
   margin: 0;
   padding: 8px;
@@ -1201,6 +1186,84 @@ corresponding value from the list below*/
   gap:0;
 }
 /* Bank account styles end*/
+
+@media (max-width:37.5em) {
+  #user-profile{
+    flex-direction:column;
+  }
+
+  #menu-tabs-profile{
+    width:100%;
+    gap:10px;
+    border:none;
+    padding:20px 0;
+  }
+
+  #menu-tabs-profile .tabs__label {
+    cursor: pointer;
+    width:100%;
+    font-size:1.25em;
+    padding:10px 0;
+    border:none;
+    border-bottom: 1px solid #ccc;
+    position:relative;
+  }
+
+  .tabs__radio:checked + .tabs__label {
+    font-weight: bold;
+    font-size:1.375em;
+    background-color:transparent;
+    color:#000;
+    border-radius:0;
+    position:relative;
+  }
+
+  .tabs__label::after {
+    font-family:'Bootstrap-icons';
+    font-size:1.25rem;
+    content:"\F138";
+    position:absolute;
+    right:0;
+  }
+
+  /* #content-details .tabs__content{
+    display: flex;
+  } */
+
+  #general-information{
+    width:100%;
+  }
+
+  .userInfo{
+    width: 100%;
+    flex-direction:column;
+    align-items: center;
+    justify-content:space-between !important;
+    position:relative;
+  }
+
+  .userInfocontent{
+    width: inherit;
+    display: flex;
+    flex-direction:column;
+    align-items:center;
+  }
+
+  #editProfileBtn{
+    position:absolute;
+    right:6%;
+  }
+
+  #contents_info{
+    display: flex;
+    flex-direction:column;
+    height: auto;
+  }
+
+  .content-items{
+    height:auto;
+  }
+}
 
 .booking-container{
   padding-top:120px;
