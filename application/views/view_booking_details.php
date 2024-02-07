@@ -26,8 +26,8 @@
       $buttons = '
         <hr>
         <div class="booking-details-content">
-            <a type="button" name="buttonReceipt" class="btn btn-primary text-light" href="https://admin.eazyproperty.co.id/download/receipt/' . $room->id . '?token=' . $this->session->userdata('token') . '">Receipt</a>
-            <a type="button" name="buttonConfirmation" class="btn btn-primary text-light" href="https://admin.eazyproperty.co.id/download/confirmation/' . $room->id . '?token=' . $this->session->userdata('token') . '">Booking Confirmation</a>
+          <a type="button" name="buttonReceipt" class="btn btn-primary text-light" href="'.$room->receipt.'"><i class="mr-2 bi bi-download"></i>Download Receipt </a>
+          <a type="button" name="buttonConfirmation" class="btn btn-outline-secondary text-dark" href="'.$room->confirmation.'">Booking Confirmation <i class="ml-2 bi bi-download"></i></a>
         </div>
         <br>
       </div>';
