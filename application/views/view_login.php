@@ -26,7 +26,7 @@
 								<i class="bi bi-eye-slash position-absolute" style="font-size: 1.25rem;" id="togglePassword"></i>
               </div>
 							<p class="small">
-								<a style="<?=$fontFamily ?>font-size:0.875rem;" href="<?=base_url("forgotpassword")?>">Forgot Password?</a>
+								<a style="<?=$fontFamily ?>font-size:0.875rem;text-decoration:underline;" href="<?=base_url("forgotpassword")?>">Forgot Password?</a>
 							</p>
 							<br/>
               <input style="<?=$fontFamily ?>font-size:1.187rem;font-weight:600;margin-top:10px;" type="submit" class="btn btn-primary col-12" value="Log in">
