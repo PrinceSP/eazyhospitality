@@ -2,7 +2,6 @@
   $api_img = $this->config->item('api_img');
   $tnc=$this->session->userdata("tnc");
   $tncDisplay=$tnc == "0" ? "display:flex;" : "display:none;";
-  // print_r($tncDisplay);
  ?>
 
  <div id="carousel-home">
