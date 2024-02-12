@@ -16,20 +16,20 @@
 						$fontFamily= "font-family: Optimistic Text,-apple-system,ui-sans-serif,system-ui,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica Neue,Arial,Noto Sans,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;";
 						 ?>
             <form method="post" action="<?=base_url('login/logpros')?>">
-              <div class="form-group">
-                <label style="<?=$fontFamily ?>font-size:0.875rem;">Username</label>
-                <input style="<?=$fontFamily ?>" type="text" class="form-control " name="email" placeholder="Email / Mobile Number / NIK">
+              <div class="customize">
+                <input style="<?=$fontFamily ?>" type="text" placeholder="E-mail, mobile number, or NIK" name="email" class="mb-3" required>
               </div>
-              <div class="form-group position-relative">
-                <label style="<?=$fontFamily ?>font-size:0.875rem;">Password</label>
-                <input style="<?=$fontFamily ?>" id="passwords" type="password" class="form-control" name="password" placeholder="Enter your Password">
-								<i class="bi bi-eye-slash position-absolute" style="font-size: 1.25rem;" id="togglePassword"></i>
+              <div class="customize">
+                <input style="<?=$fontFamily ?>" id="passwords" placeholder="Enter your Password" type="password" name="password" class="mb-3" required>
+								<i class="bi bi-eye-slash" style="font-size: 1.25rem;" id="togglePassword"></i>
               </div>
 							<p class="small">
 								<a style="<?=$fontFamily ?>font-size:0.875rem;text-decoration:underline;" href="<?=base_url("forgotpassword")?>">Forgot Password?</a>
 							</p>
 							<br/>
-              <input style="<?=$fontFamily ?>font-size:1.187rem;font-weight:600;margin-top:10px;" type="submit" class="btn btn-primary col-12" value="Log in">
+              <div class="customize">
+                <button style="<?=$fontFamily ?>font-size:1.187rem;font-weight:600;" type="submit" name="loginSubmit" class="btn btn-primary col-md-12">Login</button>
+              </div>
             </form>
           </div>
         </div>
