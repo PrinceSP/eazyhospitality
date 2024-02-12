@@ -13,15 +13,28 @@
             <br/>
             <br/>
 						<?php
-						$fontFamily= "font-family: Optimistic Text,-apple-system,ui-sans-serif,system-ui,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica Neue,Arial,Noto Sans,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;";
-						 ?>
+						 $fontFamily= "font-family: Optimistic Text,-apple-system,ui-sans-serif,system-ui,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica Neue,Arial,Noto Sans,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;";
+						?>
             <form method="post" action="<?=base_url('login/logpros')?>">
-              <div class="customize">
-                <input style="<?=$fontFamily ?>" type="text" placeholder="E-mail, mobile number, or NIK" name="email" class="mb-3" required>
+              <div class="inputBox">
+                <input
+                  type="text"
+                  name="email"
+                  oninput="this.setAttribute('value', this.value);"
+                  required
+                />
+                <label>email, ID, or mobile phone</label>
               </div>
-              <div class="customize">
-                <input style="<?=$fontFamily ?>" id="passwords" placeholder="Enter your Password" type="password" name="password" class="mb-3" required>
-								<i class="bi bi-eye-slash" style="font-size: 1.25rem;" id="togglePassword"></i>
+              <div class="inputBox">
+                <input
+                  type="password"
+                  name="password"
+                  id="passwords"
+                  oninput="this.setAttribute('value', this.value);"
+                  required
+                />
+                <label>Password</label>
+                <i class="bi bi-eye-slash" style="font-size: 1.25rem;" id="togglePassword"></i>
               </div>
 							<p class="small">
 								<a style="<?=$fontFamily ?>font-size:0.875rem;text-decoration:underline;" href="<?=base_url("forgotpassword")?>">Forgot Password?</a>
