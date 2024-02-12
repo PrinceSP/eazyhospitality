@@ -73,7 +73,7 @@ if($this->session->userdata('token') == "")
                          <div class="col-md-6">
                            <div class="form-group">
                              <label><i class="icon-calendar-7"></i> Check-Out</label>
-                             <input class="date-pick form-control checkoutInput" id="checkout" data-date-format="yyyy-mm-dd" name="end_date" type="text" value="<?=$datapost["end_date"]?>">
+                             <input class="date-pick form-control checkoutInput" id="checkout" data-date-format="yyyy-mm-dd" name="end_date" type="text" value="<?=$datapost["end_date"]?>" max="2024-05-31">
                            </div>
                          </div>
                        </div>
