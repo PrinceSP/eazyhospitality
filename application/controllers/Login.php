@@ -28,12 +28,9 @@ class Login extends CI_Controller {
 		curl_setopt($ch, CURLOPT_POSTFIELDS, $data_string);
 		curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
 
-
 		$resultJson = curl_exec($ch);
 		$httpCode = curl_getinfo($ch);
 		$result = json_decode($resultJson);
-		// print_r($result);
-		// die(0);
 
 		curl_close($ch);
 
@@ -41,7 +38,6 @@ class Login extends CI_Controller {
 		if($status == "1")
 		{
 			$url = $api_url."users/profile";
-
 			$ch=curl_init($url);
 
 			curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, 0);
@@ -75,10 +71,7 @@ class Login extends CI_Controller {
 			if ($previousPage==TRUE && $truest == 1) {
 				$this->session->unset_userdata('previous_page');
 				redirect(base_url());
-				// print_r($previousPage);
-			}
-			// elseif ($previousPage==TRUE && ($previousPage != "http://localhost/eazyhospitality/register/aktifasi" && $previousPage != "https://eazyhospitality.com/register/aktifasi")) {
-			elseif ($previousPage==TRUE && ($previousPage != base_url("/register/aktifasi") && $previousPage != base_url("/register") && $previousPage != base_url("/non_member") && $previousPage != base_url("/login") && $previousPage != base_url("/forgotpassword") && $previousPage != base_url("/forgotpassword/otp"))) {
+			} elseif ($previousPage==TRUE && ($previousPage != base_url("/register/aktifasi") && $previousPage != base_url("/register") && $previousPage != base_url("/non_member") && $previousPage != base_url("/login") && $previousPage != base_url("/forgotpassword") && $previousPage != base_url("/forgotpassword/otp"))) {
 				$this->session->unset_userdata('previous_page');
 		    redirect($previousPage);
 			}
