@@ -25,10 +25,12 @@
                   <input style="<?=$fontFamily ?>" type="password" class="form-control " name="password" placeholder="Enter your Password">
                 </div>
 								<p class="small">
-									<a style="<?=$fontFamily ?>font-size:0.875rem;" href="<?=base_url("forgotpassword")?>">Forgot Password?</a>
+									<a style="<?=$fontFamily ?>font-size:0.875rem;text-decoration:underline;" href="<?=base_url("forgotpassword")?>">Forgot Password?</a>
 								</p>
 								<br/>
-                <input style="<?=$fontFamily ?>font-size:1.187rem;font-weight:900;margin-top:10px;" type="submit" class="btn_full" value="Log in">
+								<div class="customize">
+	                <button style="<?=$fontFamily ?>font-size:1.187rem;font-weight:600;" type="submit" name="loginSubmit" class="btn btn-primary col-md-12">Login</button>
+	              </div>
               </form>
             </div>
           </div>
