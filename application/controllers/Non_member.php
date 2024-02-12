@@ -9,7 +9,9 @@ class Non_member extends CI_Controller {
 	public function index()
 	{
 		$this->session->set_userdata('previous_page', $_SERVER['HTTP_REFERER']);
-		$this->load->view("template",$this->load->view("view_non_member"));
+		$data['content'] = $this->load->view("view_non_member",[],TRUE);
+		$this->load->view("template",$data);
+
 	}
 	function lognonmember()
 	{
@@ -79,7 +81,6 @@ class Non_member extends CI_Controller {
 		{
 			$this->session->set_flashdata('lognonmember', 1);
 			redirect($this->agent->referrer());
-			// redirect(base_url("/non_member"));
 		}
 	}
 	function logout()
