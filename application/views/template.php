@@ -304,8 +304,8 @@
       const password = document.querySelector('#passwords');
       togglePassword.addEventListener('click', function() {
         const type = password
-            .getAttribute('type') === 'password' ?
-            'text' : 'password';
+          .getAttribute('type') === 'password' ?
+          'text' : 'password';
         password.setAttribute('type', type);
         // Toggle the eye and bi-eye icon
         this.classList.toggle('bi-eye');
@@ -314,7 +314,6 @@
 
     <script>
       "use strict";
-
       function initMap(id) {
         const locationDatas=[
           [
