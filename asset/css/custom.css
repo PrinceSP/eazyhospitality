@@ -814,6 +814,11 @@ corresponding value from the list below*/
   flex-direction:column;
   gap:0;
 }
+
+#submitChangePassword div{
+  position: relative;
+}
+
 #submitChangePassword > *{
   gap:0;
 }
@@ -863,12 +868,15 @@ corresponding value from the list below*/
   transition: border-color .15s ease-in-out,box-shadow .15s ease-in-out;
 }
 
+#submitChangePassword div i,
 .customize i {
   position:absolute;
   top:30%;
   right:15px;
 }
-
+#submitChangePassword div i{
+  top:20%;
+}
 .customize.floating>label {
   bottom: 34px;
   left: 8px;
