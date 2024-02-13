@@ -103,8 +103,11 @@
 					<form id="submitChangePassword" method="post" action="<?=base_url('profile') ?>">
 						<h2>Change password</h2>
 						<p style="color:#40507a;font-size:1rem;margin-top:20px;margin-bottom:40px;">You’ll be logged out of all sessions except this one to protect your account if anyone is trying to gain access.</p>
-						<input placeholder="New password" type="password" name="newChangePassword" class="mb-4" required>
-						<input placeholder="Re-type new Password" type="password" name="verifyNewChangePassword" class="mb-5" required>
+						<div>
+							<input id="passwords" placeholder="New password" type="password" name="newChangePassword" class="mb-4" required>
+							<i class="bi bi-eye-slash" style="font-size: 1.25rem;" id="togglePassword"></i>
+						</div>
+						<input placeholder="Re-type new password" type="password" name="verifyNewChangePassword" class="mb-5" required>
 						<button type="submit" class="btn btn-primary">Submit</button>
 					</form>
 				</div>
