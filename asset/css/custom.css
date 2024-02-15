@@ -892,37 +892,49 @@ corresponding value from the list below*/
 
 .inputBox {
   position: relative;
+  flex-wrap: wrap;
 }
 
 .inputBox i {
   position:absolute;
-  top:15%;
+  top:25%;
   right:15px;
   z-index: 2;
+  background-color:#fff;
 }
 
 .inputBox input {
+  -webkit-appearance: none;
+  -moz-appearance: none;
   width: 100%;
-  padding: 0.625rem 10px;
+  height:calc(8px*6.5);
+  padding: 0 calc(8px*2);
   font-size: 1rem;
   letter-spacing: 0.062rem;
-  margin-bottom: 1.875rem;
-  border: 1px solid #ccc;
-  background: transparent;
-  border-radius: 4px;
+  margin-bottom: 1rem;
+  border: 1px solid #e0e0e0;
+  background-color: #fff;
+  border-radius: 8px;
   font-family: Optimistic Text,-apple-system,ui-sans-serif,system-ui,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica Neue,Arial,Noto Sans,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;
 }
 
 .inputBox label {
   position: absolute;
-  top: 0;
+  top: 0.875rem;
   left: 10px;
-  padding: 0.625rem 0;
+  padding: 1px 6px;
   font-size: 1rem;
   color: grey;
   pointer-events: none;
-  transition: 0.5s;
+  transition: .2s ease-in-out;
   font-family: Optimistic Text,-apple-system,ui-sans-serif,system-ui,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica Neue,Arial,Noto Sans,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;
+}
+
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active{
+  -webkit-box-shadow: 0 0 0 30px #fff inset !important;
 }
 
 .inputBox input:focus ~ label,
@@ -930,15 +942,14 @@ corresponding value from the list below*/
 .inputBox input:not([value=""]) ~ label {
   display: flex;
   align-items:center;
-  top: -0.625rem;
-  left: 5px;
+  top: -2px;
+  left: 8px;
   color: #1a73e8;
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   background-color: #fff;
   height: 10px;
-  padding-left: 5px;
-  padding-right: 5px;
-  transition: 500ms;
+  transform: .15s ease-in-out,top .15s ease-in-out,padding .15s ease-in-out;
+  transform-origin:0;
 }
 
 .inputBox input:focus {
