@@ -23,7 +23,7 @@
 									oninput="this.setAttribute('value', this.value);"
 									required
 								/>
-								<label>email, ID, or mobile phone</label>
+								<label>Email, ID, or mobile phone</label>
 							</div>
 							<div class="inputBox">
 								<input
@@ -33,11 +33,11 @@
 									oninput="this.setAttribute('value', this.value);"
 									required
 								/>
-								<label>password</label>
+								<label>Password</label>
 								<i class="bi bi-eye-slash" style="font-size: 1.25rem;" id="togglePassword"></i>
 							</div>
 							<p class="small">
-								<a style="<?=$fontFamily ?>font-size:0.875rem;text-decoration:underline;" href="<?=base_url("forgotpassword")?>">Forgot Password?</a>
+								<a style="<?=$fontFamily ?>color:#8a61f2;font-size:0.875rem;text-decoration:underline;" href="<?=base_url("forgotpassword")?>">Forgot Password?</a>
 							</p>
 							<br/>
 							<div class="customize">
