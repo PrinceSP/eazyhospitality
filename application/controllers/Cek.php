@@ -146,10 +146,11 @@ class Cek extends CI_Controller {
     });
 		</script>
 		';
+    $isToken = $this->session->userdata('token') ;
 		$data['datapost'] = $datapost;
 		$data['room'] = $makeApiRequest($url,$this->session->userdata('token'));
-		$data['content'] = $this->load->view("view_room", $data, TRUE);
-		$this->load->view("template", $data);
+		$data['content'] = $this->load->view($isToken == "" ? "unauthorized": "view_room", $isToken == "" ? [] : $data, TRUE);
+		$this->load->view($isToken == "" ? "withoutfoothead" : "template", $data);
 	}
 
   public function checkout(){
