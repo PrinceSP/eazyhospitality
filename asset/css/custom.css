@@ -1500,3 +1500,40 @@ input:-webkit-autofill:active{
   opacity: .7;
   border-radius:"50% 200% 40% 80%"
 }
+
+.unauthorized{
+  width:100%;
+  height:100vh;
+  /* background-color:red; */
+  display:flex;
+  align-items:center;
+  justify-content: center;
+  flex-direction:column;
+}
+
+.unauthorized-contents{
+  width:40%;
+  display:flex;
+  flex-direction:column;
+}
+
+.unauthorized-contents h2{
+  margin:20px 0 16px 0;
+}
+
+.unauthorized-contents button,
+.unauthorized-contents div{
+  width:100%;
+}
+
+.unauthorized-contents div{
+  margin-top:24px;
+  display:flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-direction:column;
+}
+
+.unauthorized-contents div > p{
+  margin:30px 0;
+}
