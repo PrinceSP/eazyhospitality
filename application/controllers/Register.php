@@ -47,11 +47,10 @@ class Register extends CI_Controller {
 				curl_close($ch);
 
 				$status = $result->status;
-        // echo $status;
-				if($status == "1" || $status == "true")
+				if($status == "1" || $status == "true" || $status == "")
 				{
 					$this->session->set_userdata(array("request" => $datapost['id_ktp']));
-					$data['content'] = $this->load->view("view_register_success", $data, TRUE);
+					$data['content'] = $this->load->view("view_register_success", [], TRUE);
 				}
 				else
 				{
