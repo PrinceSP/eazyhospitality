@@ -52,7 +52,7 @@ function validateInput(inputElement) {
 										<button type="button" id="incrementButton5" class="btn btn-outline-primary btn-sm">+</button>
 									</div>
 								</div>
-								<input type="submit" class="btn btn-primary " data-toggle="button" value="Submit" id="tekanBenoa" />
+								<input disabled type="submit" class="btn btn-primary " data-toggle="button" value="Submit" id="tekanBenoa" />
 							</form>
 						</section>
 					</div>
@@ -87,7 +87,7 @@ function validateInput(inputElement) {
 										<button type="button" id="incrementButton4" class="btn btn-outline-primary btn-sm">+</button>
 									</div>
 								</div>
-								<input type="submit" class="btn btn-primary " data-toggle="button" value="Submit" id="tekanSH" />
+								<input disabled type="submit" class="btn btn-primary " data-toggle="button" value="Submit" id="tekanSH" />
 							</form>
 						</section>
 					</div>
@@ -123,7 +123,7 @@ function validateInput(inputElement) {
 										<button type="button" id="incrementButton7" class="btn btn-outline-primary btn-sm">+</button>
 									</div>
 								</div>
-								<input type="submit" class="btn btn-primary " data-toggle="button" value="Submit" id="tekanCanggu" />
+								<input disabled type="submit" class="btn btn-primary " data-toggle="button" value="Submit" id="tekanCanggu" />
 							</form>
 						</section>
 					</div>
