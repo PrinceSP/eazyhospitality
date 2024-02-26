@@ -391,7 +391,8 @@
       });
     </script>
 
-    <script>
+    <!-- uncomment when entrusted lot season is on -->
+    <!-- <script>
       function initializeIncrementDecrement(propertyId) {
         const numberInput = document.getElementById(`numberInput${propertyId}`);
         const incrementButton = document.getElementById(`incrementButton${propertyId}`);
@@ -437,7 +438,7 @@
       initializeIncrementDecrement(4);
       initializeIncrementDecrement(5);
       initializeIncrementDecrement(7);
-    </script>
+    </script> -->
 
     <script>
       function openFileInput() {
