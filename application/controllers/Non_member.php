@@ -35,6 +35,7 @@ class Non_member extends CI_Controller {
 		curl_close($ch);
 
 		$status = $result->status;
+
 		if($status == "1")
 		{
 			$url = $api_url."users/profile";
