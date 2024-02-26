@@ -41,7 +41,7 @@
 							</p>
 							<br/>
 							<div class="customize">
-								<button style="<?=$fontFamily ?>font-size:1.187rem;font-weight:600;" type="submit" name="loginSubmit" class="btn btn-primary col-md-12">Login</button>
+								<button style="<?=$fontFamily ?>font-size:1.187rem;font-weight:600;" type="submit" class="btn btn-primary col-md-12">Login</button>
 							</div>
 						</form>
 					</div>
