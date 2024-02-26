@@ -59,32 +59,31 @@ class Payment extends CI_Controller {
 		$resultJson = curl_exec($ch);
 		$httpCode = curl_getinfo($ch);
 		curl_close($ch);
+
 		$resultArray = json_decode($resultJson);
-		// print_r($resultArray);
-		// die(0);
 		$booking_id = $resultArray->id;
 
 		$paymentURL = $api_url."payment/pay?token=".$this->session->userdata('token');
-		$data_string2 = array("id" => $booking_id);
+		$id = array("id" => $booking_id);
 
+		print_r($id);
 		$ch=curl_init($paymentURL);
 		curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, 0);
 		curl_setopt($ch, CURLOPT_CUSTOMREQUEST, "POST");
 		curl_setopt($ch, CURLOPT_POST, 1);
-		curl_setopt($ch, CURLOPT_POSTFIELDS, $data_string2);
+		curl_setopt($ch, CURLOPT_POSTFIELDS, $id);
 		curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
 		curl_setopt($ch, CURLOPT_FOLLOWLOCATION, true);
-		if($this->session->userdata('token') != "")
-		{
-			curl_setopt($ch, CURLOPT_HTTPHEADER, array('Authorization: Bearer '.$this->session->userdata('token')));
-		}
+		// if($this->session->userdata('token') != "")
+		// {
+		curl_setopt($ch, CURLOPT_HTTPHEADER, array('Authorization: Bearer '.$this->session->userdata('token')));
+		// }
 
 		$resultJson = curl_exec($ch);
 		$httpCode = curl_getinfo($ch);
 
 		curl_close($ch);
 		$resultArray2 = json_decode($resultJson);
-
 		redirect($resultArray2->payment_page_url);
 	}
 }
