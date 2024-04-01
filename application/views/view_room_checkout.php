@@ -225,7 +225,7 @@ else
                 $canggu = array("breakfast,single_bed_canggu");
                 $id = $datapost['prdproj'] == 4 ? $springhill : ($datapost['prdproj'] == 5 ? $benoa : $canggu);
                 for ($index = 0; $index < count($id); $index++) {
-                  $maxValue = $id[$index] == "breakfast" ? 10 : $adds->night;
+                  $maxValue = $id[$index] == ("breakfast"||"breakfast_sh") ? 10 : $adds->night;
                   echo '
                   <tr>
                     <td><img style="padding:5px; width: 45px" src="../../asset/facilities/' .$additional[$index]->icon. '.png" /></td>
