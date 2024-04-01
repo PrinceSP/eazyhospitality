@@ -36,10 +36,6 @@ else
                <?php
                  $date_1=date_create($datapost['start_date']);
                  $date_2=date_create($datapost['end_date']);
-
-                 $tgl1 = new DateTime($datapost['start_date']);
-                 $tgl2 = new DateTime($datapost['end_date']);
-                 $jarak = $tgl2->diff($tgl1);
                ?>
                <div class="dropdown show">
                  <a class="btn btn-primary dropdown-toggle" href="#" role="button" id="dropdownMenuLink" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
@@ -57,7 +53,7 @@ else
                        <div class="col-md-6">
                          <div class="form-group">
                            <label><i class="icon-calendar-7"></i> Check-Out</label>
-                           <input class="date-pick form-control checkoutInput" id="checkout" data-date-format="yyyy-mm-dd" name="end_date" type="text" value="<?=$datapost["end_date"]?>" max="2024-05-31">
+                           <input class="date-pick form-control checkoutInput" id="checkout" data-date-format="yyyy-mm-dd" name="end_date" type="text" value="<?=$datapost["end_date"]?>" max="2024-08-31">
                          </div>
                        </div>
                      </div>
@@ -66,8 +62,6 @@ else
              </section>
              <section class="dropdown show">
                <a class="btn btn-primary dropdown-toggle" href="#" role="button" id="dropdownMenuLink" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                 <i class="icon-moon"></i>  <?=$jarak->d?> Night(s)
-                 &nbsp;&nbsp;&nbsp;&nbsp;
                  <i class="icon-users"></i> <span id="adults" class="autoValue"><?=$datapost['adult']?></span> Adults, <span id="children" class="autoValue"><?=$datapost['children']?></span> Childrens, <span id="room_count" class="autoValue"><?=$datapost['room_count']?></span> Rooms
                </a>
                <div class="dropdown-menu box_style_1 col-md-12" aria-labelledby="dropdownMenuLink">
@@ -255,7 +249,7 @@ else
                    <div>
                      '.$straighthrought.'
                      <p style="margin:10px 0;font-size:1.125rem;">Rp.'.number_format($room[$i]->price,0,',','.').'</p>
-                     <small>*) Total '.$jarak->d.' night <br/>	</small>
+                     <small>*) Total '.$room[$i]->night.' night <br/>	</small>
                      <small style="color: red">*'.$room[$i]->room_remaining.' room(s) available </small>
                      <a href="'.base_url('cek/checkout/'.$room[$i]->id).'" class="btn btn-outline-primary" style="font-weight:500;font-size:1.125rem;">Book Now</a>
                    </div>
