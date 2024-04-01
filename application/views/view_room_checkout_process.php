@@ -246,7 +246,6 @@ else
 								<?php
 								if(!is_numeric($additional_price))
 								{
-                  // print_r($additional_price);
 								?>
 								<tr>
 									<td>Peak Season Charge</td>

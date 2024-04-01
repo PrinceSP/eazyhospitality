@@ -218,10 +218,8 @@ class Cek extends CI_Controller {
     $data['datapost'] = $datapost_n;
     $this->session->unset_userdata("datapost2");
     if ($datapostsubmit) {
-      // print_r($datapostsubmit);
       $datapostsubmit['roomid'] = $roomid;
       $this->session->set_userdata('datapost2', $datapostsubmit);
-
       $displayPriceUrl = "{$api_url}booking/display_price?id_room={$roomid}&start_date={$datapost['start_date']}&end_date={$datapost['end_date']}&room_count={$datapost['room_count']}&free_night={$datapostsubmit["free_night"]}";
 
       $optionalParams = [
@@ -237,10 +235,8 @@ class Cek extends CI_Controller {
           $displayPriceUrl .= "&{$param}=" . $datapostsubmit[$param];
         }
       }
-      // print_r($displayPriceUrl);
       $additionalPriceResponse = $makeApiRequest($displayPriceUrl, $this->session->userdata('token'));
 
-      // print_r($displayPriceUrl);
       if (isset($additionalPriceResponse)) {
         $data['additional_price'] = $additionalPriceResponse;
       } else {
