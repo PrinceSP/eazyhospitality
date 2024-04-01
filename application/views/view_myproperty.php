@@ -1,6 +1,5 @@
 <?php
 	$api_img = $this->config->item('api_img');
-	// print_r($installmentResult7[3]);
  ?>
 <section class="parallax-window" data-parallax="scroll" data-image-src="<?=$projectResult[0]->cover_property_web[0]?>" data-natural-width="1400" data-natural-height="470">
 	<div class="parallax-content-2"></div>
