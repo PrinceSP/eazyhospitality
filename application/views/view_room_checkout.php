@@ -42,20 +42,20 @@ else
   					if($this->session->userdata('token') == "")
   					{
   					?>
-  					<div class="alert alert-info" role="alert">
+  					<section class="alert alert-info" role="alert">
     					<p style="padding:0;margin:0;font-size:18px;">To proceed please click</p>
     					<br/><br/>
     					<a href="<?=base_url('login')?>" style="font-size:18px;"><strong>Member</strong></a>
               <a style="font-size:18px;margin:0 10px;">or</a>
     					<a href="<?=base_url('register')?>" style="font-size:18px;"><strong>Non Member</strong></a>
-  					</div>
+  					</section>
   					<?php } ?>
 
   					<?php
   					if($this->session->userdata('token') != "")
   					{
   					?>
-  					<div class="feature" style="padding: 20px">
+  					<aside class="feature" style="padding: 20px">
     					<div class="row">
     						<div class="col-md-12 col-sm-12 col-12">
     							<h6><strong>Member Details</strong></h6>
@@ -132,7 +132,7 @@ else
     							</div>
     						</div>
     					</div>
-  					</div>
+  					</aside>
 
   					<div class="feature" style="padding: 20px">
   						<div class="row">
@@ -218,39 +218,32 @@ else
   							</tr>
   						</thead>
               <tbody>
-                <?php
-                $date_1 = date_create($datapost['start_date']);
-                $date_2 = date_create($datapost['end_date']);
-
-                $tgl1 = new DateTime($datapost['start_date']);
-                $tgl2 = new DateTime($datapost['end_date']);
-                $jarak = $tgl2->diff($tgl1);
-
+               <?php
                 $singleBed = ($project->room_type=="Family Room" && $project->room_type=="Family Suite") ? "single_bed" : NULL;
                 $benoa = array("breakfast", "single_bed", "double_bed");
                 $springhill = array( "single_bed_sh", "upgrade_to_family_suite", "breakfast_sh");
                 $canggu = array("breakfast,single_bed_canggu");
                 $id = $datapost['prdproj'] == 4 ? $springhill : ($datapost['prdproj'] == 5 ? $benoa : $canggu);
-                for ($ad = 0; $ad < count($id); $ad++) {
-                  $maxValue = $id[$ad] == "breakfast" ? 10 : $jarak->format('%a');
+                for ($index = 0; $index < count($id); $index++) {
+                  $maxValue = $id[$index] == "breakfast" ? 10 : $adds->night;
                   echo '
                   <tr>
-                    <td><img style="padding:5px; width: 45px" src="../../asset/facilities/' . $additional[$ad]->icon . '.png" /></td>
+                    <td><img style="padding:5px; width: 45px" src="../../asset/facilities/' .$additional[$index]->icon. '.png" /></td>
                     <td>
-                      ' . ucfirst(str_replace("_", " ", $additional[$ad]->display)) . '
+                      ' .ucfirst(str_replace("_", " ", $additional[$index]->display)). '
                       <br/>
-                      <small>' . $additional[$ad]->description . '</small>
+                      <small>' .$additional[$index]->description. '</small>
                     </td>
-                    <td width="120px">Rp. ' . number_format($additional[$ad]->price, 0, ',', '.') . '</td>
+                    <td width="120px">Rp. ' .number_format($additional[$index]->price, 0, ',', '.'). '</td>
                     <td>
                       <div class="numbers-row">
-                        <input type="number" value="0" min="0" max="' . $maxValue . '" id="' . $id[$ad] . '" class="qty2 form-control" name="'.$additional[$ad]->name.'" >
+                        <input type="number" value="0" min="0" max="' . $maxValue . '" id="' . $id[$index] . '" class="qty2 form-control" name="'.$additional[$index]->name.'" >
                       </div>
                     </td>
                   </tr>
                   ';
-                  }
-                ?>
+                 }
+               ?>
               </tbody>
   					</table>
   					<?php } ?>
@@ -262,10 +255,6 @@ else
   							<?php
     							$date_1=date_create($datapost['start_date']);
     							$date_2=date_create($datapost['end_date']);
-
-    							$tgl1 = new DateTime($datapost['start_date']);
-    							$tgl2 = new DateTime($datapost['end_date']);
-    							$jarak = $tgl2->diff($tgl1);
   							?>
   						<table class="table table_summary">
   							<tbody>
@@ -297,7 +286,7 @@ else
   								<tr>
   									<td>Night(s)</td>
   									<td class="text-right">
-  										<?=$jarak->d?>
+  										<?=$adds->night?>
   									</td>
   								</tr>
   							</tbody>
@@ -341,7 +330,6 @@ else
                     <td style="font-size:0.75rem" class="text-right row justify-content-end">Rp. <?= isset($adds->amenities_charge) ? number_format($adds->amenities_charge, 0, ',', '.') : 0; ?></td>
   								</tr>
                   <?php
-                  // print_r($adds);
                     $breakfast = isset($adds->breakfast) ? number_format($adds->breakfast, 0, ',', '.') : 0;
                     $upgrade_to_family_suite = isset($adds->upgrade_to_family_suite) ? number_format($adds->upgrade_to_family_suite, 0, ',', '.') : 0;
                     $extra_bed_single = isset($adds->extra_bed_single) ? number_format($adds->extra_bed_single, 0, ',', '.') : 0;
