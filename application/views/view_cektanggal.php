@@ -325,7 +325,7 @@ else
 						<div class="col-md-6">
 							<div class="form-group">
 								<label style="font-size:1rem;"><i class="icon-calendar-7"></i> Check-Out</label>
-								<input style="font-size:1rem;" class="date-pick form-control" id="checkout" data-date-format="yyyy-mm-dd" name="end_date" type="text" autocomplete="off" value="<?=date("Y-m-d", strtotime(' +1 day'))?>" max="2024-05-31">
+								<input style="font-size:1rem;" class="date-pick form-control" id="checkout" data-date-format="yyyy-mm-dd" name="end_date" type="text" autocomplete="off" value="<?=date("Y-m-d", strtotime(' +1 day'))?>" max="2024-08-31">
 							</div>
 						</div>
 					</div>
