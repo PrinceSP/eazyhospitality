@@ -221,8 +221,10 @@ else
                <?php
                 $singleBed = ($project->room_type=="Family Room" && $project->room_type=="Family Suite") ? "single_bed" : NULL;
                 $benoa = array("breakfast", "single_bed", "double_bed");
-                $springhill = array( "single_bed_sh", "upgrade_to_family_suite", "breakfast_sh");
-                $canggu = array("breakfast,single_bed_canggu");
+                // $springhill = array( "single_bed_sh", "upgrade_to_family_suite", "breakfast_sh");
+                $springhill = array( "single_bed_sh", "upgrade_to_family_suite");
+                $canggu = array("single_bed_canggu");
+                // $canggu = array("breakfast,single_bed_canggu");
                 $id = $datapost['prdproj'] == 4 ? $springhill : ($datapost['prdproj'] == 5 ? $benoa : $canggu);
                 for ($index = 0; $index < count($id); $index++) {
                   $maxValue = $id[$index] == ("breakfast"||"breakfast_sh") ? 10 : $adds->night;
