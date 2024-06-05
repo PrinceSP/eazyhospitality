@@ -155,6 +155,8 @@ else
                       <p><?= @$datapost['arrive']; ?></p>
                       <p><?= @$datapost['honeymoon']; ?></p>
                       <p><?= @$datapost['closeLift']; ?></p>
+                      <p><?= @$datapost['doubleBed']; ?></p>
+                      <p><?= @$datapost['twinBed']; ?></p>
                     </div>
 									</div>
 								</div>
