@@ -1026,11 +1026,11 @@ input:-webkit-autofill:active{
   line-height: normal;
 }
 
-#contents_info{
+/* #contents_info{
   display: grid;
   grid-template-columns: repeat(2,250px);
   grid-template-rows: auto;
-}
+} */
 
 #contents_info > div{
   /* gap:0; */
