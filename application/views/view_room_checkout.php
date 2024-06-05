@@ -172,6 +172,20 @@ else
                             <input type="checkbox" name="closeLift" id="closeLift" aria-label="closeLift" value="Close to lift">
                             <label for="closeLift">Close to lift</label>
                           </div>
+                          <?php
+                            if ($banner_proj == "Tamora") {
+                              echo '
+                                <div class="specialCheck-item">
+                                  <input type="checkbox" name="doubleBed" id="doubleBed" aria-label="doubleBed" value="Double Bed">
+                                  <label for="doubleBed">Double Bed</label>
+                                </div>
+                                <div class="specialCheck-item">
+                                  <input type="checkbox" name="twinBed" id="twinBed" aria-label="twinBed" value="Twin Bed">
+                                  <label for="twinBed">Twin Bed</label>
+                                </div>
+                              ';
+                            }
+                           ?>
                         </div>
                         <br>
   										</div>
@@ -223,11 +237,11 @@ else
                 $benoa = array("breakfast", "single_bed", "double_bed");
                 // $springhill = array( "single_bed_sh", "upgrade_to_family_suite", "breakfast_sh");
                 $springhill = array( "single_bed_sh", "upgrade_to_family_suite");
-                $canggu = array("single_bed_canggu");
+                $canggu = array("single_bed");
                 // $canggu = array("breakfast,single_bed_canggu");
                 $id = $datapost['prdproj'] == 4 ? $springhill : ($datapost['prdproj'] == 5 ? $benoa : $canggu);
                 for ($index = 0; $index < count($id); $index++) {
-                  $maxValue = $id[$index] == ("breakfast"||"breakfast_sh") ? 10 : $adds->night;
+                  $maxValue = $id[$index] == ("breakfast"||"breakfast_sh") ? 100 : $adds->night;
                   echo '
                   <tr>
                     <td><img style="padding:5px; width: 45px" src="../../asset/facilities/' .$additional[$index]->icon. '.png" /></td>
@@ -239,7 +253,7 @@ else
                     <td width="120px">Rp. ' .number_format($additional[$index]->price, 0, ',', '.'). '</td>
                     <td>
                       <div class="numbers-row">
-                        <input type="number" value="0" min="0" max="' . $maxValue . '" id="' . $id[$index] . '" class="qty2 form-control" name="'.$additional[$index]->name.'" >
+                        <input type="number" value="0" min="0" max="100" id="' . $id[$index] . '" class="qty2 form-control" name="'.$additional[$index]->name.'" >
                       </div>
                     </td>
                   </tr>
@@ -366,22 +380,13 @@ else
                       ';
                     } elseif ($datapost["prdproj"] == 5 ){
                       echo '
-                      <tr class="Breakfast col-12">
-                        <td>Breakfast</td>
-                        <td style="font-size:0.75rem" class="text-right row justify-content-end">
-                          Rp.<label id="breakfast" class="breakfast">
-                            '.$breakfast.'
-                          </label>
-                          <input type="hidden" id="breakfast" value="0"/>
-                        </td>
-                      </tr>
                       <tr class="Single_Bed col-12">
                         <td>Extra Single Bed <br/>(Family Type Only)</td>
                         <td style="font-size:0.75rem" class="text-right row justify-content-end">
                           Rp.<label id="single_bed" class="single_bed">
                             '.$extra_bed_single.'
                           </label>
-                          <input type="hidden" id="single_bed" value="0"/>
+
                         </td>
                       </tr>
                       <tr class="Double_Bed col-12">
@@ -390,28 +395,18 @@ else
                           Rp.<label id="double_bed" class="double_bed">
                             '.$extra_double_bed.'
                           </label>
-                          <input type="hidden" id="double_bed" value="0"/>
+
                         </td>
                       </tr>
                       ';
                     } else{
                       echo '
                       <tr class="Breakfast col-12">
-                        <td>Breakfast</td>
-                        <td style="font-size:0.75rem" class="text-right row justify-content-end">
-                          Rp.<label id="breakfast" class="breakfast">
-                            '.$breakfast.'
-                          </label>
-                          <input type="hidden" id="breakfast" value="0"/>
-                        </td>
-                      </tr>
-                      <tr class="Breakfast col-12">
                         <td>Extra Single Bed</td>
                         <td style="font-size:0.75rem" class="text-right row justify-content-end">
-                          Rp.<label id="single_bed_canggu" class="single_bed_canggu">
+                          Rp.<label id="single_bed" class="single_bed">
                             '.$extra_bed_single.'
                           </label>
-                          <input type="hidden" id="single_bed_canggu" value="0"/>
                         </td>
                       </tr>
                       ';
