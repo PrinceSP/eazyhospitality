@@ -165,7 +165,7 @@ $(function () {
         if (oldValue < $input.attr('max')) {
 					var newVal = oldValue + 1;
 					values.remainFree = free_night - 1;
-          values.breakfastValue = breakfast + 151250;
+          values.breakfastValue = breakfast + 85000;
           values.breakfastValue_sh = breakfast_sh + 200000;
           values.double_bedValue = double_bed + 400000;
           values.single_bedValue = single_bed + 250000;
@@ -183,7 +183,7 @@ $(function () {
         if (oldValue > 0) {
           var newVal = oldValue - 1;
           values.remainFree = free_night + 1;
-          values.breakfastValue = breakfast - 151250;
+          values.breakfastValue = breakfast - 85000;
 					values.breakfastValue_sh = breakfast_sh - 200000;
           values.double_bedValue = double_bed - 400000;
           values.single_bedValue = single_bed - 250000;
