@@ -260,6 +260,16 @@
 									</label>
 								</div>
 							</div>
+							<div>
+								<div class="banks">
+									<span>Branch Name</span>
+									<p><?=$profile->bank_account_branch_name;?></p>
+									<label class="input inputBank">
+										<input id="branch_name" name="bank_account_branch_name" class="input__field" type="text" placeholder="KCP luwuk" value="<?=$profile->bank_account_branch_name ?>"/>
+										<span class="input__label">Branch Name</span>
+									</label>
+								</div>
+							</div>
 						</div>
 					</form>
 				</div>
