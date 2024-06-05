@@ -236,7 +236,6 @@ class Cek extends CI_Controller {
         }
       }
       $additionalPriceResponse = $makeApiRequest($displayPriceUrl, $this->session->userdata('token'));
-
       if (isset($additionalPriceResponse)) {
         $data['additional_price'] = $additionalPriceResponse;
       } else {
