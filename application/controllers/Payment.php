@@ -21,7 +21,9 @@ class Payment extends CI_Controller {
 		"birthday"=>@$datapost2['birthday'],
 		"arrive"=>@$datapost2['arrive'],
 		"honeymoon"=>@$datapost2['honeymoon'],
-		"closeLift"=>@$datapost2['closeLift']);
+		"closeLift"=>@$datapost2['closeLift'],
+		"doubleBed"=>@$datapost2['doubleBed'],
+		"twinBed"=>@$datapost2['twinBed']);
 		$specialRequest = json_encode($special_request);
 		$data_string = array(
 			"id_room" => $datapost2['roomid'],
