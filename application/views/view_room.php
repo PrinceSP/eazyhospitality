@@ -249,7 +249,7 @@ else
                    <div>
                      '.$straighthrought.'
                      <p style="margin:10px 0;font-size:1.125rem;">Rp.'.number_format($room[$i]->price,0,',','.').'</p>
-                     <small>*) Total '.$room[$i]->night.' night <br/>	</small>
+                     <small>* Total '.$room[$i]->night.' night <br/>	</small>
                      <small style="color: red">*'.$room[$i]->room_remaining.' room(s) available </small>
                      <a href="'.base_url('cek/checkout/'.$room[$i]->id).'" class="btn btn-outline-primary" style="font-weight:500;font-size:1.125rem;">Book Now</a>
                    </div>
