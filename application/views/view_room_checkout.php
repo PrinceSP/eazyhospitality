@@ -1,4 +1,4 @@
- <?php
+<?php
 $api_img = $this->config->item('api_img');
 $lot_arr = $this->session->userdata('lot');
 $remaining_arr = $this->session->userdata('free_lot_remaining');
@@ -233,27 +233,31 @@ else
   						</thead>
               <tbody>
                <?php
-                $singleBed = ($project->room_type=="Family Room" && $project->room_type=="Family Suite") ? "single_bed" : NULL;
+                $singleBed = $project->room_type==="Premium Room";
                 $benoa = array("breakfast", "single_bed", "double_bed");
-                // $springhill = array( "single_bed_sh", "upgrade_to_family_suite", "breakfast_sh");
+                if ($singleBed) {
+                  unset($additional[1]);
+                  unset($benoa[1]);
+                }
+                $filteredAdditional = array_values($additional);
+                $filteredBenoa = array_values($benoa);
+
                 $springhill = array( "single_bed_sh", "upgrade_to_family_suite");
                 $canggu = array("single_bed");
-                // $canggu = array("breakfast,single_bed_canggu");
-                $id = $datapost['prdproj'] == 4 ? $springhill : ($datapost['prdproj'] == 5 ? $benoa : $canggu);
+                $id = $datapost['prdproj'] == 4 ? $springhill : ($datapost['prdproj'] == 5 ? $filteredBenoa : $canggu);
                 for ($index = 0; $index < count($id); $index++) {
-                  $maxValue = $id[$index] == ("breakfast"||"breakfast_sh") ? 100 : $adds->night;
                   echo '
                   <tr>
-                    <td><img style="padding:5px; width: 45px" src="../../asset/facilities/' .$additional[$index]->icon. '.png" /></td>
+                    <td><img style="padding:5px; width: 45px" src="../../asset/facilities/' .$filteredAdditional[$index]->icon. '.png" /></td>
                     <td>
-                      ' .ucfirst(str_replace("_", " ", $additional[$index]->display)). '
+                      ' .ucfirst(str_replace("_", " ", $filteredAdditional[$index]->display)). '
                       <br/>
-                      <small>' .$additional[$index]->description. '</small>
+                      <small>' .$filteredAdditional[$index]->description. '</small>
                     </td>
-                    <td width="120px">Rp. ' .number_format($additional[$index]->price, 0, ',', '.'). '</td>
+                    <td width="120px">Rp. ' .number_format($filteredAdditional[$index]->price, 0, ',', '.'). '</td>
                     <td>
                       <div class="numbers-row">
-                        <input type="number" value="0" min="0" max="100" id="' . $id[$index] . '" class="qty2 form-control" name="'.$additional[$index]->name.'" >
+                        <input type="number" value="0" min="0" max="100" id="' . $id[$index] . '" class="qty2 form-control" name="'.$filteredAdditional[$index]->name.'" >
                       </div>
                     </td>
                   </tr>
@@ -331,12 +335,12 @@ else
   								</tr>
                   <?php
                   $upgradeCharge = ($project->room_type === "Anagata Suite") ? '<tr class="upgrade-charge">
-                      <td>Upgrade Charge</td>
-                      <td style="font-size:0.75rem" class="text-right row justify-content-end">
-                          Rp.<label id="upgrade_charge" class="upgrade_charge">' .
-                              (isset($adds->upgrade_charge) ? number_format($adds->upgrade_charge, 0, ',', '.') : 0) .
-                          '</label>
-                      </td>
+                    <td>Upgrade Charge</td>
+                    <td style="font-size:0.75rem" class="text-right row justify-content-end">
+                        Rp.<label id="upgrade_charge" class="upgrade_charge">' .
+                            (isset($adds->upgrade_charge) ? number_format($adds->upgrade_charge, 0, ',', '.') : 0) .
+                        '</label>
+                    </td>
                   </tr>' : NULL;
                   ?>
                   <?= $upgradeCharge ?>
@@ -353,14 +357,6 @@ else
 
                     if ($datapost["prdproj"] == 4) {
                       echo '
-                      <tr class="Breakfast col-12">
-                        <td>Breakfast</td>
-                        <td style="font-size:0.75rem" class="text-right row justify-content-end">
-                          Rp.<label id="breakfast_sh" class="breakfast_sh">
-                            '.$breakfast.'
-                          </label>
-                        </td>
-                      </tr>
                       <tr class="Breakfast col-12">
                         <td>Extra Single Bed</td>
                         <td style="font-size:0.75rem" class="text-right row justify-content-end">
@@ -380,15 +376,26 @@ else
                       ';
                     } elseif ($datapost["prdproj"] == 5 ){
                       echo '
-                      <tr class="Single_Bed col-12">
-                        <td>Extra Single Bed <br/>(Family Type Only)</td>
+                      <tr class="Breakfast col-12">
+                        <td>Breakfast</td>
                         <td style="font-size:0.75rem" class="text-right row justify-content-end">
-                          Rp.<label id="single_bed" class="single_bed">
-                            '.$extra_bed_single.'
+                          Rp.<label id="breakfast" class="breakfast">
+                            '.$breakfast.'
                           </label>
-
                         </td>
-                      </tr>
+                      </tr>';
+                      if ($project->room_type!=="Premium Room") {
+                        echo '
+                        <tr class="Single_Bed col-12">
+                          <td>Extra Single Bed <br/>(Family Type Only)</td>
+                          <td style="font-size:0.75rem" class="text-right row justify-content-end">
+                            Rp.<label id="single_bed" class="single_bed">
+                              '.$extra_bed_single.'
+                            </label>
+                          </td>
+                        </tr>';
+                      }
+                      echo'
                       <tr class="Double_Bed col-12">
                         <td>Extra Double Bed</td>
                         <td style="font-size:0.75rem" class="text-right row justify-content-end">
