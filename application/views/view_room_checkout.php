@@ -233,7 +233,7 @@ else
   						</thead>
               <tbody>
                <?php
-                $singleBed = $project->room_type==="Premium Room";
+                $singleBed = $project->room_type==="Premium Room" || $project->room_type==="Anagata Suite";
                 $benoa = array("breakfast", "single_bed", "double_bed");
                 if ($singleBed) {
                   unset($additional[1]);
