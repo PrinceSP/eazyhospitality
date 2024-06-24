@@ -18,7 +18,14 @@
 
   <!-- CUSTOM CSS -->
   <link href="<?= base_url() ?>/asset/css/custom.css" type="text/css" rel="stylesheet">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-X22VT3RL6Q"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
 
+    gtag('config', 'G-X22VT3RL6Q');
+  </script>
   <script type="text/javascript" defer>
     document.addEventListener("DOMContentLoaded", function(e) {
       e.preventDefault();
@@ -113,7 +120,7 @@
   });
   </script>
 </head>
-<body style="background-color: <?= current_url() == base_url("profile") ? '#fff' : '#f5f5f5'; ?>">
+<body oncontextmenu="return false" style="background-color: <?= current_url() == base_url("profile") ? '#fff' : '#f5f5f5'; ?>">
   <div id="preloader">
     <div class="sk-spinner sk-spinner-wave">
       <div class="sk-rect1"></div>

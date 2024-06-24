@@ -246,13 +246,16 @@ else
                 $canggu = array("single_bed");
                 $id = $datapost['prdproj'] == 4 ? $springhill : ($datapost['prdproj'] == 5 ? $filteredBenoa : $canggu);
                 for ($index = 0; $index < count($id); $index++) {
+									$desc = ucfirst(str_replace("_", " ", $filteredAdditional[$index]->display));
+									// $nightDay = str_contains($desc, "Breakfast") ? " / day" : " / night";
+									$nightDay = (strpos($desc, "Breakfast") !== false) ? " / day" : " / night"; // Change str_contains to strpos for backward compatibility
                   echo '
                   <tr>
                     <td><img style="padding:5px; width: 45px" src="../../asset/facilities/' .$filteredAdditional[$index]->icon. '.png" /></td>
                     <td>
-                      ' .ucfirst(str_replace("_", " ", $filteredAdditional[$index]->display)). '
+                      ' .$desc. '
                       <br/>
-                      <small>' .$filteredAdditional[$index]->description. '</small>
+                      <small>' .$filteredAdditional[$index]->description.$nightDay.'</small>
                     </td>
                     <td width="120px">Rp. ' .number_format($filteredAdditional[$index]->price, 0, ',', '.'). '</td>
                     <td>
