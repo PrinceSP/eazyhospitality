@@ -195,7 +195,7 @@ else
   						</div>
   					</div>
   					<?php
-  					if($lot > 0)
+  					if($lot > 0 || $remaining > 0)
   					{
   					?>
   					<div class="feature" style="padding: 20px">
@@ -221,7 +221,7 @@ else
   					}
   					else
   					{
-  						echo '<input type="hidden" name="free_night" value="0">';
+  						return NULL;
   					}
   					 ?>
 
