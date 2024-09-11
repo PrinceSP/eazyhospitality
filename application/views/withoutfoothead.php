@@ -26,19 +26,14 @@
     }
 
     function validateOTP() {
-      // Add your OTP validation logic here
-
-      // Example: Check if all OTP fields are filled
       const otpFields = ['otp1', 'otp2', 'otp3', 'otp4'];
       const allFieldsFilled = otpFields.every(field => document.getElementById(field).value.length === 1);
       const noneEmpty = otpFields.every(field => document.getElementById(field).value !== null);
 
       if (allFieldsFilled && noneEmpty) {
-        // Show the new password and verify password fields
         document.getElementById('newPasswordContainer').style.display = 'block';
         document.getElementById('verifyNewPassword').style.display = 'block';
       } else {
-        // Hide the new password and verify password fields if OTP fields are not filled
         document.getElementById('newPasswordContainer').style.display = 'none';
         document.getElementById('verifyNewPassword').style.display = 'none';
       }
@@ -47,7 +42,6 @@
     function validatePassword(){
       const newPassword = document.getElementById('newPassword').value;
       const verifyPassword = document.getElementById('verifyPassword').value;
-      // console.log(newPassword,verifyPassword);
       if (newPassword === verifyPassword) {
         alert('Passwords match! Proceed with your logic.');
       } else {
