@@ -247,7 +247,6 @@ else
                 $id = $datapost['prdproj'] == 4 ? $springhill : ($datapost['prdproj'] == 5 ? $filteredBenoa : $canggu);
                 for ($index = 0; $index < count($id); $index++) {
 									$desc = ucfirst(str_replace("_", " ", $filteredAdditional[$index]->display));
-									// $nightDay = str_contains($desc, "Breakfast") ? " / day" : " / night";
 									$nightDay = (strpos($desc, "Breakfast") !== false) ? " / day" : " / night"; // Change str_contains to strpos for backward compatibility
                   echo '
                   <tr>
