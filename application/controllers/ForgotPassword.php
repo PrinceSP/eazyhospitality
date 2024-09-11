@@ -8,8 +8,7 @@
       $url = $api_url . "users/forgot_password/request";
       $data_string = array("request" => $forgotPasswordemail);
 
-      // Clear session data before API request
-      $this->session->set_flashdata('success_message', ''); // Clear existing flashdata
+      $this->session->set_flashdata('success_message', '');
 
       $makeApiRequest = function ($url, $updateValue) {
         $ch = curl_init($url);
@@ -25,18 +24,13 @@
       };
 
       $result = $makeApiRequest($url, $data_string);
-      // Set the email in session data
       $this->session->set_userdata("usernameForgot", $forgotPasswordemail);
 
-      // Check for success message in the API response
       if (isset($result->message) && $result->message == 'OTP sent, check your email') {
-        // Reset data after success
         $this->input->post('forgotPasswordemail', null);
-        // Set success message
         $this->session->set_flashdata('success_message', 'Password reset information has been sent successfully to the associated email.');
       }
 
-      // Load the view
       $data['content'] = $this->load->view("view_forgot_password", [], TRUE);
       $this->load->view("withoutfoothead", $data);
     }
@@ -62,7 +56,6 @@
 
       $result = $makeApiRequest($url, $data_string);
 
-      // Check for success message in the API response
       if (isset($result->message) && $result->message == "OTP not valid") {
         $this->input->post('otp', null);
         $this->input->post('newPassword', null);
@@ -72,7 +65,6 @@
         $this->session->unset_userdata('usernameForgot');
       }
 
-      // Load the view
       $data['content'] = $this->load->view("view_otp", [], TRUE);
       $this->load->view("withoutfoothead", $data);
     }
