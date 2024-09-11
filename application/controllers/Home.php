@@ -9,7 +9,6 @@ class Home extends CI_Controller {
 		$updateTnc = $api_url."users/edit";
 		$profileURL = $api_url."users/profile";
 
-		// print_r($tncValue);
 		$makeApiRequest = function ($url, $token = '') {
       $ch = curl_init($url);
       curl_setopt_array($ch, [
