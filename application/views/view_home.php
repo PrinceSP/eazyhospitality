@@ -2,6 +2,15 @@
   $api_img = $this->config->item('api_img');
   $tnc=$this->session->userdata("tnc");
   $tncDisplay=$tnc == "0" ? "display:flex;" : "display:none;";
+  $freeTickets = [
+    "Pemesanan kamar menggunakan tiket menginap gratis harus dilakukan paling lambat 7 hari sebelum tanggal yang dipilih untuk low season dan 21 hari untuk peak season",
+    "Apabila tiket menginap gratis masih tersedia sesuai data anggota, maka pesanan akan terkonfirmasi",
+    "Apabila jumlah tiket menginap gratis yang akan digunakan kurang dari jumlah malam menginap yang dipilih, maka anggota dapat melanjutkan pemesanan dengan menggunakan Hak Diskon dan melakukan pembayaran secara non-tunai",
+    "Jumlah keanggotaan yang dimiliki sama dengan jumlah maksimum kamar yang akan dipakai secara bersamaan jika menggunakan tiket menginap gratis",
+    "Tiket menginap gratis dan Hak Diskon dapat digunakan secara bersamaan",
+    "Tiket menginap gratis akan secara otomatis diperbaharui setiap tahunnya sesuai kepemilikan tiket menginap anggota",
+    "Tiket menginap gratis tahun berjalan tidak bisa di akumulasi di tahun berikutnya",
+  ];
  ?>
 
  <div id="carousel-home">
@@ -207,13 +216,13 @@
     <div class="modal-body-custom" style="min-height:400px;height:500px;max-height:600px;display:flex;flex-direction:column;margin:20px;">
       <h4>Syarat dan Ketentuan Booking Kamar menggunakan Tiket Menginap Gratis</h4>
       <ul>
-        <li>Pemesanan kamar menggunakan tiket menginap gratis harus dilakukan paling lambat 7 hari sebelum tanggal yang dipilih untuk low season dan 21 hari untuk peak season</li>
-        <li>Apabila tiket menginap gratis masih tersedia sesuai data anggota, maka pesanan akan terkonfirmasi</li>
-        <li>Apabila jumlah tiket menginap gratis yang akan digunakan kurang dari jumlah malam menginap yang dipilih, maka anggota dapat melanjutkan pemesanan dengan menggunakan Hak Diskon dan melakukan pembayaran secara non-tunai</li>
-        <li>Jumlah keanggotaan yang dimiliki sama dengan jumlah maksimum kamar yang akan dipakai secara bersamaan jika menggunakan tiket menginap gratis</li>
-        <li>Tiket menginap gratis dan Hak Diskon dapat digunakan secara bersamaan</li>
-        <li>Tiket menginap gratis akan secara otomatis diperbaharui setiap tahunnya sesuai kepemilikan tiket menginap anggota</li>
-        <li>Tiket menginap gratis tahun berjalan tidak bisa di akumulasi di tahun berikutnya</li>
+        <?php
+         for ($i=0; $i < count($freeTickets); $i++) {
+           echo '
+            <li>'.$freeTickets[$i].'</li>
+           ';
+         }
+         ?>
       </ul>
 
       <h4>Syarat dan Ketentuan Booking Kamar menggunakan Hak Diskon</h4>
