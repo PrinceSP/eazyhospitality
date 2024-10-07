@@ -5,7 +5,7 @@ class PrivacyPolicy extends CI_Controller
 {
   public function index()
   {
-    $data['content'] = $this->load->view("privacy_policy", [], TRUE);
+    $data['content'] = $this->load->view("view_privacy_policy", [], TRUE);
     $this->load->view("withoutfoothead", $data);
   }
 }
