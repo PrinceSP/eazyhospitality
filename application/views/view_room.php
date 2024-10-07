@@ -240,8 +240,8 @@ else
                      <span id="'.$room[$i]->id.'" class="detailsInfo">See Details</span>
                    </div>
                    <p style="text-align:justify;">'.mb_strimwidth($room[$i]->info, 0, 200, "...").'</p>
-                   '.$facil.'
-                   <p style="text-align:justify;margin-top:20px;font-style:italic;color:#777;">if more than 2 people please add an extra bed</p>
+                   '.$facil. '
+                   <p style="text-align:justify;margin-top:20px;font-style:italic;color:#777;">If there are more than two people, please add an extra bed</p>
                  </div>
                </div>
                <div class="col-lg-2 col-md-2">
