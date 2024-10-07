@@ -164,10 +164,16 @@ else
                             <input type="checkbox" name="honeymoon" id="honeymoon" aria-label="honeymoon" value="Honeymoon set up">
                             <label for="honeymoon">Honeymoon set up</label>
                           </div>
-                          <div class="specialCheck-item">
-                            <input type="checkbox" name="birthday" id="birthday" aria-label="birthday" value="Birthday set up">
-                            <label for="birthday">Birthday set up</label>
-                          </div>
+                          <?php
+														if($banner_proj != "Tamora"){
+															echo '
+																<div class="specialCheck-item">
+                            			<input type="checkbox" name="birthday" id="birthday" aria-label="birthday" value="Birthday set up">
+                            			<label for="birthday">Birthday set up</label>
+                          			</div>
+															';
+														}
+													?>
                           <div class="specialCheck-item">
                             <input type="checkbox" name="closeLift" id="closeLift" aria-label="closeLift" value="Close to lift">
                             <label for="closeLift">Close to lift</label>
