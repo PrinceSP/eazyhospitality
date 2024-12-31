@@ -392,6 +392,64 @@
   </script>
 
   <script>
+    function initializeIncrementDecrement(propertyId) {
+      const numberInput = document.getElementById(`numberInput${propertyId}`);
+      const incrementButton = document.getElementById(`incrementButton${propertyId}`);
+      const decrementButton = document.getElementById(`decrementButton${propertyId}`);
+      const entrustBenoa = document.getElementById("entrustBenoa")
+      const tekanBenoa = document.getElementById("tekanBenoa")
+      const entrustSH = document.getElementById("entrustSH")
+      const tekanSH = document.getElementById("tekanSH")
+      const entrustCanggu = document.getElementById("entrustCanggu")
+      const tekanCanggu = document.getElementById("tekanCanggu")
+
+      incrementButton.addEventListener("click", function() {
+        console.log(true)
+        if (numberInput.value < Number(numberInput.max)) {
+          numberInput.value = Number(numberInput.value) + 1;
+        } else {
+          return;
+        }
+      });
+
+      decrementButton.addEventListener("click", function() {
+        const currentValue = Number(numberInput.value);
+        if (numberInput.value > 0) {
+          if (currentValue > 0) {
+            numberInput.value = currentValue - 1;
+          }
+        } else {
+          return;
+        }
+      });
+
+      if (numberInput.value === 0) {
+        tekanBenoa.disabled = true
+        tekanSH.disabled = true
+        tekanCanggu.disabled = true
+      } else {
+        tekanBenoa.disabled = false
+        tekanSH.disabled = false
+        tekanCanggu.disabled = false
+      }
+    }
+
+    tekanBenoa.addEventListener("click", function() {
+      entrustBenoa.submit()
+    })
+    tekanSH.addEventListener("click", function() {
+      entrustSH.submit()
+    })
+    tekanCanggu.addEventListener("click", function() {
+      entrustCanggu.submit()
+    })
+
+    initializeIncrementDecrement(4);
+    initializeIncrementDecrement(5);
+    initializeIncrementDecrement(7);
+  </script>
+
+  <script>
     function openFileInput() {
       const imageInput = document.getElementById('imageInput');
       imageInput.click()
@@ -497,6 +555,11 @@
     });
   </script>
 
+  <script>
+    $(".banner_2").click(function() {
+      window.open("https://wa.me/6281139617176")
+    });
+  </script>
 </body>
 
 </html>
