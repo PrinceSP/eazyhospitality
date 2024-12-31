@@ -124,21 +124,14 @@
          <p>Explore our specially designed offers to enrich your stay and make lasting memories.</p>
        </div>
 
-       <div class="banner_2">
-         <div class="wrapper d-flex align-items-center opacity-mask" data-opacity-mask="rgba(0, 0, 0, 0.3)" style="background-image: url('<?php echo base_url(); ?>/asset/img/coverArticle.jpeg');background-position:center;background-size:cover;">
-           <div>
-             <h3>Your Perfect<br>Tour Experience</h3>
-             <p>Activities and accommodations</p>
-             <a href="<?= base_url() ?>article" class="btn_1">Read more</a>
-           </div>
+       <button class="banner_2" type="button" name="button">
+         <div class="wrapper d-flex align-items-center opacity-mask" data-opacity-mask="rgba(0, 0, 0, 0.3)" style="background-image: url('<?php echo base_url(); ?>/asset/img/coverArticle.jpg');background-position:center;background-size:cover;">
          </div>
-       </div>
+       </button>
      </div>
    </div>
 
    <div id="eazy" class="container margin_60">
-
-
      <div class="main_title">
        <h2>EAZY HOSPITALITY'S <span>Top</span> Videos</h2>
        <p>Click to access and experience our main chambers and focal points.</p>
