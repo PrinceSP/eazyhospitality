@@ -67,7 +67,6 @@ class Login extends CI_Controller {
 
 			$previousPage = $this->session->userdata('previous_page');
 			$truest = $previousPage == base_url("cek/room");
-			// print_r($previousPage);
 			if ($previousPage==TRUE && $truest == 1) {
 				$this->session->unset_userdata('previous_page');
 				redirect(base_url());
