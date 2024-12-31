@@ -429,20 +429,20 @@
         tekanCanggu.disabled = true
       } else {
         tekanBenoa.disabled = false
-        tekanSH.disabled = false
-        tekanCanggu.disabled = false
+        tekanSH.disabled = true
+        tekanCanggu.disabled = true
       }
     }
 
     tekanBenoa.addEventListener("click", function() {
       entrustBenoa.submit()
     })
-    tekanSH.addEventListener("click", function() {
-      entrustSH.submit()
-    })
-    tekanCanggu.addEventListener("click", function() {
-      entrustCanggu.submit()
-    })
+    // tekanSH.addEventListener("click", function() {
+    //   entrustSH.submit()
+    // })
+    // tekanCanggu.addEventListener("click", function() {
+    //   entrustCanggu.submit()
+    // })
 
     initializeIncrementDecrement(4);
     initializeIncrementDecrement(5);
