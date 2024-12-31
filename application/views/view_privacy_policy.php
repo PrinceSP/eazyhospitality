@@ -179,7 +179,7 @@
               </span></span></span></span></span></div>
     <ul>
       <li data-custom-class="body_text" style="line-height: 1.5;"><span style="font-size: 15px; color: rgb(89, 89, 89);"><span style="font-size: 15px; color: rgb(89, 89, 89);"><span data-custom-class="body_text"><span style="font-size: 15px;"><span data-custom-class="body_text">
-                  <bdt class="question">names</bdt>
+                  <bdt class="question">Fullname</bdt>
                 </span></span></span></span></span></li>
     </ul>
     <div style="line-height: 1.5;"><span style="font-size: 15px; color: rgb(89, 89, 89);"><span style="font-size: 15px; color: rgb(89, 89, 89);"><span data-custom-class="body_text"><span style="font-size: 15px;"><span data-custom-class="body_text">
@@ -187,7 +187,7 @@
               </span></span></span></span></span></div>
     <ul>
       <li data-custom-class="body_text" style="line-height: 1.5;"><span style="font-size: 15px; color: rgb(89, 89, 89);"><span style="font-size: 15px; color: rgb(89, 89, 89);"><span data-custom-class="body_text"><span style="font-size: 15px;"><span data-custom-class="body_text">
-                  <bdt class="question">phone numbers</bdt>
+                  <bdt class="question">Phone Numbers</bdt>
                 </span></span></span></span></span></li>
     </ul>
     <div style="line-height: 1.5;"><span style="font-size: 15px; color: rgb(89, 89, 89);"><span style="font-size: 15px; color: rgb(89, 89, 89);"><span data-custom-class="body_text"><span style="font-size: 15px;"><span data-custom-class="body_text">
@@ -195,7 +195,7 @@
               </span></span></span></span></span></div>
     <ul>
       <li data-custom-class="body_text" style="line-height: 1.5;"><span style="font-size: 15px; color: rgb(89, 89, 89);"><span style="font-size: 15px; color: rgb(89, 89, 89);"><span data-custom-class="body_text"><span style="font-size: 15px;"><span data-custom-class="body_text">
-                  <bdt class="question">email addresses</bdt>
+                  <bdt class="question">Email</bdt>
                 </span></span></span></span></span></li>
     </ul>
     <div style="line-height: 1.5;"><span style="font-size: 15px; color: rgb(89, 89, 89);"><span style="font-size: 15px; color: rgb(89, 89, 89);"><span data-custom-class="body_text"><span style="font-size: 15px;"><span data-custom-class="body_text">
@@ -203,7 +203,7 @@
               </span></span></span></span></span></div>
     <ul>
       <li data-custom-class="body_text" style="line-height: 1.5;"><span style="font-size: 15px; color: rgb(89, 89, 89);"><span style="font-size: 15px; color: rgb(89, 89, 89);"><span data-custom-class="body_text"><span style="font-size: 15px;"><span data-custom-class="body_text">
-                  <bdt class="question">mailing addresses</bdt>
+                  <bdt class="question">Mailing addresses</bdt>
                 </span></span></span></span></span></li>
     </ul>
     <div style="line-height: 1.5;"><span style="font-size: 15px; color: rgb(89, 89, 89);"><span style="font-size: 15px; color: rgb(89, 89, 89);"><span data-custom-class="body_text"><span style="font-size: 15px;"><span data-custom-class="body_text">
@@ -211,7 +211,7 @@
               </span></span></span></span></span></div>
     <ul>
       <li data-custom-class="body_text" style="line-height: 1.5;"><span style="font-size: 15px; color: rgb(89, 89, 89);"><span style="font-size: 15px; color: rgb(89, 89, 89);"><span data-custom-class="body_text"><span style="font-size: 15px;"><span data-custom-class="body_text">
-                  <bdt class="question">usernames</bdt>
+                  <bdt class="question">Usernames</bdt>
                 </span></span></span></span></span></li>
     </ul>
     <div style="line-height: 1.5;"><span style="font-size: 15px; color: rgb(89, 89, 89);"><span style="font-size: 15px; color: rgb(89, 89, 89);"><span data-custom-class="body_text"><span style="font-size: 15px;"><span data-custom-class="body_text">
@@ -219,7 +219,7 @@
               </span></span></span></span></span></div>
     <ul>
       <li data-custom-class="body_text" style="line-height: 1.5;"><span style="font-size: 15px; color: rgb(89, 89, 89);"><span style="font-size: 15px; color: rgb(89, 89, 89);"><span data-custom-class="body_text"><span style="font-size: 15px;"><span data-custom-class="body_text">
-                  <bdt class="question">billing addresses</bdt>
+                  <bdt class="question">Billing addresses</bdt>
                 </span></span></span></span></span></li>
     </ul>
     <div style="line-height: 1.5;"><span style="font-size: 15px; color: rgb(89, 89, 89);"><span style="font-size: 15px; color: rgb(89, 89, 89);"><span data-custom-class="body_text"><span style="font-size: 15px;"><span data-custom-class="body_text">
@@ -227,7 +227,7 @@
               </span></span></span></span></span></div>
     <ul>
       <li data-custom-class="body_text" style="line-height: 1.5;"><span style="font-size: 15px; color: rgb(89, 89, 89);"><span style="font-size: 15px; color: rgb(89, 89, 89);"><span data-custom-class="body_text"><span style="font-size: 15px;"><span data-custom-class="body_text">
-                  <bdt class="question">job titles</bdt>
+                  <bdt class="question">Job titles</bdt>
                 </span></span></span></span></span></li>
     </ul>
     <div style="line-height: 1.5;"><span style="font-size: 15px; color: rgb(89, 89, 89);"><span style="font-size: 15px; color: rgb(89, 89, 89);"><span data-custom-class="body_text"><span style="font-size: 15px;"><span data-custom-class="body_text">
@@ -235,7 +235,7 @@
               </span></span></span></span></span></div>
     <ul>
       <li data-custom-class="body_text" style="line-height: 1.5;"><span style="font-size: 15px; color: rgb(89, 89, 89);"><span style="font-size: 15px; color: rgb(89, 89, 89);"><span data-custom-class="body_text"><span style="font-size: 15px;"><span data-custom-class="body_text">
-                  <bdt class="question">password (encrypted)</bdt>
+                  <bdt class="question">Password (encrypted)</bdt>
                 </span></span></span></span></span></li>
     </ul>
     <div style="line-height: 1.5;"><span style="font-size: 15px; color: rgb(89, 89, 89);"><span style="font-size: 15px; color: rgb(89, 89, 89);"><span data-custom-class="body_text"><span style="font-size: 15px;"><span data-custom-class="body_text">
@@ -248,7 +248,7 @@
         </span></span></div>
     <ul>
       <li data-custom-class="body_text" style="line-height: 1.5;"><span style="font-size: 15px;"><span data-custom-class="body_text">
-            <bdt class="question">payment data (for booking's transaction history)</bdt>
+            <bdt class="question">Payment data (for booking's transaction history)</bdt>
           </span></span></li>
     </ul>
     <div><span style="font-size: 15px;"><span data-custom-class="body_text">
