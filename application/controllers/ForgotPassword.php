@@ -9,7 +9,7 @@
       $data_string = array("request" => $forgotPasswordemail);
 
       $this->session->set_flashdata('success_message', '');
-
+      
       $makeApiRequest = function ($url, $updateValue) {
         $ch = curl_init($url);
         curl_setopt_array($ch, [
@@ -22,7 +22,7 @@
         ]);
         return json_decode(curl_exec($ch)) ?? [];
       };
-
+      
       $result = $makeApiRequest($url, $data_string);
       $this->session->set_userdata("usernameForgot", $forgotPasswordemail);
 
