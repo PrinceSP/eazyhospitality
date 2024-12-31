@@ -51,7 +51,7 @@ function validateInput(inputElement) {
 										<button type="button" id="incrementButton5" class="btn btn-outline-primary btn-sm">+</button>
 									</div>
 								</div>
-								<input disabled type="submit" class="btn btn-primary " data-toggle="button" value="Submit" id="tekanBenoa" />
+								<input type="submit" class="btn btn-primary " data-toggle="button" value="Submit" id="tekanBenoa" />
 							</form>
 						</section>
 					</div>
