@@ -403,10 +403,18 @@
       const entrustCanggu = document.getElementById("entrustCanggu")
       const tekanCanggu = document.getElementById("tekanCanggu")
 
+      function disabledSubmit() {
+        const currentValue = Number(numberInput.value)
+        const isDisabled = currentValue === 0
+        tekanBenoa.disabled = isDisabled
+        tekanSH.disabled = isDisabled
+        tekanCanggu.disabled = isDisabled
+      }
+
       incrementButton.addEventListener("click", function() {
-        console.log(true)
         if (numberInput.value < Number(numberInput.max)) {
           numberInput.value = Number(numberInput.value) + 1;
+          disabledSubmit()
         } else {
           return;
         }
@@ -417,32 +425,23 @@
         if (numberInput.value > 0) {
           if (currentValue > 0) {
             numberInput.value = currentValue - 1;
+            disabledSubmit()
           }
         } else {
           return;
         }
       });
-
-      if (numberInput.value === 0) {
-        tekanBenoa.disabled = true
-        tekanSH.disabled = true
-        tekanCanggu.disabled = true
-      } else {
-        tekanBenoa.disabled = false
-        tekanSH.disabled = true
-        tekanCanggu.disabled = true
-      }
     }
 
     tekanBenoa.addEventListener("click", function() {
       entrustBenoa.submit()
     })
-    // tekanSH.addEventListener("click", function() {
-    //   entrustSH.submit()
-    // })
-    // tekanCanggu.addEventListener("click", function() {
-    //   entrustCanggu.submit()
-    // })
+    tekanSH.addEventListener("click", function() {
+      entrustSH.submit()
+    })
+    tekanCanggu.addEventListener("click", function() {
+      entrustCanggu.submit()
+    })
 
     initializeIncrementDecrement(4);
     initializeIncrementDecrement(5);
