@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="utf-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -12,25 +13,24 @@
   <link href="<?= base_url() ?>/asset/css/custom.css" type="text/css" rel="stylesheet">
 
 </head>
+
 <body>
   <?= $content ?>
   <?= @$js ?>
   <script type="text/javascript">
-    function moveNextInput(currentInput,nextInput){
-      const maxLength = currentInput.getAttribute('maxLength').length
-      const currentLength = currentInput.value.length
-      if (currentLength === maxLength && nextInput) {
-        document.getElementById(nextInput).focus()
-        validateOTP()
+    function moveNextInput(currentInput, nextInput) {
+      const currentLength = currentInput.value.length;
+      const maxLength = currentInput.getAttribute('maxlength');
+      if (currentLength == maxLength && nextInput) {
+        document.getElementById(nextInput).focus();
       }
+      validateOTP();
     }
 
     function validateOTP() {
       const otpFields = ['otp1', 'otp2', 'otp3', 'otp4'];
       const allFieldsFilled = otpFields.every(field => document.getElementById(field).value.length === 1);
-      const noneEmpty = otpFields.every(field => document.getElementById(field).value !== null);
-
-      if (allFieldsFilled && noneEmpty) {
+      if (allFieldsFilled) {
         document.getElementById('newPasswordContainer').style.display = 'block';
         document.getElementById('verifyNewPassword').style.display = 'block';
       } else {
@@ -38,8 +38,11 @@
         document.getElementById('verifyNewPassword').style.display = 'none';
       }
     }
+    window.onload = function() {
+      validateOTP();
+    }
 
-    function validatePassword(){
+    function validatePassword() {
       const newPassword = document.getElementById('newPassword').value;
       const verifyPassword = document.getElementById('verifyPassword').value;
       if (newPassword === verifyPassword) {
@@ -50,4 +53,5 @@
     }
   </script>
 </body>
+
 </html>
