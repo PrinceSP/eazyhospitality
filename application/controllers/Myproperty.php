@@ -22,7 +22,7 @@ class Myproperty extends CI_Controller {
       $ch = curl_init($url);
       curl_setopt_array($ch, [
         CURLOPT_SSL_VERIFYPEER => 0,
-        CURLOPT_CUSTOMREQUEST => "GET",
+        CURLOPT_CUSTOMREQUEST => "PUT",
         CURLOPT_RETURNTRANSFER => true,
         CURLOPT_FOLLOWLOCATION => true,
         CURLOPT_HTTPHEADER => ($token !== "") ? ['Authorization: Bearer ' . $token] : [],
@@ -52,8 +52,10 @@ class Myproperty extends CI_Controller {
 
 		$entrustResult = $entrustApi($api_url."lot/entrusted?id_project=".$projectId."&num=".$inputValue,$this->session->userdata('token'));
 
+    print_r($entrustResult);
+
 		if (@$entrustResult->message == "success") {
-			header("Refresh:0; url=myproperty?entrustValue=".$inputValue);
+			header("Refresh:0; url=myproperty?success_entrust");
 		}
 
 		$data['installmentResult5'] = $installmentResult5Data;
