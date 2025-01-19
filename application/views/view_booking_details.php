@@ -11,10 +11,6 @@
         </div>
         <br>
       ';
-      // <div>
-      // <p>By clicking this button, you acknowledge that you have read and agreed the Terms & Condition of Eazy Hospitality.</p>
-      // <button type="Submit" name="cancellation" class="btn btn-danger">Cancel</button>
-      // </div>
       break;
     case 'Expired':
       $buttons = NULL;
@@ -31,11 +27,8 @@
         </div>
         <br>
       </div>';
-
       break;
-
     default:
-      // code...
       break;
   }
  ?>
