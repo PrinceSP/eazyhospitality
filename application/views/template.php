@@ -411,16 +411,16 @@
         tekanCanggu.disabled = isDisabled
       }
 
-      incrementButton.addEventListener("click", function() {
+      function increase() {
         if (numberInput.value < Number(numberInput.max)) {
           numberInput.value = Number(numberInput.value) + 1;
           disabledSubmit()
         } else {
           return;
         }
-      });
+      }
 
-      decrementButton.addEventListener("click", function() {
+      function decrease() {
         const currentValue = Number(numberInput.value);
         if (numberInput.value > 0) {
           if (currentValue > 0) {
@@ -430,7 +430,18 @@
         } else {
           return;
         }
+      }
+
+      incrementButton.addEventListener("click", increase);
+      decrementButton.addEventListener("click", decrease);
+      numberInput.addEventListener("input", function() {
+        const currentValue = Number(this.value);
+        if (isNaN(currentValue) || currentValue < 0) {
+          numberInput.value = 0;
+        }
+        disabledSubmit();
       });
+
     }
 
     tekanBenoa.addEventListener("click", function() {
