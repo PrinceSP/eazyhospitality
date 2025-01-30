@@ -52,8 +52,6 @@ class Myproperty extends CI_Controller {
 
 		$entrustResult = $entrustApi($api_url."lot/entrusted?id_project=".$projectId."&num=".$inputValue,$this->session->userdata('token'));
 
-    print_r($entrustResult);
-
 		if (@$entrustResult->message == "success") {
 			header("Refresh:0; url=myproperty?success_entrust");
 		}
