@@ -72,7 +72,7 @@ class Profile extends CI_Controller {
 		$successUpdate = $makeApiPP($updateProfile,$this->session->userdata('token'),$updateValue);
 		$data['profile'] = $makeApiRequest($profile_url,$this->session->userdata('token'));
 		$data['member_id'] = $makeApiRequest($memberId_url,$this->session->userdata('token'));
-		$data['content'] = $this->load->view("view_profile", $data, TRUE);
+		$data['content'] = $this->load->view("profile", $data, TRUE);
 		$this->load->view("template", $data);
 	}
 }

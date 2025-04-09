@@ -6,7 +6,7 @@ class Faq extends CI_Controller {
 	public function index()
 	{
 		$data = array();
-		$data['content'] = $this->load->view("view_faq", $data, TRUE);
+		$data['content'] = $this->load->view("faq", $data, TRUE);
 		$this->load->view("template", $data);
 	}
 }

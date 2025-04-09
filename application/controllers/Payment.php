@@ -59,8 +59,9 @@ class Payment extends CI_Controller {
 		$resultJson = curl_exec($ch);
 		$httpCode = curl_getinfo($ch);
 		curl_close($ch);
-
+		
 		$resultArray = json_decode($resultJson);
+		print_r($bookingCreateURL);
 		$booking_id = $resultArray->id;
 
 		$paymentURL = $api_url."payment/pay?token=".$this->session->userdata('token');
@@ -80,6 +81,7 @@ class Payment extends CI_Controller {
 
 		curl_close($ch);
 		$resultArray2 = json_decode($resultJson);
+		print_r($resultArray2);
 		redirect($resultArray2->payment_page_url);
 	}
 }

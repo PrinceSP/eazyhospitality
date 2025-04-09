@@ -107,7 +107,7 @@ class Cek extends CI_Controller
 		<script src="' . base_url() . '/asset/assets/validate.js"> </script>
 
 		';
-		$data['content'] = $this->load->view("view_cektanggal", $data, TRUE);
+		$data['content'] = $this->load->view("search_room", $data, TRUE);
 		$this->load->view("template", $data);
 	}
 
@@ -150,7 +150,7 @@ class Cek extends CI_Controller
 		$isToken = $this->session->userdata('token');
 		$data['datapost'] = $datapost;
 		$data['room'] = $makeApiRequest($url, $this->session->userdata('token'));
-		$data['content'] = $this->load->view($isToken == "" ? "unauthorized" : "view_room", $isToken == "" ? [] : $data, TRUE);
+		$data['content'] = $this->load->view($isToken == "" ? "unauthorized" : "list_room", $isToken == "" ? [] : $data, TRUE);
 		$this->load->view($isToken == "" ? "withoutfoothead" : "template", $data);
 	}
 
@@ -191,7 +191,6 @@ class Cek extends CI_Controller
 
 		$profileUrl = "{$api_url}users/profile";
 		$data['profile'] = $makeApiRequest($profileUrl, $this->session->userdata('token'));
-
 		$data["js"] = '
     <script type="text/javascript">
   		$(document).ready(function ($) {
@@ -243,11 +242,11 @@ class Cek extends CI_Controller
 			} else {
 				$data['additional_price_message'] = $additionalPriceResponse->message;
 			}
-			$data['content'] = $this->load->view("view_room_checkout_process", $data, TRUE);
+			$data['content'] = $this->load->view("review_order", $data, TRUE);
 		} else {
 			$displayPriceUrl = "{$api_url}booking/display_price?id_room={$roomid}&start_date={$datapost['start_date']}&end_date={$datapost['end_date']}&room_count={$datapost['room_count']}";
 			$data['adds'] = $makeApiRequest($displayPriceUrl, $this->session->userdata('token'));
-			$data['content'] = $this->load->view("view_room_checkout", $data, TRUE);
+			$data['content'] = $this->load->view("fill_in_details", $data, TRUE);
 		}
 		$this->load->view("template", $data);
 	}

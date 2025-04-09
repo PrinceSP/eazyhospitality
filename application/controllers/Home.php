@@ -51,7 +51,7 @@ class Home extends CI_Controller {
 		}
 
 		$data['project'] = $makeApiRequest($url,$this->session->userdata('token'));
-		$data['content'] = $this->load->view("view_home", $data, TRUE);
+		$data['content'] = $this->load->view("home", $data, TRUE);
 		$this->load->view("template", $data);
 	}
 }

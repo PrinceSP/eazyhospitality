@@ -61,7 +61,7 @@ class Myproperty extends CI_Controller {
 		$data['installmentResult4'] = $installmentResult4Data;
 		$data['projectResult'] = $makeApiRequest($api_url."booking/get_project",$this->session->userdata('token'));
 		$data['customerResult'] = $makeApiRequest($api_url."customer/property",$this->session->userdata('token'));
-		$data['content'] = $this->load->view("view_myproperty", $data, TRUE);
+		$data['content'] = $this->load->view("property", $data, TRUE);
 		$this->load->view("template", $data);
 	}
 }

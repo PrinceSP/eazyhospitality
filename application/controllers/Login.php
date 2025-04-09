@@ -9,7 +9,7 @@ class Login extends CI_Controller {
 	public function index()
 	{
 		$this->session->set_userdata('previous_page', $_SERVER['HTTP_REFERER']);
-		$data['content'] = $this->load->view("view_login",[],TRUE);
+		$data['content'] = $this->load->view("login",[],TRUE);
 		$this->load->view("template",$data);
 	}
 	function logpros()

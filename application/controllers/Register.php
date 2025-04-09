@@ -50,19 +50,19 @@ class Register extends CI_Controller {
 				if($status == "1" || $status == "true" || $status == "")
 				{
 					$this->session->set_userdata(array("request" => $datapost['id_ktp']));
-					$data['content'] = $this->load->view("view_register_success", [], TRUE);
+					$data['content'] = $this->load->view("register_success", [], TRUE);
 				}
 				else
 				{
 					$this->session->set_flashdata('regpros', 1);
 					$data['alert'] =$result->message;
-					$data['content'] = $this->load->view("view_register", $data, TRUE);
+					$data['content'] = $this->load->view("register", $data, TRUE);
 				}
 			}
 		}
 		else
 		{
-			$data['content'] = $this->load->view("view_register", $data, TRUE);
+			$data['content'] = $this->load->view("register", $data, TRUE);
 		}
 		$this->load->view("template", $data);
 	}
@@ -93,18 +93,18 @@ class Register extends CI_Controller {
 			$status = $result->status;
 			if($status == "1" || $status == "true")
 			{
-				$data['content'] = $this->load->view("view_register_aktifasi", $data, TRUE);
+				$data['content'] = $this->load->view("register_aktifasi", $data, TRUE);
 			}
 			else
 			{
 				$this->session->set_flashdata('regpros', 1);
 				$data['alert'] =$result->message;
-				$data['content'] = $this->load->view("view_register_success", $data, TRUE);
+				$data['content'] = $this->load->view("register_success", $data, TRUE);
 			}
 		}
 		else
 		{
-			$data['content'] = $this->load->view("view_register_success", $data, TRUE);
+			$data['content'] = $this->load->view("register_success", $data, TRUE);
 		}
 		$this->load->view("template", $data);
 	}

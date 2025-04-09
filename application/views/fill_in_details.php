@@ -52,12 +52,12 @@ if ($datapost['prdproj'] == 4) {
 						<aside class="feature" style="padding: 20px">
 							<div class="row">
 								<div class="col-md-12 col-sm-12 col-12">
-									<h6><strong>Member Details</strong></h6>
+									<h6><strong>Customer Details</strong></h6>
 									<hr />
 									<div class="row">
 										<div class="col-sm-6">
 											<div class="form-group">
-												<label><strong>Customer Name</strong></label>
+												<label><strong>Name</strong></label>
 												<br /><?= $this->session->userdata('customer_name') ?>
 											</div>
 										</div>
@@ -77,7 +77,7 @@ if ($datapost['prdproj'] == 4) {
 										</div>
 										<div class="col-sm-6">
 											<div class="form-group">
-												<label><strong>Mobile No.</strong></label>
+												<label><strong>Phone number</strong></label>
 												<br /><?= $profile->phone_number_1 ?>
 											</div>
 										</div>
@@ -116,7 +116,7 @@ if ($datapost['prdproj'] == 4) {
 													</div>
 													<div class="col-sm-6">
 														<div class="form-group">
-															<label>Mobile No.</label>
+															<label>Phone number</label>
 															<input type="text" id="mobile" name="mobile" class="form-control" autocomplete="off">
 														</div>
 													</div>
@@ -150,22 +150,22 @@ if ($datapost['prdproj'] == 4) {
 														<input type="checkbox" name="arrive" id="arrive" aria-label="arrive" value="Arrive after midnight">
 														<label for="arrive">Arrive after midnight</label>
 													</div>
-													<div class="specialCheck-item">
-														<input type="checkbox" name="honeymoon" id="honeymoon" aria-label="honeymoon" value="Honeymoon set up">
-														<label for="honeymoon">Honeymoon set up</label>
-													</div>
 													<?php
 													if ($banner_proj != "Tamora") {
 														echo '
-																<div class="specialCheck-item">
-																	<input type="checkbox" name="crib" id="babyCrib" aria-label="Baby crib" value="Baby Crib (Upon Availibility)">
-																	<label for="babyCrib">Baby Crib (Upon Availibility)</label>
-																</div>
-																<div class="specialCheck-item">
-                            			<input type="checkbox" name="birthday" id="birthday" aria-label="birthday" value="Birthday set up">
-                            			<label for="birthday">Birthday set up</label>
-                          			</div>
-															';
+														<div class="specialCheck-item">
+															<input type="checkbox" name="honeymoon" id="honeymoon" aria-label="honeymoon" value="Honeymoon set up">
+															<label for="honeymoon">Honeymoon set up</label>
+														</div>
+														<div class="specialCheck-item">
+															<input type="checkbox" name="crib" id="babyCrib" aria-label="Baby crib" value="Baby Crib (Upon Availibility)">
+															<label for="babyCrib">Baby Crib (Upon Availibility)</label>
+														</div>
+														<div class="specialCheck-item">
+															<input type="checkbox" name="birthday" id="birthday" aria-label="birthday" value="Birthday set up">
+															<label for="birthday">Birthday set up</label>
+														</div>
+														';
 													}
 													?>
 													<div class="specialCheck-item">

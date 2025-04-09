@@ -40,7 +40,7 @@ class ForgotPassword extends CI_Controller
     }
 
     $data['success_message'] = $success_message;
-    $data['content'] = $this->load->view("view_forgot_password", $data, TRUE);
+    $data['content'] = $this->load->view("forgot_password", $data, TRUE);
     $this->load->view("withoutfoothead", $data);
   }
 
@@ -84,7 +84,7 @@ class ForgotPassword extends CI_Controller
 
     $data['success_message'] = $success_message;
     $data['error_message'] = $error_message;
-    $data['content'] = $this->load->view("view_otp", $data, TRUE);
+    $data['content'] = $this->load->view("otp", $data, TRUE);
     $this->load->view("withoutfoothead", $data);
   }
 }

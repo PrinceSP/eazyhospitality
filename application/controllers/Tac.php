@@ -5,7 +5,7 @@ class Tac extends CI_Controller
 {
 	public function index()
 	{
-		$data['content'] = $this->load->view("view_tac", [], TRUE);
-		$this->load->view("template", $data);
+		$data['content'] = $this->load->view("terms_condition", [], TRUE);
+		$this->load->view("withoutfoothead", $data);
 	}
 }

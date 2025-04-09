@@ -21,7 +21,7 @@ class Article extends CI_Controller {
 		$resultArray = json_decode($resultJson);
 		$datares = $resultArray->data;
 		$data['project'] = $datares;
-		$data['content'] = $this->load->view("view_article", $data, TRUE);
+		$data['content'] = $this->load->view("article", $data, TRUE);
 		$this->load->view("template", $data);
 	}
 }

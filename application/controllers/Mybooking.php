@@ -33,7 +33,7 @@ class Mybooking extends CI_Controller {
     $resultArray = json_decode($resultJson);
     // Prepare data for the view
     $data['room'] = $resultArray->data;
-    $data['content'] = $this->load->view("view_mybooking", $data, TRUE);
+    $data['content'] = $this->load->view("history", $data, TRUE);
     // Load the template view
     $this->load->view("template", $data);
 	}
@@ -69,7 +69,7 @@ class Mybooking extends CI_Controller {
 
     $resultArray = json_decode($resultJson);
     $data['room'] = $resultArray->data;
-    $data['content'] = $this->load->view("view_booking_details", $data, TRUE);
+    $data['content'] = $this->load->view("booking_details", $data, TRUE);
 
     $this->load->view("template", $data);
 	}
