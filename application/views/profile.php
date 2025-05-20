@@ -87,7 +87,7 @@
 				<div class="tabs__content col-lg-6">
 					<?php
 					$success_message = $this->session->flashdata('success_message');
-					if (!empty($success_message) && $this->input->post('otp1')):
+					if (!empty($success_message) && $this->input->post('otp1')) :
 					?>
 						<div id="successMessage" class="alert alert-success" role="alert">
 							<?php echo $success_message; ?>
@@ -111,7 +111,7 @@
 					</form>
 				</div>
 
-				<div class="membership tabs__content">
+				<section class="membership tabs__content">
 					<h3>Membership Details</h3>
 					<div id="tabs2">
 						<input type="radio" class="tabs__radio2" name="tabs-membership" id="tab_1" checked>
@@ -122,24 +122,27 @@
 									<th>Member ID</th>
 									<th>Status</th>
 									<th>Remaining Installments</th>
+									<th>Action</th>
 								</tr>
 							</thead>
 							<tbody style="overflow-y: scroll;">
 								<?php
-								$seenValues = []; // Initialize an array to store seen values
+								$seenValues = [];
 								for ($i = 0; $i < count($member_id); $i++) {
 									$value = $member_id[$i]->nomor_anggota;
 									$status = $member_id[$i]->status == 0 ? "NOT YET PAID OFF" : "PAID";
 									$sisaAngsuran = $member_id[$i]->sisa_pembayaran_angsuran;
-									// Check if the value is not in the seenValues array
 									if ($value !== "-" && !in_array($value, $seenValues)) {
 										echo '
-										<tr>
-											<td>' . $value . '</td>
-											<td>' . $status . '</td>
-											<td>' . $sisaAngsuran . '</td>
-										</tr>';
-										$seenValues[] = $value; // Add the value to the seenValues array
+                    <tr>
+                      <td>' . $value . '</td>
+                      <td>' . $status . '</td>
+                      <td>' . $sisaAngsuran . '</td>
+                      <td>
+                        <button class="btn-details btn btn-outline-info py-1 px-3" data-member-id="' . $member_id[$i]->nomor_anggota . '">Details</button>
+                      </td>
+                    </tr>';
+										$seenValues[] = $value;
 									}
 								}
 								?>
@@ -153,6 +156,7 @@
 									<th>Member ID</th>
 									<th>Status</th>
 									<th>Remaining Installments</th>
+									<th>Action</th>
 								</tr>
 							</thead>
 							<tbody style="overflow-y: scroll;">
@@ -165,11 +169,14 @@
 									// Check if the value is not in the seenValues array
 									if ($value !== "-" && !in_array($value, $seenValues)) {
 										echo '
-										<tr>
-											<td>' . $value . '</td>
-											<td>' . $status . '</td>
-											<td>' . $sisaAngsuran . '</td>
-										</tr>';
+                    <tr>
+                      <td>' . $value . '</td>
+                      <td>' . $status . '</td>
+                      <td>' . $sisaAngsuran . '</td>
+                      <td>
+                        <button class="btn-details btn btn-outline-info py-1 px-3" data-member-id="' . $member_id[$i]->nomor_anggota . '">Details</button>
+                      </td>
+                    </tr>';
 										$seenValues[] = $value; // Add the value to the seenValues array
 									}
 								}
@@ -184,31 +191,34 @@
 									<th>Member ID</th>
 									<th>Status</th>
 									<th>Remaining Installments</th>
+									<th>Action</th>
 								</tr>
 							</thead>
 							<tbody style="overflow-y: scroll;">
 								<?php
-								$seenValues = []; // Initialize an array to store seen values
+								$seenValues = [];
 								for ($i = 0; $i < count($member_id); $i++) {
 									$value = $member_id[$i]->nomor_anggota_elite_plus;
 									$status = $member_id[$i]->status == 0 ? "NOT YET PAID OFF" : "PAID";
 									$sisaAngsuran = $member_id[$i]->sisa_pembayaran_angsuran;
-									// Check if the value is not in the seenValues array
 									if ($value !== "-" && !in_array($value, $seenValues)) {
 										echo '
-										<tr>
-											<td>' . $value . '</td>
-											<td>' . $status . '</td>
-											<td>' . $sisaAngsuran . '</td>
-										</tr>';
-										$seenValues[] = $value; // Add the value to the seenValues array
+                    <tr>
+                      <td>' . $value . '</td>
+                      <td>' . $status . '</td>
+                      <td>' . $sisaAngsuran . '</td>
+                      <td>
+                        <button class="btn-details btn btn-outline-info py-1 px-3" data-member-id="' . $member_id[$i]->nomor_anggota . '">Details</button>
+                      </td>
+                    </tr>';
+										$seenValues[] = $value;
 									}
 								}
 								?>
 							</tbody>
 						</table>
 					</div>
-				</div>
+				</section>
 				<div id="bank-information" class="tabs__content">
 					<form id="submitBank" method="post" action="<?= base_url('profile') ?>" class="personalInfo content-items">
 						<div class="row justify-content-between">
@@ -276,3 +286,218 @@
 		<?php } ?>
 	</div>
 </main>
+<div id="paymentHistoryModal" class="custom-modal">
+	<div class="custom-modal-content">
+		<span class="close-button">&times;</span>
+		<h2 class="custom-modal-title">Payment History Details</h2>
+
+		<div class="table-pagination-wrapper">
+			<div class="custom-table-container">
+				<table id="paymentTable" class="modern-table">
+					<thead>
+						<tr>
+							<th>Due Date</th>
+							<th>Payment Date</th>
+							<th>Amount</th>
+							<th>Receipt No</th>
+							<th>Note</th>
+							<th>Installment No</th>
+							<th>Total Lot</th>
+							<th>Download Receipt</th>
+							<th>Payment</th>
+						</tr>
+					</thead>
+					<tbody id="paymentTableBody">
+					</tbody>
+				</table>
+			</div>
+
+			<div class="pagination-controls">
+				<button id="prevPageBtn" class="pagination-btn" disabled>&laquo; Previous</button>
+				<div id="pageNumbers" class="page-numbers">
+				</div>
+				<button id="nextPageBtn" class="pagination-btn">&raquo; Next</button>
+			</div>
+		</div>
+	</div>
+</div>
+<script>
+	document.addEventListener('DOMContentLoaded', function() {
+		const modal = document.getElementById('paymentHistoryModal');
+		const closeBtn = document.querySelector('.close-button');
+		const tableBody = document.getElementById('paymentTableBody'); // Changed ID to match HTML
+		const prevPageBtn = document.getElementById('prevPageBtn');
+		const nextPageBtn = document.getElementById('nextPageBtn');
+		const pageNumbersContainer = document.getElementById('pageNumbers');
+
+		const rowsPerPage = 10;
+		let currentPage = 1;
+		let totalPages = 0;
+		let currentTableData = [];
+
+		function openModal() {
+			modal.classList.add('active');
+		}
+
+		function closeModal() {
+			modal.classList.remove('active');
+		}
+
+		function formatRupiah(amount) {
+			const numericAmount = parseFloat(amount);
+			if (isNaN(numericAmount)) {
+				return amount;
+			}
+			return new Intl.NumberFormat('id-ID', {
+				style: 'currency',
+				currency: 'IDR',
+				minimumFractionDigits: 0
+			}).format(numericAmount);
+		}
+
+		function renderTable() {
+			tableBody.innerHTML = '';
+
+			const startIndex = (currentPage - 1) * rowsPerPage;
+			const endIndex = startIndex + rowsPerPage;
+			const pageData = currentTableData.slice(startIndex, endIndex);
+
+			if (pageData.length === 0) {
+				const noDataRow = tableBody.insertRow();
+				const noDataCell = noDataRow.insertCell(0);
+				noDataCell.colSpan = 11;
+				noDataCell.textContent = 'No payment history found for this member.';
+				noDataCell.style.textAlign = 'center';
+				noDataCell.style.padding = '20px';
+				noDataCell.style.color = '#777';
+				return;
+			}
+
+			pageData.forEach(item => {
+				const row = tableBody.insertRow();
+
+				row.insertCell().textContent = item.tanggal_jatuh_tempo;
+				row.insertCell().textContent = item.tanggal_pembayaran || '-';
+				row.insertCell().textContent = formatRupiah(item.jumlah_pembayaran);
+				row.insertCell().textContent = item.nomor_e_kwitansi || '-';
+				row.insertCell().textContent = item.keterangan || '-';
+				row.insertCell().textContent = item.angsuran_ke;
+				row.insertCell().textContent = item.jumlah_keanggotaan || '-';
+
+				const receiptLinkCell = row.insertCell();
+				if (item.e_kwitansi) {
+					const link = document.createElement('a');
+					link.href = item.e_kwitansi;
+					link.textContent = 'Download';
+					link.className="btn btn-outline-secondary"
+					link.target = '_blank';
+					receiptLinkCell.appendChild(link);
+				} else {
+					receiptLinkCell.textContent = '-';
+				}
+
+				const paymentCell = row.insertCell();
+				if (item.tanggal_pembayaran === "-") {
+					const link = document.createElement('button');
+					link.href = item?.payment;
+					link.textContent = 'Pay';
+					link.className="btn btn-outline-success"
+					paymentCell.appendChild(link);
+				} else {
+					paymentCell.textContent = 'PAID';
+				}
+			});
+
+			updatePaginationControls();
+		}
+
+		// Function to update pagination buttons and page numbers
+		function updatePaginationControls() {
+			totalPages = Math.ceil(currentTableData.length / rowsPerPage);
+
+			prevPageBtn.disabled = currentPage === 1;
+			nextPageBtn.disabled = currentPage === totalPages || totalPages === 0;
+
+			pageNumbersContainer.innerHTML = ''; // Clear existing page numbers
+
+			// Add page number buttons
+			for (let i = 1; i <= totalPages; i++) {
+				const pageBtn = document.createElement('button');
+				pageBtn.textContent = i;
+				pageBtn.classList.add('page-number-btn');
+				if (i === currentPage) {
+					pageBtn.classList.add('active-page');
+				}
+				pageBtn.addEventListener('click', () => {
+					currentPage = i;
+					renderTable();
+				});
+				pageNumbersContainer.appendChild(pageBtn);
+			}
+		}
+
+		// Event Listener for the modal close button
+		closeBtn.addEventListener('click', closeModal);
+
+		// Close modal when clicking anywhere outside of the modal content
+		window.addEventListener('click', function(event) {
+			if (event.target == modal) {
+				closeModal();
+			}
+		});
+
+
+		// --- YOUR INTEGRATED FETCH LOGIC BELOW ---
+		// Select all buttons with the class 'btn-details'
+		document.querySelectorAll('.btn-details').forEach(function(button) {
+			button.addEventListener('click', function() {
+				const memberId = this.getAttribute('data-member-id');
+
+				// Clear previous data and display loading message
+				tableBody.innerHTML = '<tr><td colspan="11" style="text-align: center; padding: 20px;">Loading payment history...</td></tr>';
+				pageNumbersContainer.innerHTML = ''; // Clear pagination
+				prevPageBtn.disabled = true;
+				nextPageBtn.disabled = true;
+
+				// Open the modal immediately
+				openModal();
+
+				fetch('<?php echo base_url('/profile/get_installment_history'); ?>', {
+						method: 'POST',
+						headers: {
+							'Content-Type': 'application/json'
+						},
+						body: JSON.stringify({
+							id_member: memberId,
+							all: 1
+						})
+					})
+					.then(function(response) {
+						if (!response.ok) {
+							throw new Error('Network response was not ok. Status: ' + response.status);
+						}
+						return response.json();
+					})
+					.then(function(data) {
+						// Populate currentTableData with fetched data
+						currentTableData = data.data || [];
+
+						// Reset current page to 1 for new data
+						currentPage = 1;
+						renderTable(); // Render the table with the new data
+					})
+					.catch(function(error) {
+						console.error('Error fetching installment history:', error);
+						tableBody.innerHTML = '<tr><td colspan="11" style="text-align: center; color: red; padding: 20px;">Error loading data. Please try again.</td></tr>';
+						// Optionally close modal or show error message
+						// closeModal(); // Might want to keep it open to show the error
+					});
+			});
+		});
+
+		// Initial call to update controls (will be disabled if no data initially)
+		// This isn't strictly necessary here since data is fetched on button click,
+		// but good practice if you had initial data.
+		updatePaginationControls();
+	});
+</script>
