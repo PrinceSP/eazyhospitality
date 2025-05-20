@@ -201,12 +201,12 @@ else
 				<p>CCTV Monitoring</p>
 			</li>
 			<li>
-				<img src="'.base_url().'asset/img/icons/LUGGAGE_ROOM_BLK.png" alt="LUGGAGE_ROOM_BLK" />
+				<img src="'.base_url(). 'asset/img/icons/LUGGAGE_ROOM_BLK.png" alt="LUGGAGE_ROOM_BLK" />
 				<p>Luggage Room</p>
 			</li>
 			<li>
-				<img src="'.base_url().'asset/facilities/breakfast.png" alt="Breakfast" />
-				<p>Breakfast</p>
+				<img src="' . base_url() . 'asset/img/icons/GYM.png" alt="GYM" />
+				<p>Gym</p>
 			</li>
 			<li>
 				<img src="'.base_url().'asset/img/icons/NO_SMOKING_BLK.png" alt="NO_SMOKING_BLK" />
