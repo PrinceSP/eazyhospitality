@@ -1,78 +1,134 @@
 <?php
-defined('BASEPATH') OR exit('No direct script access allowed');
+defined('BASEPATH') or exit('No direct script access allowed');
 
-class Profile extends CI_Controller {
+class Profile extends CI_Controller
+{
 
-	public function index()
-	{
+	public function index(){
 		$updateValue = $this->input->post();
 		$api_url = $this->config->item('api_url');
-		$profile_url = $api_url."users/profile";
-		$memberId_url = $api_url."installment/detail";
-		$updateProfile = $api_url."users/edit";
+		$profile_url = $api_url . "users/profile";
+		$memberId_url = $api_url . "installment/detail";
+		$updateProfile = $api_url . "users/edit";
 		$updatePassword = "https://admin.eazyproperty.co.id/auth/change_password";
 
-		$makeApiPP = function ($url, $token = '',$data=NULL) {
-	    $ch = curl_init($url);
-	    $curlOptions = [
-        CURLOPT_SSL_VERIFYPEER => 0,
-        CURLOPT_CUSTOMREQUEST => "PUT",
-        CURLOPT_RETURNTRANSFER => true,
-        CURLOPT_FOLLOWLOCATION => true,
-	    ];
-	    if ($token !== '') {
-        $curlOptions[CURLOPT_HTTPHEADER] = ['Authorization: Bearer ' . $token];
-	    }
+		$makeApiPP = function ($url, $token = '', $data = NULL) {
+			$ch = curl_init($url);
+			$curlOptions = [
+				CURLOPT_SSL_VERIFYPEER => 0,
+				CURLOPT_CUSTOMREQUEST => "PUT",
+				CURLOPT_RETURNTRANSFER => true,
+				CURLOPT_FOLLOWLOCATION => true,
+			];
+			if ($token !== '') {
+				$curlOptions[CURLOPT_HTTPHEADER] = ['Authorization: Bearer ' . $token];
+			}
 
-      $curlOptions[CURLOPT_POST] = 1;
-      $curlOptions[CURLOPT_POSTFIELDS] = $data;
-	    curl_setopt_array($ch, $curlOptions);
-	    return json_decode(curl_exec($ch)) ?? [];
+			$curlOptions[CURLOPT_POST] = 1;
+			$curlOptions[CURLOPT_POSTFIELDS] = $data;
+			curl_setopt_array($ch, $curlOptions);
+			return json_decode(curl_exec($ch)) ?? [];
 		};
+
 		$makeApiRequest = function ($url, $token = '') {
-      $ch = curl_init($url);
-      curl_setopt_array($ch, [
-        CURLOPT_SSL_VERIFYPEER => 0,
-        CURLOPT_CUSTOMREQUEST => "GET",
-        CURLOPT_POST => 0,
-        CURLOPT_RETURNTRANSFER => true,
-        CURLOPT_FOLLOWLOCATION => true,
-        CURLOPT_HTTPHEADER => ($token !== "") ? ['Authorization: Bearer ' . $token] : [],
-      ]);
-      return json_decode(curl_exec($ch))->data ?? [];
-    };
-
-		$this->session->set_flashdata('success_message', ''); // Clear existing flashdata
-		$changePassword = function ($url, $data, $token = '') {
-	    $ch = curl_init($url);
-	    $curlOptions = [
-        CURLOPT_SSL_VERIFYPEER => 0,
-        CURLOPT_CUSTOMREQUEST => "POST",
-        CURLOPT_RETURNTRANSFER => true,
-        CURLOPT_FOLLOWLOCATION => true,
-	    ];
-	    if ($token !== '') {
-        $curlOptions[CURLOPT_HTTPHEADER] = ['Authorization: Bearer ' . $token];
-	    }
-
-	    $curlOptions[CURLOPT_POST] = 1;
-	    $curlOptions[CURLOPT_POSTFIELDS] = $data;
-	    curl_setopt_array($ch, $curlOptions);
-	    return json_decode(curl_exec($ch)) ?? [];
+			$ch = curl_init($url);
+			curl_setopt_array($ch, [
+				CURLOPT_SSL_VERIFYPEER => 0,
+				CURLOPT_CUSTOMREQUEST => "GET",
+				CURLOPT_POST => 0,
+				CURLOPT_RETURNTRANSFER => true,
+				CURLOPT_FOLLOWLOCATION => true,
+				CURLOPT_HTTPHEADER => ($token !== "") ? ['Authorization: Bearer ' . $token] : [],
+			]);
+			return json_decode(curl_exec($ch))->data ?? [];
 		};
-		$result = $changePassword($updatePassword, array("password" => $this->input->post("newChangePassword")), $this->session->userdata('token'));
-		// Check for success message in the API response
+
+		$this->session->set_flashdata('success_message', '');
+		$changePassword = function ($url, $data, $token = '') {
+			$ch = curl_init($url);
+			$curlOptions = [
+				CURLOPT_SSL_VERIFYPEER => 0,
+				CURLOPT_CUSTOMREQUEST => "POST",
+				CURLOPT_RETURNTRANSFER => true,
+				CURLOPT_FOLLOWLOCATION => true,
+			];
+			if ($token !== '') {
+				$curlOptions[CURLOPT_HTTPHEADER] = ['Authorization: Bearer ' . $token];
+			}
+
+			$curlOptions[CURLOPT_POST] = 1;
+			$curlOptions[CURLOPT_POSTFIELDS] = $data;
+			curl_setopt_array($ch, $curlOptions);
+			return json_decode(curl_exec($ch)) ?? [];
+		};
+
+		$result = $changePassword(
+			$updatePassword,
+			array("password" => $this->input->post("newChangePassword")),
+			$this->session->userdata('token')
+		);
+
 		if (isset($result->message) && $result->message == "success") {
 			$this->input->post('newChangePassword', null);
 			$this->session->set_flashdata('success_message', 'Request not success.');
-		}else{
+		} else {
 			$this->session->set_flashdata('success_message', 'Password has been successfully reset');
 		}
 
-		$successUpdate = $makeApiPP($updateProfile,$this->session->userdata('token'),$updateValue);
-		$data['profile'] = $makeApiRequest($profile_url,$this->session->userdata('token'));
-		$data['member_id'] = $makeApiRequest($memberId_url,$this->session->userdata('token'));
+		$successUpdate = $makeApiPP($updateProfile, $this->session->userdata('token'), $updateValue);
+		$data['profile'] = $makeApiRequest($profile_url, $this->session->userdata('token'));
+		$data['member_id'] = $makeApiRequest($memberId_url, $this->session->userdata('token'));
 		$data['content'] = $this->load->view("profile", $data, TRUE);
 		$this->load->view("template", $data);
+	}
+
+	public function get_installment_history()
+	{
+		if ($this->session->userdata('token') == "") {
+			$this->output->set_status_header(401);
+			echo json_encode(['error' => 'Unauthorized']);
+			return;
+		}
+
+		$bearerToken = $this->session->userdata('token');
+		$api_url = "https://admin.eazyproperty.co.id/api/v1/installment/history";
+
+		// Get the member_id from the client-side request
+		$post_data = json_decode(file_get_contents('php://input'), true);
+		$member_id = $post_data['id_member'] ?? null;
+
+		if (empty($member_id)) {
+			$this->output->set_status_header(400);
+			echo json_encode(['error' => 'Member ID is required']);
+			return;
+		}
+
+		$data_to_send = json_encode([
+			'id_member' => $member_id,
+			'all' => 1
+		]);
+
+		$ch = curl_init($api_url);
+		curl_setopt_array($ch, [
+			CURLOPT_SSL_VERIFYPEER => 0,
+			CURLOPT_CUSTOMREQUEST => "POST",
+			CURLOPT_RETURNTRANSFER => true,
+			CURLOPT_FOLLOWLOCATION => true,
+			CURLOPT_HTTPHEADER => [
+				'Authorization: Bearer ' . $bearerToken,
+				'Content-Type: application/json',
+				'Content-Length: ' . strlen($data_to_send) // Important for POST requests
+			],
+			CURLOPT_POSTFIELDS => $data_to_send,
+		]);
+
+		$response = curl_exec($ch);
+		$http_code = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+		curl_close($ch);
+
+		$this->output
+			->set_status_header($http_code)
+			->set_content_type('application/json')
+			->set_output($response);
 	}
 }
