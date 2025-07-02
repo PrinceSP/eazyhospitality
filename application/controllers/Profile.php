@@ -4,7 +4,8 @@ defined('BASEPATH') or exit('No direct script access allowed');
 class Profile extends CI_Controller
 {
 
-	public function index(){
+	public function index()
+	{
 		$updateValue = $this->input->post();
 		$api_url = $this->config->item('api_url');
 		$profile_url = $api_url . "users/profile";
@@ -130,5 +131,28 @@ class Profile extends CI_Controller
 			->set_status_header($http_code)
 			->set_content_type('application/json')
 			->set_output($response);
+	}
+
+	public function installment_pay()
+	{
+		$datapost = $this->input->post();
+		$api_url = $this->config->item('api_url');
+
+		$url = $api_url + "/api/v1/installment/pay". $datapost['id_member'];
+
+		$makeApiRequest = function ($url) {
+			$ch = curl_init($url);
+			curl_setopt_array($ch, [
+				CURLOPT_SSL_VERIFYPEER => 0,
+				CURLOPT_CUSTOMREQUEST => "PUT",
+				CURLOPT_POST => 1,
+				CURLOPT_POSTFIELDS => $updateValue,
+				CURLOPT_RETURNTRANSFER => true,
+				CURLOPT_FOLLOWLOCATION => true,
+			]);
+			return json_decode(curl_exec($ch)) ?? [];
+		};
+
+		$result = $makeApiRequest($api_url);
 	}
 }
