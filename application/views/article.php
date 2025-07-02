@@ -1,5 +1,5 @@
 <main>
-  <?php echo'<img style="height:600px; width:100%;align-self:center;"  src="'.base_url().'/asset/img/coverArticle.jpeg" alt="cover photo"/>'; ?>
+  <?php echo'<img style="height:600px; width:100%;align-self:center;"  src="'.base_url().'/asset/img/coverArticle.webp" alt="cover photo"/>'; ?>
    <div class="container margin_60">
        <div class="animated fadeInDown">
            <section id="social-container">

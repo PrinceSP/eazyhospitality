@@ -15,7 +15,7 @@
 
  <div id="carousel-home">
    <div class="owl-carousel owl-theme">
-     <div class="owl-slide cover" style="background-image:url(asset/img/villa.jpg);">
+     <div class="owl-slide cover" style="background-image:url(asset/img/villa.webp);">
      </div>
      <div id="coverWeb" class="owl-slide cover">
        <div class="opacity-mask d-flex align-items-center" data-opacity-mask="rgba(0, 0, 0, 0.5)">
@@ -90,7 +90,6 @@
 
               for ($i = 0; $i < count($project); $i++) {
                 $img = $i == 1 ? '<img style="height:100px;width:100px;position:absolute;top:-70%;left:37%;" src="' . $project[1]->icon_web[0] . '"/>' : '<img style="height:80px;width:80px;position:absolute;top:-65%;left:37%;"src="' . $project[$i]->icon_web[0] . '"/>';
-                $sementara = $i == 1 || $i == 2 ? "javascript:void(0)" : base_url('cek/index/' . $project[0]->id);
                 if ($project[$i]->id == 4) {
                   $banner_proj = 'Royal Tulip';
                 } elseif ($project[$i]->id == 5) {
@@ -126,7 +125,7 @@
          </div>
 
          <button class="banner_2" type="button" name="button">
-           <div class="wrapper d-flex align-items-center opacity-mask" data-opacity-mask="rgba(0, 0, 0, 0.3)" style="background-image: url('<?php echo base_url(); ?>/asset/img/coverArticle.jpg');background-position:center;background-size:cover;">
+           <div class="wrapper d-flex align-items-center opacity-mask" data-opacity-mask="rgba(0, 0, 0, 0.3)" style="background-image: url('<?php echo base_url(); ?>/asset/img/coverArticle.webp');background-position:center;background-size:cover;">
            </div>
          </button>
        </div>
