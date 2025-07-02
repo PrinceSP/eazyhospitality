@@ -25,7 +25,6 @@ class Cek extends CI_Controller
 		curl_setopt($ch, CURLOPT_FOLLOWLOCATION, true);
 
 		$resultJson = curl_exec($ch);
-		$httpCode = curl_getinfo($ch);
 		curl_close($ch);
 
 		$resultArray = json_decode($resultJson);
@@ -132,13 +131,11 @@ class Cek extends CI_Controller
 		};
 
 		$data['js'] = '
-    <!-- Date and time pickers -->
     <script>
       $("input.date-pick").datepicker({
           startDate: "now()"
       });
     </script>
-		<!-- Check box and radio style iCheck -->
 		<script>
     $("#tekan").click(function(){
       if($("#checkout").val() != $("#checkin").val()){
