@@ -139,7 +139,7 @@
                       <td>' . $status . '</td>
                       <td>' . $sisaAngsuran . '</td>
                       <td>
-                        <button class="btn-details btn btn-outline-info py-1 px-3" data-member-id="' . $member_id[$i]->nomor_anggota . '">Details</button>
+                        <button class="btn-details btn btn-outline-info py-1 px-3" data-member-id="' . $member_id[$i]->nomor_anggota . '" data-type="nomor_anggota" data-bulk-amount=' . $member_id[$i]->sisa_pembayaran_angsuran . '>Details</button>
                       </td>
                     </tr>';
 										$seenValues[] = $value;
@@ -148,6 +148,7 @@
 								?>
 							</tbody>
 						</table>
+
 						<input type="radio" class="tabs__radio2" name="tabs-membership" id="tab_2">
 						<label for="tab_2" class="tabs__label2">Elite / Royal Club</label>
 						<table class="table tabs__content2">
@@ -174,7 +175,7 @@
                       <td>' . $status . '</td>
                       <td>' . $sisaAngsuran . '</td>
                       <td>
-                        <button class="btn-details btn btn-outline-info py-1 px-3" data-member-id="' . $member_id[$i]->nomor_anggota . '">Details</button>
+                        <button class="btn-details btn btn-outline-info py-1 px-3" data-member-id="' . $member_id[$i]->nomor_anggota_elite . '" data-type="nomor_anggota_elite">Details</button>
                       </td>
                     </tr>';
 										$seenValues[] = $value; // Add the value to the seenValues array
@@ -183,6 +184,7 @@
 								?>
 							</tbody>
 						</table>
+
 						<input type="radio" class="tabs__radio2" name="tabs-membership" id="tab_3">
 						<label for="tab_3" class="tabs__label2">Elite Plus</label>
 						<table class="table tabs__content2">
@@ -208,7 +210,7 @@
                       <td>' . $status . '</td>
                       <td>' . $sisaAngsuran . '</td>
                       <td>
-                        <button class="btn-details btn btn-outline-info py-1 px-3" data-member-id="' . $member_id[$i]->nomor_anggota . '">Details</button>
+                        <button class="btn-details btn btn-outline-info py-1 px-3" data-member-id="' . $member_id[$i]->nomor_anggota_elite_plus . '" data-type="nomor_anggota_elite_plus">Details</button>
                       </td>
                     </tr>';
 										$seenValues[] = $value;
@@ -325,7 +327,7 @@
 	document.addEventListener('DOMContentLoaded', function() {
 		const modal = document.getElementById('paymentHistoryModal');
 		const closeBtn = document.querySelector('.close-button');
-		const tableBody = document.getElementById('paymentTableBody'); // Changed ID to match HTML
+		const tableBody = document.getElementById('paymentTableBody');
 		const prevPageBtn = document.getElementById('prevPageBtn');
 		const nextPageBtn = document.getElementById('nextPageBtn');
 		const pageNumbersContainer = document.getElementById('pageNumbers');
@@ -334,6 +336,7 @@
 		let currentPage = 1;
 		let totalPages = 0;
 		let currentTableData = [];
+		let selectedMemberType = ""; // <- Track type globally
 
 		function openModal() {
 			modal.classList.add('active');
@@ -345,14 +348,17 @@
 
 		function formatRupiah(amount) {
 			const numericAmount = parseFloat(amount);
-			if (isNaN(numericAmount)) {
-				return amount;
-			}
+			if (isNaN(numericAmount)) return amount;
 			return new Intl.NumberFormat('id-ID', {
 				style: 'currency',
 				currency: 'IDR',
 				minimumFractionDigits: 0
 			}).format(numericAmount);
+		}
+
+		function parseRupiahToNumber(rupiahString) {
+			if (!rupiahString) return 0;
+			return parseInt(rupiahString.replace(/[^\d]/g, '')) || 0;
 		}
 
 		function renderTable() {
@@ -366,7 +372,7 @@
 				const noDataRow = tableBody.insertRow();
 				const noDataCell = noDataRow.insertCell(0);
 				noDataCell.colSpan = 11;
-				noDataCell.textContent = 'No payment history found for this member.';
+				noDataCell.textContent = 'No payment history found.';
 				noDataCell.style.textAlign = 'center';
 				noDataCell.style.padding = '20px';
 				noDataCell.style.color = '#777';
@@ -389,7 +395,7 @@
 					const link = document.createElement('a');
 					link.href = item.e_kwitansi;
 					link.textContent = 'Download';
-					link.className="btn btn-outline-secondary"
+					link.className = "btn btn-outline-secondary";
 					link.target = '_blank';
 					receiptLinkCell.appendChild(link);
 				} else {
@@ -398,11 +404,15 @@
 
 				const paymentCell = row.insertCell();
 				if (item.tanggal_pembayaran === "-") {
-					const link = document.createElement('button');
-					link.href = item?.payment;
-					link.textContent = 'Pay';
-					link.className="btn btn-outline-success"
-					paymentCell.appendChild(link);
+					if (selectedMemberType !== "nomor_anggota") {
+						const payBtn = document.createElement('button');
+						payBtn.textContent = 'Pay';
+						payBtn.className = "btn btn-outline-success";
+						// Optional: attach per-installment payment handler if needed
+						paymentCell.appendChild(payBtn);
+					} else {
+						paymentCell.textContent = '-';
+					}
 				} else {
 					paymentCell.textContent = 'PAID';
 				}
@@ -411,23 +421,51 @@
 			updatePaginationControls();
 		}
 
-		// Function to update pagination buttons and page numbers
+		function payment(id_member, amount, btn) {
+			btn.innerHTML = ''
+			btn.textContent = 'Loading...';
+			btn.className = "btn btn-primary";
+			btn.disabled = true;
+
+			fetch('<?php echo base_url('/profile/installment_pay'); ?>', {
+					method: 'POST',
+					headers: {
+						'Content-Type': 'application/json'
+					},
+					body: JSON.stringify({
+						id_member,
+						amount
+					})
+				})
+				.then(response => {
+					if (!response.ok) {
+						throw new Error('Network response was not ok. Status: ' + response.status);
+					}
+					return response.json()
+				})
+				.then(data => {
+					window.location.href = data.payment_page_url;
+					// console.log(data)
+				})
+				.catch(error => {
+					console.error('Error:', error);
+					tableBody.innerHTML = '<tr><td colspan="11" style="text-align: center; color: red; padding: 20px;">Error processing payment.</td></tr>';
+				});
+		}
+
 		function updatePaginationControls() {
 			totalPages = Math.ceil(currentTableData.length / rowsPerPage);
 
 			prevPageBtn.disabled = currentPage === 1;
 			nextPageBtn.disabled = currentPage === totalPages || totalPages === 0;
 
-			pageNumbersContainer.innerHTML = ''; // Clear existing page numbers
+			pageNumbersContainer.innerHTML = '';
 
-			// Add page number buttons
 			for (let i = 1; i <= totalPages; i++) {
 				const pageBtn = document.createElement('button');
 				pageBtn.textContent = i;
 				pageBtn.classList.add('page-number-btn');
-				if (i === currentPage) {
-					pageBtn.classList.add('active-page');
-				}
+				if (i === currentPage) pageBtn.classList.add('active-page');
 				pageBtn.addEventListener('click', () => {
 					currentPage = i;
 					renderTable();
@@ -436,68 +474,71 @@
 			}
 		}
 
-		// Event Listener for the modal close button
+		// Close modal events
 		closeBtn.addEventListener('click', closeModal);
-
-		// Close modal when clicking anywhere outside of the modal content
-		window.addEventListener('click', function(event) {
-			if (event.target == modal) {
-				closeModal();
-			}
+		window.addEventListener('click', e => {
+			if (e.target == modal) closeModal();
 		});
 
-
-		// --- YOUR INTEGRATED FETCH LOGIC BELOW ---
-		// Select all buttons with the class 'btn-details'
-		document.querySelectorAll('.btn-details').forEach(function(button) {
+		// Details button click handler
+		document.querySelectorAll('.btn-details').forEach(button => {
 			button.addEventListener('click', function() {
-				const memberId = this.getAttribute('data-member-id');
+				const id_member = this.getAttribute('data-member-id');
+				selectedMemberType = this.getAttribute('data-type');
+				const bulkAmount = parseRupiahToNumber(this.getAttribute('data-bulk-amount'));
 
-				// Clear previous data and display loading message
+				// Clear table and pagination
 				tableBody.innerHTML = '<tr><td colspan="11" style="text-align: center; padding: 20px;">Loading payment history...</td></tr>';
-				pageNumbersContainer.innerHTML = ''; // Clear pagination
+				pageNumbersContainer.innerHTML = '';
 				prevPageBtn.disabled = true;
 				nextPageBtn.disabled = true;
 
-				// Open the modal immediately
 				openModal();
 
+				// Remove existing bulk Pay button
+				const existingPayButton = document.getElementById('payButton');
+				if (existingPayButton) existingPayButton.remove();
+
+				// If type is 'nomor_anggota', show bulk pay button
+				if (selectedMemberType === 'nomor_anggota') {
+					const payBtn = document.createElement('button');
+					payBtn.textContent = 'Pay';
+					payBtn.className = "btn btn-success";
+					payBtn.id = 'payButton';
+					payBtn.style.marginLeft = '10px';
+					payBtn.style.width = '100px';
+					payBtn.style.height = '30px';
+					payBtn.style.fontSize = '14px';
+					payBtn.addEventListener('click', () => payment(id_member, bulkAmount, payBtn));
+
+					const closeButton = document.querySelector('.close-button');
+					closeButton.insertAdjacentElement('afterend', payBtn);
+				}
+
+				// Fetch payment data
 				fetch('<?php echo base_url('/profile/get_installment_history'); ?>', {
 						method: 'POST',
 						headers: {
 							'Content-Type': 'application/json'
 						},
 						body: JSON.stringify({
-							id_member: memberId,
+							id_member,
 							all: 1
 						})
 					})
-					.then(function(response) {
-						if (!response.ok) {
-							throw new Error('Network response was not ok. Status: ' + response.status);
-						}
-						return response.json();
-					})
-					.then(function(data) {
-						// Populate currentTableData with fetched data
+					.then(response => response.json())
+					.then(data => {
 						currentTableData = data.data || [];
-
-						// Reset current page to 1 for new data
 						currentPage = 1;
-						renderTable(); // Render the table with the new data
+						renderTable();
 					})
-					.catch(function(error) {
-						console.error('Error fetching installment history:', error);
-						tableBody.innerHTML = '<tr><td colspan="11" style="text-align: center; color: red; padding: 20px;">Error loading data. Please try again.</td></tr>';
-						// Optionally close modal or show error message
-						// closeModal(); // Might want to keep it open to show the error
+					.catch(error => {
+						console.error('Error fetching payment history:', error);
+						tableBody.innerHTML = '<tr><td colspan="11" style="text-align: center; color: red; padding: 20px;">Error loading data.</td></tr>';
 					});
 			});
 		});
 
-		// Initial call to update controls (will be disabled if no data initially)
-		// This isn't strictly necessary here since data is fetched on button click,
-		// but good practice if you had initial data.
 		updatePaginationControls();
 	});
 </script>
