@@ -83,8 +83,7 @@ class Profile extends CI_Controller
 		$this->load->view("template", $data);
 	}
 
-	public function get_installment_history()
-	{
+	public function get_installment_history(){
 		if ($this->session->userdata('token') == "") {
 			$this->output->set_status_header(401);
 			echo json_encode(['error' => 'Unauthorized']);
@@ -135,24 +134,71 @@ class Profile extends CI_Controller
 
 	public function installment_pay()
 	{
-		$datapost = $this->input->post();
-		$api_url = $this->config->item('api_url');
+		if ($this->session->userdata('token') == "") {
+			$this->output->set_status_header(401);
+			echo json_encode(['error' => 'Unauthorized']);
+			return;
+		}
 
-		$url = $api_url + "/api/v1/installment/pay". $datapost['id_member'];
+		$bearerToken = $this->session->userdata('token');
+		$api_url = "https://admin.eazyproperty.co.id/api/v1/installment/pay";
 
-		$makeApiRequest = function ($url) {
-			$ch = curl_init($url);
-			curl_setopt_array($ch, [
-				CURLOPT_SSL_VERIFYPEER => 0,
-				CURLOPT_CUSTOMREQUEST => "PUT",
-				CURLOPT_POST => 1,
-				CURLOPT_POSTFIELDS => $updateValue,
-				CURLOPT_RETURNTRANSFER => true,
-				CURLOPT_FOLLOWLOCATION => true,
-			]);
-			return json_decode(curl_exec($ch)) ?? [];
-		};
+		// Read JSON input body
+		$post_data = json_decode(file_get_contents('php://input'), true);
+		$member_id = $post_data['id_member'] ?? null;
+		$amount    = $post_data['amount'] ?? null;
 
-		$result = $makeApiRequest($api_url);
+		// Validate input
+		if (empty($member_id)) {
+			$this->output->set_status_header(400);
+			echo json_encode(['error' => 'Member ID is required']);
+			return;
+		}
+
+		if (empty($member_id)) {
+			$this->output->set_status_header(400);
+			echo json_encode(['error' => 'Amount is required']);
+			return;
+		}
+
+		// Prepare data to send to external API
+		$data_to_send = json_encode([
+			'id_member' => $member_id,
+			'amount'    => $amount
+		]);
+
+		// Set up cURL request
+		$ch = curl_init($api_url);
+		curl_setopt_array($ch, [
+			CURLOPT_SSL_VERIFYPEER  => false,
+			CURLOPT_RETURNTRANSFER  => true,
+			CURLOPT_FOLLOWLOCATION  => true,
+			CURLOPT_CUSTOMREQUEST   => "POST",
+			CURLOPT_HTTPHEADER      => [
+				'Authorization: Bearer ' . $bearerToken,
+				'Content-Type: application/json',
+				'Content-Length: ' . strlen($data_to_send)
+			],
+			CURLOPT_POSTFIELDS      => $data_to_send
+		]);
+
+		$response   = curl_exec($ch);
+		$http_code  = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+		$curl_error = curl_error($ch);
+		curl_close($ch);
+
+		// If cURL error, return 500
+		if ($curl_error) {
+			return $this->output
+				->set_status_header(500)
+				->set_content_type('application/json')
+				->set_output(json_encode(['error' => 'cURL error: ' . $curl_error]));
+		}
+
+		// Return API response directly
+		return $this->output
+			->set_status_header($http_code)
+			->set_content_type('application/json')
+			->set_output($response);
 	}
 }
