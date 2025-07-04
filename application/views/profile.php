@@ -175,7 +175,7 @@
                       <td>' . $status . '</td>
                       <td>' . $sisaAngsuran . '</td>
                       <td>
-                        <button class="btn-details btn btn-outline-info py-1 px-3" data-member-id="' . $member_id[$i]->nomor_anggota_elite . '" data-type="nomor_anggota_elite">Details</button>
+                        <button class="btn-details btn btn-outline-info py-1 px-3" data-member-id="' . $member_id[$i]->nomor_anggota_elite . '" data-type="nomor_anggota_elite" data-bulk-amount=' . $member_id[$i]->sisa_pembayaran_angsuran . '>Details</button>
                       </td>
                     </tr>';
 										$seenValues[] = $value; // Add the value to the seenValues array
@@ -210,7 +210,7 @@
                       <td>' . $status . '</td>
                       <td>' . $sisaAngsuran . '</td>
                       <td>
-                        <button class="btn-details btn btn-outline-info py-1 px-3" data-member-id="' . $member_id[$i]->nomor_anggota_elite_plus . '" data-type="nomor_anggota_elite_plus">Details</button>
+                        <button class="btn-details btn btn-outline-info py-1 px-3" data-member-id="' . $member_id[$i]->nomor_anggota_elite_plus . '" data-type="nomor_anggota_elite_plus" data-bulk-amount=' . $member_id[$i]->sisa_pembayaran_angsuran . '>Details</button>
                       </td>
                     </tr>';
 										$seenValues[] = $value;
@@ -291,7 +291,9 @@
 <div id="paymentHistoryModal" class="custom-modal">
 	<div class="custom-modal-content">
 		<span class="close-button">&times;</span>
-		<h2 class="custom-modal-title">Payment History Details</h2>
+		<section class="payment-modal-header d-flex justify-content-between align-items-center">
+			<h2 class=" custom-modal-title">Payment History Details</h2>
+		</section>
 
 		<div class="table-pagination-wrapper">
 			<div class="custom-table-container">
@@ -336,7 +338,7 @@
 		let currentPage = 1;
 		let totalPages = 0;
 		let currentTableData = [];
-		let selectedMemberType = ""; // <- Track type globally
+		let selectedMemberType = "";
 
 		function openModal() {
 			modal.classList.add('active');
@@ -363,7 +365,6 @@
 
 		function renderTable() {
 			tableBody.innerHTML = '';
-
 			const startIndex = (currentPage - 1) * rowsPerPage;
 			const endIndex = startIndex + rowsPerPage;
 			const pageData = currentTableData.slice(startIndex, endIndex);
@@ -404,16 +405,7 @@
 
 				const paymentCell = row.insertCell();
 				if (item.tanggal_pembayaran === "-") {
-					if (selectedMemberType !== "nomor_anggota") {
-						const payBtn = document.createElement('button');
-						payBtn.textContent = 'Pay';
-						payBtn.className = "btn btn-outline-success";
-						// payBtn.onclick = ()=> payment()
-						// Optional: attach per-installment payment handler if needed
-						paymentCell.appendChild(payBtn);
-					} else {
-						paymentCell.textContent = '-';
-					}
+					paymentCell.textContent = '-';
 				} else {
 					paymentCell.textContent = 'PAID';
 				}
@@ -423,9 +415,10 @@
 		}
 
 		function payment(id_member, amount, btn) {
+			console.log(id_member, amount, btn)
 			btn.innerHTML = ''
 			btn.textContent = 'Loading...';
-			btn.className = "btn btn-primary";
+			btn.className = "btn btn-primary btn-lg";
 			btn.disabled = true;
 
 			fetch('<?php echo base_url('/profile/installment_pay'); ?>', {
@@ -445,11 +438,9 @@
 					return response.json()
 				})
 				.then(data => {
-					window.location.href = data.payment_page_url;
-					// console.log(data)
+					window.location.href = data.payment_page_url
 				})
 				.catch(error => {
-					console.error('Error:', error);
 					tableBody.innerHTML = '<tr><td colspan="11" style="text-align: center; color: red; padding: 20px;">Error processing payment.</td></tr>';
 				});
 		}
@@ -508,21 +499,16 @@
 				const existingPayButton = document.getElementById('payButton');
 				if (existingPayButton) existingPayButton.remove();
 
-				// If type is 'nomor_anggota', show bulk pay button
-				if (selectedMemberType === 'nomor_anggota') {
-					const payBtn = document.createElement('button');
-					payBtn.textContent = 'Pay';
-					payBtn.className = "btn btn-success";
-					payBtn.id = 'payButton';
-					payBtn.style.marginLeft = '10px';
-					payBtn.style.width = '100px';
-					payBtn.style.height = '30px';
-					payBtn.style.fontSize = '14px';
-					payBtn.addEventListener('click', () => payment(id_member, bulkAmount, payBtn));
+				const payBtn = document.createElement('button');
+				payBtn.textContent = 'Pay';
+				payBtn.className = "btn btn-success btn-lg";
+				payBtn.id = 'payButton';
+				payBtn.style.marginLeft = '10px';
+				payBtn.style.width = '100px';
+				payBtn.addEventListener('click', () => payment(id_member, bulkAmount, payBtn));
 
-					const closeButton = document.querySelector('.close-button');
-					closeButton.insertAdjacentElement('afterend', payBtn);
-				}
+				const modalHeader = document.querySelector('.payment-modal-header');
+				modalHeader.appendChild(payBtn);
 
 				// Fetch payment data
 				fetch('<?php echo base_url('/profile/get_installment_history'); ?>', {
