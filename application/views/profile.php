@@ -408,6 +408,7 @@
 						const payBtn = document.createElement('button');
 						payBtn.textContent = 'Pay';
 						payBtn.className = "btn btn-outline-success";
+						// payBtn.onclick = ()=> payment()
 						// Optional: attach per-installment payment handler if needed
 						paymentCell.appendChild(payBtn);
 					} else {
@@ -471,6 +472,14 @@
 					renderTable();
 				});
 				pageNumbersContainer.appendChild(pageBtn);
+			}
+			prevPageBtn.onclick = () => {
+				currentPage--
+				renderTable()
+			}
+			nextPageBtn.onclick = () => {
+				currentPage++
+				renderTable()
 			}
 		}
 
