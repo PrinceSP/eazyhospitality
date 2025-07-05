@@ -49,7 +49,7 @@
               </div>
             </form>
             <hr>
-            <span style="<?= $fontFamily ?>color:#40507a;font-size:1rem">Already have an account? <a href="<?= base_url("non_member"); ?>" style="text-decoration:underline;color:#00f;font-weight:600;">Log in</a></span>
+            <span style="<?= $fontFamily ?>color:#40507a;font-size:1rem">Already have an account? <a href="<?= base_url("login"); ?>" style="text-decoration:underline;color:#00f;font-weight:600;">Log in</a></span>
           </div>
         </div>
       </div>

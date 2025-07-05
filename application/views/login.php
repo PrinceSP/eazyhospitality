@@ -43,6 +43,8 @@
                 <button style="<?= $fontFamily ?>font-size:1.187rem;font-weight:600;" type="submit" name="loginSubmit" class="btn btn-primary col-md-12">Login</button>
               </div>
             </form>
+            <hr>
+            <span style="<?= $fontFamily ?>color:#40507a;font-size:1rem">Don't have account yet? <a href="<?= base_url("register"); ?>" style="text-decoration:underline;color:#00f;font-weight:600;">Register</a></span>
           </div>
         </div>
       </div>
