@@ -41,13 +41,12 @@ class Register extends CI_Controller {
 				curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
 
 				$resultJson = curl_exec($ch);
-				$httpCode = curl_getinfo($ch);
 				$result = json_decode($resultJson);
 
 				curl_close($ch);
 
 				$status = $result->status;
-				if($status == "1" || $status == "true" || $status == "")
+				if($status == "1" || $status == "true")
 				{
 					$this->session->set_userdata(array("request" => $datapost['id_ktp']));
 					$data['content'] = $this->load->view("register_success", [], TRUE);
@@ -55,7 +54,7 @@ class Register extends CI_Controller {
 				else
 				{
 					$this->session->set_flashdata('regpros', 1);
-					$data['alert'] =$result->message;
+					$data['alert'] ="Account is already exist! Try with different data.";
 					$data['content'] = $this->load->view("register", $data, TRUE);
 				}
 			}
@@ -85,7 +84,6 @@ class Register extends CI_Controller {
 			curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
 
 			$resultJson = curl_exec($ch);
-			$httpCode = curl_getinfo($ch);
 			$result = json_decode($resultJson);
 
 			curl_close($ch);
@@ -93,7 +91,7 @@ class Register extends CI_Controller {
 			$status = $result->status;
 			if($status == "1" || $status == "true")
 			{
-				$data['content'] = $this->load->view("register_aktifasi", $data, TRUE);
+				$data['content'] = $this->load->view("register_activation", $data, TRUE);
 			}
 			else
 			{
