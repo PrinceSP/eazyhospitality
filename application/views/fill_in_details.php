@@ -15,7 +15,6 @@ if ($datapost['prdproj'] == 4) {
 	$lot = @$lot_arr[1][1];
 	$remaining = @$remaining_arr[1][1];
 }
-
 ?>
 <section class="parallax-window" data-parallax="scroll" data-image-src="<?= $datapost['coverImage'] ?>" data-natural-width="1400" data-natural-height="470">
 	<div class="parallax-content-2">
@@ -30,7 +29,7 @@ if ($datapost['prdproj'] == 4) {
 </section>
 
 <main>
-	<form method="post">
+	<form method="post" id="bookingForm">
 		<div class="container margin_60">
 			<div class="row">
 				<div class="col-lg-8">
@@ -155,7 +154,7 @@ if ($datapost['prdproj'] == 4) {
 														echo '
 														<div class="specialCheck-item">
 															<input type="checkbox" name="honeymoon" id="honeymoon" aria-label="honeymoon" value="Honeymoon set up">
-															<label for="honeymoon">Honeymoon set up</label>
+															<label for="honeymoon">Honeymoon set up <span>(Standard)</span></label>
 														</div>
 														<div class="specialCheck-item">
 															<input type="checkbox" name="crib" id="babyCrib" aria-label="Baby crib" value="Baby Crib (Upon Availibility)">
@@ -195,7 +194,7 @@ if ($datapost['prdproj'] == 4) {
 							</div>
 						</div>
 						<?php
-						if ($lot > 0 || $remaining > 0) {
+						if ($lot > 0 || $remaining > 0):
 						?>
 							<div class="feature" style="padding: 20px">
 								<div class="row">
@@ -216,11 +215,7 @@ if ($datapost['prdproj'] == 4) {
 									</div>
 								</div>
 							</div>
-						<?php
-						} else {
-							return NULL;
-						}
-						?>
+						<?php endif; ?>
 
 						<table class="table table-striped options_cart">
 							<thead>
@@ -432,3 +427,53 @@ if ($datapost['prdproj'] == 4) {
 		</div>
 	</form>
 </main>
+
+<div class="modal fade" id="confirmSubmitModal" tabindex="99" aria-labelledby="confirmModalTitle" aria-hidden="true">
+	<div class="modal-dialog modal-dialog-centered modal-md">
+		<div class="modal-content shadow-lg border-0 rounded-4">
+			<div class="modal-header bg-primary rounded-top-4 d-flex justify-content-between align-items-center">
+				<h5 class="modal-title fw-semibold mb-0 text-white" id="confirmModalTitle">Use Free Stay Benefit?</h5>
+			</div>
+
+			<div class="modal-body px-4 py-3">
+				<p class="mb-3 fs-4">
+					You're about to use your <strong><span id="freeNightCountText"></span></strong> available free night(s) as part of your membership benefit.
+				</p>
+				<p class="mb-1">Would you like to proceed with this booking?</p>
+			</div>
+
+			<div class="modal-footer border-0 px-4 pb-4 d-flex justify-content-around align-items-center">
+				<button type="button" class="btn btn-outline-secondary rounded-pill px-4" data-dismiss="modal">
+					Cancel
+				</button>
+				<button id="confirmSubmitBtn" type="button" class="btn btn-primary rounded-pill px-4">
+					Yes, Continue
+				</button>
+			</div>
+		</div>
+	</div>
+</div>
+
+<script defer>
+	document.addEventListener('DOMContentLoaded', function() {
+		const form = document.getElementById('bookingForm');
+		const textModalFreenight = document.getElementById('freeNightCountText');
+		const modal = new bootstrap.Modal(document.getElementById('confirmSubmitModal'), {});
+		const inputFreestay = document.getElementsByName("free_night")[0];
+
+		// Intercept form submission
+		form.addEventListener('submit', function(e) {
+			if (inputFreestay.value > 0) {
+				e.preventDefault(); // prevent actual form submission
+				textModalFreenight.innerText = inputFreestay.value
+				modal.show(); // show the confirmation modal
+			}
+		});
+
+		// Handle modal confirmation
+		document.getElementById('confirmSubmitBtn').addEventListener('click', function() {
+			modal.hide(); // hide modal
+			form.submit(); // submit the form
+		});
+	});
+</script>
