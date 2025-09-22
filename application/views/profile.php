@@ -1,3 +1,9 @@
+<?php
+$lot = $this->session->userdata("lot");
+$lavaya = @$lot[0][1];
+$canggu = @$lot[1][1];
+$tulip = @$lot[2][1];
+?>
 <main style="height:100%;width:100%;">
 	<div id="user-profile" style="height:100%;margin-top: 100px;padding:40px;overflow-x:hidden;">
 		<?php
@@ -405,7 +411,6 @@
 				}
 
 				const paymentCell = row.insertCell();
-				// console.log(item.tanggal_pembayaran === "-" && (selectedMemberType === "nomor_anggota_elite" || selectedMemberType === "nomor_anggota_elite_plus"))
 				if (item.tanggal_pembayaran === "-") {
 					const payBtn = document.createElement('button');
 					payBtn.textContent = 'Pay';
@@ -414,16 +419,28 @@
 					payBtn.style.marginLeft = '10px';
 					payBtn.style.width = '100px';
 					payBtn.addEventListener('click', () => payment(id_member, parseRupiahToNumber(item.jumlah_pembayaran) * item.jumlah_keanggotaan, payBtn));
-					if (selectedMemberType === "nomor_anggota_elite" && selectedMemberType !== "nomor_anggota_elite_plus") {
-						paymentCell.appendChild(payBtn)
-					} else if (selectedMemberType !== "nomor_anggota_elite" && selectedMemberType === "nomor_anggota_elite_plus") {
-						paymentCell.appendChild(payBtn)
-					} else if (selectedMemberType === "nomor_anggota_elite_plus" && selectedMemberType === "nomor_anggota_elite") {
-						paymentCell.textContent = '-';
-					} else if ((selectedMemberType === "nomor_anggota_elite" || selectedMemberType === "nomor_anggota_elite_plus") && selectedMemberType === "nomor_anggota") {
+					const springhill = Number("<?= $tulip ?>")
+					const lavaya = Number("<?= $lavaya ?>")
+					const canggu = Number("<?= $canggu ?>")
+					const totalLot = springhill + lavaya + canggu;
+
+					if (totalLot <= 10) {
+						paymentCell.appendChild(payBtn);
+					} else if (totalLot >= 10 && totalLot < 30) {
+						if (selectedMemberType === "nomor_anggota_elite") {
+							paymentCell.appendChild(payBtn);
+						} else {
+							paymentCell.textContent = '-';
+						}
+					} else if (totalLot >= 30) {
+						if (selectedMemberType === "nomor_anggota_elite_plus") {
+							paymentCell.appendChild(payBtn);
+						} else {
+							paymentCell.textContent = '-';
+						}
+					} else {
 						paymentCell.textContent = '-';
 					}
-					// paymentCell.textContent = '-';
 				} else {
 					paymentCell.textContent = 'PAID';
 				}
