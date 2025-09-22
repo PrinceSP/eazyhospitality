@@ -2,6 +2,7 @@
 defined('BASEPATH') OR exit('No direct script access allowed');
 
 class Home extends CI_Controller {
+	
 	public function index(){
 		$api_url = $this->config->item('api_url');
 		$tncValue = $this->input->post('tncVal');
@@ -49,6 +50,14 @@ class Home extends CI_Controller {
 			$tncData = $makeApiRequest($profileURL,$this->session->userdata('token'));
 			$this->session->set_userdata(array("tnc" => $tncData->tnc));
 		}
+
+		// $ip_address  = $this->input->ip_address();
+		// $user_agent  = $this->input->user_agent();
+		// $headers     = $this->input->request_headers();
+
+		// echo "IP Address: " . $ip_address . "<br>";
+		// echo "User Agent: " . $user_agent . "<br>";
+		// print_r($headers);
 
 		$data['project'] = $makeApiRequest($url,$this->session->userdata('token'));
 		$data['content'] = $this->load->view("home", $data, TRUE);
