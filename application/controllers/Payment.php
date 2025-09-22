@@ -8,6 +8,7 @@ class Payment extends CI_Controller {
 		$this->load->helper('url');
 		$api_url = $this->config->item('api_url');
 		$bookingCreateURL = $api_url."booking/create";
+		$method = $this->input->get('method');
 		$datapost = $this->session->userdata("datapost");
 		$datapost2 = $this->session->userdata("datapost2");
 		$guestname = ($datapost2['bookfor'] == 1) ? $this->session->userdata('customer_name') : $datapost2['customer_name'];
@@ -57,15 +58,14 @@ class Payment extends CI_Controller {
 		curl_setopt($ch, CURLOPT_HTTPHEADER, array('Authorization: Bearer '.$this->session->userdata('token')));
 
 		$resultJson = curl_exec($ch);
-		$httpCode = curl_getinfo($ch);
 		curl_close($ch);
 		
 		$resultArray = json_decode($resultJson);
-		print_r($bookingCreateURL);
+		// print_r($bookingCreateURL);
 		$booking_id = $resultArray->id;
 
-		$paymentURL = $api_url."payment/pay?token=".$this->session->userdata('token');
-		$id = array("id" => $booking_id);
+		$paymentURL = $api_url."payment/pay/mhi?token=".$this->session->userdata('token');
+		$id = array("id" => $booking_id, "method" => $method);
 
 		$ch=curl_init($paymentURL);
 		curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, 0);
@@ -77,11 +77,9 @@ class Payment extends CI_Controller {
 		curl_setopt($ch, CURLOPT_HTTPHEADER, array('Authorization: Bearer '.$this->session->userdata('token')));
 
 		$resultJson = curl_exec($ch);
-		$httpCode = curl_getinfo($ch);
 
 		curl_close($ch);
 		$resultArray2 = json_decode($resultJson);
-		print_r($resultArray2);
 		redirect($resultArray2->payment_page_url);
 	}
 }
