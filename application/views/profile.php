@@ -303,7 +303,6 @@
 							<th>Due Date</th>
 							<th>Payment Date</th>
 							<th>Amount</th>
-							<th>Receipt No</th>
 							<th>Note</th>
 							<th>Installment No</th>
 							<th>Total Lot</th>
@@ -362,8 +361,9 @@
 			if (!rupiahString) return 0;
 			return parseInt(rupiahString.replace(/[^\d]/g, '')) || 0;
 		}
+		let totalLot = 0;
 
-		function renderTable() {
+		function renderTable(id_member) {
 			tableBody.innerHTML = '';
 			const startIndex = (currentPage - 1) * rowsPerPage;
 			const endIndex = startIndex + rowsPerPage;
@@ -386,13 +386,14 @@
 				row.insertCell().textContent = item.tanggal_jatuh_tempo;
 				row.insertCell().textContent = item.tanggal_pembayaran || '-';
 				row.insertCell().textContent = formatRupiah(item.jumlah_pembayaran);
-				row.insertCell().textContent = item.nomor_e_kwitansi || '-';
 				row.insertCell().textContent = item.keterangan || '-';
 				row.insertCell().textContent = item.angsuran_ke;
 				row.insertCell().textContent = item.jumlah_keanggotaan || '-';
+				totalLot = item.jumlah_keanggotaan
 
 				const receiptLinkCell = row.insertCell();
-				if (item.e_kwitansi) {
+				// console.log("sdflkdsfklsfjdsklkhjdf:", id_member, parseRupiahToNumber(item.jumlah_pembayaran))
+				if (item.e_kwitansi && item.tanggal_pembayaran !== "-") {
 					const link = document.createElement('a');
 					link.href = item.e_kwitansi;
 					link.textContent = 'Download';
@@ -404,18 +405,35 @@
 				}
 
 				const paymentCell = row.insertCell();
+				// console.log(item.tanggal_pembayaran === "-" && (selectedMemberType === "nomor_anggota_elite" || selectedMemberType === "nomor_anggota_elite_plus"))
 				if (item.tanggal_pembayaran === "-") {
-					paymentCell.textContent = '-';
+					const payBtn = document.createElement('button');
+					payBtn.textContent = 'Pay';
+					payBtn.className = "btn btn-success btn-md";
+					payBtn.id = 'payButton';
+					payBtn.style.marginLeft = '10px';
+					payBtn.style.width = '100px';
+					payBtn.addEventListener('click', () => payment(id_member, parseRupiahToNumber(item.jumlah_pembayaran) * item.jumlah_keanggotaan, payBtn));
+					if (selectedMemberType === "nomor_anggota_elite" && selectedMemberType !== "nomor_anggota_elite_plus") {
+						paymentCell.appendChild(payBtn)
+					} else if (selectedMemberType !== "nomor_anggota_elite" && selectedMemberType === "nomor_anggota_elite_plus") {
+						paymentCell.appendChild(payBtn)
+					} else if (selectedMemberType === "nomor_anggota_elite_plus" && selectedMemberType === "nomor_anggota_elite") {
+						paymentCell.textContent = '-';
+					} else if ((selectedMemberType === "nomor_anggota_elite" || selectedMemberType === "nomor_anggota_elite_plus") && selectedMemberType === "nomor_anggota") {
+						paymentCell.textContent = '-';
+					}
+					// paymentCell.textContent = '-';
 				} else {
 					paymentCell.textContent = 'PAID';
 				}
 			});
 
-			updatePaginationControls();
+			updatePaginationControls(id_member);
 		}
 
 		function payment(id_member, amount, btn) {
-			console.log(id_member, amount, btn)
+			// console.log(id_member, amount, btn)
 			btn.innerHTML = ''
 			btn.textContent = 'Loading...';
 			btn.className = "btn btn-primary btn-lg";
@@ -445,7 +463,7 @@
 				});
 		}
 
-		function updatePaginationControls() {
+		function updatePaginationControls(id_member) {
 			totalPages = Math.ceil(currentTableData.length / rowsPerPage);
 
 			prevPageBtn.disabled = currentPage === 1;
@@ -460,17 +478,17 @@
 				if (i === currentPage) pageBtn.classList.add('active-page');
 				pageBtn.addEventListener('click', () => {
 					currentPage = i;
-					renderTable();
+					renderTable(id_member);
 				});
 				pageNumbersContainer.appendChild(pageBtn);
 			}
 			prevPageBtn.onclick = () => {
 				currentPage--
-				renderTable()
+				renderTable(id_member)
 			}
 			nextPageBtn.onclick = () => {
 				currentPage++
-				renderTable()
+				renderTable(id_member)
 			}
 		}
 
@@ -485,7 +503,7 @@
 			button.addEventListener('click', function() {
 				const id_member = this.getAttribute('data-member-id');
 				selectedMemberType = this.getAttribute('data-type');
-				const bulkAmount = parseRupiahToNumber(this.getAttribute('data-bulk-amount'));
+				// const bulkAmount = parseRupiahToNumber(this.getAttribute('data-bulk-amount'));
 
 				// Clear table and pagination
 				tableBody.innerHTML = '<tr><td colspan="11" style="text-align: center; padding: 20px;">Loading payment history...</td></tr>';
@@ -499,16 +517,18 @@
 				const existingPayButton = document.getElementById('payButton');
 				if (existingPayButton) existingPayButton.remove();
 
-				const payBtn = document.createElement('button');
-				payBtn.textContent = 'Pay';
-				payBtn.className = "btn btn-success btn-lg";
-				payBtn.id = 'payButton';
-				payBtn.style.marginLeft = '10px';
-				payBtn.style.width = '100px';
-				payBtn.addEventListener('click', () => payment(id_member, bulkAmount, payBtn));
+				// const payBtn = document.createElement('button');
+				// payBtn.textContent = 'Pay';
+				// payBtn.className = "btn btn-success btn-lg";
+				// payBtn.id = 'payButton';
+				// payBtn.style.marginLeft = '10px';
+				// payBtn.style.width = '100px';
+				// payBtn.addEventListener('click', () => payment(id_member, bulkAmount * totalLot, payBtn));
 
-				const modalHeader = document.querySelector('.payment-modal-header');
-				modalHeader.appendChild(payBtn);
+				// const modalHeader = document.querySelector('.payment-modal-header');
+				// if (selectedMemberType !== "nomor_anggota") {
+				// 	modalHeader.appendChild(payBtn);
+				// }
 
 				// Fetch payment data
 				fetch('<?php echo base_url('/profile/get_installment_history'); ?>', {
@@ -525,7 +545,7 @@
 					.then(data => {
 						currentTableData = data.data || [];
 						currentPage = 1;
-						renderTable();
+						renderTable(id_member);
 					})
 					.catch(error => {
 						console.error('Error fetching payment history:', error);
