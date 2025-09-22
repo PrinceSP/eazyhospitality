@@ -151,8 +151,7 @@ class Cek extends CI_Controller
 		$this->load->view($isToken == "" ? "withoutfoothead" : "template", $data);
 	}
 
-	public function checkout()
-	{
+	public function checkout(){
 		$roomid = $this->uri->segment('3');
 		$api_url = $this->config->item('api_url');
 		$datapost = $this->session->userdata('datapost');
@@ -208,6 +207,9 @@ class Cek extends CI_Controller
   		    location.href = "' . base_url('payment') . '";
   		  }
   		}
+			function goToPayment() {
+				return location.href = "' . base_url('payment_methods') . '"
+			}
 		</script>
 		';
 
@@ -236,6 +238,11 @@ class Cek extends CI_Controller
 			$additionalPriceResponse = $makeApiRequest($displayPriceUrl, $this->session->userdata('token'));
 			if (isset($additionalPriceResponse)) {
 				$data['additional_price'] = $additionalPriceResponse;
+				$this->session->set_userdata('payment_data', [
+					'room' => $room_data,
+					'additional_price' => $additionalPriceResponse,
+					'datapost' => $datapost_n,
+				]);
 			} else {
 				$data['additional_price_message'] = $additionalPriceResponse->message;
 			}
