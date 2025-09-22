@@ -231,7 +231,7 @@
  									<td class="text-right">
  										<?php
 											$harga = $additional_price->price;
-											echo "RP. " . number_format(($harga), 0, ',', '.');
+											echo "RP. " . number_format((((float)$harga)), 0, ',', '.');
 											?>
  									</td>
  								</tr>
@@ -241,43 +241,45 @@
  									<tr>
  										<td>Peak Season Charge</td>
  										<td class="text-right">
- 											Rp <?= number_format(($additional_price->high_season_price), 0, ',', '.') ?>
+ 											Rp <?= number_format((((float) $additional_price->high_season_price)), 0, ',', '.') ?>
  										</td>
  									</tr>
  									<tr>
  										<td>Deposit Charge <br />(refundable)</td>
  										<td class="text-right">
- 											Rp <?= number_format(($additional_price->deposit_charge), 0, ',', '.') ?>
+ 											Rp <?= number_format((((float) $additional_price->deposit_charge)), 0, ',', '.') ?>
  										</td>
  									</tr>
  									<?php echo ($project->room_type == "Anagata Suite") ? '<tr>
                     <td>Upgrade Charge</td>
                     <td class="text-right">
-                        Rp ' . number_format($additional_price->upgrade_charge, 0, ',', '.') . '
+                        Rp ' . number_format(((float) $additional_price->upgrade_charge), 0, ',', '.') . '
                     </td>
                 </tr>' : NULL; ?>
 
  									<tr>
  										<td>Amenities Charge</td>
  										<td class="text-right">
- 											Rp <?= number_format(($additional_price->amenities_charge), 0, ',', '.') ?>
+ 											Rp <?= number_format((((float) $additional_price->amenities_charge)), 0, ',', '.') ?>
  										</td>
  									</tr>
  									<?php
 										$ch = @$additional_price->additional_charge;
-										for ($ad = 0; $ad < count($ch); $ad++) {
-											echo '
-                      <tr>
-                       <td>' . ucfirst(str_replace("_", " ",  $ch[$ad]->display)) . '</td>
-                       <td class="text-right">Rp. ' . number_format($ch[$ad]->price, 0, ',', '.') . '</td>
-                      </tr>
-                    ';
+										if (is_array($ch)) {
+											foreach ($ch as $charge) {
+												echo '
+													<tr>
+														<td>' . ucfirst(str_replace("_", " ", $charge->display)) . '</td>
+														<td class="text-right">Rp. ' . number_format(((float) $charge->price), 0, ',', '.') . '</td>
+													</tr>
+												';
+											}
 										}
 										?>
  									<tr>
  										<td>Service Fee</td>
  										<td class="text-right">
- 											Rp <?= number_format(($additional_price->service_charge), 0, ',', '.') ?>
+ 											Rp <?= number_format((((float)$additional_price->service_charge)), 0, ',', '.') ?>
  										</td>
  									</tr>
  									<tr class="total">
@@ -285,7 +287,7 @@
  											Total Price
  										</td>
  										<td class="text-right">
- 											Rp <?= number_format(($additional_price->total), 0, ',', '.') ?>
+ 											Rp <?= number_format((((float)$additional_price->total)), 0, ',', '.') ?>
  										</td>
  									</tr>
  								<?php
@@ -293,7 +295,7 @@
 									?>
  							</tbody>
  						</table>
- 						<a class="btn_full" style="color: #fff;font-size:1rem;" onclick="myFunction()">Pay Now</a>
+ 						<a class="btn_full" style="color: #fff;font-size:1rem;" onclick="goToPayment()">Pay Now</a>
  					</div>
  				</aside>
  			</div>
