@@ -3,8 +3,7 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 
 class Mybooking extends CI_Controller {
 
-	public function index()
-{
+	public function index(){
     $api_url = $this->config->item('api_url');
     $url = $api_url . "booking/list";
 
@@ -26,7 +25,6 @@ class Mybooking extends CI_Controller {
     }
 
     $resultJson = curl_exec($ch);
-    $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
     curl_close($ch);
 
     // Decode the JSON result
