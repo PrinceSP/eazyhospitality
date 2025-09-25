@@ -203,12 +203,12 @@
         <div class="card p-4">
           <h5 class="mb-4">Price Breakdown</h5>
           <div id="priceList">
-            <div class="price-item"><span>1x Premium Room (1 night)</span><span id="roomPrice">Rp <?= number_format((((float)$payment['additional_price']->price)), 0, ',', '.') ?></span></div>
+            <div class="price-item"><span><?= $payment['datapost']['room_count'] ?>x <?= $payment['room']->room_type?> (<?=$payment['additional_price']->night?> night)</span><span id="roomPrice">Rp <?= number_format((((float)$payment['additional_price']->price)), 0, ',', '.') ?></span></div>
             <div class="price-item"><span>Peak Season Charge</span><span>Rp 0</span></div>
             <div class="price-item"><span>Deposit Charge (refundable)</span><span>Rp <?= number_format((((float)$payment['additional_price']->deposit_charge)), 0, ',', '.') ?></span></div>
             <div class="price-item"><span>Amenities Charge</span><span>Rp <?= number_format((((float)$payment['additional_price']->amenities_charge)), 0, ',', '.') ?></span></div>
             <?php
-            $ch = @$payment['additional_price'];
+            $ch = $payment['additional_price']->additional_charge;
             if (is_array($ch)) {
               foreach ($ch as $charge) {
                 echo '
