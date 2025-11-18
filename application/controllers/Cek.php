@@ -221,7 +221,7 @@ class Cek extends CI_Controller
 			$datapostsubmit['roomid'] = $roomid;
 			$this->session->set_userdata('datapost2', $datapostsubmit);
 			$displayPriceUrl = "{$api_url}booking/display_price?id_room={$roomid}&start_date={$datapost['start_date']}&end_date={$datapost['end_date']}&room_count={$datapost['room_count']}&free_night={$datapostsubmit["free_night"]}";
-
+			
 			$optionalParams = [
 				'breakfast',
 				'extra_bed',
