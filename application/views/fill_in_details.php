@@ -415,7 +415,7 @@ if ($datapost['prdproj'] == 4) {
 
 								?>
 								<tr class="service_charge">
-									<td>Service Fee</td>
+									<td>Platform Fee</td>
 									<td style="font-size:0.75rem" class="text-right row justify-content-end">Rp. <?= isset($adds->service_charge) ? number_format($adds->service_charge, 0, ',', '.') : 0; ?></td>
 								</tr>
 							</tbody>
