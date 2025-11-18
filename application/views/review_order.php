@@ -277,7 +277,7 @@
 										}
 										?>
  									<tr>
- 										<td>Service Fee</td>
+ 										<td>Platform Fee</td>
  										<td class="text-right">
  											Rp <?= number_format((((float)$additional_price->service_charge)), 0, ',', '.') ?>
  										</td>
