@@ -142,29 +142,35 @@ class Profile extends CI_Controller
 
 		$bearerToken = $this->session->userdata('token');
 		$api_url = "https://admin.eazyproperty.co.id/api/v1/installment/pay";
-
-		// Read JSON input body
-		$post_data = json_decode(file_get_contents('php://input'), true);
-		$member_id = $post_data['id_member'] ?? null;
-		$amount    = $post_data['amount'] ?? null;
+		$paymentData = $this->session->userdata('payment_data_installment');
+		$member_id = $paymentData['id'] ?? null;
+		$amount    = $paymentData['amount'] ?? null;
+		$method = $this->input->get('method') ?? null;
 
 		// Validate input
 		if (empty($member_id)) {
 			$this->output->set_status_header(400);
-			echo json_encode(['error' => 'Member ID is required']);
+			echo json_encode(['error' => 'Id member is required!']);
 			return;
 		}
 
-		if (empty($member_id)) {
+		if (empty($amount)) {
 			$this->output->set_status_header(400);
-			echo json_encode(['error' => 'Amount is required']);
+			echo json_encode(['error' => 'Amount is required!']);
+			return;
+		}
+		
+		if (empty($method)) {
+			$this->output->set_status_header(400);
+			echo json_encode(['error' => 'Method is required!']);
 			return;
 		}
 
 		// Prepare data to send to external API
 		$data_to_send = json_encode([
 			'id_member' => $member_id,
-			'amount'    => $amount
+			'amount'    => $amount,
+			'method'		=> $method
 		]);
 
 		// Set up cURL request
@@ -183,7 +189,7 @@ class Profile extends CI_Controller
 		]);
 
 		$response   = curl_exec($ch);
-		$http_code  = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+		$http_code = curl_getinfo($ch, CURLINFO_HTTP_CODE);
 		$curl_error = curl_error($ch);
 		curl_close($ch);
 
@@ -199,6 +205,40 @@ class Profile extends CI_Controller
 		return $this->output
 			->set_status_header($http_code)
 			->set_content_type('application/json')
-			->set_output($response);
+			->set_output($response->payment_page_url);
+	}
+
+	public function set_payment_session()
+	{
+		
+		if ($this->session->userdata('token') == "") {
+			$this->session->set_flashdata('error', 'Session expired. Please log in.');
+			redirect('login');
+			return;
+		}
+		
+		$id_member = $this->input->post('id_member');    
+		$amount    = $this->input->post('amount');
+
+		print_r($id_member, $amount);
+
+
+		// 3. Validation
+		if (empty($id_member) || empty($amount)) {
+			$this->session->set_flashdata('error', 'Missing payment details.');
+			redirect('profile'); 
+			return;
+		}
+
+		// 4. Set the CodeIgniter Session Data
+		$session_data = [
+			'id'     => $id_member,
+			'amount' => $amount,
+		];
+
+		$this->session->set_userdata("payment_data_installment",$session_data);
+
+		// 5. Final Redirect to the payment_method view
+		redirect(base_url('payment_methods_installment'));
 	}
 }
