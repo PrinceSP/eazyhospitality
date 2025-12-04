@@ -61,7 +61,6 @@ class Payment extends CI_Controller {
 		curl_close($ch);
 		
 		$resultArray = json_decode($resultJson);
-		// print_r($bookingCreateURL);
 		$booking_id = $resultArray->id;
 
 		$paymentURL = $api_url."payment/pay/mhi?token=".$this->session->userdata('token');
