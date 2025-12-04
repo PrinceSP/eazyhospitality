@@ -38,12 +38,12 @@
       margin-bottom: 12px;
     }
 
-    .method-option:not(:last-of-type):hover {
+    .method-option:hover {
       border-color: #007bff;
       background-color: #f0f7ff;
     }
 
-    .method-option:not(:last-of-type).active {
+    .method-option.active {
       border-color: #007bff;
       background-color: #e7f1ff;
     }
@@ -198,23 +198,6 @@
             </div>
           </label>
 
-          <label class="method-option d-flex align-items-center opacity-50">
-            <input type="radio" name="paymentMethod" value="merchant">
-            <div>
-              <div class="font-weight-bold">Retail Outlets</div>
-            </div>
-          </label>
-          <div id="merchantDropdown" class="merchant-dropdown">
-            <div class="merchant-logos">
-              <div class="merchant-logo" onclick="selectMerchant('alfamart', this)">
-                <img src="https://raw.githubusercontent.com/PrinceSP/bank-images/06e53014e3f077f9aaa590c71ec844c076691511/ALFAMART.webp" alt="ALFAMART">
-              </div>
-              <div class="merchant-logo" onclick="selectMerchant('indomaret', this)">
-                <img src="https://raw.githubusercontent.com/PrinceSP/bank-images/06e53014e3f077f9aaa590c71ec844c076691511/INDOMARET.webp" alt="INDOMARET">
-              </div>
-            </div>
-          </div>
-
           <button id="proceedBtn" class="btn btn-primary btn-block mt-4" disabled>
             Proceed to Payment
           </button>
@@ -254,7 +237,6 @@
 
     let selectedMethod = "";
     let selectedBank = "";
-    let selectedMerchant = "";
 
     function formatRupiah(number) {
       return 'Rp ' + number.toLocaleString('id-ID');
@@ -280,10 +262,9 @@
     const options = document.querySelectorAll('.method-option');
     const proceedBtn = document.getElementById('proceedBtn');
     const bankDropdown = document.getElementById("bankDropdown");
-    // const merchantDropdown = document.getElementById("merchantDropdown");
 
     options.forEach((option, index) => {
-      index !== 3 && option.addEventListener('click', () => {
+      option.addEventListener('click', () => {
         options.forEach(o => o.classList.remove('active'));
         option.classList.add('active');
 
@@ -292,20 +273,12 @@
         selectedMethod = input.value;
         updatePrices(input.value);
 
-        // Show/hide bank dropdown
         if (selectedMethod === "bank") {
           bankDropdown.style.display = "block";
-          // merchantDropdown.style.display = "none"
-        } 
-        // else if (selectedMethod === "merchant") {
-        //   merchantDropdown.style.display = "block"
-        //   bankDropdown.style.display = "none";
-        // } 
+        }
         else {
           bankDropdown.style.display = "none";
-          // merchantDropdown.style.display = "none"
-          selectedBank = ""; // reset bank when switching away
-          // selectedMerchant = ""
+          selectedBank = ""; 
         }
 
         proceedBtn.disabled = false;
@@ -314,11 +287,6 @@
             alert("Please select a bank before proceeding.");
             return;
           }
-
-          // if (selectedMethod === "merchant" && !selectedMerchant) {
-          //   alert("Please select a retail before proceeding.");
-          //   return;
-          // }
 
           if (confirm("Do you want to proceed the payment ?")) {
             window.location.href = `<?= base_url('payment') ?>?method=${selectedMethod === "bank" ? selectedBank.toLowerCase() : selectedMethod.toLowerCase()}`;
@@ -330,12 +298,6 @@
     function selectBank(bank, el) {
       selectedBank = bank;
       document.querySelectorAll(".bank-logo").forEach(b => b.classList.remove("active"));
-      el.classList.add("active");
-    }
-
-    function selectMerchant(merchant, el) {
-      selectedMerchant = merchant;
-      document.querySelectorAll(".merchant-logo").forEach(b => b.classList.remove("active"));
       el.classList.add("active");
     }
   </script>
