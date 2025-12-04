@@ -107,7 +107,7 @@ $tulip = @$lot[2][1];
 					<?php endif; ?>
 					<form id="submitChangePassword" method="post" action="<?= base_url('profile') ?>">
 						<h2>Change password</h2>
-						<p style="color:#40507a;font-size:1rem;margin-top:20px;margin-bottom:40px;">You’ll be logged out of all sessions except this one to protect your account if anyone is trying to gain access.</p>
+						<p style="color:#40507a;font-size:1rem;margin-top:20px;margin-bottom:40px;">You'll be logged out of all sessions except this one to protect your account if anyone is trying to gain access.</p>
 						<div>
 							<input id="passwords" placeholder="New password" type="password" name="newChangePassword" class="mb-4" required>
 							<i class="bi bi-eye-slash" style="font-size: 1.25rem;" id="togglePassword"></i>
@@ -345,6 +345,11 @@ $tulip = @$lot[2][1];
 		let currentTableData = [];
 		let selectedMemberType = "";
 
+		const springhillPHP = Number("<?= $tulip ?>");
+		const lavayaPHP = Number("<?= $lavaya ?>");
+		const cangguPHP = Number("<?= $canggu ?>");
+		const totalLotPHP = springhillPHP + lavayaPHP + cangguPHP;
+
 		function openModal() {
 			modal.classList.add('active');
 		}
@@ -375,6 +380,16 @@ $tulip = @$lot[2][1];
 			const endIndex = startIndex + rowsPerPage;
 			const pageData = currentTableData.slice(startIndex, endIndex);
 
+			let spelledNumber = 1;
+
+			if (totalLotPHP >= 30) {
+				spelledNumber = 30;
+			} else if (totalLotPHP >= 10 && totalLotPHP < 30) {
+				spelledNumber = 10;
+			} else {
+				spelledNumber = 1;
+			}
+
 			if (pageData.length === 0) {
 				const noDataRow = tableBody.insertRow();
 				const noDataCell = noDataRow.insertCell(0);
@@ -391,14 +406,14 @@ $tulip = @$lot[2][1];
 
 				row.insertCell().textContent = item.tanggal_jatuh_tempo;
 				row.insertCell().textContent = item.tanggal_pembayaran || '-';
-				row.insertCell().textContent = formatRupiah(item.jumlah_pembayaran);
+				row.insertCell().textContent = formatRupiah(parseRupiahToNumber(item.jumlah_pembayaran) * spelledNumber);
 				row.insertCell().textContent = item.keterangan || '-';
 				row.insertCell().textContent = item.angsuran_ke;
 				row.insertCell().textContent = item.jumlah_keanggotaan || '-';
 				totalLot = item.jumlah_keanggotaan
 
 				const receiptLinkCell = row.insertCell();
-				// console.log("sdflkdsfklsfjdsklkhjdf:", id_member, parseRupiahToNumber(item.jumlah_pembayaran))
+
 				if (item.e_kwitansi && item.tanggal_pembayaran !== "-") {
 					const link = document.createElement('a');
 					link.href = item.e_kwitansi;
@@ -417,8 +432,8 @@ $tulip = @$lot[2][1];
 					payBtn.className = "btn btn-success btn-md";
 					payBtn.id = 'payButton';
 					payBtn.style.marginLeft = '10px';
-					payBtn.style.width = '100px';
-					payBtn.addEventListener('click', () => payment(id_member, parseRupiahToNumber(item.jumlah_pembayaran) * item.jumlah_keanggotaan, payBtn));
+					payBtn.style.minWidth = '100px';
+
 					const springhill = Number("<?= $tulip ?>")
 					const lavaya = Number("<?= $lavaya ?>")
 					const canggu = Number("<?= $canggu ?>")
@@ -441,6 +456,7 @@ $tulip = @$lot[2][1];
 					} else {
 						paymentCell.textContent = '-';
 					}
+					payBtn.addEventListener('click', () => prepareSessionAndRedirect(id_member, parseRupiahToNumber(item.jumlah_pembayaran) * spelledNumber, payBtn));
 				} else {
 					paymentCell.textContent = 'PAID';
 				}
@@ -449,35 +465,34 @@ $tulip = @$lot[2][1];
 			updatePaginationControls(id_member);
 		}
 
-		function payment(id_member, amount, btn) {
+		function prepareSessionAndRedirect(id_member, amount, btn) {
+			const form = document.createElement('form');
+
 			// console.log(id_member, amount, btn)
-			btn.innerHTML = ''
-			btn.textContent = 'Loading...';
-			btn.className = "btn btn-primary btn-lg";
+
+			// 1. UI Feedback
+			const originalText = btn.textContent;
+			btn.textContent = 'Processing...';
 			btn.disabled = true;
 
-			fetch('<?php echo base_url('/profile/installment_pay'); ?>', {
-					method: 'POST',
-					headers: {
-						'Content-Type': 'application/json'
-					},
-					body: JSON.stringify({
-						id_member,
-						amount
-					})
-				})
-				.then(response => {
-					if (!response.ok) {
-						throw new Error('Network response was not ok. Status: ' + response.status);
-					}
-					return response.json()
-				})
-				.then(data => {
-					window.location.href = data.payment_page_url
-				})
-				.catch(error => {
-					tableBody.innerHTML = '<tr><td colspan="11" style="text-align: center; color: red; padding: 20px;">Error processing payment.</td></tr>';
-				});
+			form.method = 'POST';
+			form.action = '<?php echo base_url("/profile/set_payment_session"); ?>';
+			form.style.display = 'none';
+
+			const inputId = document.createElement('input');
+			inputId.type = 'hidden';
+			inputId.name = 'id_member';
+			inputId.value = id_member;
+			form.appendChild(inputId);
+
+			const inputAmount = document.createElement('input');
+			inputAmount.type = 'hidden';
+			inputAmount.name = 'amount';
+			inputAmount.value = amount;
+			form.appendChild(inputAmount);
+
+			document.body.appendChild(form);
+			form.submit();
 		}
 
 		function updatePaginationControls(id_member) {
@@ -520,9 +535,7 @@ $tulip = @$lot[2][1];
 			button.addEventListener('click', function() {
 				const id_member = this.getAttribute('data-member-id');
 				selectedMemberType = this.getAttribute('data-type');
-				// const bulkAmount = parseRupiahToNumber(this.getAttribute('data-bulk-amount'));
 
-				// Clear table and pagination
 				tableBody.innerHTML = '<tr><td colspan="11" style="text-align: center; padding: 20px;">Loading payment history...</td></tr>';
 				pageNumbersContainer.innerHTML = '';
 				prevPageBtn.disabled = true;
@@ -533,19 +546,6 @@ $tulip = @$lot[2][1];
 				// Remove existing bulk Pay button
 				const existingPayButton = document.getElementById('payButton');
 				if (existingPayButton) existingPayButton.remove();
-
-				// const payBtn = document.createElement('button');
-				// payBtn.textContent = 'Pay';
-				// payBtn.className = "btn btn-success btn-lg";
-				// payBtn.id = 'payButton';
-				// payBtn.style.marginLeft = '10px';
-				// payBtn.style.width = '100px';
-				// payBtn.addEventListener('click', () => payment(id_member, bulkAmount * totalLot, payBtn));
-
-				// const modalHeader = document.querySelector('.payment-modal-header');
-				// if (selectedMemberType !== "nomor_anggota") {
-				// 	modalHeader.appendChild(payBtn);
-				// }
 
 				// Fetch payment data
 				fetch('<?php echo base_url('/profile/get_installment_history'); ?>', {
