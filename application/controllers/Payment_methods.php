@@ -8,11 +8,11 @@ class Payment_methods extends CI_Controller
     $paymentData = $this->session->userdata('payment_data');
 
     if (!$paymentData) {
-      // fallback if accessed directly without checkout
-      redirect('cek');
+      redirect(base_url());
     }
 
-    $data['payment'] = $paymentData; // pass to view
+    $data['payment'] = $paymentData;
+
     $data['content'] = $this->load->view("payment_methods", $data, TRUE);
     $this->load->view("withoutfoothead", $data);
   }
