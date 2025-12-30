@@ -192,20 +192,18 @@ class Profile extends CI_Controller
 		$http_code = curl_getinfo($ch, CURLINFO_HTTP_CODE);
 		$curl_error = curl_error($ch);
 		curl_close($ch);
-
+		
 		// If cURL error, return 500
 		if ($curl_error) {
 			return $this->output
-				->set_status_header(500)
-				->set_content_type('application/json')
-				->set_output(json_encode(['error' => 'cURL error: ' . $curl_error]));
-		}
-
-		// Return API response directly
-		return $this->output
-			->set_status_header($http_code)
+			->set_status_header(500)
 			->set_content_type('application/json')
-			->set_output($response->payment_page_url);
+			->set_output(json_encode(['error' => 'cURL error: ' . $curl_error]));
+		}
+		
+		$result = json_decode($response);
+		// Return API response directly
+		return redirect($result->payment_page_url);
 	}
 
 	public function set_payment_session()
@@ -219,9 +217,6 @@ class Profile extends CI_Controller
 		
 		$id_member = $this->input->post('id_member');    
 		$amount    = $this->input->post('amount');
-
-		print_r($id_member, $amount);
-
 
 		// 3. Validation
 		if (empty($id_member) || empty($amount)) {

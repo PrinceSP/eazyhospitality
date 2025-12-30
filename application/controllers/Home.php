@@ -11,7 +11,6 @@ class Home extends CI_Controller
 		$url = $api_url . "booking/get_project";
 		$updateTnc = $api_url . "users/edit";
 		$profileURL = $api_url . "users/profile";
-
 		$makeApiRequest = function ($url, $token = '') {
 			$ch = curl_init($url);
 			curl_setopt_array($ch, [

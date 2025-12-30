@@ -3,6 +3,20 @@ $lot = $this->session->userdata("lot");
 $lavaya = @$lot[0][1];
 $canggu = @$lot[1][1];
 $tulip = @$lot[2][1];
+
+function parseRupiahToNumber($rupiahString){
+	if (!$rupiahString) return 0;
+	$clean = preg_replace('/[^\d]/', '', $rupiahString);
+	return intval($clean) ?: 0;
+}
+
+function formatRupiah($amount){
+	$numericAmount = floatval($amount);
+	if (!is_numeric($numericAmount)) {
+		return $amount;
+	}
+	return "Rp" . number_format($numericAmount, 0, ',', '.');
+}
 ?>
 <main style="height:100%;width:100%;">
 	<div id="user-profile" style="height:100%;margin-top: 100px;padding:40px;overflow-x:hidden;">
@@ -143,7 +157,7 @@ $tulip = @$lot[2][1];
                     <tr>
                       <td>' . $value . '</td>
                       <td>' . $status . '</td>
-                      <td>' . $sisaAngsuran . '</td>
+                      <td class="sisa-sangsuran">' . $sisaAngsuran . '</td>
                       <td>
                         <button class="btn-details btn btn-outline-info py-1 px-3" data-member-id="' . $member_id[$i]->nomor_anggota . '" data-type="nomor_anggota" data-bulk-amount=' . $member_id[$i]->sisa_pembayaran_angsuran . '>Details</button>
                       </td>
@@ -172,14 +186,14 @@ $tulip = @$lot[2][1];
 								for ($i = 0; $i < count($member_id); $i++) {
 									$value = $member_id[$i]->nomor_anggota_elite;
 									$status = $member_id[$i]->status == 0 ? "NOT YET PAID OFF" : "PAID";
-									$sisaAngsuran = $member_id[$i]->sisa_pembayaran_angsuran;
-									// Check if the value is not in the seenValues array
+									$sisaAngsuran = parseRupiahToNumber($member_id[$i]->sisa_pembayaran_angsuran) * 10;
+
 									if ($value !== "-" && !in_array($value, $seenValues)) {
 										echo '
                     <tr>
                       <td>' . $value . '</td>
                       <td>' . $status . '</td>
-                      <td>' . $sisaAngsuran . '</td>
+                      <td class="sisa-sangsuran">' . formatRupiah($sisaAngsuran) . '</td>
                       <td>
                         <button class="btn-details btn btn-outline-info py-1 px-3" data-member-id="' . $member_id[$i]->nomor_anggota_elite . '" data-type="nomor_anggota_elite" data-bulk-amount=' . $member_id[$i]->sisa_pembayaran_angsuran . '>Details</button>
                       </td>
@@ -208,13 +222,14 @@ $tulip = @$lot[2][1];
 								for ($i = 0; $i < count($member_id); $i++) {
 									$value = $member_id[$i]->nomor_anggota_elite_plus;
 									$status = $member_id[$i]->status == 0 ? "NOT YET PAID OFF" : "PAID";
-									$sisaAngsuran = $member_id[$i]->sisa_pembayaran_angsuran;
+									$sisaAngsuran = parseRupiahToNumber($member_id[$i]->sisa_pembayaran_angsuran) * 30;
+
 									if ($value !== "-" && !in_array($value, $seenValues)) {
 										echo '
                     <tr>
                       <td>' . $value . '</td>
                       <td>' . $status . '</td>
-                      <td>' . $sisaAngsuran . '</td>
+                      <td class="sisa-sangsuran">' . formatRupiah($sisaAngsuran) . '</td>
                       <td>
                         <button class="btn-details btn btn-outline-info py-1 px-3" data-member-id="' . $member_id[$i]->nomor_anggota_elite_plus . '" data-type="nomor_anggota_elite_plus" data-bulk-amount=' . $member_id[$i]->sisa_pembayaran_angsuran . '>Details</button>
                       </td>
@@ -338,6 +353,7 @@ $tulip = @$lot[2][1];
 		const prevPageBtn = document.getElementById('prevPageBtn');
 		const nextPageBtn = document.getElementById('nextPageBtn');
 		const pageNumbersContainer = document.getElementById('pageNumbers');
+		const remainingInstallment = document.querySelectorAll('.sisa-sangsuran')
 
 		const rowsPerPage = 10;
 		let currentPage = 1;
@@ -374,21 +390,21 @@ $tulip = @$lot[2][1];
 		}
 		let totalLot = 0;
 
+		let spelledNumber = 1;
+
+		if (totalLotPHP >= 30) {
+			spelledNumber = 30;
+		} else if (totalLotPHP >= 10 && totalLotPHP < 30) {
+			spelledNumber = 10;
+		} else {
+			spelledNumber = 1;
+		}
+
 		function renderTable(id_member) {
 			tableBody.innerHTML = '';
 			const startIndex = (currentPage - 1) * rowsPerPage;
 			const endIndex = startIndex + rowsPerPage;
 			const pageData = currentTableData.slice(startIndex, endIndex);
-
-			let spelledNumber = 1;
-
-			if (totalLotPHP >= 30) {
-				spelledNumber = 30;
-			} else if (totalLotPHP >= 10 && totalLotPHP < 30) {
-				spelledNumber = 10;
-			} else {
-				spelledNumber = 1;
-			}
 
 			if (pageData.length === 0) {
 				const noDataRow = tableBody.insertRow();
@@ -406,7 +422,7 @@ $tulip = @$lot[2][1];
 
 				row.insertCell().textContent = item.tanggal_jatuh_tempo;
 				row.insertCell().textContent = item.tanggal_pembayaran || '-';
-				row.insertCell().textContent = formatRupiah(parseRupiahToNumber(item.jumlah_pembayaran) * spelledNumber);
+				row.insertCell().textContent = (item.e_kwitansi && item.tanggal_pembayaran !== "-") ? formatRupiah(item.jumlah_pembayaran) : formatRupiah(parseRupiahToNumber(item.jumlah_pembayaran) * spelledNumber);
 				row.insertCell().textContent = item.keterangan || '-';
 				row.insertCell().textContent = item.angsuran_ke;
 				row.insertCell().textContent = item.jumlah_keanggotaan || '-';

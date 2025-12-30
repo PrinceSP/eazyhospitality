@@ -224,7 +224,7 @@
         <div class="card p-4">
           <h5 class="mb-4">Price Breakdown</h5>
           <div id="priceList">
-            <div class="price-item"><span>Payment Fee</span><span id="admissionFee">Rp 0</span></div>
+            <div class="price-item"><span>Payment Charge</span><span id="admissionFee">Rp 0</span></div>
             <div class="price-item price-total"><span>Total Price</span><span id="totalPrice">Rp <?= number_format((((float)$payment_installment['amount'])), 0, ',', '.') ?></span></div>
           </div>
         </div>
