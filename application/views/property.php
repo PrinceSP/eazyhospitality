@@ -136,3 +136,118 @@ $api_img = $this->config->item('api_img');
 		</div>
 	</div>
 </main>
+
+<!-- Toast Notification -->
+<style>
+	.toast-notification {
+		position: fixed;
+		bottom: 15%;
+		right: 20px;
+		background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+		color: white;
+		padding: 16px 24px;
+		border-radius: 8px;
+		box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+		z-index: 9999;
+		display: none;
+		align-items: center;
+		gap: 12px;
+		font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+		font-size: 15px;
+		animation: slideIn 0.4s ease-out;
+		max-width: 350px;
+	}
+	.toast-notification.show {
+		display: flex;
+	}
+	.toast-notification.hide {
+		animation: slideOut 0.4s ease-in forwards;
+	}
+	.toast-notification .toast-icon {
+		width: 24px;
+		height: 24px;
+		background: rgba(255, 255, 255, 0.2);
+		border-radius: 50%;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		flex-shrink: 0;
+	}
+	.toast-notification .toast-icon svg {
+		width: 14px;
+		height: 14px;
+	}
+	.toast-notification .toast-close {
+		margin-left: auto;
+		background: none;
+		border: none;
+		color: white;
+		cursor: pointer;
+		opacity: 0.8;
+		padding: 0;
+		font-size: 18px;
+		line-height: 1;
+	}
+	.toast-notification .toast-close:hover {
+		opacity: 1;
+	}
+	@keyframes slideIn {
+		from {
+			transform: translateX(100%);
+			opacity: 0;
+		}
+		to {
+			transform: translateX(0);
+			opacity: 1;
+		}
+	}
+	@keyframes slideOut {
+		from {
+			transform: translateX(0);
+			opacity: 1;
+		}
+		to {
+			transform: translateX(100%);
+			opacity: 0;
+		}
+	}
+</style>
+
+<div id="entrustSuccessToast" class="toast-notification">
+	<span class="toast-icon">
+		<svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16">
+			<path d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z"/>
+		</svg>
+	</span>
+	<span>Ticket(s) entrusted successfully!</span>
+	<button class="toast-close" onclick="closeToast()">&times;</button>
+</div>
+
+<script>
+	function closeToast() {
+		const toast = document.getElementById('entrustSuccessToast');
+		toast.classList.add('hide');
+		setTimeout(() => {
+			toast.classList.remove('show', 'hide');
+		}, 400);
+	}
+
+	// Check if URL contains success_entrust parameter
+	document.addEventListener('DOMContentLoaded', function() {
+		if (window.location.search.includes('success_entrust')) {
+			const toast = document.getElementById('entrustSuccessToast');
+			toast.classList.add('show');
+			
+			// Auto-hide after 4 seconds
+			setTimeout(() => {
+				closeToast();
+			}, 4000);
+			
+			// Clean up URL without refreshing
+			if (history.replaceState) {
+				const cleanUrl = window.location.pathname;
+				history.replaceState(null, '', cleanUrl);
+			}
+		}
+	});
+</script>
