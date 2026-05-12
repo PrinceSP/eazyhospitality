@@ -101,22 +101,24 @@
                                     <div class="row">
                                         <div class="col-lg-4 col-md-4">
                                             <div class="img_list">
-                                                <a href="#"><img src="<?= $car->image ?>" alt="Image"></a>
+                                                <a href="#"><img src="<?= $car->image ?? base_url('asset/img/villa.webp') ?>" alt="Image"></a>
                                             </div>
                                         </div>
                                         <div class="col-lg-6 col-md-6">
                                             <div class="tour_list_desc">
-                                                <h3><strong><?= $car->name ?></strong></h3>
-                                                <p><?= $car->description ?? 'Premium rental vehicle for your travel needs.' ?></p>
+                                                <h3><strong><?= $car->car_name ?></strong></h3>
+                                                <p><?= $car->year ?> <?= $car->fuel ?> - Premium rental vehicle for your travel needs.</p>
                                                 <ul class="add_info">
-                                                    <li><div class="tooltip_styled tooltip-effect-4"><span class="tooltip-item"><i class="icon_set_1_icon-70"></i></span><div class="tooltip-content"><h4>Seating</h4>Capacity: <?= $car->capacity ?? '5' ?></div></div></li>
+                                                    <li><div class="tooltip_styled tooltip-effect-4"><span class="tooltip-item"><i class="icon_set_1_icon-70"></i></span><div class="tooltip-content"><h4>Seating</h4>Capacity: <?= $car->seat_capacity ?? '5' ?></div></div></li>
                                                     <li><div class="tooltip_styled tooltip-effect-4"><span class="tooltip-item"><i class="icon_set_1_icon-21"></i></span><div class="tooltip-content"><h4>Transmission</h4><?= $car->transmission ?? 'Automatic' ?></div></div></li>
+                                                    <li><div class="tooltip_styled tooltip-effect-4"><span class="tooltip-item"><i class="icon_set_1_icon-25"></i></span><div class="tooltip-content"><h4>Baggage</h4>Capacity: <?= $car->baggage_capacity ?? '2' ?></div></div></li>
                                                 </ul>
                                             </div>
                                         </div>
                                         <div class="col-lg-2 col-md-2">
                                             <div class="price_list">
                                                 <div>
+                                                    <sup>IDR</sup><?= number_format($car->price) ?><small>*Per Night</small>
                                                     <p><a href="<?= base_url('car_rental/display_price/'.$car->id.'?'.http_build_query($search_params)) ?>" class="btn_1">Select</a></p>
                                                 </div>
                                             </div>
