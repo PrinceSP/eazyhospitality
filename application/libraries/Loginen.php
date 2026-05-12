@@ -5,8 +5,10 @@ class Loginen {
 	{
 	    $output = false;
 	    $encrypt_method = "AES-256-CBC";
-	    $secret_key = 'ini rahasia aku kunci';
-	    $secret_iv = 'dan ini rahasia aku iv';
+	    $CI =& get_instance();
+	    $secret_key = $CI->config->item('encryption_secret_key');
+	    $secret_iv = $CI->config->item('encryption_secret_iv');
+	    
 	    // hash
 	    $key = hash('sha256', $secret_key);
 	    

@@ -116,13 +116,19 @@ $(function () {
 		return false;
 	});
 
-	// $(document).ready(function() {
-	$(".numbers-row").append('<div class="inc button_inc">+</div><div class="dec button_inc">-</div>');
-	$(".numbers-row input").on("input", function () {
-		var $input = $(this);
-		var id = $input.attr('id');
-		var newVal = parseFloat($input.val());
-		$(".autoValue#" + id).text(newVal);
+	$(document).ready(function() {
+		// Remove any existing buttons first to prevent duplicates if script runs twice
+		$(".numbers-row .button_inc").remove();
+		
+		$(".numbers-row").append('<div class="inc button_inc">+</div>');
+		$(".numbers-row").prepend('<div class="dec button_inc">-</div>');
+		
+		$(".numbers-row input").on("input", function () {
+			var $input = $(this);
+			var id = $input.attr('id');
+			var newVal = parseFloat($input.val());
+			$(".autoValue#" + id).text(newVal);
+		});
 	});
 	function formatNumberForDisplay(number) {
 		const numberFormatOptions = {
@@ -132,7 +138,7 @@ $(function () {
 		return number.toLocaleString('en-US', numberFormatOptions);
 	}
 
-	$(".button_inc").on("click", function () {
+	$(document).on("click", ".button_inc", function () {
 		let $button = $(this);
 		let $row = $button.closest(".numbers-row");
 		let $input = $row.find("input");
