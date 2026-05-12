@@ -2,6 +2,153 @@
   padding-top: 350px;
 }
 
+.project-icon-responsive {
+  height: 125px;
+  width: 125px;
+  position: absolute;
+  top: -370px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+@media (max-width: 900px) {
+  .project-icon-responsive {
+    height: 80px;
+    width: 80px;
+    top: -300px;
+  }
+}
+
+/* Availability Box & Form Styling (Premium Refinement) */
+.box_style_1 {
+    background: #fff;
+    padding: 20px;
+    border: 1px solid #e1e1e1;
+    border-radius: 5px;
+    box-shadow: 0px 10px 30px rgba(0,0,0,0.05);
+}
+
+.box_style_1 h3.inner {
+    background-color: #555 !important;
+    color: #fff !important;
+    margin: -20px -20px 20px -20px !important;
+    padding: 15px !important;
+    border-radius: 5px 5px 0 0;
+    font-size: 18px;
+    font-weight: 600;
+    text-align: center;
+    text-transform: none;
+}
+
+.box_style_1 label {
+    font-weight: 500;
+    color: #666;
+    margin-bottom: 5px;
+}
+
+.btn_full {
+    background-color: #008b8b !important; /* Premium Teal */
+    color: #fff !important;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-radius: 4px;
+    padding: 12px !important;
+    font-size: 15px !important;
+    border: none;
+    transition: background 0.3s ease;
+}
+
+.btn_full:hover {
+    background-color: #006666 !important;
+}
+
+/* Quantity Selectors */
+/* Quantity Selector (numbers-row) - Matching Production Exactly */
+.numbers-row {
+    position: relative;
+    width: 100px !important;
+    height: 40px;
+    margin-bottom: 5px;
+}
+
+.qty2 {
+    position: relative !important;
+    left: 31px !important;
+    width: 35px !important;
+    height: 40px !important;
+    border: 1px solid #ccc !important;
+    border-left: none !important;
+    border-right: none !important;
+    text-align: center;
+    font-weight: 600;
+    color: #333;
+    padding: 0 !important;
+    background: #fff !important;
+    font-size: 1rem !important;
+    z-index: 1;
+}
+
+.button_inc, .button_dec, .inc, .dec {
+    background-color: #fff !important;
+    color: #333 !important;
+    font-size: 18px !important;
+    font-weight: bold !important;
+    cursor: pointer;
+    border: 1px solid #ccc !important;
+    width: 33px !important;
+    height: 40px !important;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    position: absolute !important;
+    text-indent: 0 !important;
+    background-image: none !important;
+    z-index: 2;
+}
+
+.dec {
+    left: 0 !important;
+    top: 0 !important;
+    border-top-left-radius: 4px;
+    border-bottom-left-radius: 4px;
+}
+
+.inc {
+    right: 0 !important;
+    top: 0 !important;
+    border-top-right-radius: 4px;
+    border-bottom-right-radius: 4px;
+}
+
+.button_inc:hover, .button_dec:hover {
+    background-color: #f9f9f9 !important;
+}
+
+.box_style_1 {
+    padding: 30px !important;
+    margin-bottom: 30px;
+}
+
+/* Gallery Thumbnails Indicators */
+.sp-thumbnail-container {
+    margin-top: 10px;
+}
+
+.sp-selected-thumbnail {
+    border: 2px solid #e04f67 !important; /* Active Indicator */
+    opacity: 1 !important;
+}
+
+.sp-thumbnail {
+    transition: all 0.3s;
+    opacity: 0.7;
+}
+
+.sp-thumbnail:hover {
+    opacity: 1;
+}
+
 #social-container {
   width: 40%;
   display: flex;
@@ -1690,297 +1837,337 @@ input[type="date"]::-ms-clear {
 }
 
 .page-content {
-    text-align: center;
-    padding: 40px 20px;
+  text-align: center;
+  padding: 40px 20px;
 }
 
 h1 {
-    color: #2c3e50;
-    margin-bottom: 20px;
+  color: #2c3e50;
+  margin-bottom: 20px;
 }
 
 .open-modal-btn {
-    background-color: #007bff;
-    color: white;
-    padding: 12px 25px;
-    border: none;
-    border-radius: 6px;
-    font-size: 1rem;
-    cursor: pointer;
-    transition: background-color 0.3s ease, transform 0.2s ease;
-    box-shadow: 0 4px 8px rgba(0, 123, 255, 0.2);
+  background-color: #007bff;
+  color: white;
+  padding: 12px 25px;
+  border: none;
+  border-radius: 6px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  box-shadow: 0 4px 8px rgba(0, 123, 255, 0.2);
 }
 
 .open-modal-btn:hover {
-    background-color: #0056b3;
-    transform: translateY(-2px);
+  background-color: #0056b3;
+  transform: translateY(-2px);
 }
 
 /* Modal Styles */
 .custom-modal {
-    display: none; /* Hidden by default */
-    position: fixed; /* Stay in place */
-    z-index: 1000; /* Sit on top */
-    left: 0;
-    top: 0;
-    width: 100%; /* Full width */
-    height: 100%; /* Full height */
-    overflow: auto; /* Enable scroll if needed */
-    background-color: rgba(0,0,0,0.6); /* Black w/ more opacity */
-    display: flex; /* Use flexbox for centering */
-    justify-content: center; /* Center horizontally */
-    align-items: center; /* Center vertically */
-    opacity: 0; /* Start hidden for animation */
-    visibility: hidden; /* Prevent interaction when hidden */
-    transition: opacity 0.3s ease, visibility 0.3s ease;
+  display: none;
+  /* Hidden by default */
+  position: fixed;
+  /* Stay in place */
+  z-index: 1000;
+  /* Sit on top */
+  left: 0;
+  top: 0;
+  width: 100%;
+  /* Full width */
+  height: 100%;
+  /* Full height */
+  overflow: auto;
+  /* Enable scroll if needed */
+  background-color: rgba(0, 0, 0, 0.6);
+  /* Black w/ more opacity */
+  display: flex;
+  /* Use flexbox for centering */
+  justify-content: center;
+  /* Center horizontally */
+  align-items: center;
+  /* Center vertically */
+  opacity: 0;
+  /* Start hidden for animation */
+  visibility: hidden;
+  /* Prevent interaction when hidden */
+  transition: opacity 0.3s ease, visibility 0.3s ease;
 }
 
 .custom-modal.active {
-    opacity: 1;
-    visibility: visible;
+  opacity: 1;
+  visibility: visible;
 }
 
 .custom-modal-content {
-    background-color: #ffffff;
-    border-radius: 10px;
-    padding: 30px;
-    position: relative;
-    width: 100%; /* Responsive width */
-    max-width: 1200px; /* Max width for larger screens */
-    box-shadow: 0 8px 16px rgba(0,0,0,0.25);
-    transform: translateY(-50px); /* Start slightly off for animation */
-    transition: transform 0.3s ease, opacity 0.3s ease;
-    opacity: 0;
-    max-height: 90vh; /* Limit height for scrollable content */
-    display: flex;
-    flex-direction: column;
+  background-color: #ffffff;
+  border-radius: 10px;
+  padding: 30px;
+  position: relative;
+  width: 100%;
+  /* Responsive width */
+  max-width: 1200px;
+  /* Max width for larger screens */
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.25);
+  transform: translateY(-50px);
+  /* Start slightly off for animation */
+  transition: transform 0.3s ease, opacity 0.3s ease;
+  opacity: 0;
+  max-height: 90vh;
+  /* Limit height for scrollable content */
+  display: flex;
+  flex-direction: column;
 }
 
 .custom-modal.active .custom-modal-content {
-    transform: translateY(0);
-    opacity: 1;
+  transform: translateY(0);
+  opacity: 1;
 }
 
 .close-button {
-    color: #888;
-    position: absolute;
-    top: 15px;
-    right: 25px;
-    font-size: 36px;
-    font-weight: lighter;
-    cursor: pointer;
-    transition: color 0.2s ease;
+  color: #888;
+  position: absolute;
+  top: 15px;
+  right: 25px;
+  font-size: 36px;
+  font-weight: lighter;
+  cursor: pointer;
+  transition: color 0.2s ease;
 }
 
 .close-button:hover,
 .close-button:focus {
-    color: #333;
+  color: #333;
 }
 
 .modal-title {
-    color: #2c3e50;
-    margin-top: 0;
-    margin-bottom: 25px;
-    text-align: center;
-    font-size: 1.8rem;
-    border-bottom: 1px solid #eee;
-    padding-bottom: 15px;
+  color: #2c3e50;
+  margin-top: 0;
+  margin-bottom: 25px;
+  text-align: center;
+  font-size: 1.8rem;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 15px;
 }
 
 /* Table Container & Responsiveness */
 .table-pagination-wrapper {
-    display: flex;
-    flex-direction: column;
-    height: 100%; /* Take full height of modal content */
-    overflow: hidden; /* Ensure content doesn't overflow this wrapper */
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  /* Take full height of modal content */
+  overflow: hidden;
+  /* Ensure content doesn't overflow this wrapper */
 }
 
 .custom-table-container {
-    flex-grow: 1; /* Allow table container to take available space */
-    overflow-x: auto; /* Enable horizontal scroll for table on small screens */
-    margin-bottom: 20px; /* Space between table and pagination */
+  flex-grow: 1;
+  /* Allow table container to take available space */
+  overflow-x: auto;
+  /* Enable horizontal scroll for table on small screens */
+  margin-bottom: 20px;
+  /* Space between table and pagination */
 }
 
 .modern-table {
-    width: 100%;
-    border-collapse: collapse; /* Removes double borders */
-    min-width: 700px; /* Ensures table is readable on very small screens, forces scroll */
-    font-size: 0.9rem;
-    line-height: 1.5;
+  width: 100%;
+  border-collapse: collapse;
+  /* Removes double borders */
+  min-width: 700px;
+  /* Ensures table is readable on very small screens, forces scroll */
+  font-size: 0.9rem;
+  line-height: 1.5;
 }
 
 .modern-table thead th {
-    background-color: #4CAF50; /* A modern green */
-    color: white;
-    padding: 12px 15px;
-    text-align: left;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    font-weight: 600;
-    border-bottom: 2px solid #388E3C;
-    position: sticky; /* Make header sticky when scrolling vertically */
-    top: 0;
-    z-index: 1; /* Ensure sticky header is above table body */
+  background-color: #4CAF50;
+  /* A modern green */
+  color: white;
+  padding: 12px 15px;
+  text-align: left;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 600;
+  border-bottom: 2px solid #388E3C;
+  position: sticky;
+  /* Make header sticky when scrolling vertically */
+  top: 0;
+  z-index: 1;
+  /* Ensure sticky header is above table body */
 }
 
 .modern-table tbody td {
-    padding: 10px 15px;
-    border-bottom: 1px solid #e0e0e0;
-    vertical-align: middle;
+  padding: 10px 15px;
+  border-bottom: 1px solid #e0e0e0;
+  vertical-align: middle;
 }
 
 .modern-table tbody tr:nth-child(even) {
-    background-color: #f9f9f9; /* Subtle zebra stripes */
+  background-color: #f9f9f9;
+  /* Subtle zebra stripes */
 }
 
 .modern-table tbody tr:hover {
-    background-color: #eef; /* Light hover effect */
-    transition: background-color 0.2s ease;
+  background-color: #eef;
+  /* Light hover effect */
+  transition: background-color 0.2s ease;
 }
 
 /* Specific Column Styling (Optional) */
-.modern-table td:nth-child(1), /* ID */
-.modern-table td:nth-child(2), /* Year */
-.modern-table td:nth-child(9), /* Installment No */
-.modern-table td:nth-child(10) /* Total Lots */ {
-    text-align: center;
+.modern-table td:nth-child(1),
+/* ID */
+.modern-table td:nth-child(2),
+/* Year */
+.modern-table td:nth-child(9),
+/* Installment No */
+.modern-table td:nth-child(10)
+
+/* Total Lots */
+  {
+  text-align: center;
 }
 
-.modern-table td:nth-child(6) { /* Amount */
-    text-align: right;
-    font-weight: bold;
+.modern-table td:nth-child(6) {
+  /* Amount */
+  text-align: right;
+  font-weight: bold;
 }
 
-.modern-table td:last-child a { /* Receipt Link */
-    color: #007bff;
-    text-decoration: none;
-    font-weight: 500;
+.modern-table td:last-child a {
+  /* Receipt Link */
+  color: #007bff;
+  text-decoration: none;
+  font-weight: 500;
 }
 
 .modern-table td:last-child a:hover {
-    text-decoration: underline;
+  text-decoration: underline;
 }
 
 /* Pagination Styles */
 .pagination-controls {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    margin-top: 15px;
-    padding: 10px 0;
-    border-top: 1px solid #eee; /* Separator for pagination */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 15px;
+  padding: 10px 0;
+  border-top: 1px solid #eee;
+  /* Separator for pagination */
 }
 
 .pagination-btn {
-    background-color: #007bff;
-    color: white;
-    padding: 8px 15px;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-    font-size: 0.9rem;
-    transition: background-color 0.3s ease, transform 0.2s ease;
-    margin: 0 5px;
+  background-color: #007bff;
+  color: white;
+  padding: 8px 15px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  margin: 0 5px;
 }
 
 .pagination-btn:hover:not(:disabled) {
-    background-color: #0056b3;
-    transform: translateY(-1px);
+  background-color: #0056b3;
+  transform: translateY(-1px);
 }
 
 .pagination-btn:disabled {
-    background-color: #cccccc;
-    cursor: not-allowed;
-    opacity: 0.7;
+  background-color: #cccccc;
+  cursor: not-allowed;
+  opacity: 0.7;
 }
 
 .page-numbers {
-    display: flex;
-    gap: 5px;
-    margin: 0 10px;
+  display: flex;
+  gap: 5px;
+  margin: 0 10px;
 }
 
 .page-number-btn {
-    background-color: #e9ecef;
-    color: #333;
-    padding: 8px 12px;
-    border: 1px solid #dee2e6;
-    border-radius: 5px;
-    cursor: pointer;
-    font-size: 0.9rem;
-    min-width: 35px;
-    text-align: center;
-    transition: background-color 0.2s ease, color 0.2s ease;
+  background-color: #e9ecef;
+  color: #333;
+  padding: 8px 12px;
+  border: 1px solid #dee2e6;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  min-width: 35px;
+  text-align: center;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .page-number-btn:hover:not(.active-page) {
-    background-color: #cfe2ff;
-    border-color: #b0d4ff;
+  background-color: #cfe2ff;
+  border-color: #b0d4ff;
 }
 
 .page-number-btn.active-page {
-    background-color: #007bff;
-    color: white;
-    border-color: #007bff;
-    font-weight: bold;
-    cursor: default;
+  background-color: #007bff;
+  color: white;
+  border-color: #007bff;
+  font-weight: bold;
+  cursor: default;
 }
 
 /* Responsive Adjustments for smaller screens */
 @media (max-width: 768px) {
-    .custom-modal-content {
-        width: 95%;
-        padding: 20px;
-    }
+  .custom-modal-content {
+    width: 95%;
+    padding: 20px;
+  }
 
-    .modal-title {
-        font-size: 1.5rem;
-    }
+  .modal-title {
+    font-size: 1.5rem;
+  }
 
-    .modern-table thead th,
-    .modern-table tbody td {
-        padding: 8px 10px;
-        font-size: 0.85rem;
-    }
+  .modern-table thead th,
+  .modern-table tbody td {
+    padding: 8px 10px;
+    font-size: 0.85rem;
+  }
 
-    .pagination-btn,
-    .page-number-btn {
-        padding: 6px 10px;
-        font-size: 0.8rem;
-    }
+  .pagination-btn,
+  .page-number-btn {
+    padding: 6px 10px;
+    font-size: 0.8rem;
+  }
 
-    .close-button {
-        font-size: 30px;
-        top: 10px;
-        right: 15px;
-    }
+  .close-button {
+    font-size: 30px;
+    top: 10px;
+    right: 15px;
+  }
 }
 
 @media (max-width: 480px) {
-    .custom-modal-content {
-        padding: 15px;
-    }
+  .custom-modal-content {
+    padding: 15px;
+  }
 
-    .modal-title {
-        font-size: 1.3rem;
-    }
+  .modal-title {
+    font-size: 1.3rem;
+  }
 
-    .open-modal-btn {
-        padding: 10px 20px;
-        font-size: 0.9rem;
-    }
+  .open-modal-btn {
+    padding: 10px 20px;
+    font-size: 0.9rem;
+  }
 
-    .pagination-controls {
-        flex-wrap: wrap; /* Allow pagination buttons to wrap */
-        gap: 8px; /* Space between wrapped items */
-    }
+  .pagination-controls {
+    flex-wrap: wrap;
+    /* Allow pagination buttons to wrap */
+    gap: 8px;
+    /* Space between wrapped items */
+  }
 
-    .page-numbers {
-        margin: 5px 0; /* Adjust margin when wrapped */
-    }
+  .page-numbers {
+    margin: 5px 0;
+    /* Adjust margin when wrapped */
+  }
 
-    /* Reduce min-width for table to allow more squeeze on very small screens, but ensure scroll */
-    .modern-table {
-        min-width: 500px;
-    }
+  /* Reduce min-width for table to allow more squeeze on very small screens, but ensure scroll */
+  .modern-table {
+    min-width: 500px;
+  }
 }

@@ -1,7 +1,7 @@
 <?php
 $api_img = $this->config->item('api_img');
 ?>
-<section class="parallax-window" data-parallax="scroll" data-image-src="https://admin.eazyproperty.co.id/images/project/Cover0.jpg" data-natural-width="1400" data-natural-height="570">
+<section class="parallax-window" data-parallax="scroll" data-image-src="<?= $api_img ?>Cover0.jpg" data-natural-width="1400" data-natural-height="570">
 </section>
 <!-- End section -->
 

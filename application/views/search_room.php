@@ -119,7 +119,7 @@ elseif($project->id == 5)
 				<div style="padding:0;margin:0;">
 					<p style="padding:0;margin:0;">Baby Crib</p>
 					<p style="padding:0;margin:0;">(upon request)</p>
-				<div>
+				</div>
 			</li>
 			<li>
 				<img src="'.base_url().'asset/img/icons/CONCIERGE_BLK.png" alt="CONCIERGE_BLK" />
@@ -201,7 +201,7 @@ else
 				<p>CCTV Monitoring</p>
 			</li>
 			<li>
-				<img src="'.base_url(). 'asset/img/icons/LUGGAGE_ROOM_BLK.png" alt="LUGGAGE_ROOM_BLK" />
+				<img src="'.base_url().'asset/img/icons/LUGGAGE_ROOM_BLK.png" alt="LUGGAGE_ROOM_BLK" />
 				<p>Luggage Room</p>
 			</li>
 			<li>
@@ -271,7 +271,7 @@ else
 
 <section class="parallax-window" data-parallax="scroll" data-image-src="<?=$project->cover_web[0]?>" data-natural-width="1400" data-natural-height="470">
 	<div class="parallax-content-2" >
-		<img style="height:125px;width:125px;position:absolute;top:-370px;left:47%" src="<?=$project->icon_web[0]?>"/>
+		<img class="project-icon-responsive" src="<?=$project->icon_web[0]?>"/>
 		<div style="display:flex;align-items:center;justify-content:center;flex-direction:row;width:100%;">
 			<h1 style="text-align:center;"><?=$project->name ?></h1>
 		</div>
@@ -294,7 +294,7 @@ else
 						{
 							echo '
 							<div class="sp-slide">
-								<img alt="Image" class="sp-image" src="<?=base_url()?>/asset/css/images/blank.gif" data-src="'.$detweb[$i].'" data-small="'.$detweb[$i].'" data-medium="'.$detweb[$i].'" data-large="'.$detweb[$i].'" data-retina="'.$detweb[$i].'">
+								<img alt="Image" class="sp-image" src="' . base_url() . 'asset/img/grey.png" data-src="'.$detweb[$i].'" data-small="'.$detweb[$i].'" data-medium="'.$detweb[$i].'" data-large="'.$detweb[$i].'" data-retina="'.$detweb[$i].'">
 							</div>
 							';
 

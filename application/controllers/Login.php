@@ -15,55 +15,33 @@ class Login extends CI_Controller {
 	function logpros()
 	{
 		$datapost = $this->input->post();
+		$loginData = array("email" => $datapost['email'], "password" => $datapost['password']);
+		
+		// 1. Perform Login
+		$loginResponse = $this->apiclient->patch("users/login", $loginData);
 
-		$api_url = $this->config->item('api_url');
+		if (isset($loginResponse->status) && $loginResponse->status == "1") {
+			// 2. Set token in session so subsequent ApiClient calls can use it
+			$this->session->set_userdata('token', $loginResponse->token);
 
-		$url = $api_url."users/login";
-		$data_string = array("email" => $datapost['email'], "password" => $datapost['password']);
-		$ch=curl_init($url);
+			// 3. Fetch Profile
+			$profileResponse = $this->apiclient->get("users/profile");
+			$datares = $profileResponse->data ?? null;
 
-		curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, 0);
-		curl_setopt($ch, CURLOPT_CUSTOMREQUEST, "PATCH");
-		curl_setopt($ch, CURLOPT_POST, 1);
-		curl_setopt($ch, CURLOPT_POSTFIELDS, $data_string);
-		curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-
-		$resultJson = curl_exec($ch);
-		$httpCode = curl_getinfo($ch);
-		$result = json_decode($resultJson);
-
-		curl_close($ch);
-
-		$status = $result->status;
-		if($status == "1")
-		{
-			$url = $api_url."users/profile";
-			$ch=curl_init($url);
-
-			curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, 0);
-			curl_setopt($ch, CURLOPT_CUSTOMREQUEST, "GET");
-			curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-			curl_setopt($ch, CURLOPT_FOLLOWLOCATION, true);
-			curl_setopt($ch, CURLOPT_HTTPHEADER, array('Authorization: Bearer '.$result->token));
-
-			$resultJson = curl_exec($ch);
-			$httpCode = curl_getinfo($ch);
-			curl_close($ch);
-
-			$resultArray = json_decode($resultJson);
-			$datares = $resultArray->data;
-
-			$this->session->set_userdata(array("username" => $datares->username));
-			$this->session->set_userdata(array("customer_name" => $datares->customer_name));
-			$this->session->set_userdata(array("ktp" => $datares->id_ktp));
-			$this->session->set_userdata(array("email" => $datares->email));
-			$this->session->set_userdata(array("token" => $result->token));
-			$this->session->set_userdata(array("lot" => $resultArray->lot));
-			$this->session->set_userdata(array("lot_entrusted" => $resultArray->lot_entrusted));
-			$this->session->set_userdata(array("free_lot_total" => $resultArray->free_lot_total));
-			$this->session->set_userdata(array("free_lot_used" => $resultArray->free_lot_used));
-			$this->session->set_userdata(array("free_lot_remaining" => $resultArray->free_lot_remaining));
-			$this->session->set_userdata("tnc",$datares->tnc);
+			if ($datares) {
+				$this->session->set_userdata([
+					"username" => $datares->username,
+					"customer_name" => $datares->customer_name,
+					"ktp" => $datares->id_ktp,
+					"email" => $datares->email,
+					"lot" => $profileResponse->lot ?? 0,
+					"lot_entrusted" => $profileResponse->lot_entrusted ?? 0,
+					"free_lot_total" => $profileResponse->free_lot_total ?? 0,
+					"free_lot_used" => $profileResponse->free_lot_used ?? 0,
+					"free_lot_remaining" => $profileResponse->free_lot_remaining ?? 0,
+					"tnc" => $datares->tnc
+				]);
+			}
 
 			$previousPage = $this->session->userdata('previous_page');
 			$truest = $previousPage == base_url("cek/room");

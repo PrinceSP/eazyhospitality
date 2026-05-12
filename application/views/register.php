@@ -1,7 +1,7 @@
 <main>
   <section id="hero" class="login">
     <div class="container">
-      <img style="background-size: cover;height:100%;width:100%;filter: blur(4px);-webkit-filter: blur(4px);position:fixed;top:0;left:0;" src="https://admin.eazyproperty.co.id/images/project/Cover0.jpg" alt="backgroundImage" />
+      <img style="background-size: cover;height:100%;width:100%;filter: blur(4px);-webkit-filter: blur(4px);position:fixed;top:0;left:0;" src="<?= $this->config->item('api_img') ?>Cover0.jpg" alt="backgroundImage" />
       <div class="row justify-content-center">
         <div class="col-xl-4 col-lg-5 col-md-6 col-sm-8">
           <div id="login" style="margin-top: 100px">

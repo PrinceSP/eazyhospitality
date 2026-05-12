@@ -9,11 +9,11 @@
   <meta name="author" content="Prince Siachin Pasombaran">
   <title>Eazy Hospitality</title>
   <link rel="shortcut icon" href="<?= base_url() ?>/asset/img/singlemhi.png" type="image/x-icon">
-  <link href="<?= base_url() ?>/asset/css/bootstrap.min.css" rel="stylesheet">
-  <link href="<?= base_url() ?>/asset/css/style.css" rel="stylesheet">
-  <link href="<?= base_url() ?>/asset/css/vendors.css" rel="stylesheet">
+  <link href="<?= base_url() ?>asset/css/bootstrap.min.css" rel="stylesheet">
+  <link href="<?= base_url() ?>asset/css/style.css" rel="stylesheet">
+  <link href="<?= base_url() ?>asset/css/vendors.css" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-  <link href="<?= base_url() ?>/asset/css/custom.css" type="text/css" rel="stylesheet">
+  <link href="<?= base_url() ?>asset/css/custom.css" type="text/css" rel="stylesheet">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-X22VT3RL6Q"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -25,102 +25,19 @@
 
     gtag('config', 'G-X22VT3RL6Q');
   </script>
-  <script type="text/javascript" defer>
-    document.addEventListener("DOMContentLoaded", function(e) {
-      e.preventDefault();
-
-      const logo1 = document.getElementById("coverZeroLogo1");
-      const logo2 = document.getElementById("coverZeroLogo2");
-      const navbar = document.getElementById("headerHome");
-      const elementToRemove = document.getElementById("logoImg");
-      const menuToggle = document.getElementById("menu-toggle");
-      const titleMain = document.getElementsByClassName("titleMainhehe");
-      const royalTulip = document.getElementsByClassName("royalTulip");
-      const coverWeb = document.getElementById("coverWeb");
-      const mediaQuery = window.matchMedia("(max-width: 900px)");
-      const arr = [].slice.call(titleMain);
-      const imgs = [].slice.call(royalTulip);
-      arr.map(item => {
-        item.style.fontSize = "2.5rem";
-      })
-      imgs.map(item => {
-        item.style.cssText = "height:160px;width:160px;position:absolute;top:-10px;left:45%;"
-      })
-
-      function handleMediaQueryChange(mediaQuery) {
-        if (mediaQuery.matches) {
-          navbar.removeChild(elementToRemove);
-          logo1.style.cssText = "height: 75px; width: 75px; position: absolute; top: 40%; left: 5%;";
-          logo2.style.cssText = "height: 75px; width: 75px; position: absolute; top: 40%; left: 20%;";
-          coverWeb.style.backgroundImage = "url(https://dev-eazy.ipnet.co.id/images/project/Cover00.jpg)";
-          arr.map(item => {
-            item.style.fontSize = "1.25rem";
-          })
-          imgs.map(item => {
-            item.style.cssText = "height:100px;width:100px;position:absolute;top:1%;left:40%;"
-          })
-        } else {
-          navbar.insertBefore(elementToRemove, menuToggle);
-          logo1.style.cssText = "height: 125px; width: 125px; position: absolute; top: 1%; left: 40%;";
-          logo2.style.cssText = "height: 125px; width: 125px; position: absolute; top: 1%; left: 50%;";
-          coverWeb.style.backgroundImage = "url(https://dev-eazy.ipnet.co.id/images/project/Cover0.jpg)";
-          arr.map(item => {
-            item.style.fontSize = "2.5rem";
-          })
-        }
-      }
-
-      if (mediaQuery) {
-        handleMediaQueryChange(mediaQuery);
-        mediaQuery.addListener(handleMediaQueryChange);
-      }
-    });
+  <script>
+    const APP_CONFIG = {
+      baseUrl: '<?= base_url() ?>',
+      apiImg: '<?= $this->config->item('api_img') ?>',
+      currentUrl: '<?= current_url() ?>',
+      profileUrl: '<?= base_url("profile") ?>',
+      projectId: '<?= $projectId ?? "" ?>'
+    };
   </script>
-
-  <script defer>
-    document.addEventListener("DOMContentLoaded", function(e) {
-      e.preventDefault();
-      const navbar = document.getElementById("headerHome");
-      const imgLogo = document.getElementById("imgLogo");
-      const itemMenu = document.getElementsByClassName("nav-link");
-      const sticky = navbar.offsetTop;
-      const arr = [].slice.call(itemMenu);
-
-      imgLogo.src = "<?= current_url() == base_url("profile") ? base_url('asset/img/mhi.png') : base_url('asset/img/mhi_putih.png') ?>";
-      arr.map(item => {
-        item.style.color = "<?= current_url() == base_url("profile") ? '#000' : '#fff'; ?>";
-      })
-
-      arr.forEach(item => {
-        if (item.attributes.href.baseURI === window.location.href) {
-          item.setAttribute("aria-current", "page")
-        }
-      })
-
-      window.addEventListener('scroll', () => {
-        if (window.pageYOffset > sticky) {
-          arr.map(item => {
-            item.style.color = "#000";
-          })
-          imgLogo.src = "<?= base_url('asset/img/mhi.png'); ?>";
-          navbar.classList.add("stickyNav");
-          navbar.classList.remove("sticky");
-        } else {
-          arr.map(item => {
-            item.style.color = "<?= current_url() == base_url("profile") ? '#000' : '#fff'; ?>";
-          })
-          imgLogo.src = "<?= current_url() == base_url("profile") ? base_url('asset/img/mhi.png') : base_url('asset/img/mhi_putih.png'); ?>";
-          navbar.classList.remove("stickyNav");
-          navbar.classList.remove("sticky");
-        }
-      }, {
-        passive: true
-      });
-    });
-  </script>
+  <script src="<?= base_url() ?>asset/js/app-logic.js" defer></script>
 </head>
 
-<body oncontextmenu="return false" style="background-color: <?= current_url() == base_url("profile") ? '#fff' : '#f5f5f5'; ?>">
+<body style="background-color: <?= current_url() == base_url("profile") ? '#fff' : '#f5f5f5'; ?>">
   <div id="preloader">
     <div class="sk-spinner sk-spinner-wave">
       <div class="sk-rect1"></div>
@@ -133,7 +50,7 @@
 
   <section id="headerHome" class="top-nav">
     <a id="logoImg" href="<?= base_url() ?>">
-      <img id="imgLogo" style="height:60px;width:100px;margin-left:70px;z-index:1000;" alt="EAZY HOSPITALITY" data-retina="true">
+      <img id="imgLogo" src="<?= base_url() ?>asset/img/logo.png" style="height:60px;width:100px;margin-left:70px;z-index:1000;" alt="EAZY HOSPITALITY" data-retina="true">
     </a>
     <input id="menu-toggle" type="checkbox" />
     <label class='menu-button-container' for="menu-toggle">
@@ -221,286 +138,13 @@
   <?php } ?>
   <div id="toTop"></div>
 
-  <script src="<?= base_url() ?>/asset/js/jquery-2.2.4.min.js"></script>
-  <script src="<?= base_url() ?>/asset/js/common_scripts_min.js"></script>
-  <script src="<?= base_url() ?>/asset/js/functions.js"></script>
+  <script src="<?= base_url() ?>asset/js/jquery-2.2.4.min.js"></script>
+  <script src="<?= base_url() ?>asset/js/common_scripts_min.js"></script>
+  <script src="<?= base_url() ?>asset/js/functions.js"></script>
   <script src="https://kit.fontawesome.com/ae07725800.js" crossorigin="anonymous"></script>
 
-  <script>
-    const modal = document.getElementById("myModal");
-    const descModal = document.getElementById("descModal");
-    const inTheArea = document.getElementById("inTheArea");
-    const projectMaps = document.getElementById("projectMaps");
-    const img = document.getElementsByClassName("myImg");
-    const detailsInfo = document.getElementsByClassName("detailsInfo");
-    const modalImg = document.getElementById("img01");
-    const modelContent = document.getElementsByClassName("modal-content");
-    const modalImage = document.getElementsByClassName("modal-dialogCustom");
-    const imageRoom = [].slice.call(img);
-    const modalImages = [].slice.call(modalImage);
-    const infos = [].slice.call(detailsInfo);
-    const mmodel = [].slice.call(modelContent);
-    const span = document.getElementsByClassName("cross-stand-alone");
-    const spans = [].slice.call(span);
-    infos.map(detailsDesc => {
-      detailsDesc.addEventListener("click", function() {
-        document.getElementById('mainContent').style.zIndex = 5;
-        descModal.style.display = "flex";
-        mmodel.map(items => {
-          if (items.id === this.id) {
-            spans.map(spanItem => {
-              spanItem.onclick = function() {
-                descModal.style.display = "none";
-                document.getElementById('mainContent').style.zIndex = 5;
-              };
-            })
-            items.style.display = "flex";
-          } else {
-            items.style.display = "none";
-          }
-        })
-      });
-    })
-    imageRoom.map(item => {
-      item.addEventListener("click", function() {
-        modal.style.display = "flex";
-        document.getElementById('mainContent').style.zIndex = 5;
-        modalImages.map(items => {
-          if (items.id === this.id) {
-            spans.map(spanItem => {
-              spanItem.onclick = function() {
-                modal.style.display = "none";
-                document.getElementById('mainContent').style.zIndex = 5;
-              };
-            })
-            items.style.display = "flex";
-          } else {
-            items.style.display = "none";
-          }
-        })
-      });
-    })
-  </script>
-  <script>
-    document.getElementsByClassName("readMoreBtn")[0].addEventListener("click", function(e) {
-      e.preventDefault()
-      modal.style.display = "flex";
-      document.getElementById('mainContent').style.zIndex = 5;
-    })
-    document.getElementsByClassName("readMoreBtn")[1].addEventListener("click", function(e) {
-      e.preventDefault()
-      inTheArea.style.display = "flex";
-      document.getElementById('mainContent').style.zIndex = 5;
-    })
-    span[0].onclick = function() {
-      modal.style.display = "none";
-      extrustProperty.style.display = "none";
-      document.getElementById('mainContent').style.zIndex = 1;
-    };
-    span[1].onclick = function() {
-      inTheArea.style.display = "none";
-      document.getElementById('mainContent').style.zIndex = 1;
-    };
-  </script>
-
-  <script type="text/javascript">
-    const togglePassword = document.querySelector('#togglePassword');
-    const password = document.querySelector('#passwords');
-    togglePassword.addEventListener('click', function() {
-      const type = password
-        .getAttribute('type') === 'password' ?
-        'text' : 'password';
-      password.setAttribute('type', type);
-      this.classList.toggle('bi-eye');
-    });
-  </script>
-
-  <script>
-    "use strict";
-
-    function initMap(id) {
-      const locationDatas = [
-        [{
-          latitude: -8.769971741224165,
-          longitude: 115.21999729860332,
-        }, ],
-        [{
-          latitude: -8.79255909487456,
-          longitude: 115.14486252736965,
-        }, ],
-        [{
-          latitude: -8.660694788321207,
-          longitude: 115.13940745807355
-        }, ],
-      ]
-      const myLatLng = {
-        lat: locationDatas[id == 5 ? 0 : (id == 4 ? 1 : 2)][0].latitude,
-        lng: locationDatas[id == 5 ? 0 : (id == 4 ? 1 : 2)][0].longitude
-      };
-      const mapView = new google.maps.Map(document.getElementById("gmp-map"), {
-        zoom: 14,
-        center: myLatLng,
-        fullscreenControl: false,
-        zoomControl: true,
-        streetViewControl: false
-      });
-      new google.maps.Marker({
-        position: myLatLng,
-        map: mapView,
-        title: "My location"
-      });
-    }
-  </script>
-
-  <script>
-    let months = [
-      "Jan", "Feb", "Mar", "Apr", "May", "Jun",
-      "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"
-    ];
-
-    function splitGetMonth(e) {
-      const values = e.target.value.split("-")
-      const getMonths = Number(values[1])
-      values.splice(1, 1, months[getMonths - 1])
-      const result = values.join('-')
-      return result;
-    }
-    document.getElementsByClassName("checkInInput")[0].onchange = function(e) {
-      document.getElementById("checkinLabel").textContent = splitGetMonth(e)
-    }
-    document.getElementsByClassName("checkoutInput")[0].onchange = function(e) {
-      document.getElementById("checkoutLabel").textContent = splitGetMonth(e)
-    }
-  </script>
-
-  <?= @$js ?>
-
-  <script>
-    const radioBtns = document.querySelectorAll(".tabs__radio");
-    const tabContents = document.querySelectorAll(".tabs__content");
-
-    radioBtns.forEach((radio, index) => {
-      radio.addEventListener("change", function() {
-        if (this.checked) {
-          tabContents.forEach((content, i) => {
-            content.style.display = i === index ? "flex" : "none";
-          });
-        }
-      });
-    });
-  </script>
-
-  <script>
-    function openFileInput() {
-      const imageInput = document.getElementById('imageInput');
-      imageInput.click()
-    }
-
-    function displayImage() {
-      const imageInput = document.getElementById('imageInput');
-      const displayedImage = document.getElementById('displayedImage');
-      const file = imageInput.files[0];
-
-      if (file) {
-        const reader = new FileReader();
-        reader.onload = function(e) {
-          displayedImage.src = e.target.result;
-        };
-        reader.readAsDataURL(file);
-      } else {
-        displayedImage.src = '';
-      }
-    }
-  </script>
-  <script>
-    // const tnc = document.getElementById("termsCheckbox");
-    const tncModal = document.getElementById("tncModal");
-    const tncClose = document.getElementById("tncClose");
-    const acceptTnC = document.getElementById("acceptTnC");
-    const agreeBtn = document.getElementById("agreeBtn");
-    acceptTnC.addEventListener('click', function() {
-      if (this.checked === true) {
-        this.value = "1"
-        agreeBtn.disabled = false
-      } else {
-        this.value = "0"
-        agreeBtn.disabled = true
-      }
-    })
-    $("#agreeBtn").click(function() {
-      $("#tncSubmit").submit();
-    });
-  </script>
-
-  <script>
-    const editBtn = document.getElementsByClassName("editBtn")[0]
-    const editBankBtn = document.getElementsByClassName("editBtn")[1]
-    const inputs = document.querySelectorAll(".inputBank")
-    const inputBox = document.querySelectorAll(".inputBank > input")
-    const banksTitle = document.querySelectorAll(".banks > span")
-    const banksValue = document.querySelectorAll(".banks p")
-    const bankBtn = document.getElementById("bankBtn")
-    for (let val of inputs) {
-      val.style.display = "none"
-    }
-    editBtn.addEventListener('click', function() {
-      this.style.display = 'none'
-      genderCancel.style.display = 'flex'
-      document.getElementById("genderChange").style.display = "none"
-      document.getElementById("gender").style.marginTop = "10px";
-      document.getElementById("gender").style.width = "100%";
-      document.getElementById("gender").style.display = "flex";
-      document.getElementById("gender").style.justifyContent = "space-between";
-    })
-    genderCancel.addEventListener("click", function() {
-      this.style.display = 'none'
-      editBtn.style.display = 'flex'
-      document.getElementById("genderChange").style.display = "block"
-      document.getElementById("gender").style.display = "none";
-    })
-    editBankBtn.addEventListener('click', function() {
-      this.style.display = 'none'
-      for (let val of inputs) {
-        val.style.display = "block"
-      }
-      for (let val of banksTitle) {
-        val.style.display = "none"
-      }
-      for (let val of banksValue) {
-        val.style.display = "none"
-      }
-      bankBtn.style.display = "flex"
-      bankCancel.style.display = "flex"
-    })
-
-    bankCancel.addEventListener("click", function() {
-      this.style.display = "none"
-      editBankBtn.style.display = "flex"
-      bankBtn.style.display = "none"
-      for (let val of inputs) {
-        val.style.display = "none"
-      }
-      for (let val of banksTitle) {
-        val.style.display = "block"
-      }
-      for (let val of banksValue) {
-        val.style.display = "block"
-      }
-    })
-
-    $(bankBtn).click(function() {
-      $("#submitBank").submit();
-    });
-    $("#tekan").click(function() {
-      $("#gender").submit();
-    });
-  </script>
-
-  <script>
-    $(".banner_2").click(function() {
-      window.open("https://wa.me/6281139617176")
-    });
-  </script>
+  <!-- Application logic moved to app-logic.js -->
+  <?= $js ?? "" ?>
 </body>
 
 </html>
