@@ -5,53 +5,49 @@
   <meta charset="utf-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Eazy Hospitality">
+  <meta name="description" content="<?= $page_description ?? 'Eazy Hospitality' ?>">
   <meta name="author" content="Prince Siachin Pasombaran">
-  <title>Eazy Hospitality</title>
+  <title><?= $page_title ?? 'Eazy Hospitality' ?></title>
   <link rel="shortcut icon" href="<?= base_url() ?>/asset/img/singlemhi.png" type="image/x-icon">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="<?= base_url() ?>asset/css/style.css" rel="stylesheet">
+  <link href="<?= base_url() ?>asset/css/vendors.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
   <link href="<?= base_url() ?>/asset/css/custom.css" type="text/css" rel="stylesheet">
-
+  <!-- Skip navigation link for WCAG 2.4.1 -->
+  <style>
+    .sr-only-focusable {
+      position: absolute;
+      left: -10000px;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+    }
+    .sr-only-focusable:focus {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: auto;
+      height: auto;
+      padding: 12px 24px;
+      background: #1a1a2e;
+      color: #fff;
+      z-index: 10000;
+      font-size: 16px;
+      text-decoration: none;
+    }
+  </style>
 </head>
 
 <body>
-  <?= $content ?>
+  <a href="#main-content" class="sr-only-focusable">Skip to main content</a>
+  <div id="main-content">
+    <?= $content ?>
+  </div>
   <?= @$js ?>
-  <script type="text/javascript">
-    function moveNextInput(currentInput, nextInput) {
-      const currentLength = currentInput.value.length;
-      const maxLength = currentInput.getAttribute('maxlength');
-      if (currentLength == maxLength && nextInput) {
-        document.getElementById(nextInput).focus();
-      }
-      validateOTP();
-    }
-
-    function validateOTP() {
-      const otpFields = ['otp1', 'otp2', 'otp3', 'otp4'];
-      const allFieldsFilled = otpFields.every(field => document.getElementById(field).value.length === 1);
-      if (allFieldsFilled) {
-        document.getElementById('newPasswordContainer').style.display = 'block';
-        document.getElementById('verifyNewPassword').style.display = 'block';
-      } else {
-        document.getElementById('newPasswordContainer').style.display = 'none';
-        document.getElementById('verifyNewPassword').style.display = 'none';
-      }
-    }
-    window.onload = function() {
-      validateOTP();
-    }
-
-    function validatePassword() {
-      const newPassword = document.getElementById('newPassword').value;
-      const verifyPassword = document.getElementById('verifyPassword').value;
-      if (newPassword === verifyPassword) {
-        alert('Passwords match! Proceed with your logic.');
-      } else {
-        alert('Passwords do not match.');
-      }
-    }
-  </script>
+  <script src="<?= base_url() ?>asset/js/jquery-2.2.4.min.js"></script>
+  <script src="<?= base_url() ?>asset/js/common_scripts_min.js"></script>
+  <script src="<?= base_url() ?>asset/js/functions.js"></script>
 </body>
 
 </html>
