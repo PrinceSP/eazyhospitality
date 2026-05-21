@@ -62,6 +62,7 @@
       if ($this->session->userdata('token') != "") {
         echo '
           <li class="submenu"><a style="' . $fontFamily . ' font-size:1rem; !important;" class="nav-link" href="' . base_url() . '">Home</a></li>
+          <li class="submenu"><a style="' . $fontFamily . ' font-size:1rem; !important;" class="nav-link" href="' . base_url('car_rental') . '">Car Rental</a></li>
           <li class="submenu"><a style="' . $fontFamily . ' font-size:1rem; !important;" class="nav-link" href="' . base_url('myproperty') . '">My Property</a></li>
           <li class="submenu"><a style="' . $fontFamily . ' font-size:1rem; !important;" class="nav-link" href="' . base_url('profile') . '">Profile</a></li>
           <li class="submenu"><a style="' . $fontFamily . ' font-size:1rem; !important;" class="nav-link" href="' . base_url('mybooking') . '">My Booking</a></li>
@@ -69,6 +70,8 @@
         ';
       } else {
         echo '
+          <li class="submenu"><a style="' . $fontFamily . ' font-size:1rem; !important;" class="nav-link" href="' . base_url() . '">Home</a></li>
+          <li class="submenu"><a style="' . $fontFamily . ' font-size:1rem; !important;" class="nav-link" href="' . base_url('car_rental') . '">Car Rental</a></li>
           <li class="dropdown submenu"><a style="' . $fontFamily . ' font-size:1rem; !important;" class="nav-link btn btn-outline-light rounded" href="' . base_url('login') . '">Login</a></li>
         ';
       }
