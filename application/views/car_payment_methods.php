@@ -7,16 +7,6 @@
   $modeLabel = $modeLabels[$selected['mode']] ?? 'Rent with Driver';
 ?>
 
-<!-- Back Button Navigation -->
-<nav class="car-booking-topbar" aria-label="Booking navigation">
-  <div class="container">
-    <a href="<?= base_url('car_rental/booking_step2') ?>" 
-       class="car-back-btn" aria-label="Go back to review">
-      <span aria-hidden="true">←</span> Back to Review
-    </a>
-  </div>
-</nav>
-
 <!-- Step Progress Bar -->
 <div class="step-progress-bar" role="navigation" aria-label="Booking progress">
   <div class="step-progress-inner">
