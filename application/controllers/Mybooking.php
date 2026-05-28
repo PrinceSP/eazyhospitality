@@ -5,8 +5,40 @@ class Mybooking extends CI_Controller {
 
 	public function index()
 	{
-		$response = $this->apiclient->get("booking/list");
-		$data['room'] = $response->data ?? [];
+		$data['room'] = [];
+		$data['car'] = [];
+		$data['room_error'] = null;
+		$data['car_error'] = null;
+
+
+		// Fetch room booking history
+		try {
+			$response = $this->apiclient->get("booking/list");
+			if (isset($response->status) && $response->status == 0) {
+				log_message('error', 'Room booking list API error: ' . ($response->message ?? 'Unknown error'));
+				$data['room_error'] = $response->message ?? 'Failed to load room bookings.';
+			} else {
+				$data['room'] = $response->data ?? [];
+			}
+		} catch (Exception $e) {
+			log_message('error', 'Room booking list exception: ' . $e->getMessage());
+			$data['room_error'] = 'Unable to connect to the booking service. Please try again later.';
+		}
+
+		// Fetch car rental booking history
+		try {
+			$carResponse = $this->apiclient->get("booking_car/list");
+			if (isset($carResponse->status) && $carResponse->status == 0) {
+				log_message('error', 'Car booking list API error: ' . ($carResponse->message ?? 'Unknown error'));
+				$data['car_error'] = $carResponse->message ?? 'Failed to load car rentals.';
+			} else {
+				$data['car'] = $carResponse->data ?? [];
+			}
+		} catch (Exception $e) {
+			log_message('error', 'Car booking list exception: ' . $e->getMessage());
+			$data['car_error'] = 'Unable to connect to the car rental service. Please try again later.';
+		}
+
 		$data['content'] = $this->load->view("history", $data, TRUE);
 		$this->load->view("template", $data);
 	}

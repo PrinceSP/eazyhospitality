@@ -284,7 +284,7 @@
 
           if (confirm("Do you want to proceed the payment?")) {
             var method = selectedMethod === "bank" ? selectedBank.toLowerCase() : selectedMethod.toLowerCase();
-            window.location.href = "<?= base_url('car_rental/create') ?>?method=" + method;
+            window.location.href = "<?= base_url('car_payment') ?>?method=" + method;
           }
         };
       });

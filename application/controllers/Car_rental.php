@@ -122,10 +122,6 @@ class Car_rental extends CI_Controller{
     $this->load->view("template", $data);
   }
 
-  /**
-   * Booking Step 1: Contact details + Rent details form
-   * Requires user to be logged in.
-   */
   public function booking_step1()
   {
     // Gate: require login
@@ -153,10 +149,6 @@ class Car_rental extends CI_Controller{
     $this->load->view("withoutfoothead", $data);
   }
 
-  /**
-   * Booking Step 2: Review page (read-only summary)
-   * Requires user to be logged in.
-   */
   public function booking_step2()
   {
     if (!$this->session->userdata('token')) {
@@ -182,12 +174,12 @@ class Car_rental extends CI_Controller{
     $this->load->view("withoutfoothead", $data);
   }
 
-  /**
-   * Car Payment Methods page
-   * Displays payment method selection with backend-calculated price breakdown
-   */
   public function car_payment_methods()
   {
+    if (!$this->session->userdata('token')) {
+      redirect(base_url('login'));
+    }
+
     $paymentData = $this->session->userdata('car_payment_data');
     if (!$paymentData) {
       redirect(base_url('car_rental'));
@@ -197,75 +189,4 @@ class Car_rental extends CI_Controller{
     $data['content'] = $this->load->view("car_payment_methods", $data, TRUE);
     $this->load->view("withoutfoothead", $data);
   }
-
-  /**
-   * Create booking and process payment
-   * Reads all data from session (set during step1 → step2 flow)
-   */
-  public function create()
-  {
-    $method = $this->input->get('method');
-    $paymentData = $this->session->userdata('car_payment_data');
-
-    if (!$paymentData) {
-      redirect(base_url('car_rental'));
-    }
-
-    $selected = $paymentData['selected'];
-    $details  = $paymentData['details'];
-
-    // Build booking payload from session data
-    $bookingData = [
-      "mode"                => $selected['mode'],
-      "date_start"          => $selected['search_params']['date_start'],
-      "date_end"            => $selected['search_params']['date_end'],
-      "id_car"              => $selected['id_car'],
-      "driver"              => $selected['driver'],
-      "id_ktp_guest"        => $details['id_ktp_guest'] ?? '',
-      "customer_name_guest" => $details['customer_name_guest'],
-      "email_guest"         => $details['email_guest'],
-      "phone_guest"         => $details['phone_guest'],
-      "time"                => $details['pickup_time'] ?? '10:00',
-      "pickup_lat"          => $selected['search_params']['pickup_lat'] ?? 0,
-      "pickup_long"         => $selected['search_params']['pickup_long'] ?? 0,
-      "pickup_name"         => $details['pickup_name'] ?? $selected['search_params']['pickup_name'],
-      "pickup_detail"       => $details['pickup_detail'] ?? $selected['search_params']['pickup_detail'],
-      "dropoff_lat"         => $details['dropoff_lat'] ?? $selected['search_params']['pickup_lat'] ?? 0,
-      "dropoff_long"        => $details['dropoff_long'] ?? $selected['search_params']['pickup_long'] ?? 0,
-      "dropoff_name"        => $details['dropoff_name'] ?? '',
-      "dropoff_detail"      => $details['dropoff_detail'] ?? '',
-      "notes"               => $details['notes'] ?? '',
-      "free_night"          => 0
-    ];
-
-    // 1. Create Booking
-    $bookingResponse = $this->apiclient->post("booking_car/create", $bookingData);
-    $booking_id = $bookingResponse->id ?? null;
-
-    if (!$booking_id) {
-      show_error("Failed to create car booking: " . ($bookingResponse->message ?? 'Unknown error'));
-    }
-
-    // 2. Process Payment
-    $paymentPayload = ["id" => $booking_id];
-    if ($method) {
-      $paymentPayload["method"] = $method;
-    }
-
-    $paymentResponse = $this->apiclient->post("booking_car/pay", $paymentPayload);
-
-    if (isset($paymentResponse->payment_page_url)) {
-      // Clear car rental session data after successful booking
-      $this->session->unset_userdata([
-        'car_search_params',
-        'car_selected',
-        'car_booking_details',
-        'car_payment_data'
-      ]);
-      redirect($paymentResponse->payment_page_url);
-    } else {
-      show_error("Failed to generate car payment page: " . ($paymentResponse->message ?? 'Unknown error'));
-    }
-  }
 }
-?>

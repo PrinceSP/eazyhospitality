@@ -131,10 +131,22 @@
   <div class="container" style="margin-top: 40px; margin-bottom: 60px;">
     <?php if (!empty($cars)): ?>
       <div class="car-results-grid">
-        <?php foreach ($cars as $car): ?>
+        <?php foreach ($cars as $carIdx => $car):
+          // Pick the thumbnail: prefer photo ending with '6' in filename, else first photo, else legacy image
+          $carPhotos = (isset($car->photo) && is_array($car->photo)) ? $car->photo : [];
+          $cardThumb = '';
+          foreach ($carPhotos as $p) {
+            if (preg_match('/_6\.(jpg|jpeg|png|webp)$/i', $p)) { $cardThumb = $p; break; }
+          }
+          if (!$cardThumb) $cardThumb = !empty($carPhotos) ? $carPhotos[0] : ($car->image ?? base_url('asset/img/villa.webp'));
+        ?>
           <div class="car-card">
             <div class="car-card-image">
-              <img src="<?= $car->image ?? base_url('asset/img/villa.webp') ?>" alt="<?= $car->car_name ?>">
+              <?php if (!empty($carPhotos)): ?>
+                <img src="<?= $cardThumb ?>" alt="<?= $car->car_name ?>" class="car-img-clickable" data-car-index="<?= $carIdx ?>" role="button" tabindex="0" aria-label="View all photos of <?= htmlspecialchars($car->car_name) ?>" style="cursor:pointer;">
+              <?php else: ?>
+                <img src="<?= $cardThumb ?>" alt="<?= $car->car_name ?>">
+              <?php endif; ?>
             </div>
             <div class="car-card-body">
               <span class="car-card-brand"><?= $car->brand ?? 'Toyota' ?></span>
@@ -184,6 +196,32 @@
     <?php endif; ?>
   </div>
 </main>
+
+<!-- Photo Gallery Modal -->
+<div id="carPhotoModal" class="car-modal-overlay" role="dialog" aria-modal="true" aria-label="Car photo gallery" style="display:none;">
+  <div class="car-modal-backdrop"></div>
+  <div class="car-modal-content">
+    <button class="car-modal-close" aria-label="Close gallery">&times;</button>
+    <h4 class="car-modal-title" id="carModalTitle"></h4>
+    <div class="car-carousel">
+      <div class="car-carousel-track" id="carCarouselTrack"></div>
+      <button class="car-carousel-btn car-carousel-prev" aria-label="Previous photo">&#10094;</button>
+      <button class="car-carousel-btn car-carousel-next" aria-label="Next photo">&#10095;</button>
+    </div>
+    <div class="car-carousel-dots" id="carCarouselDots"></div>
+    <div class="car-carousel-counter" id="carCarouselCounter"></div>
+  </div>
+</div>
+
+<!-- Car photos data for JS -->
+<script>
+  var carPhotosData = <?= json_encode(array_map(function($c) {
+    return [
+      'name' => $c->car_name ?? 'Car',
+      'photos' => (isset($c->photo) && is_array($c->photo)) ? $c->photo : []
+    ];
+  }, $cars ?? [])) ?>;
+</script>
 
 <!-- Custom CSS for Car Rental Search Page -->
 <style>
@@ -626,6 +664,169 @@ fieldset.car-mode-selector {
   border: 1px solid #e0e0e0;
   background: #f0f0f0;
 }
+
+/* ===== Photo Gallery Modal ===== */
+.car-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: carModalFadeIn 0.25s ease;
+}
+@keyframes carModalFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.car-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
+}
+.car-modal-content {
+  position: relative;
+  z-index: 1;
+  width: 90vw;
+  max-width: 800px;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.car-modal-close {
+  position: absolute;
+  top: -12px;
+  right: -12px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255,255,255,0.15);
+  color: #fff;
+  font-size: 24px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+  z-index: 2;
+}
+.car-modal-close:hover {
+  background: rgba(255,255,255,0.3);
+}
+.car-modal-title {
+  color: #fff;
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 16px;
+  text-align: center;
+}
+
+/* Carousel */
+.car-carousel {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #111;
+}
+.car-carousel-track {
+  display: flex;
+  transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  will-change: transform;
+}
+.car-carousel-track img {
+  width: 100%;
+  flex-shrink: 0;
+  object-fit: contain;
+  max-height: 65vh;
+  background: #111;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.car-carousel-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(4px);
+  color: #fff;
+  font-size: 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s, transform 0.15s;
+  z-index: 2;
+}
+.car-carousel-btn:hover {
+  background: rgba(255,255,255,0.3);
+  transform: translateY(-50%) scale(1.08);
+}
+.car-carousel-prev { left: 12px; }
+.car-carousel-next { right: 12px; }
+
+/* Dots */
+.car-carousel-dots {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+  justify-content: center;
+}
+.car-carousel-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.3);
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  transition: background 0.2s, transform 0.2s;
+}
+.car-carousel-dot.active {
+  background: #fff;
+  transform: scale(1.25);
+}
+.car-carousel-dot:hover:not(.active) {
+  background: rgba(255,255,255,0.6);
+}
+
+/* Counter */
+.car-carousel-counter {
+  color: rgba(255,255,255,0.6);
+  font-size: 13px;
+  margin-top: 8px;
+}
+
+/* Click hint on card image */
+.car-img-clickable {
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.car-img-clickable:hover {
+  transform: scale(1.04);
+}
+.car-img-clickable:focus-visible {
+  outline: 2px solid #1a47c7;
+  outline-offset: 2px;
+}
+
+@media (max-width: 575px) {
+  .car-modal-content {
+    width: 96vw;
+  }
+  .car-carousel-btn {
+    width: 36px;
+    height: 36px;
+    font-size: 16px;
+  }
+  .car-carousel-prev { left: 6px; }
+  .car-carousel-next { right: 6px; }
+}
 </style>
 
 <script>
@@ -747,6 +948,141 @@ function swapLocations() {
     }
   }
 }
+</script>
+
+<!-- Photo Gallery Modal JS -->
+<script>
+(function() {
+  var modal = document.getElementById('carPhotoModal');
+  var track = document.getElementById('carCarouselTrack');
+  var dotsContainer = document.getElementById('carCarouselDots');
+  var counter = document.getElementById('carCarouselCounter');
+  var titleEl = document.getElementById('carModalTitle');
+  var prevBtn = modal.querySelector('.car-carousel-prev');
+  var nextBtn = modal.querySelector('.car-carousel-next');
+  var currentSlide = 0;
+  var totalSlides = 0;
+  var autoTimer = null;
+  var AUTO_INTERVAL = 5000;
+
+  function openGallery(carIndex) {
+    var data = carPhotosData[carIndex];
+    if (!data || !data.photos || data.photos.length === 0) return;
+
+    titleEl.textContent = data.name;
+    track.innerHTML = '';
+    dotsContainer.innerHTML = '';
+    totalSlides = data.photos.length;
+    currentSlide = 0;
+
+    data.photos.forEach(function(photoUrl, i) {
+      var img = document.createElement('img');
+      img.src = photoUrl;
+      img.alt = data.name + ' - Photo ' + (i + 1);
+      img.loading = 'lazy';
+      track.appendChild(img);
+
+      var dot = document.createElement('button');
+      dot.className = 'car-carousel-dot' + (i === 0 ? ' active' : '');
+      dot.setAttribute('aria-label', 'Go to photo ' + (i + 1));
+      dot.addEventListener('click', function() { goTo(i); resetAuto(); });
+      dotsContainer.appendChild(dot);
+    });
+
+    updateCounter();
+    updateTrack();
+    modal.style.display = 'flex';
+    document.body.style.overflow = 'hidden';
+    startAuto();
+    modal.querySelector('.car-modal-close').focus();
+  }
+
+  function closeGallery() {
+    modal.style.display = 'none';
+    document.body.style.overflow = '';
+    stopAuto();
+  }
+
+  function goTo(index) {
+    currentSlide = ((index % totalSlides) + totalSlides) % totalSlides;
+    updateTrack();
+    updateDots();
+    updateCounter();
+  }
+
+  function updateTrack() {
+    track.style.transform = 'translateX(-' + (currentSlide * 100) + '%)';
+  }
+
+  function updateDots() {
+    var dots = dotsContainer.querySelectorAll('.car-carousel-dot');
+    dots.forEach(function(d, i) {
+      d.classList.toggle('active', i === currentSlide);
+    });
+  }
+
+  function updateCounter() {
+    counter.textContent = (currentSlide + 1) + ' / ' + totalSlides;
+  }
+
+  function startAuto() {
+    stopAuto();
+    autoTimer = setInterval(function() { goTo(currentSlide + 1); }, AUTO_INTERVAL);
+  }
+
+  function stopAuto() {
+    if (autoTimer) { clearInterval(autoTimer); autoTimer = null; }
+  }
+
+  function resetAuto() {
+    stopAuto();
+    startAuto();
+  }
+
+  // Nav buttons
+  prevBtn.addEventListener('click', function() { goTo(currentSlide - 1); resetAuto(); });
+  nextBtn.addEventListener('click', function() { goTo(currentSlide + 1); resetAuto(); });
+
+  // Close handlers
+  modal.querySelector('.car-modal-close').addEventListener('click', closeGallery);
+  modal.querySelector('.car-modal-backdrop').addEventListener('click', closeGallery);
+
+  // Keyboard nav
+  document.addEventListener('keydown', function(e) {
+    if (modal.style.display !== 'flex') return;
+    if (e.key === 'Escape') closeGallery();
+    if (e.key === 'ArrowLeft') { goTo(currentSlide - 1); resetAuto(); }
+    if (e.key === 'ArrowRight') { goTo(currentSlide + 1); resetAuto(); }
+  });
+
+  // Touch swipe support
+  var touchStartX = 0;
+  track.addEventListener('touchstart', function(e) {
+    touchStartX = e.touches[0].clientX;
+    stopAuto();
+  }, { passive: true });
+  track.addEventListener('touchend', function(e) {
+    var diff = touchStartX - e.changedTouches[0].clientX;
+    if (Math.abs(diff) > 50) {
+      if (diff > 0) goTo(currentSlide + 1);
+      else goTo(currentSlide - 1);
+    }
+    startAuto();
+  }, { passive: true });
+
+  // Click handlers on car images
+  document.querySelectorAll('.car-img-clickable').forEach(function(img) {
+    img.addEventListener('click', function() {
+      openGallery(parseInt(this.dataset.carIndex));
+    });
+    img.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openGallery(parseInt(this.dataset.carIndex));
+      }
+    });
+  });
+})();
 </script>
 
 <!-- Google Maps Places Autocomplete (degrades gracefully if API billing not enabled) -->
