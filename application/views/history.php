@@ -207,7 +207,7 @@
                   <a href="<?= base_url('mybooking') ?>" class="btn-retry">🔄 Retry</a>
                 </div>
               <?php elseif (is_array($car) && count($car) > 0):
-                $modeLabels = [1 => 'Airport Transfer', 2 => 'With Driver', 3 => 'Without Driver'];
+                $modeLabels = [1 => 'With Driver', 2 => 'Without Driver', 3 => 'Airport Transfer'];
                 for ($i = 0; $i < count($car); $i++) {
                   $carItem = $car[$i];
                   
@@ -227,8 +227,8 @@
                     $carColor = '#5BB73A';
                   }
 
-                  $carMode = isset($carItem->mode) ? (int)$carItem->mode : 2;
-                  $carModeLabel = $modeLabels[$carMode] ?? 'Rent with Driver';
+                  $carMode = isset($carItem->mode) ? (int)$carItem->mode : 1;
+                  $carModeLabel = $modeLabels[$carMode] ?? 'With Driver';
                   $carName = $carItem->car_name ?? $carItem->name ?? 'Car Rental';
                   $carPhotos = [];
                   if (isset($carItem->car_photo) && is_array($carItem->car_photo)) {
