@@ -24,6 +24,11 @@ class Cek extends MY_Controller
 				break;
 			}
 		}
+		if (empty($project_data)) {
+			redirect(base_url());
+			return;
+		}
+
 		$data['project'] = $project_data;
 		$data['projectId'] = $projectid;
 

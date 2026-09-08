@@ -1,12 +1,12 @@
 /* Preload */
-$(window).load(function () { // makes sure the whole site is loaded
+$(window).on('load', function () { // makes sure the whole site is loaded
 	$('#status').fadeOut(); // will first fade out the loading animation
 	$('#preloader').delay(350).fadeOut('slow'); // will fade out the white DIV that covers the website.
 	$('body').delay(350).css({
 		'overflow': 'visible'
 	});
 	$(window).scroll();
-})
+});
 
 /* Collapse filters */
 if ($(this).width() < 991) {
@@ -257,23 +257,24 @@ $('#map_filter ul li a').on('click', function () {
 /* Input range slider */
 $(function () {
 	'use strict';
-	$("#range").ionRangeSlider({
-		hide_min_max: true,
-		keyboard: true,
-		min: 0,
-		max: 150,
-		from: 30,
-		to: 100,
-		type: 'double',
-		step: 1,
-		prefix: "$",
-		grid: true
-	});
-
+	if ($.fn.ionRangeSlider) {
+		$("#range").ionRangeSlider({
+			hide_min_max: true,
+			keyboard: true,
+			min: 0,
+			max: 150,
+			from: 30,
+			to: 100,
+			type: 'double',
+			step: 1,
+			prefix: "$",
+			grid: true
+		});
+	}
 });
 
 /* Footer reveal */
-if ($(window).width() >= 768) {
+if ($.fn.footerReveal && $(window).width() >= 768) {
 	$('footer.revealed').footerReveal({
 		shadow: false,
 		opacity: 0.6,
@@ -283,46 +284,55 @@ if ($(window).width() >= 768) {
 
 /* Search */
 $(".search-overlay-menu-btn").on("click", function (a) {
-	$('body').addClass('has-fullscreen-modal')
-	$(".search-overlay-menu").addClass("open"), $('.search-overlay-menu > form > input[type="search"]').focus()
-}),
-	$(".search-overlay-close").on("click", function (a) {
-		$(".search-overlay-menu").removeClass("open")
-		$('body').removeClass('has-fullscreen-modal')
-	}),
-	$(".search-overlay-menu, .search-overlay-menu .search-overlay-close").on("click keyup", function (a) {
-		(a.target == this || "search-overlay-close" == a.target.className || 27 == a.keyCode) && $(this).removeClass("open")
-	});
+	$('body').addClass('has-fullscreen-modal');
+	$(".search-overlay-menu").addClass("open");
+	$('.search-overlay-menu > form > input[type="search"]').focus();
+});
+$(".search-overlay-close").on("click", function (a) {
+	$(".search-overlay-menu").removeClass("open");
+	$('body').removeClass('has-fullscreen-modal');
+});
+$(".search-overlay-menu, .search-overlay-menu .search-overlay-close").on("click keyup", function (a) {
+	(a.target == this || "search-overlay-close" == a.target.className || 27 == a.keyCode) && $(this).removeClass("open");
+});
 
 /* Date and time picker v2 */
-$('.booking_date').dateDropper();
-$('.booking_time').timeDropper({
-	setCurrentTime: false,
-	meridians: true,
-	primaryColor: "#e74e84",
-	borderColor: "#e74e84",
-	minutesInterval: '15'
-});
+if ($.fn.dateDropper) {
+	$('.booking_date').dateDropper();
+}
+if ($.fn.timeDropper) {
+	$('.booking_time').timeDropper({
+		setCurrentTime: false,
+		meridians: true,
+		primaryColor: "#e74e84",
+		borderColor: "#e74e84",
+		minutesInterval: '15'
+	});
+}
 
 /* Modal Sign In */
-$('#access_link').magnificPopup({
-	type: 'inline',
-	fixedContentPos: true,
-	fixedBgPos: true,
-	overflowY: 'auto',
-	closeBtnInside: true,
-	preloader: false,
-	midClick: true,
-	removalDelay: 300,
-	mainClass: 'my-mfp-zoom-in'
-});
+if ($.fn.magnificPopup) {
+	$('#access_link').magnificPopup({
+		type: 'inline',
+		fixedContentPos: true,
+		fixedBgPos: true,
+		overflowY: 'auto',
+		closeBtnInside: true,
+		preloader: false,
+		midClick: true,
+		removalDelay: 300,
+		mainClass: 'my-mfp-zoom-in'
+	});
+}
 
 /* Show Password */
-$('#password').hidePassword('focus', {
-	toggle: {
-		className: 'my-toggle'
-	}
-});
+if ($.fn.hidePassword) {
+	$('#password').hidePassword('focus', {
+		toggle: {
+			className: 'my-toggle'
+		}
+	});
+}
 
 /* Forgot Password */
 $("#forgot").click(function () {
@@ -330,10 +340,12 @@ $("#forgot").click(function () {
 });
 
 /* Check box modal */
-$('#remember-me').iCheck({
-	checkboxClass: 'icheckbox_square-grey',
-	radioClass: 'iradio_square-grey'
-});
+if ($.fn.iCheck) {
+	$('#remember-me').iCheck({
+		checkboxClass: 'icheckbox_square-grey',
+		radioClass: 'iradio_square-grey'
+	});
+}
 
 /* Opacity mask */
 $('.opacity-mask').each(function () {

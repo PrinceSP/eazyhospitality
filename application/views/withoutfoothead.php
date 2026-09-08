@@ -45,7 +45,8 @@
     <?= $content ?>
   </div>
   <?= @$js ?>
-  <script src="<?= base_url() ?>asset/js/jquery-2.2.4.min.js"></script>
+  <script src="<?= base_url() ?>asset/js/jquery-3.7.1.min.js"></script>
+  <script src="<?= base_url() ?>asset/js/jquery-migrate-3.4.1.min.js"></script>
   <script src="<?= base_url() ?>asset/js/common_scripts_min.js"></script>
   <script src="<?= base_url() ?>asset/js/functions.js"></script>
 </body>
