@@ -51,9 +51,23 @@
  *     testing
  *     production
  *
- * NOTE: If you change these, also change the error_reporting() code below
+/*
+ *---------------------------------------------------------------
+ * COMPOSER & DOTENV INITIALIZATION
+ *---------------------------------------------------------------
+ *
+ * Load Composer dependencies and environment variables early so
+ * that configurations and environment detection have full access.
  */
-	define('ENVIRONMENT', isset($_SERVER['CI_ENV']) ? $_SERVER['CI_ENV'] : 'development');
+if (file_exists(__DIR__ . '/vendor/autoload.php')) {
+	require_once __DIR__ . '/vendor/autoload.php';
+	if (class_exists('Dotenv\Dotenv') && file_exists(__DIR__ . '/.env')) {
+		$dotenv = Dotenv\Dotenv::createImmutable(__DIR__);
+		$dotenv->safeLoad();
+	}
+}
+
+	define('ENVIRONMENT', $_ENV['CI_ENV'] ?? $_SERVER['CI_ENV'] ?? 'development');
 
 /*
  *---------------------------------------------------------------

@@ -34,7 +34,8 @@ $protocol = !empty($_SERVER['HTTP_X_FORWARDED_PROTO'])
     ? $_SERVER['HTTP_X_FORWARDED_PROTO']
     : ((!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http');
 
-$config['base_url'] = $protocol . '://' . $_SERVER['HTTP_HOST'] . '/eazyhospitality/';
+$host = $_SERVER['HTTP_HOST'] ?? 'localhost';
+$config['base_url'] = $_ENV['APP_BASE_URL'] ?? ($protocol . '://' . $host . '/eazyhospitality/');
 
 /*
 |--------------------------------------------------------------------------
@@ -148,7 +149,7 @@ $config['subclass_prefix'] = 'MY_';
 | Note: This will NOT disable or override the CodeIgniter-specific
 |	autoloading (application/config/autoload.php)
 */
-$config['composer_autoload'] = TRUE;
+$config['composer_autoload'] = FCPATH . 'vendor/autoload.php';
 
 /*
 |--------------------------------------------------------------------------
