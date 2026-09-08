@@ -1,22 +1,8 @@
 <?php
 $lot = $this->session->userdata("lot");
-$lavaya = @$lot[0][1];
-$canggu = @$lot[1][1];
-$tulip = @$lot[2][1];
-
-function parseRupiahToNumber($rupiahString){
-	if (!$rupiahString) return 0;
-	$clean = preg_replace('/[^\d]/', '', $rupiahString);
-	return intval($clean) ?: 0;
-}
-
-function formatRupiah($amount){
-	$numericAmount = floatval($amount);
-	if (!is_numeric($numericAmount)) {
-		return $amount;
-	}
-	return "Rp" . number_format($numericAmount, 0, ',', '.');
-}
+$lavaya = $lot[0][1] ?? 0;
+$canggu = $lot[1][1] ?? 0;
+$tulip = $lot[2][1] ?? 0;
 ?>
 <main style="height:100%;width:100%;">
 	<div id="user-profile" style="height:100%;margin-top: 100px;padding:40px;overflow-x:hidden;">

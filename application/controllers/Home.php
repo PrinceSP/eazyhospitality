@@ -11,7 +11,8 @@ class Home extends CI_Controller
 		// Update TNC if provided
 		if ($tncValue !== null) {
 			$this->apiclient->put("users/edit", ["tnc" => $tncValue]);
-			header("Refresh:0");
+			redirect(base_url());
+			return;
 		}
 
 		// Refresh TNC in session if logged in

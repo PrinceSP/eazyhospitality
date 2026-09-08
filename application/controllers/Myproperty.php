@@ -5,15 +5,30 @@ class Myproperty extends CI_Controller {
 
 	public function index()
 	{
+		if (!$this->session->userdata('token')) {
+			redirect(base_url('login'));
+			return;
+		}
+
 		$inputPost = $this->input->post();
 
 		// 1. Fetch Profile for Lot Data
 		$profileResult = $this->apiclient->get("users/profile");
 
-		if ($profileResult) {
-			$data['installmentResult5'] = array($profileResult->lot[0][1], $profileResult->free_lot_used[0][1], $profileResult->lot_entrusted[0][1], $profileResult->free_lot_remaining[0][1]);
-			$data['installmentResult7'] = array($profileResult->lot[1][1], $profileResult->free_lot_used[1][1], $profileResult->lot_entrusted[1][1], $profileResult->free_lot_remaining[1][1]);
-			$data['installmentResult4'] = array($profileResult->lot[2][1], $profileResult->free_lot_used[2][1], $profileResult->lot_entrusted[2][1], $profileResult->free_lot_remaining[2][1]);
+		$data['installmentResult5'] = [0, 0, 0, 0];
+		$data['installmentResult7'] = [0, 0, 0, 0];
+		$data['installmentResult4'] = [0, 0, 0, 0];
+
+		if ($profileResult && isset($profileResult->lot) && is_array($profileResult->lot)) {
+			if (isset($profileResult->lot[0][1])) {
+				$data['installmentResult5'] = array($profileResult->lot[0][1] ?? 0, $profileResult->free_lot_used[0][1] ?? 0, $profileResult->lot_entrusted[0][1] ?? 0, $profileResult->free_lot_remaining[0][1] ?? 0);
+			}
+			if (isset($profileResult->lot[1][1])) {
+				$data['installmentResult7'] = array($profileResult->lot[1][1] ?? 0, $profileResult->free_lot_used[1][1] ?? 0, $profileResult->lot_entrusted[1][1] ?? 0, $profileResult->free_lot_remaining[1][1] ?? 0);
+			}
+			if (isset($profileResult->lot[2][1])) {
+				$data['installmentResult4'] = array($profileResult->lot[2][1] ?? 0, $profileResult->free_lot_used[2][1] ?? 0, $profileResult->lot_entrusted[2][1] ?? 0, $profileResult->free_lot_remaining[2][1] ?? 0);
+			}
 		}
 
 		// 2. Handle Entrustment
@@ -23,7 +38,8 @@ class Myproperty extends CI_Controller {
 		if ($projectId && $inputValue) {
 			$entrustResult = $this->apiclient->put("lot/entrusted", ["id_project" => $projectId, "num" => $inputValue]);
 			if (isset($entrustResult->message) && $entrustResult->message == "success") {
-				header("Refresh:0; url=myproperty?success_entrust");
+				redirect('myproperty?success_entrust');
+				return;
 			}
 		}
 

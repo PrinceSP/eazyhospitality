@@ -5,6 +5,11 @@ class Mybooking extends CI_Controller {
 
 	public function index()
 	{
+		if (!$this->session->userdata('token')) {
+			redirect(base_url('login'));
+			return;
+		}
+
 		$data['room'] = [];
 		$data['car'] = [];
 		$data['room_error'] = null;
@@ -45,6 +50,11 @@ class Mybooking extends CI_Controller {
 
 	public function booking_details()
 	{
+		if (!$this->session->userdata('token')) {
+			redirect(base_url('login'));
+			return;
+		}
+
 		$id = $this->uri->segment(3);
 		$data["status"] = $this->uri->segment(4);
 		

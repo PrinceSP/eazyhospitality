@@ -132,7 +132,7 @@
         <div class="row">
           <div class="col-md-12">
             <div id="social_footer">
-              <p>© Eazy Hospitality 2023</p>
+              <p>© Eazy Hospitality 2026</p>
             </div>
           </div>
         </div>

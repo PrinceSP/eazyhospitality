@@ -6,6 +6,11 @@ class Profile extends CI_Controller
 
 	public function index()
 	{
+		if (!$this->session->userdata('token')) {
+			redirect(base_url('login'));
+			return;
+		}
+
 		$updateValue = $this->input->post();
 		
 		// 1. Password Change Logic

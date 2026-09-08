@@ -11,6 +11,7 @@ class ApiClient
 {
     protected $CI;
     protected $api_url;
+    protected static $request_cache = [];
 
     public function __construct()
     {
@@ -19,15 +20,30 @@ class ApiClient
     }
 
     /**
+     * Clear the in-memory request-level cache
+     */
+    public static function clear_request_cache()
+    {
+        self::$request_cache = [];
+    }
+
+    /**
      * Send a GET request with optional caching
      */
     public function get($endpoint, $params = [], $cache_seconds = 0)
     {
         $cache_key = 'api_cache_' . md5($endpoint . serialize($params));
-        
+
+        // 1. Check in-memory request cache first (0ms overhead)
+        if (isset(self::$request_cache[$cache_key])) {
+            return self::$request_cache[$cache_key];
+        }
+
+        // 2. Check session cache if specified
         if ($cache_seconds > 0) {
             $cached = $this->CI->session->userdata($cache_key);
             if ($cached && (time() - $cached['time'] < $cache_seconds)) {
+                self::$request_cache[$cache_key] = $cached['data'];
                 return $cached['data'];
             }
         }
@@ -35,11 +51,15 @@ class ApiClient
         $url = $this->build_url($endpoint, $params);
         $response = $this->request('GET', $url);
 
-        if ($cache_seconds > 0 && $response && isset($response->data)) {
-            $this->CI->session->set_userdata($cache_key, [
-                'time' => time(),
-                'data' => $response
-            ]);
+        if ($response && isset($response->data)) {
+            self::$request_cache[$cache_key] = $response;
+
+            if ($cache_seconds > 0) {
+                $this->CI->session->set_userdata($cache_key, [
+                    'time' => time(),
+                    'data' => $response
+                ]);
+            }
         }
 
         return $response;
@@ -50,6 +70,7 @@ class ApiClient
      */
     public function post($endpoint, $data = [])
     {
+        self::clear_request_cache();
         $url = $this->api_url . $endpoint;
         return $this->request('POST', $url, $data);
     }
@@ -59,6 +80,7 @@ class ApiClient
      */
     public function put($endpoint, $data = [])
     {
+        self::clear_request_cache();
         $url = $this->api_url . $endpoint;
         return $this->request('PUT', $url, $data);
     }
@@ -68,6 +90,7 @@ class ApiClient
      */
     public function patch($endpoint, $data = [])
     {
+        self::clear_request_cache();
         $url = $this->api_url . $endpoint;
         return $this->request('PATCH', $url, $data);
     }
@@ -97,7 +120,9 @@ class ApiClient
         ];
 
         if ($method !== 'GET' && !empty($data)) {
-            $curlOptions[CURLOPT_POST] = 1;
+            if ($method === 'POST') {
+                $curlOptions[CURLOPT_POST] = 1;
+            }
             $curlOptions[CURLOPT_POSTFIELDS] = is_array($data) ? http_build_query($data) : $data;
         }
 

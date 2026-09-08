@@ -5,7 +5,6 @@ class Car_rental extends CI_Controller{
   public function __construct()
   {
     parent::__construct();
-    $this->config->load('book_config');
   }
 
   public function index()
@@ -60,7 +59,7 @@ class Car_rental extends CI_Controller{
     // Store search params in session for subsequent steps
     $this->session->set_userdata('car_search_params', $input);
 
-    $response = $this->apiclient->get("booking_car/get_car", $params);
+    $response = $this->apiclient->get("booking_car/get_car", $params, 60);
     $data['cars'] = $response->data ?? [];
     
     $data['search_params'] = $input;
@@ -139,7 +138,7 @@ class Car_rental extends CI_Controller{
       if (empty($catalogParams['pickup_name'])) $catalogParams['pickup_name'] = $catalogParams['from'];
       if (empty($catalogParams['pickup_detail'])) $catalogParams['pickup_detail'] = $catalogParams['to'];
     }
-    $catalogResponse = $this->apiclient->get("booking_car/get_car", $catalogParams);
+    $catalogResponse = $this->apiclient->get("booking_car/get_car", $catalogParams, 60);
     $cars = $catalogResponse->data ?? [];
     $data['car_info'] = null;
     if (is_array($cars)) {

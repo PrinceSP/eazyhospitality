@@ -4,11 +4,13 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 class Login extends CI_Controller {
 	public function __construct() {
       parent::__construct();
-      $this->load->library('session');
   }
 	public function index()
 	{
-		$this->session->set_userdata('previous_page', $_SERVER['HTTP_REFERER']);
+		$referer = $this->input->server('HTTP_REFERER') ?: '';
+		if ($referer) {
+			$this->session->set_userdata('previous_page', $referer);
+		}
 		$data['content'] = $this->load->view("login",[],TRUE);
 		$this->load->view("template",$data);
 	}
