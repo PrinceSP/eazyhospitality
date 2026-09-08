@@ -1,6 +1,26 @@
 <?php
-$currentMode = $mode ?? ($search_params['mode'] ?? 2);
-$modeLabels = [1 => 'Airport Transfer', 2 => 'With Driver', 3 => 'Without Driver'];
+// EXPERIMENTAL TOGGLE: Set to false to revert back to normal Google Maps autocomplete search for all locations.
+$experimental_lock_locations = true;
+$locked_locations_list = [
+  [
+    'name' => 'I Gusti Ngurah Rai International Airport',
+    'lat'  => '-8.748169',
+    'lng'  => '115.167172'
+  ],
+  [
+    'name' => 'Anagata Tanjung Benoa Bali',
+    'lat'  => '-8.761895',
+    'lng'  => '115.221664'
+  ],
+  [
+    'name' => 'Eazy Carwash',
+    'lat'  => '-8.670458',
+    'lng'  => '115.170425'
+  ]
+];
+
+$currentMode = $mode ?? ($search_params['mode'] ?? 1);
+$modeLabels = [1 => 'With Driver', 2 => 'Without Driver', 3 => 'Airport Transfer'];
 $currentModeLabel = $modeLabels[$currentMode] ?? 'With Driver';
 ?>
 
@@ -23,18 +43,18 @@ $currentModeLabel = $modeLabels[$currentMode] ?? 'With Driver';
       <!-- Mode Selector (Radio Buttons) -->
       <fieldset class="car-mode-selector" role="radiogroup" aria-label="Rental type selection">
         <legend class="sr-only">Select rental type</legend>
-        <label class="car-mode-radio <?= ($currentMode == 2) ? 'active' : '' ?>" for="mode_driver">
-          <input type="radio" name="mode_visual" id="mode_driver" value="2" <?= ($currentMode == 2) ? 'checked' : '' ?>>
+        <label class="car-mode-radio <?= ($currentMode == 1) ? 'active' : '' ?>" for="mode_driver">
+          <input type="radio" name="mode_visual" id="mode_driver" value="1" <?= ($currentMode == 1) ? 'checked' : '' ?>>
           <span class="car-mode-dot" aria-hidden="true"></span>
           With Driver
         </label>
-        <label class="car-mode-radio <?= ($currentMode == 3) ? 'active' : '' ?>" for="mode_self">
-          <input type="radio" name="mode_visual" id="mode_self" value="3" <?= ($currentMode == 3) ? 'checked' : '' ?>>
+        <label class="car-mode-radio <?= ($currentMode == 2) ? 'active' : '' ?>" for="mode_self">
+          <input type="radio" name="mode_visual" id="mode_self" value="2" <?= ($currentMode == 2) ? 'checked' : '' ?>>
           <span class="car-mode-dot" aria-hidden="true"></span>
           Without Driver
         </label>
-        <label class="car-mode-radio <?= ($currentMode == 1) ? 'active' : '' ?>" for="mode_airport">
-          <input type="radio" name="mode_visual" id="mode_airport" value="1" <?= ($currentMode == 1) ? 'checked' : '' ?>>
+        <label class="car-mode-radio <?= ($currentMode == 3) ? 'active' : '' ?>" for="mode_airport">
+          <input type="radio" name="mode_visual" id="mode_airport" value="3" <?= ($currentMode == 3) ? 'checked' : '' ?>>
           <span class="car-mode-dot" aria-hidden="true"></span>
           Airport Transfer
         </label>
@@ -47,13 +67,22 @@ $currentModeLabel = $modeLabels[$currentMode] ?? 'With Driver';
         <input type="hidden" name="pickup_long" value="<?= $search_params['pickup_long'] ?? '' ?>">
 
         <div class="car-search-fields">
-          <!-- Fields for Mode 2 & 3 (With/Without Driver) -->
+          <!-- Fields for Mode 1 & 2 (With/Without Driver) -->
           <div class="car-search-row" id="searchFieldsDriver">
             <div class="car-field car-field-location">
               <label for="pickup_name_input">Pick-up Location</label>
               <div class="car-field-input">
                 <span class="car-field-icon" aria-hidden="true">📍</span>
-                <input type="text" id="pickup_name_input" name="pickup_name" placeholder="Ngurah Rai International Airport" value="<?= $search_params['pickup_name'] ?? '' ?>" required autocomplete="address-level2" aria-describedby="pickup_help">
+                <?php if ($experimental_lock_locations): ?>
+                  <select id="pickup_name_input" name="pickup_name" class="experimental-location-select" data-target-lat="pickup_lat" data-target-lng="pickup_long" required>
+                    <option value="">Select location</option>
+                    <?php foreach ($locked_locations_list as $loc): ?>
+                      <option value="<?= htmlspecialchars($loc['name']) ?>" data-lat="<?= $loc['lat'] ?>" data-lng="<?= $loc['lng'] ?>" <?= (($search_params['pickup_name'] ?? '') == $loc['name']) ? 'selected' : '' ?>><?= htmlspecialchars($loc['name']) ?></option>
+                    <?php endforeach; ?>
+                  </select>
+                <?php else: ?>
+                  <input type="text" id="pickup_name_input" name="pickup_name" placeholder="Ngurah Rai International Airport" value="<?= $search_params['pickup_name'] ?? '' ?>" required autocomplete="address-level2" aria-describedby="pickup_help">
+                <?php endif; ?>
               </div>
               <span id="pickup_help" class="sr-only">Start typing to search locations in Bali</span>
             </div>
@@ -63,7 +92,7 @@ $currentModeLabel = $modeLabels[$currentMode] ?? 'With Driver';
                 <span class="car-field-icon" aria-hidden="true">📅</span>
                 <select id="rental_days" name="days" required>
                   <?php
-                  $selected_days = isset($search_params['date_start'], $search_params['date_end']) ? max(1, (strtotime($search_params['date_end']) - strtotime($search_params['date_start'])) / 86400) : 2;
+                  $selected_days = $search_params['days'] ?? (isset($search_params['date_start'], $search_params['date_end']) ? max(1, (strtotime($search_params['date_end']) - strtotime($search_params['date_start'])) / 86400 + 1) : 2);
                   for ($i = 1; $i <= 30; $i++):
                   ?>
                     <option value="<?= $i ?>" <?= $i == $selected_days ? 'selected' : '' ?>><?= $i ?> Day<?= $i > 1 ? 's' : '' ?></option>
@@ -79,7 +108,7 @@ $currentModeLabel = $modeLabels[$currentMode] ?? 'With Driver';
                   <?php
                   $selected_time = $search_params['time'] ?? '10:00';
                   for ($h = 0; $h < 24; $h++) {
-                    for ($m = 0; $m < 60; $m += 10) {
+                    for ($m = 0; $m < 60; $m += 30) {
                       $time_str = sprintf("%02d:%02d", $h, $m);
                       $selected = ($time_str == $selected_time) ? 'selected' : '';
                       echo "<option value=\"$time_str\" $selected>$time_str</option>";
@@ -96,17 +125,26 @@ $currentModeLabel = $modeLabels[$currentMode] ?? 'With Driver';
                 <input type="text" id="pickup_date" class="date-pick" data-date-format="yyyy-mm-dd" name="date_start" value="<?= $search_params['date_start'] ?? date('Y-m-d') ?>" required>
               </div>
             </div>
-            <input type="hidden" name="date_end" id="date_end_driver" value="<?= $search_params['date_end'] ?? date('Y-m-d', strtotime('+2 day')) ?>">
+            <input type="hidden" name="date_end" id="date_end_driver" value="<?= $search_params['date_end'] ?? date('Y-m-d', strtotime('+1 day')) ?>">
             <input type="hidden" name="pickup_detail" id="pickup_detail_hidden" value="<?= $search_params['pickup_detail'] ?? '' ?>">
           </div>
 
-          <!-- Fields for Mode 1 (Airport Transfer) -->
+          <!-- Fields for Mode 3 (Airport Transport) -->
           <div class="car-search-row" id="searchFieldsAirport" style="display: none;">
             <div class="car-field car-field-from">
               <label for="airport_from_input">From</label>
               <div class="car-field-input">
                 <span class="car-field-icon" aria-hidden="true">📍</span>
-                <input type="text" id="airport_from_input" name="airport_from" placeholder="City, Zip, Airport, Station etc." value="<?= ($currentMode == 1) ? ($search_params['pickup_name'] ?? '') : '' ?>" autocomplete="off">
+                <?php if ($experimental_lock_locations): ?>
+                  <select id="airport_from_input" name="airport_from" class="experimental-location-select" data-target-lat="pickup_lat" data-target-lng="pickup_long">
+                    <option value="">Select location</option>
+                    <?php foreach ($locked_locations_list as $loc): ?>
+                      <option value="<?= htmlspecialchars($loc['name']) ?>" data-lat="<?= $loc['lat'] ?>" data-lng="<?= $loc['lng'] ?>" <?= (($currentMode == 3) && (($search_params['from'] ?? $search_params['airport_from'] ?? $search_params['pickup_name'] ?? '') == $loc['name'])) ? 'selected' : '' ?>><?= htmlspecialchars($loc['name']) ?></option>
+                    <?php endforeach; ?>
+                  </select>
+                <?php else: ?>
+                  <input type="text" id="airport_from_input" name="airport_from" placeholder="City, Zip, Airport, Station etc." value="<?= ($currentMode == 3) ? htmlspecialchars($search_params['from'] ?? $search_params['airport_from'] ?? $search_params['pickup_name'] ?? '') : '' ?>" autocomplete="off">
+                <?php endif; ?>
               </div>
             </div>
             <div class="car-field-swap">
@@ -116,7 +154,16 @@ $currentModeLabel = $modeLabels[$currentMode] ?? 'With Driver';
               <label for="airport_to_input">To</label>
               <div class="car-field-input">
                 <span class="car-field-icon" aria-hidden="true">📍</span>
-                <input type="text" id="airport_to_input" name="airport_to" placeholder="City, Zip, Airport, Station etc." value="<?= ($currentMode == 1) ? ($search_params['pickup_detail'] ?? '') : '' ?>" autocomplete="off">
+                <?php if ($experimental_lock_locations): ?>
+                  <select id="airport_to_input" name="airport_to" class="experimental-location-select">
+                    <option value="">Select location</option>
+                    <?php foreach ($locked_locations_list as $loc): ?>
+                      <option value="<?= htmlspecialchars($loc['name']) ?>" data-lat="<?= $loc['lat'] ?>" data-lng="<?= $loc['lng'] ?>" <?= (($currentMode == 3) && (($search_params['to'] ?? $search_params['airport_to'] ?? $search_params['pickup_detail'] ?? '') == $loc['name'])) ? 'selected' : '' ?>><?= htmlspecialchars($loc['name']) ?></option>
+                    <?php endforeach; ?>
+                  </select>
+                <?php else: ?>
+                  <input type="text" id="airport_to_input" name="airport_to" placeholder="City, Zip, Airport, Station etc." value="<?= ($currentMode == 3) ? htmlspecialchars($search_params['to'] ?? $search_params['airport_to'] ?? $search_params['pickup_detail'] ?? '') : '' ?>" autocomplete="off">
+                <?php endif; ?>
               </div>
             </div>
             <div class="car-field car-field-time">
@@ -127,7 +174,7 @@ $currentModeLabel = $modeLabels[$currentMode] ?? 'With Driver';
                   <?php
                   $selected_airport_time = $search_params['airport_time'] ?? '10:00';
                   for ($h = 0; $h < 24; $h++) {
-                    for ($m = 0; $m < 60; $m += 10) {
+                    for ($m = 0; $m < 60; $m += 30) {
                       $time_str = sprintf("%02d:%02d", $h, $m);
                       $selected = ($time_str == $selected_airport_time) ? 'selected' : '';
                       echo "<option value=\"$time_str\" $selected>$time_str</option>";
@@ -204,9 +251,14 @@ $currentModeLabel = $modeLabels[$currentMode] ?? 'With Driver';
                 <div class="car-spec-row">
                   <span class="car-spec-label">Power</span>
                   <span class="car-spec-sep">:</span>
-                  <span class="car-spec-value"><?= $car->cc ?? '2500' ?>cc</span>
+                  <span class="car-spec-value"><?= $car->car_cc ?? '2500' ?>cc</span>
                 </div>
               </div>
+              <?php if (isset($car->base_price) && $car->base_price > $car->price && $this->session->userdata('token') != ""): ?>
+                <div style="text-align: left; margin-top: 8px; margin-bottom: -4px;">
+                  <span style="text-decoration: line-through; color: #777; font-size: 0.9em;">Rp<?= number_format($car->base_price, 0, ',', '.') ?></span>
+                </div>
+              <?php endif; ?>
               <div class="car-card-price-row">
                 <span class="car-card-price">Rp<?= number_format($car->price ?? 0, 0, ',', '.') ?></span>
                 <span class="car-card-mode-badge">
@@ -1007,7 +1059,7 @@ $currentModeLabel = $modeLabels[$currentMode] ?? 'With Driver';
     var driverFields = document.getElementById('searchFieldsDriver');
     var airportFields = document.getElementById('searchFieldsAirport');
 
-    if (radio.value === '1') {
+    if (radio.value === '3') {
       driverFields.style.display = 'none';
       airportFields.style.display = 'flex';
       driverFields.querySelectorAll('input, select').forEach(function(el) {
@@ -1033,7 +1085,7 @@ $currentModeLabel = $modeLabels[$currentMode] ?? 'With Driver';
     var currentMode = document.getElementById('rental_mode').value;
     var driverFields = document.getElementById('searchFieldsDriver');
     var airportFields = document.getElementById('searchFieldsAirport');
-    if (currentMode === '1') {
+    if (currentMode === '3') {
       driverFields.style.display = 'none';
       airportFields.style.display = 'flex';
       driverFields.querySelectorAll('input, select').forEach(function(el) {
@@ -1049,10 +1101,20 @@ $currentModeLabel = $modeLabels[$currentMode] ?? 'With Driver';
 
   // ===== Form Submission: validate location, calculate end date / copy airport fields =====
   document.getElementById('carSearchForm').addEventListener('submit', function(e) {
+    if (window.checkPickupTimeTooClose && window.checkPickupTimeTooClose()) {
+      e.preventDefault();
+      var dlg = document.getElementById('pickupCloseDialog');
+      if (dlg) {
+        dlg.style.display = 'flex';
+        var modBtn = document.getElementById('modifySearchBtn');
+        if (modBtn) modBtn.focus();
+      }
+      return false;
+    }
     var mode = document.getElementById('rental_mode').value;
     var latField = this.querySelector('[name="pickup_lat"]');
     var lngField = this.querySelector('[name="pickup_long"]');
-    if (mode === '1') {
+    if (mode === '3') {
       var form = this;
       var fromInput = form.querySelector('[name="airport_from"]');
       var toInput = form.querySelector('[name="airport_to"]');
@@ -1071,10 +1133,14 @@ $currentModeLabel = $modeLabels[$currentMode] ?? 'With Driver';
           existing.value = val;
         }
       };
+      var startDateVal = dateInput.value;
+      var endDateVal = startDateVal;
+      addHidden('from', fromInput.value);
+      addHidden('to', toInput.value);
       addHidden('pickup_name', fromInput.value);
       addHidden('pickup_detail', toInput.value);
-      addHidden('date_start', dateInput.value);
-      addHidden('date_end', dateInput.value);
+      addHidden('date_start', startDateVal);
+      addHidden('date_end', endDateVal);
       // Validate that lat/long were populated from autocomplete
       var latField = form.querySelector('[name="pickup_lat"]');
       var lngField = form.querySelector('[name="pickup_long"]');
@@ -1098,7 +1164,7 @@ $currentModeLabel = $modeLabels[$currentMode] ?? 'With Driver';
       if (daysInput && startInput && endDateInput) {
         var startDate = new Date(startInput.value);
         var days = parseInt(daysInput.value) || 1;
-        startDate.setDate(startDate.getDate() + days);
+        startDate.setDate(startDate.getDate() + days - 1);
         endDateInput.value = startDate.getFullYear() + '-' +
           String(startDate.getMonth() + 1).padStart(2, '0') + '-' +
           String(startDate.getDate()).padStart(2, '0');
@@ -1298,9 +1364,13 @@ $currentModeLabel = $modeLabels[$currentMode] ?? 'With Driver';
   var _carMap = null;
   var _carMarker = null;
   var _mapsApiLoaded = false;
+  window.EXPERIMENTAL_LOCK_LOCATIONS = <?= $experimental_lock_locations ? 'true' : 'false' ?>;
 
   function initCarMaps() {
     _mapsApiLoaded = true;
+    if (window.EXPERIMENTAL_LOCK_LOCATIONS) {
+      return; // Skip Google Maps Autocomplete when locations are locked
+    }
     try {
       var autocompleteOptions = {
         types: ['establishment', 'geocode'],
@@ -1396,5 +1466,99 @@ $currentModeLabel = $modeLabels[$currentMode] ?? 'With Driver';
   window.gm_authFailure = function() {
     console.warn('[Car Rental] Google Maps API authentication failed. Billing may not be enabled. Location fields will work as plain text inputs.');
   };
+
+  // ===== 24-Hour Pickup Time Validation =====
+  window.checkPickupTimeTooClose = function() {
+    var mode = document.getElementById('rental_mode').value;
+    var dateStr, timeStr;
+    if (mode === '3') {
+      var dateEl = document.getElementById('airport_date_input');
+      var timeEl = document.getElementById('airport_time_input');
+      if (!dateEl || !timeEl) return false;
+      dateStr = dateEl.value;
+      timeStr = timeEl.value;
+    } else {
+      var dateEl = document.getElementById('pickup_date');
+      var timeEl = document.getElementById('pickup_time');
+      if (!dateEl || !timeEl) return false;
+      dateStr = dateEl.value;
+      timeStr = timeEl.value;
+    }
+    if (!dateStr || !timeStr) return false;
+    var parts = dateStr.split('-');
+    var tParts = timeStr.split(':');
+    if (parts.length !== 3 || tParts.length !== 2) return false;
+    var pickupDate = new Date(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, parseInt(parts[2], 10), parseInt(tParts[0], 10), parseInt(tParts[1], 10), 0);
+    var now = new Date();
+    return ((pickupDate.getTime() - now.getTime()) < 24 * 60 * 60 * 1000);
+  };
+
+  document.addEventListener('DOMContentLoaded', function() {
+    if (window.EXPERIMENTAL_LOCK_LOCATIONS) {
+      document.querySelectorAll('.experimental-location-select').forEach(function(sel) {
+        function updateCoords() {
+          var opt = sel.options[sel.selectedIndex];
+          if (opt && opt.getAttribute('data-lat') && opt.getAttribute('data-lng')) {
+            var targetLat = sel.getAttribute('data-target-lat');
+            var targetLng = sel.getAttribute('data-target-lng');
+            if (targetLat && targetLng) {
+              var latField = document.querySelector('[name="' + targetLat + '"]');
+              var lngField = document.querySelector('[name="' + targetLng + '"]');
+              if (latField) latField.value = opt.getAttribute('data-lat');
+              if (lngField) lngField.value = opt.getAttribute('data-lng');
+            }
+            if (typeof showMapPin === 'function') {
+              showMapPin(parseFloat(opt.getAttribute('data-lat')), parseFloat(opt.getAttribute('data-lng')), opt.value);
+            }
+          }
+        }
+        sel.addEventListener('change', updateCoords);
+        if (sel.value) updateCoords();
+      });
+    }
+
+    ['pickup_time', 'airport_time_input', 'pickup_date', 'airport_date_input'].forEach(function(id) {
+      var el = document.getElementById(id);
+      if (el) {
+        el.addEventListener('change', function() {
+          if (window.checkPickupTimeTooClose && window.checkPickupTimeTooClose()) {
+            var dlg = document.getElementById('pickupCloseDialog');
+            if (dlg) {
+              dlg.style.display = 'flex';
+              var modBtn = document.getElementById('modifySearchBtn');
+              if (modBtn) modBtn.focus();
+            }
+          }
+        });
+      }
+    });
+    var modBtn = document.getElementById('modifySearchBtn');
+    if (modBtn) {
+      modBtn.addEventListener('click', function() {
+        var dlg = document.getElementById('pickupCloseDialog');
+        if (dlg) dlg.style.display = 'none';
+        var mode = document.getElementById('rental_mode').value;
+        var targetEl = (mode === '3') ? document.getElementById('airport_date_input') : document.getElementById('pickup_date');
+        if (targetEl) targetEl.focus();
+      });
+    }
+  });
 </script>
+
+<!-- 24-Hour Pickup Dialog Modal -->
+<div id="pickupCloseDialog" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; z-index:99999; background:rgba(26, 26, 46, 0.75); backdrop-filter: blur(4px); align-items:center; justify-content:center;" role="dialog" aria-modal="true" aria-labelledby="dialogTitle" aria-describedby="dialogBody">
+  <div style="background:#fff; border-radius:16px; max-width:480px; width:90%; padding:30px; box-shadow:0 20px 40px rgba(0,0,0,0.2); text-align:center; position:relative;">
+    <div style="width:64px; height:64px; background:#ffeaa7; color:#d63031; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:32px; margin:0 auto 18px;">⚠️</div>
+    <h3 id="dialogTitle" style="font-size:20px; font-weight:700; color:#1a1a2e; margin-bottom:12px;">Sorry, Your Pickup Time Is Too Close</h3>
+    <p id="dialogBody" style="font-size:15px; color:#555; line-height:1.6; margin-bottom:24px;">To ensure vehicle availability and service preparation, bookings must be made at least 24 hours before pickup. For urgent requests, please contact Eazy Rental Admin.</p>
+    <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+      <a href="https://api.whatsapp.com/send?phone=+6281139617176&text=Hello,%20I%20need%20urgent%20assistance%20for%20a%20car%20rental%20booking%20within%2024%20hours" target="_blank" class="car-continue-btn" style="background:#25D366; border:none; color:#fff; text-decoration:none; padding:12px 24px; border-radius:8px; font-weight:600; display:inline-flex; align-items:center; gap:8px;">
+        <span>💬</span> Contact Admin
+      </a>
+      <button type="button" id="modifySearchBtn" class="car-continue-btn" style="background:#1a47c7; border:none; color:#fff; padding:12px 24px; border-radius:8px; font-weight:600; cursor:pointer;">
+        Modify Search
+      </button>
+    </div>
+  </div>
+</div>
 <script src="https://maps.googleapis.com/maps/api/js?key=<?= $google_maps_api_key ?? '' ?>&libraries=places&v=weekly&callback=initCarMaps" async defer onerror="console.warn('[Car Rental] Google Maps script failed to load.')"></script>
