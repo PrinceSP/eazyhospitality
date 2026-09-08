@@ -1,7 +1,8 @@
 <?php
-$modeLabels = [1 => 'Airport Transfer', 2 => 'Rent with Driver', 3 => 'Rent without Driver'];
+$modeLabels = [1 => 'Rent with Driver', 2 => 'Rent without Driver', 3 => 'Airport Transfer'];
 $modeLabel = $modeLabels[$mode] ?? 'Rent with Driver';
-$modeBadgeColor = ($mode == 1) ? '#17a2b8' : (($mode == 2) ? '#28a745' : '#ffc107');
+$modeBadgeColor = ($mode == 1) ? '#28a745' : (($mode == 2) ? '#ffc107' : '#17a2b8');
+print_r($car_info);
 ?>
 
 <main>
@@ -39,12 +40,15 @@ $modeBadgeColor = ($mode == 1) ? '#17a2b8' : (($mode == 2) ? '#28a745' : '#ffc10
                             <h3 style="margin-top: 5px;"><strong><?= $car_info->car_name ?></strong></h3>
                             <div class="row" style="margin-top: 15px;">
                                 <div class="col-6">
-                                    <p style="margin-bottom: 5px;"><i class="icon_set_1_icon-70" style="margin-right: 5px;"></i> <strong>Seats:</strong> <?= $car_info->seat_capacity ?? '5' ?></p>
-                                    <p style="margin-bottom: 5px;"><i class="icon_set_1_icon-21" style="margin-right: 5px;"></i> <strong>Transmission:</strong> <?= $car_info->transmission ?? 'Automatic' ?></p>
+                                    <p style="margin-bottom: 5px; display:flex; align-items:center;"><img src="<?= base_url() ?>rentcar/svgs/car_seats.svg" width="16" height="16" style="margin-right: 5px;" alt=""> <strong>Seats:</strong> &nbsp;<?= $car_info->seat_capacity ?? '5' ?></p>
+                                    <p style="margin-bottom: 5px; display:flex; align-items:center;"><img src="<?= base_url() ?>rentcar/svgs/transmission.svg" width="16" height="16" style="margin-right: 5px;" alt=""> <strong>Transmission:</strong> &nbsp;<?= $car_info->transmission ?? 'Automatic' ?></p>
+                                    <p style="margin-bottom: 5px; display:flex; align-items:center;"><img src="<?= base_url() ?>rentcar/svgs/car.svg" width="16" height="16" style="margin-right: 5px;" alt=""> <strong>Stock:</strong> &nbsp;<?= $car_info->stock_remaining ?? $car_info->stock ?? '-' ?></p>
+                                    <p style="margin-bottom: 5px; display:flex; align-items:center;"><img src="<?= base_url() ?>rentcar/svgs/power.svg" width="16" height="16" style="margin-right: 5px;" alt=""> <strong>Power:</strong> &nbsp;<?= $car_info->car_cc ?? '-' ?> cc</p>
                                 </div>
                                 <div class="col-6">
-                                    <p style="margin-bottom: 5px;"><strong>Fuel:</strong> <?= $car_info->fuel ?? '-' ?></p>
-                                    <p style="margin-bottom: 5px;"><strong>Year:</strong> <?= $car_info->year ?? '-' ?></p>
+                                    <p style="margin-bottom: 5px; display:flex; align-items:center;"><img src="<?= base_url() ?>rentcar/svgs/fuels.svg" width="16" height="16" style="margin-right: 5px;" alt=""> <strong>Fuel:</strong> &nbsp;<?= $car_info->fuel ?? '-' ?></p>
+                                    <p style="margin-bottom: 5px; display:flex; align-items:center;"><img src="<?= base_url() ?>rentcar/svgs/date.svg" width="16" height="16" style="margin-right: 5px;" alt=""> <strong>Year:</strong> &nbsp;<?= $car_info->year ?? '-' ?></p>
+                                    <p style="margin-bottom: 5px; display:flex; align-items:center;"><img src="<?= base_url() ?>rentcar/svgs/baggage.svg" width="16" height="16" style="margin-right: 5px;" alt=""> <strong>Baggage:</strong> &nbsp;<?= $car_info->baggage_capacity ?? '2' ?></p>
                                 </div>
                             </div>
                         </div>
@@ -63,7 +67,7 @@ $modeBadgeColor = ($mode == 1) ? '#17a2b8' : (($mode == 2) ? '#28a745' : '#ffc10
                         <li style="padding: 8px 0; display:flex; align-items:center; gap:10px;">
                             <img src="<?= base_url() ?>rentcar/svgs/car.svg" alt="" width="20" height="20" aria-hidden="true"> Car
                         </li>
-                        <?php if ($mode != 3): ?>
+                        <?php if ($mode != 2): ?>
                             <li style="padding: 8px 0; display:flex; align-items:center; gap:10px;">
                                 <img src="<?= base_url() ?>rentcar/svgs/driver.svg" alt="" width="20" height="20" aria-hidden="true"> Driver
                             </li>
@@ -77,38 +81,52 @@ $modeBadgeColor = ($mode == 1) ? '#17a2b8' : (($mode == 2) ? '#28a745' : '#ffc10
                         <li style="padding: 8px 0; display:flex; align-items:center; gap:10px;">
                             <img src="<?= base_url() ?>rentcar/svgs/free_pickup_dropoff.svg" alt="" width="20" height="20" aria-hidden="true"> Free pickup/drop-off in Area
                         </li>
+                        <?php if ($mode == 3): ?>
+                            <li style="padding: 8px 0; display:flex; align-items:center; gap:10px;">
+                                <img src="<?= base_url() ?>rentcar/svgs/parking.svg" alt="" width="20" height="20" aria-hidden="true"> Parking fees (for the first 2 hours)
+                            </li>
+                            <li style="padding: 8px 0; display:flex; align-items:center; gap:10px;">
+                                <img src="<?= base_url() ?>rentcar/svgs/toll.svg" alt="" width="20" height="20" aria-hidden="true"> Toll fees
+                            </li>
+                        <?php endif; ?>
                     </ul>
                 </div>
 
                 <!-- Service Excludes -->
                 <div class="box_style_1">
                     <h4 class="inner" style="display:flex;align-items:center;gap:8px;">
-                        <span style="color:#dc3545;font-size:20px;">✕</span> Service Excludes
+                        <span style="color:#dc3545;font-size:20px;">x</span> Service Excludes
                     </h4>
                     <ul style="list-style: none; padding: 0;">
-                        <li style="padding: 8px 0; display:flex; align-items:center; gap:10px;">
-                            <img src="<?= base_url() ?>rentcar/svgs/parking.svg" alt="" width="20" height="20" aria-hidden="true"> Parking fees
-                        </li>
-                        <li style="padding: 8px 0; display:flex; align-items:center; gap:10px;">
-                            <img src="<?= base_url() ?>rentcar/svgs/toll.svg" alt="" width="20" height="20" aria-hidden="true"> Toll fees
-                        </li>
-                        <?php if ($mode == 2): ?>
+                        <?php if ($mode == 3): ?>
                             <li style="padding: 8px 0; display:flex; align-items:center; gap:10px;">
-                                <img src="<?= base_url() ?>rentcar/svgs/driver_meal.svg" alt="" width="20" height="20" aria-hidden="true"> Driver's meals
+                                -
+                            </li>
+                        <?php else: ?>
+                            <li style="padding: 8px 0; display:flex; align-items:center; gap:10px;">
+                                <img src="<?= base_url() ?>rentcar/svgs/parking.svg" alt="" width="20" height="20" aria-hidden="true"> Parking fees
                             </li>
                             <li style="padding: 8px 0; display:flex; align-items:center; gap:10px;">
-                                <img src="<?= base_url() ?>rentcar/svgs/overtime.svg" alt="" width="20" height="20" aria-hidden="true"> Overtime charges
+                                <img src="<?= base_url() ?>rentcar/svgs/toll.svg" alt="" width="20" height="20" aria-hidden="true"> Toll fees
                             </li>
-                            <li style="padding: 8px 0; display:flex; align-items:center; gap:10px;">
-                                <img src="<?= base_url() ?>rentcar/svgs/ticket_entrance.svg" alt="" width="20" height="20" aria-hidden="true"> Entrance tickets
-                            </li>
-                            <li style="padding: 8px 0; display:flex; align-items:center; gap:10px;">
-                                <img src="<?= base_url() ?>rentcar/svgs/tip.svg" alt="" width="20" height="20" aria-hidden="true"> Tip
-                            </li>
-                        <?php elseif ($mode == 3): ?>
-                            <li style="padding: 8px 0; display:flex; align-items:center; gap:10px;">
-                                <img src="<?= base_url() ?>rentcar/svgs/driver.svg" alt="" width="20" height="20" aria-hidden="true"> Driver
-                            </li>
+                            <?php if ($mode == 1): ?>
+                                <li style="padding: 8px 0; display:flex; align-items:center; gap:10px;">
+                                    <img src="<?= base_url() ?>rentcar/svgs/driver_meal.svg" alt="" width="20" height="20" aria-hidden="true"> Driver's meals
+                                </li>
+                                <li style="padding: 8px 0; display:flex; align-items:center; gap:10px;">
+                                    <img src="<?= base_url() ?>rentcar/svgs/overtime.svg" alt="" width="20" height="20" aria-hidden="true"> Overtime charges
+                                </li>
+                                <li style="padding: 8px 0; display:flex; align-items:center; gap:10px;">
+                                    <img src="<?= base_url() ?>rentcar/svgs/ticket_entrance.svg" alt="" width="20" height="20" aria-hidden="true"> Entrance tickets
+                                </li>
+                                <li style="padding: 8px 0; display:flex; align-items:center; gap:10px;">
+                                    <img src="<?= base_url() ?>rentcar/svgs/tip.svg" alt="" width="20" height="20" aria-hidden="true"> Tip
+                                </li>
+                            <?php elseif ($mode == 2): ?>
+                                <li style="padding: 8px 0; display:flex; align-items:center; gap:10px;">
+                                    <img src="<?= base_url() ?>rentcar/svgs/driver.svg" alt="" width="20" height="20" aria-hidden="true"> Driver
+                                </li>
+                            <?php endif; ?>
                         <?php endif; ?>
                     </ul>
                 </div>
@@ -120,23 +138,36 @@ $modeBadgeColor = ($mode == 1) ? '#17a2b8' : (($mode == 2) ? '#28a745' : '#ffc10
                         <span style="float:right; font-size: 14px;" id="rentPolicyIcon">▼</span>
                     </h4>
                     <div id="rentPolicy" style="display: none; padding-top: 10px;">
-                        <?php if ($mode == 2): ?>
+                        <?php if ($mode == 1): ?>
                             <ul>
+                                <li><strong>Driver and Fuel is included</strong></li>
                                 <li>Rental duration per day is <strong>12 hours</strong></li>
                                 <li>Overtime charged at <strong>10% of the rental fee per additional hour</strong></li>
                                 <li>If overtime exceeds 6 hours, a full day's charge applies</li>
                                 <li>Driver accommodation costs <strong>Rp 150,000 per night</strong> (if vehicle and driver are used past 23:59 WITA)</li>
+                                <li>Additional pick-up and drop-off fee (outside Zone 0):
+                                    <ul style="margin-top: 6px; margin-bottom: 6px; padding-left: 20px; list-style-type: disc;">
+                                        <li>Zone 1: Rp 50,000</li>
+                                        <li>Zone 2: Rp 100,000</li>
+                                        <li>Zone 3: Rp 150,000</li>
+                                        <li>Zone 4: Rp 200,000</li>
+                                        <li>Zone 5: Rp 250,000</li>
+                                    </ul>
+                                </li>
                             </ul>
-                        <?php elseif ($mode == 3): ?>
+                        <?php elseif ($mode == 2): ?>
                             <ul>
                                 <li>Rental duration per day is <strong>24 hours</strong></li>
                                 <li>Overtime charged at <strong>10% of the rental fee per additional hour</strong></li>
                                 <li>If overtime exceeds 6 hours, a full day's charge applies</li>
+                                <li>The vehicle must be returned with the same fuel level as provided at pickup. Refueling charges may
+apply if the fuel level is lower upon return.</li>
                             </ul>
                         <?php else: ?>
                             <ul>
                                 <li>Airport transfer service with driver</li>
                                 <li>One-way transfer only</li>
+                                <li>Additional Pick-up and Drop-off Fee (Outside Zone 0)</li>
                             </ul>
                         <?php endif; ?>
                     </div>
@@ -169,9 +200,19 @@ $modeBadgeColor = ($mode == 1) ? '#17a2b8' : (($mode == 2) ? '#28a745' : '#ffc10
                         <tbody>
                             <tr>
                                 <td><?= $price_data->night ?? 1 ?> day(s) x 1 unit</td>
-                                <td class="text-end">Rp <?= number_format($price_data->price ?? 0, 0, ',', '.') ?></td>
+                                <td class="text-end">
+                                    <?php if (isset($car_info->base_price) && $car_info->base_price > ($car_info->price ?? 0) && $this->session->userdata('token') != ""): ?>
+                                        <span style="text-decoration: line-through; color: #777; font-size: 0.9em; margin-right: 5px;">Rp <?= number_format($car_info->base_price * ($price_data->night ?? 1), 0, ',', '.') ?></span><br>
+                                    <?php endif; ?>
+                                    Rp <?= number_format($car_info->price ?? 0, 0, ',', '.') ?>
+                                </td>
                             </tr>
-                            <?php if (isset($price_data->driver_price) && $price_data->driver_price > 0): ?>
+                            <?php if ($mode == 1 || $mode == 3): ?>
+                                <tr>
+                                    <td>Driver and Fuel</td>
+                                    <td class="text-end">Included</td>
+                                </tr>
+                            <?php elseif (isset($price_data->driver_price) && $price_data->driver_price > 0): ?>
                                 <tr>
                                     <td>Driver and Fuel</td>
                                     <td class="text-end">Rp <?= number_format($price_data->driver_price, 0, ',', '.') ?></td>
@@ -186,8 +227,8 @@ $modeBadgeColor = ($mode == 1) ? '#17a2b8' : (($mode == 2) ? '#28a745' : '#ffc10
                                 <td class="text-end">Rp <?= number_format($price_data->service_charge ?? 0, 0, ',', '.') ?></td>
                             </tr>
                             <tr class="total">
-                                <td><strong>Total</strong></td>
-                                <td class="text-end"><strong>Rp <?= number_format($price_data->total ?? 0, 0, ',', '.') ?></strong></td>
+                                <td><strong style="color: #d63031;">Grand Total</strong></td>
+                                <td class="text-end"><strong style="color: #d63031;">Rp <?= number_format($car_info->price ?? 0, 0, ',', '.') ?></strong></td>
                             </tr>
                         </tbody>
                     </table>
@@ -199,30 +240,19 @@ $modeBadgeColor = ($mode == 1) ? '#17a2b8' : (($mode == 2) ? '#28a745' : '#ffc10
                 <div class="box_style_1">
                     <h3 class="inner">Rental Zone Area</h3>
                     <div style="padding: 10px 0;">
-                        <img src="<?= base_url() ?>rentcar/baliZone.jpeg" alt="Bali rental zone map — click to enlarge" class="img-fluid rounded" style="width:100%; margin-bottom:15px; cursor:pointer;" onclick="openZoneModal()" role="button" tabindex="0" aria-label="View full size zone map" onkeydown="if(event.key==='Enter')openZoneModal()">
-                        <h6><strong>Inside Town</strong></h6>
-                        <ul style="font-size: 13px; padding-left: 18px;">
-                            <li>Kuta</li>
-                            <li>Seminyak</li>
-                            <li>Legian</li>
-                            <li>Canggu</li>
-                            <li>Denpasar</li>
-                            <li>Sanur</li>
-                            <li>Nusa Dua</li>
-                            <li>Jimbaran</li>
-                            <li>Uluwatu</li>
-                        </ul>
-                        <hr>
-                        <h6><strong>Outside Town</strong></h6>
-                        <ul style="font-size: 13px; padding-left: 18px;">
-                            <li>Ubud</li>
-                            <li>Tanah Lot</li>
-                            <li>Bedugul</li>
-                            <li>Kintamani</li>
-                            <li>Lovina</li>
-                            <li>Amed</li>
-                            <li>Candidasa</li>
-                        </ul>
+                        <img src="<?= base_url() ?>rentcar/baliZone.webp" alt="Bali rental zone map - click to enlarge" class="img-fluid rounded" style="width:100%; margin-bottom:15px; cursor:pointer;" onclick="openZoneModal()" role="button" tabindex="0" aria-label="View full size zone map" onkeydown="if(event.key==='Enter')openZoneModal()">
+                        <h6><strong>Zona 0</strong></h6>
+                        <p style="font-size: 13px; margin-bottom: 10px;">Kuta, Legian, Seminyak, Jimbaran, Nusa Dua, Tanjung Benoa</p>
+                        <h6><strong>Zona 1</strong></h6>
+                        <p style="font-size: 13px; margin-bottom: 10px;">Denpasar, Sanur, Canggu, Uluwatu</p>
+                        <h6><strong>Zona 2</strong></h6>
+                        <p style="font-size: 13px; margin-bottom: 10px;">Mengwi, Tanah Lot, Tabanan, Gianyar, Ubud, Klungkung</p>
+                        <h6><strong>Zona 3</strong></h6>
+                        <p style="font-size: 13px; margin-bottom: 10px;">Bedugul, Bangli, Besakih, Padang Bai</p>
+                        <h6><strong>Zona 4</strong></h6>
+                        <p style="font-size: 13px; margin-bottom: 10px;">Negara, Belimbingsari, Kintamani, Kubu</p>
+                        <h6><strong>Zona 5</strong></h6>
+                        <p style="font-size: 13px; margin-bottom: 10px;">Gilimanuk, Singaraja, Lovina</p>
                     </div>
                 </div>
             </aside>
@@ -234,7 +264,7 @@ $modeBadgeColor = ($mode == 1) ? '#17a2b8' : (($mode == 2) ? '#28a745' : '#ffc10
 <div id="zoneMapModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; z-index:9999; background:rgba(0,0,0,0.75); align-items:center; justify-content:center;" onclick="closeZoneModal()" role="dialog" aria-modal="true" aria-label="Bali rental zone map">
     <div style="position:relative; max-width:90%; max-height:90%;" onclick="event.stopPropagation()">
         <button onclick="closeZoneModal()" aria-label="Close zone map" style="position:absolute; top:-12px; right:-12px; width:36px; height:36px; border-radius:50%; border:none; background:#fff; color:#333; font-size:20px; cursor:pointer; box-shadow:0 2px 8px rgba(0,0,0,0.3); display:flex; align-items:center; justify-content:center; z-index:10;">✕</button>
-        <img src="<?= base_url() ?>rentcar/baliZone.jpeg" alt="Bali rental zone map full size" style="max-width:100%; max-height:85vh; border-radius:8px; box-shadow:0 4px 20px rgba(0,0,0,0.4);">
+        <img src="<?= base_url() ?>rentcar/baliZone.webp" alt="Bali rental zone map full size" style="max-width:100%; max-height:85vh; border-radius:8px; box-shadow:0 4px 20px rgba(0,0,0,0.4);">
     </div>
 </div>
 
@@ -266,4 +296,7 @@ $modeBadgeColor = ($mode == 1) ? '#17a2b8' : (($mode == 2) ? '#28a745' : '#ffc10
     document.addEventListener('keydown', function(e) {
         if (e.key === 'Escape') closeZoneModal();
     });
+
+    console.log("Car Info API Data:", <?= json_encode($car_info) ?>);
+    console.log("Price Data API Data:", <?= json_encode($price_data) ?>);
 </script>
