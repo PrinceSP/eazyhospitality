@@ -180,7 +180,7 @@
  									<td>
  										Check in
  									</td>
- 									<td class="text-right">
+ 									<td class="text-end">
  										<?= date_format($date_1, "d F Y") ?>
  									</td>
  								</tr>
@@ -188,7 +188,7 @@
  									<td>
  										Check out
  									</td>
- 									<td class="text-right">
+ 									<td class="text-end">
  										<?= date_format($date_2, "d F Y") ?>
  									</td>
  								</tr>
@@ -196,7 +196,7 @@
  									<td>
  										Room(s)
  									</td>
- 									<td class="text-right">
+ 									<td class="text-end">
  										<?= $datapost['room_count'] ?>
  									</td>
  								</tr>
@@ -204,7 +204,7 @@
  									<td>
  										Guest(s)
  									</td>
- 									<td class="text-right">
+ 									<td class="text-end">
  										<?= $datapost['adult'] ?> Adult(s) - <?= $datapost['children'] ?> Children
  									</td>
  								</tr>
@@ -212,7 +212,7 @@
  									<td>
  										Night(s)
  									</td>
- 									<td class="text-right">
+ 									<td class="text-end">
  										<?= $jarak->d ?>
  									</td>
  								</tr>
@@ -228,7 +228,7 @@
  										<?= $datapost['room_count'] ?>x <?= $project->room_type; ?>
  										<label>(<?= $jarak->d ?> night)</label>
  									</td>
- 									<td class="text-right">
+ 									<td class="text-end">
  										<?php
 											$harga = $additional_price->price;
 											echo "RP. " . number_format((((float)$harga)), 0, ',', '.');
@@ -240,26 +240,26 @@
 									?>
  									<tr>
  										<td>Peak Season Charge</td>
- 										<td class="text-right">
+ 										<td class="text-end">
  											Rp <?= number_format((((float) $additional_price->high_season_price)), 0, ',', '.') ?>
  										</td>
  									</tr>
  									<tr>
  										<td>Deposit Charge <br />(refundable)</td>
- 										<td class="text-right">
+ 										<td class="text-end">
  											Rp <?= number_format((((float) $additional_price->deposit_charge)), 0, ',', '.') ?>
  										</td>
  									</tr>
  									<?php echo ($project->room_type == "Anagata Suite") ? '<tr>
                     <td>Upgrade Charge</td>
-                    <td class="text-right">
+                    <td class="text-end">
                         Rp ' . number_format(((float) $additional_price->upgrade_charge), 0, ',', '.') . '
                     </td>
                 </tr>' : NULL; ?>
 
  									<tr>
  										<td>Amenities Charge</td>
- 										<td class="text-right">
+ 										<td class="text-end">
  											Rp <?= number_format((((float) $additional_price->amenities_charge)), 0, ',', '.') ?>
  										</td>
  									</tr>
@@ -270,7 +270,7 @@
 												echo '
 													<tr>
 														<td>' . ucfirst(str_replace("_", " ", $charge->display)) . '</td>
-														<td class="text-right">Rp. ' . number_format(((float) $charge->price), 0, ',', '.') . '</td>
+														<td class="text-end">Rp. ' . number_format(((float) $charge->price), 0, ',', '.') . '</td>
 													</tr>
 												';
 											}
@@ -278,7 +278,7 @@
 										?>
  									<tr>
  										<td>Platform Fee</td>
- 										<td class="text-right">
+ 										<td class="text-end">
  											Rp <?= number_format((((float)$additional_price->service_charge)), 0, ',', '.') ?>
  										</td>
  									</tr>
@@ -286,7 +286,7 @@
  										<td>
  											Total Price
  										</td>
- 										<td class="text-right">
+ 										<td class="text-end">
  											Rp <?= number_format((((float)$additional_price->total)), 0, ',', '.') ?>
  										</td>
  									</tr>

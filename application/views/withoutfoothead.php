@@ -9,11 +9,11 @@
   <meta name="author" content="Prince Siachin Pasombaran">
   <title><?= $page_title ?? 'Eazy Hospitality' ?></title>
   <link rel="shortcut icon" href="<?= base_url() ?>/asset/img/singlemhi.png" type="image/x-icon">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="<?= base_url() ?>asset/css/bootstrap.min.css" rel="stylesheet">
   <link href="<?= base_url() ?>asset/css/style.css" rel="stylesheet">
   <link href="<?= base_url() ?>asset/css/vendors.css" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-  <link href="<?= base_url() ?>/asset/css/custom.css" type="text/css" rel="stylesheet">
+  <link href="<?= base_url() ?>asset/css/custom.css" type="text/css" rel="stylesheet">
   <!-- Skip navigation link for WCAG 2.4.1 -->
   <style>
     .sr-only-focusable {
@@ -43,12 +43,12 @@
   <a href="#main-content" class="sr-only-focusable">Skip to main content</a>
   <div id="main-content">
     <?= $content ?>
-  </div>
-  <?= @$js ?>
   <script src="<?= base_url() ?>asset/js/jquery-3.7.1.min.js"></script>
   <script src="<?= base_url() ?>asset/js/jquery-migrate-3.4.1.min.js"></script>
   <script src="<?= base_url() ?>asset/js/common_scripts_min.js"></script>
+  <script src="<?= base_url() ?>asset/js/bootstrap.bundle.min.js"></script>
   <script src="<?= base_url() ?>asset/js/functions.js"></script>
+  <?= @$js ?>
 </body>
 
 </html>

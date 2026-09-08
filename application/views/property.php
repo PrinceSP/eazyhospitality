@@ -47,12 +47,12 @@ $api_img = $this->config->item('api_img');
 										<p style="margin:0;padding:0;">Ticket(s) to Entrust:</p>
 										<div class="row justify-content-center">
 											<button type="button" id="decrementButton5" class="btn btn-outline-primary btn-sm">-</button>
-											<input type="number" max="<?= $installmentResult5[3] ?>" oninput="validateInput(this)" id="numberInput5" name="numberInput5" value="0" class="text-center mr-2 ml-2" style="width:25%;">
+											<input type="number" max="<?= $installmentResult5[3] ?>" oninput="validateInput(this)" id="numberInput5" name="numberInput5" value="0" class="text-center mx-2" style="width:25%;">
 											<input type="hidden" value="5" name="id_project5" />
 											<button type="button" id="incrementButton5" class="btn btn-outline-primary btn-sm">+</button>
 										</div>
 									</div>
-									<input disabled type="submit" class="btn btn-primary " data-toggle="button" value="Submit" id="tekanBenoa" />
+									<input disabled type="submit" class="btn btn-primary " data-bs-toggle="button" value="Submit" id="tekanBenoa" />
 								</form>
 							</section>
 						</div>
@@ -83,12 +83,12 @@ $api_img = $this->config->item('api_img');
 										<p style="margin:0;padding:0;">Ticket(s) to Entrust:</p>
 										<div class="row justify-content-center">
 											<button type="button" id="decrementButton4" class="btn btn-outline-primary btn-sm">-</button>
-											<input type="number" max="<?= $installmentResult4[3] ?>" oninput="validateInput(this)" id="numberInput4" name="numberInput4" value="0" class="text-center mr-2 ml-2" style="width:25%;">
+											<input type="number" max="<?= $installmentResult4[3] ?>" oninput="validateInput(this)" id="numberInput4" name="numberInput4" value="0" class="text-center mx-2" style="width:25%;">
 											<input type="hidden" value="4" name="id_project4" />
 											<button type="button" id="incrementButton4" class="btn btn-outline-primary btn-sm">+</button>
 										</div>
 									</div>
-									<input disabled type="submit" class="btn btn-primary " data-toggle="button" value="Submit" id="tekanSH" />
+									<input disabled type="submit" class="btn btn-primary " data-bs-toggle="button" value="Submit" id="tekanSH" />
 								</form>
 							</section>
 						</div>
@@ -120,12 +120,12 @@ $api_img = $this->config->item('api_img');
 										<p style="margin:0;padding:0;">Ticket(s) to Entrust:</p>
 										<div class="row justify-content-center">
 											<button type="button" id="decrementButton7" class="btn btn-outline-primary btn-sm">-</button>
-											<input type="number" max="<?= $installmentResult7[3] ?>" oninput="validateInput(this)" id="numberInput7" name="numberInput7" value="0" class="text-center mr-2 ml-2" style="width:25%;">
+											<input type="number" max="<?= $installmentResult7[3] ?>" oninput="validateInput(this)" id="numberInput7" name="numberInput7" value="0" class="text-center mx-2" style="width:25%;">
 											<input type="hidden" value="7" name="id_project7" />
 											<button type="button" id="incrementButton7" class="btn btn-outline-primary btn-sm">+</button>
 										</div>
 									</div>
-									<input disabled type="submit" class="btn btn-primary " data-toggle="button" value="Submit" id="tekanCanggu" />
+									<input disabled type="submit" class="btn btn-primary " data-bs-toggle="button" value="Submit" id="tekanCanggu" />
 								</form>
 							</section>
 						</div>

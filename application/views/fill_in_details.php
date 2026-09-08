@@ -279,27 +279,27 @@ if ($datapost['prdproj'] == 4) {
 								</tr>
 								<tr>
 									<td>Check-In</td>
-									<td class="text-right">
+									<td class="text-end">
 										<?= date_format($date_1, "d F Y") ?>
 									</td>
 								</tr>
 								<tr>
 									<td>Check-Out</td>
-									<td class="text-right">
+									<td class="text-end">
 										<?= date_format($date_2, "d F Y") ?>
 									</td>
 								</tr>
 								<tr>
 									<td>Room(s)</td>
-									<td class="text-right"> <?= $datapost['room_count'] ?></td>
+									<td class="text-end"> <?= $datapost['room_count'] ?></td>
 								</tr>
 								<tr>
 									<td>Guest(s)</td>
-									<td class="text-right"> <?= $datapost['adult'] ?> Adult(s) - <?= $datapost['children'] ?> Children </td>
+									<td class="text-end"> <?= $datapost['adult'] ?> Adult(s) - <?= $datapost['children'] ?> Children </td>
 								</tr>
 								<tr>
 									<td>Night(s)</td>
-									<td class="text-right">
+									<td class="text-end">
 										<?= $adds->night ?>
 									</td>
 								</tr>
@@ -312,7 +312,7 @@ if ($datapost['prdproj'] == 4) {
 							<tbody>
 								<tr>
 									<td><?= $datapost['room_count'] ?>x <?= $project->room_type; ?></td>
-									<td style="font-size:0.75rem" class="text-right row justify-content-end">
+									<td style="font-size:0.75rem" class="text-end row justify-content-end">
 										<?php
 										$harga = $project->price;
 										echo "Rp. " . number_format(($harga), 0, ',', '.');
@@ -321,16 +321,16 @@ if ($datapost['prdproj'] == 4) {
 								</tr>
 								<tr class="peak-season-charge">
 									<td>Peak Season Charge</td>
-									<td style="font-size:0.75rem" class="text-right row justify-content-end">Rp. <?= number_format(($project->high_season), 0, ',', '.') ?></td>
+									<td style="font-size:0.75rem" class="text-end row justify-content-end">Rp. <?= number_format(($project->high_season), 0, ',', '.') ?></td>
 								</tr>
 								<tr class="deposit">
 									<td>Deposit Charge <br />(refundable)</td>
-									<td style="font-size:0.75rem" class="text-right row justify-content-end">Rp. <?= isset($adds->deposit_charge) ? number_format($adds->deposit_charge, 0, ',', '.') : 0; ?></td>
+									<td style="font-size:0.75rem" class="text-end row justify-content-end">Rp. <?= isset($adds->deposit_charge) ? number_format($adds->deposit_charge, 0, ',', '.') : 0; ?></td>
 								</tr>
 								<?php
 								$upgradeCharge = ($project->room_type === "Anagata Suite") ? '<tr class="upgrade-charge">
                     <td>Upgrade Charge</td>
-                    <td style="font-size:0.75rem" class="text-right row justify-content-end">
+                    <td style="font-size:0.75rem" class="text-end row justify-content-end">
                         Rp.<label id="upgrade_charge" class="upgrade_charge">' .
 									(isset($adds->upgrade_charge) ? number_format($adds->upgrade_charge, 0, ',', '.') : 0) .
 									'</label>
@@ -341,7 +341,7 @@ if ($datapost['prdproj'] == 4) {
 
 								<tr class="amenities">
 									<td>Amenities Charge</td>
-									<td style="font-size:0.75rem" class="text-right row justify-content-end">Rp. <?= isset($adds->amenities_charge) ? number_format($adds->amenities_charge, 0, ',', '.') : 0; ?></td>
+									<td style="font-size:0.75rem" class="text-end row justify-content-end">Rp. <?= isset($adds->amenities_charge) ? number_format($adds->amenities_charge, 0, ',', '.') : 0; ?></td>
 								</tr>
 								<?php
 								$breakfast = isset($adds->breakfast) ? number_format($adds->breakfast, 0, ',', '.') : 0;
@@ -353,7 +353,7 @@ if ($datapost['prdproj'] == 4) {
 									echo '
                       <tr class="Breakfast col-12">
                         <td>Extra Single Bed</td>
-                        <td style="font-size:0.75rem" class="text-right row justify-content-end">
+                        <td style="font-size:0.75rem" class="text-end row justify-content-end">
                           Rp.<label id="single_bed_sh" class="single_bed_sh">
                             ' . $extra_bed_single . '
                           </label>
@@ -361,7 +361,7 @@ if ($datapost['prdproj'] == 4) {
                       </tr>
                       <tr class="Breakfast col-12">
                         <td>Upgrade to Family Suite</td>
-                        <td style="font-size:0.75rem" class="text-right row justify-content-end">
+                        <td style="font-size:0.75rem" class="text-end row justify-content-end">
                           Rp.<label id="upgrade_to_family_suite" class="upgrade_to_family_suite">
                             ' . $upgrade_to_family_suite . '
                           </label>
@@ -372,7 +372,7 @@ if ($datapost['prdproj'] == 4) {
 									echo '
                       <tr class="Breakfast col-12">
                         <td>Breakfast</td>
-                        <td style="font-size:0.75rem" class="text-right row justify-content-end">
+                        <td style="font-size:0.75rem" class="text-end row justify-content-end">
                           Rp.<label id="breakfast" class="breakfast">
                             ' . $breakfast . '
                           </label>
@@ -382,7 +382,7 @@ if ($datapost['prdproj'] == 4) {
 										echo '
                         <tr class="Single_Bed col-12">
                           <td>Extra Single Bed <br/>(Family Type Only)</td>
-                          <td style="font-size:0.75rem" class="text-right row justify-content-end">
+                          <td style="font-size:0.75rem" class="text-end row justify-content-end">
                             Rp.<label id="single_bed" class="single_bed">
                               ' . $extra_bed_single . '
                             </label>
@@ -392,7 +392,7 @@ if ($datapost['prdproj'] == 4) {
 									echo '
                       <tr class="Double_Bed col-12">
                         <td>Extra Double Bed</td>
-                        <td style="font-size:0.75rem" class="text-right row justify-content-end">
+                        <td style="font-size:0.75rem" class="text-end row justify-content-end">
                           Rp.<label id="double_bed" class="double_bed">
                             ' . $extra_double_bed . '
                           </label>
@@ -404,7 +404,7 @@ if ($datapost['prdproj'] == 4) {
 									echo '
                       <tr class="Breakfast col-12">
                         <td>Extra Single Bed</td>
-                        <td style="font-size:0.75rem" class="text-right row justify-content-end">
+                        <td style="font-size:0.75rem" class="text-end row justify-content-end">
                           Rp.<label id="single_bed" class="single_bed">
                             ' . $extra_bed_single . '
                           </label>
@@ -416,7 +416,7 @@ if ($datapost['prdproj'] == 4) {
 								?>
 								<tr class="service_charge">
 									<td>Platform Fee</td>
-									<td style="font-size:0.75rem" class="text-right row justify-content-end">Rp. <?= isset($adds->service_charge) ? number_format($adds->service_charge, 0, ',', '.') : 0; ?></td>
+									<td style="font-size:0.75rem" class="text-end row justify-content-end">Rp. <?= isset($adds->service_charge) ? number_format($adds->service_charge, 0, ',', '.') : 0; ?></td>
 								</tr>
 							</tbody>
 						</table>
@@ -443,7 +443,7 @@ if ($datapost['prdproj'] == 4) {
 			</div>
 
 			<div class="modal-footer border-0 px-4 pb-4 d-flex justify-content-around align-items-center">
-				<button type="button" class="btn btn-outline-secondary rounded-pill px-4" data-dismiss="modal">
+				<button type="button" class="btn btn-outline-secondary rounded-pill px-4" data-bs-dismiss="modal">
 					Cancel
 				</button>
 				<button id="confirmSubmitBtn" type="button" class="btn btn-primary rounded-pill px-4">

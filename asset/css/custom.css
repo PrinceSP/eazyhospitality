@@ -2442,3 +2442,55 @@ h1 {
     margin-top: 30px;
   }
 }
+
+/* ===== Bootstrap 4 to Bootstrap 5 Compatibility Shim ===== */
+.form-group {
+  margin-bottom: 1rem;
+}
+.form-row {
+  display: flex;
+  flex-wrap: wrap;
+  margin-right: -5px;
+  margin-left: -5px;
+}
+.form-row > .col,
+.form-row > [class*="col-"] {
+  padding-right: 5px;
+  padding-left: 5px;
+}
+.text-left { text-align: left !important; }
+.text-right { text-align: right !important; }
+.float-left { float: left !important; }
+.float-right { float: right !important; }
+.badge-pill { border-radius: 50rem !important; }
+.close {
+  float: right;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1;
+  color: #000;
+  text-shadow: 0 1px 0 #fff;
+  opacity: .5;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+.close:hover {
+  color: #000;
+  opacity: .75;
+}
+.btn-block {
+  display: block;
+  width: 100%;
+}
+.sr-only {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}

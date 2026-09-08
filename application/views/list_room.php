@@ -38,7 +38,7 @@ else
                  $date_2=date_create($datapost['end_date']);
                ?>
                <div class="dropdown show">
-                 <a class="btn btn-primary dropdown-toggle" href="#" role="button" id="dropdownMenuLink" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                 <a class="btn btn-primary dropdown-toggle" href="#" role="button" id="dropdownMenuLink" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                    <i class="icon-calendar"></i> <span id="checkinLabel"><?=date_format($date_1,"d-M-Y")?></span> - <span id="checkoutLabel"><?=date_format($date_2,"d-M-Y")?></span>
                    &nbsp;&nbsp;&nbsp;&nbsp;
                  </a>
@@ -61,7 +61,7 @@ else
                </div>
              </section>
              <section class="dropdown show">
-               <a class="btn btn-primary dropdown-toggle" href="#" role="button" id="dropdownMenuLink" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+               <a class="btn btn-primary dropdown-toggle" href="#" role="button" id="dropdownMenuLink" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                  <i class="icon-users"></i> <span id="adults" class="autoValue"><?=$datapost['adult']?></span> Adults, <span id="children" class="autoValue"><?=$datapost['children']?></span> Childrens, <span id="room_count" class="autoValue"><?=$datapost['room_count']?></span> Rooms
                </a>
                <div class="dropdown-menu box_style_1 col-md-12" aria-labelledby="dropdownMenuLink">
@@ -89,7 +89,7 @@ else
              <input type="hidden" name="prdproj" id="prdproj" value="<?=$datapost["prdproj"] ?>"/>
              <input type="hidden" name="prdprojnm" id="prdprojnm" value="<?=$datapost["prdprojnm"] ?>"/>
              <input type="hidden" name="prdprojloc" id="prdprojloc" value="<?=$datapost["prdprojloc"] ?>"/>
-             <input type="submit" class="btn btn-outline-primary " data-toggle="button" value="Update and Check" id="tekan" />
+             <input type="submit" class="btn btn-outline-primary " data-bs-toggle="button" value="Update and Check" id="tekan" />
            </section>
          </form>
        </div>
@@ -322,14 +322,14 @@ else
        <div class="modal-images">
         <span class="cross-stand-alone" style="z-index:9999;background-color:#fff !important;border-radius:10px;position:absolute !important;right:-20px;top-20px;"></span>
         <div class="modal-body-custom">
-         <div id="carouselExampleIndicators' . $room[$i]->id . '" class="carousel slide" data-ride="carousel">
+         <div id="carouselExampleIndicators' . $room[$i]->id . '" class="carousel slide" data-bs-ride="carousel">
           <ol class="carousel-indicators">
       ';
 
       for ($j = 0; $j < count($room[$i]->photo); $j++) {
         $active = $j == 0 ? "active" : "";
         echo '
-          <li data-target="#carouselExampleIndicators' . $room[$i]->id . '" data-slide-to="' . $j . '" class="' . $active . '"></li>
+          <li data-bs-target="#carouselExampleIndicators' . $room[$i]->id . '" data-bs-slide-to="' . $j . '" class="' . $active . '"></li>
         ';
       }
 
@@ -347,13 +347,13 @@ else
 
       echo '
             </div>
-            <a style="z-index:999;"class="carousel-control-prev" href="#carouselExampleIndicators' . $room[$i]->id . '" role="button" data-slide="prev">
+            <a style="z-index:999;"class="carousel-control-prev" href="#carouselExampleIndicators' . $room[$i]->id . '" role="button" data-bs-slide="prev">
               <span style="z-index:99;"class="carousel-control-prev-icon"></span>
-              <span style="z-index:99;"class="sr-only">Previous</span>
+              <span style="z-index:99;"class="visually-hidden sr-only">Previous</span>
             </a>
-            <a style="z-index:999;"class="carousel-control-next" href="#carouselExampleIndicators' . $room[$i]->id . '" role="button" data-slide="next">
+            <a style="z-index:999;"class="carousel-control-next" href="#carouselExampleIndicators' . $room[$i]->id . '" role="button" data-bs-slide="next">
               <span style="z-index:99;"class="carousel-control-next-icon"></span>
-              <span style="z-index:99;"class="sr-only">Next</span>
+              <span style="z-index:99;"class="visually-hidden sr-only">Next</span>
             </a>
            </div>
           </div>

@@ -22,8 +22,8 @@
       $buttons = '
         <hr>
         <div class="booking-details-content">
-          <a type="button" name="buttonReceipt" class="btn btn-primary text-light" href="'.$room->receipt.'"><i class="mr-2 bi bi-download"></i>Download Receipt </a>
-          <a type="button" name="buttonConfirmation" class="btn btn-outline-secondary text-dark" href="'.$room->confirmation.'">Booking Confirmation <i class="ml-2 bi bi-download"></i></a>
+          <a type="button" name="buttonReceipt" class="btn btn-primary text-light" href="'.$room->receipt.'"><i class="me-2 bi bi-download"></i>Download Receipt </a>
+          <a type="button" name="buttonConfirmation" class="btn btn-outline-secondary text-dark" href="'.$room->confirmation.'">Booking Confirmation <i class="ms-2 bi bi-download"></i></a>
         </div>
         <br>
       </div>';
