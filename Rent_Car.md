@@ -12,9 +12,9 @@ The Rental Car module enables users to search, view pricing, fill booking detail
 
 | Mode | Value | Driver Param | Description |
 |------|-------|-------------|-------------|
-| Airport Transfer | `mode=1` | `driver=1` | One-way transfer to/from airport with driver |
-| Rent with Driver | `mode=2` | `driver=1` | Multi-day rental including a driver |
-| Rent without Driver | `mode=3` | `driver=0` | Self-drive multi-day rental |
+| With Driver | `mode=1` | `driver=1` | Multi-day rental including a driver |
+| Without Driver | `mode=2` | `driver=0` | Self-drive multi-day rental |
+| Airport Transport | `mode=3` | `driver=1` | One-way transfer to/from airport with driver |
 
 ---
 
@@ -36,7 +36,7 @@ The Rental Car module enables users to search, view pricing, fill booking detail
 | 3 | **Missing multi-step booking flow** | Mockups show a 3-step flow (Your Information → Review → Payment); current code has a single form |
 | 4 | **No session-based state management** for car booking | Room booking uses `session->set_userdata()` pattern; car rental doesn't |
 | 5 | **`create()` skips payment method selection** | Room flow goes Search → Details → Review → Payment Methods → Payment; car goes directly to `booking_car/pay` |
-| 6 | **Missing mode-specific UI elements** | Zone selection (modes 2&3), airport location fields (mode 1), service includes/excludes lists |
+| 6 | **Missing mode-specific UI elements** | Zone selection (modes 1&2), airport location fields (mode 3), service includes/excludes lists |
 | 7 | **No Rent Policy / Cancellation Policy display** | Mockups show collapsible policy sections on display_price and step1 pages |
 | 8 | **Missing Rental Zone Area sidebar** | Mockups show a zone map + Inside Town / Outside Town info on display_price page |
 
@@ -123,7 +123,7 @@ $this->session->set_userdata('car_search_params', $params);
 **Required:**
 ```php
 $mode = $this->input->get('mode') ?? 2;
-$driver = ($mode == 3) ? 0 : 1; // Mode 3 = no driver
+$driver = ($mode == 2) ? 0 : 1; // Mode 2 = no driver
 $params = [
     'mode' => $mode,
     'date_start' => $this->input->get('date_start'),
@@ -182,14 +182,14 @@ $bookingData = [
 ### 5.1 `search_car.php` — Add Mode Selection
 
 **Add to search form (before date fields):**
-- Three mode selection buttons/tabs: "Airport Transfer" | "With Driver" | "Without Driver"
-- Hidden input `<input type="hidden" name="mode" value="2">` updated by JS on click
+- Three mode selection buttons/tabs: "With Driver" | "Without Driver" | "Airport Transport"
+- Hidden input `<input type="hidden" name="mode" value="1">` updated by JS on click
 - Mode selection should visually highlight the active option
 
 **Mode-specific field behavior:**
-- **Mode 1 (Airport):** Show "From" and "To" location fields (airport ↔ destination)
-- **Mode 2 (With Driver):** Show pick-up location fields (current behavior)
-- **Mode 3 (Without Driver):** Show pick-up location fields (same as mode 2)
+- **Mode 1 (With Driver):** Show pick-up location fields (current behavior)
+- **Mode 2 (Without Driver):** Show pick-up location fields (same as mode 1)
+- **Mode 3 (Airport):** Show "From" and "To" location fields (airport ↔ destination)
 
 ### 5.2 `car_detail.php` → Rename/Refactor to Display Price Page
 
@@ -291,19 +291,19 @@ The car rental payment should follow the **exact same pattern** as room booking:
 
 ## 7. Rent Policy by Mode
 
-### Mode 2 (With Driver)
+### Mode 1 (With Driver)
 - Rental duration per day is 12 hours
 - Overtime charged at Rp 50,000 per hour; if overtime exceeds 6 hours, a full day's charge applies
 - Driver accommodation costs Rp 150,000 per night (if vehicle and driver are used past 23:59 WITA)
 - *This addition doesn't include driver accommodation*
 
-### Mode 3 (Without Driver)
+### Mode 2 (Without Driver)
 - Rental duration per day is 24 hours
 - Overtime charged at Rp 50,000 per hour
 - If overtime exceeds 6 hours, a full day's charge applies
 - *This addition doesn't include driver accommodation*
 
-### Mode 1 (Airport Transfer)
+### Mode 3 (Airport Transport)
 - To be confirmed with backend team
 
 ---
@@ -312,10 +312,10 @@ The car rental payment should follow the **exact same pattern** as room booking:
 
 | Mode | Page | File |
 |------|------|------|
-| Airport Transfer | Search | `rentcar/airport_transfer/airport_trf_getCar.png` |
-| Airport Transfer | Display Price | `rentcar/airport_transfer/airport_trf_displayPrice.png` |
-| Airport Transfer | Step 1 | `rentcar/airport_transfer/airport_trf_step_to_booking1.png` |
-| Airport Transfer | Step 2 | `rentcar/airport_transfer/airport_trf_step_to_booking2.png` |
+| Airport Transport | Search | `rentcar/airport_transfer/airport_trf_getCar.png` |
+| Airport Transport | Display Price | `rentcar/airport_transfer/airport_trf_displayPrice.png` |
+| Airport Transport | Step 1 | `rentcar/airport_transfer/airport_trf_step_to_booking1.png` |
+| Airport Transport | Step 2 | `rentcar/airport_transfer/airport_trf_step_to_booking2.png` |
 | With Driver | Search | `rentcar/with_driver/rentcar_with_driver_getCar.png` |
 | With Driver | Display Price | `rentcar/with_driver/rentcar_with_driver_displayPrice.png` |
 | With Driver | Step 1 | `rentcar/with_driver/rentcar_without_driver_step1.png` |
@@ -366,15 +366,15 @@ The car rental payment should follow the **exact same pattern** as room booking:
 | Mode drives UI conditionals via PHP `if/switch` | Simple, server-rendered approach matching existing codebase |
 | Reuse `template.php` for all car pages | Maintains consistent header/footer/nav |
 | Single controller handles all steps | Follows existing `Cek.php` pattern where one controller owns the flow |
-| Driver param derived from mode | `mode=3` → `driver=0`; all others → `driver=1` |
+| Driver param derived from mode | `mode=2` → `driver=0`; all others → `driver=1` |
 
 ---
 
 ## 12. Open Questions (Pending Backend Confirmation)
 
-- [ ] Confirm Mode 1 (Airport Transfer) specific API parameters
+- [ ] Confirm Mode 3 (Airport Transport) specific API parameters
 - [ ] Confirm zone data source — is it returned by API or hardcoded?
-- [ ] Confirm Rent Policy content for Mode 1
+- [ ] Confirm Rent Policy content for Mode 3
 - [ ] Confirm if `booking_car/pay` accepts a `method` parameter (like room `payment/pay/mhi`)
 - [ ] Confirm the exact response structure of `booking_car/create` and `booking_car/pay`
 
@@ -404,8 +404,8 @@ Key classes:
 - `.car-card` — Individual car card with image, brand, name, specs, price, and "View Car" button
 
 Mode-specific field toggling:
-- `#searchFieldsDriver` — Shown for modes 2 & 3 (Pick-up Location, Days, Time, Date)
-- `#searchFieldsAirport` — Shown for mode 1 (From, [swap], To, Time, Date)
+- `#searchFieldsDriver` — Shown for modes 1 & 2 (Pick-up Location, Days, Time, Date)
+- `#searchFieldsAirport` — Shown for mode 3 (From, [swap], To, Time, Date)
 
 ### 13.3 Booking Step 1 (`car_booking_step1.php`) — Layout
 
@@ -449,9 +449,9 @@ Key classes:
 
 | Page | Field | Input ID | Captures |
 |------|-------|----------|----------|
-| Search | Pick-up (modes 2&3) | `pickup_name_input` | `pickup_lat`, `pickup_long` |
-| Search | Airport From (mode 1) | `airport_from_input` | `pickup_lat`, `pickup_long` |
-| Search | Airport To (mode 1) | `airport_to_input` | `pickup_detail` |
+| Search | Pick-up (modes 1&2) | `pickup_name_input` | `pickup_lat`, `pickup_long` |
+| Search | Airport From (mode 3) | `airport_from_input` | `pickup_lat`, `pickup_long` |
+| Search | Airport To (mode 3) | `airport_to_input` | `pickup_detail` |
 | Step 1 | Pick-up Location | `step1_pickup_input` | `pickup_lat`, `pickup_long` |
 | Step 1 | Drop-off Location | `step1_dropoff_input` | `dropoff_lat`, `dropoff_long` |
 
@@ -511,17 +511,17 @@ All service icons are sourced from `rentcar/svgs/`:
 | Service Item | SVG File | Section |
 |-------------|----------|---------|
 | Car | `car.svg` | Include |
-| Driver | `driver.svg` | Include / Exclude (mode 3) |
+| Driver | `driver.svg` | Include / Exclude (mode 2) |
 | Pickup location | `pickup.svg` | Include |
 | Taxes | `taxes.svg` | Include |
 | Free pickup/drop-off | `free_pickup_dropoff.svg` | Include |
 | Fuel Charges | `fuels.svg` | Exclude |
 | Parking fees | `parking.svg` | Exclude |
 | Toll fees | `toll.svg` | Exclude |
-| Driver's meals | `driver_meal.svg` | Exclude (mode 2) |
-| Overtime charges | `overtime.svg` | Exclude (mode 2) |
-| Entrance tickets | `ticket_entrance.svg` | Exclude (mode 2) |
-| Tip | `tip.svg` | Exclude (mode 2) |
+| Driver's meals | `driver_meal.svg` | Exclude (mode 1) |
+| Overtime charges | `overtime.svg` | Exclude (mode 1) |
+| Entrance tickets | `ticket_entrance.svg` | Exclude (mode 1) |
+| Tip | `tip.svg` | Exclude (mode 1) |
 
 ---
 
