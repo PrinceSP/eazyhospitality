@@ -41,14 +41,21 @@ class Car_payment extends CI_Controller {
 			"pickup_lat"          => $selected['search_params']['pickup_lat'] ?? 0,
 			"pickup_long"         => $selected['search_params']['pickup_long'] ?? 0,
 			"pickup_name"         => (!empty($details['pickup_name'])) ? $details['pickup_name'] : ((!empty($selected['search_params']['pickup_name'])) ? $selected['search_params']['pickup_name'] : '-'),
-			"pickup_detail"       => (!empty($details['pickup_detail'])) ? $details['pickup_detail'] : ((!empty($selected['search_params']['pickup_detail'])) ? $selected['search_params']['pickup_detail'] : '-'),
+			"pickup_detail"       => (!empty($details['pickup_detail'])) ? $details['pickup_detail'] : ((!empty($details['flight_details'])) ? 'Flight: ' . $details['flight_details'] : ((!empty($selected['search_params']['pickup_detail'])) ? $selected['search_params']['pickup_detail'] : '-')),
 			"dropoff_lat"         => $details['dropoff_lat'] ?? $selected['search_params']['pickup_lat'] ?? 0,
 			"dropoff_long"        => $details['dropoff_long'] ?? $selected['search_params']['pickup_long'] ?? 0,
 			"dropoff_name"        => (!empty($details['dropoff_name'])) ? $details['dropoff_name'] : '-',
 			"dropoff_detail"      => (!empty($details['dropoff_detail'])) ? $details['dropoff_detail'] : '-',
-			"notes"               => (!empty($details['notes'])) ? $details['notes'] : '-',
+			"flight_details"      => (!empty($details['flight_details'])) ? $details['flight_details'] : '',
+			"bookfor"             => (!empty($details['bookfor'])) ? $details['bookfor'] : 1,
+			"notes"               => ((!empty($details['notes'])) ? $details['notes'] : '') . ((!empty($details['flight_details'])) ? ' [Flight: ' . $details['flight_details'] . ']' : '') . ((!empty($details['bookfor']) && $details['bookfor'] == 2) ? ' [Booking for: Another person]' : ''),
 			"free_night"          => 0
 		];
+		
+		if ($selected['mode'] == 3) {
+			$bookingData['from'] = (!empty($details['from'])) ? $details['from'] : ((!empty($details['pickup_name'])) ? $details['pickup_name'] : ((!empty($selected['search_params']['from'])) ? $selected['search_params']['from'] : ((!empty($selected['search_params']['pickup_name'])) ? $selected['search_params']['pickup_name'] : '-')));
+			$bookingData['to']   = (!empty($details['to'])) ? $details['to'] : ((!empty($details['dropoff_name'])) ? $details['dropoff_name'] : ((!empty($details['pickup_detail'])) ? $details['pickup_detail'] : ((!empty($selected['search_params']['to'])) ? $selected['search_params']['to'] : ((!empty($selected['search_params']['pickup_detail'])) ? $selected['search_params']['pickup_detail'] : '-'))));
+		}
 		
 		// 1. Create Booking
 		try {

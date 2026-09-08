@@ -10,7 +10,7 @@ class Car_rental extends CI_Controller{
 
   public function index()
   {
-    $data['mode'] = $this->input->get('mode') ?? 2;
+    $data['mode'] = $this->input->get('mode') ?? 1;
     $data['google_maps_api_key'] = $this->config->item('google_maps_api_key');
     $data['js'] = '
     <script>
@@ -25,26 +25,45 @@ class Car_rental extends CI_Controller{
 
   public function search()
   {
-    $mode = $this->input->get('mode') ?? 2;
+    $mode = $this->input->get('mode') ?? 1;
+    
+    $input = $this->input->get();
+    if ($mode == 3) {
+      if (!empty($input['airport_date_start'])) {
+        $input['date_start'] = $input['airport_date_start'];
+      }
+      $input['date_end'] = $input['date_start'];
+    }
 
     $params = [
       'mode' => $mode,
-      'date_start' => $this->input->get('date_start'),
-      'date_end' => $this->input->get('date_end'),
-      'pickup_lat' => $this->input->get('pickup_lat'),
-      'pickup_long' => $this->input->get('pickup_long'),
-      'pickup_name' => $this->input->get('pickup_name'),
-      'pickup_detail' => $this->input->get('pickup_detail')
+      'date_start' => $input['date_start'],
+      'date_end' => $input['date_end'],
+      'pickup_lat' => $input['pickup_lat'] ?? '',
+      'pickup_long' => $input['pickup_long'] ?? '',
+      'pickup_name' => $input['pickup_name'] ?? '',
+      'pickup_detail' => $input['pickup_detail'] ?? ''
     ];
 
-    // Store search params in session for subsequent steps
-    $this->session->set_userdata('car_search_params', $params);
+    if ($mode == 3) {
+      $params['from'] = $input['from'] ?? $input['airport_from'] ?? $input['pickup_name'] ?? '';
+      $params['to'] = $input['to'] ?? $input['airport_to'] ?? $input['pickup_detail'] ?? '';
+      if (empty($params['pickup_name'])) $params['pickup_name'] = $params['from'];
+      if (empty($params['pickup_detail'])) $params['pickup_detail'] = $params['to'];
+    }
 
-    // Corrected: Use get_car to get the list of available vehicles
+    if (!empty($params['date_start']) && (empty($params['date_end']) || $params['date_end'] < $params['date_start'])) {
+      $days = $this->input->get('days') ?: 1;
+      $params['date_end'] = date('Y-m-d', strtotime($params['date_start'] . ' +' . ($days - 1) . ' days'));
+    }
+
+    // Store search params in session for subsequent steps
+    $this->session->set_userdata('car_search_params', $input);
+
     $response = $this->apiclient->get("booking_car/get_car", $params);
     $data['cars'] = $response->data ?? [];
     
-    $data['search_params'] = $params;
+    $data['search_params'] = $input;
     $data['mode'] = $mode;
     $data['google_maps_api_key'] = $this->config->item('google_maps_api_key');
     
@@ -62,32 +81,65 @@ class Car_rental extends CI_Controller{
 
   public function display_price($id_car)
   {
-    $mode = $this->input->get('mode') ?? 2;
-    $driver = ($mode == 3) ? 0 : 1;
+    $mode = $this->input->get('mode') ?? 1;
+    $driver = ($mode == 2) ? 0 : 1;
+    $searchParams = $this->session->userdata('car_search_params') ?? $this->input->get();
+
+    $dateStart = $this->input->get('date_start') ?? $searchParams['date_start'] ?? date('Y-m-d');
+    if ($mode == 3) {
+      $airportDate = $this->input->get('airport_date_start') ?? $searchParams['airport_date_start'] ?? null;
+      if ($airportDate) {
+          $dateStart = $airportDate;
+      }
+    }
+
+    $dateEnd = $this->input->get('date_end') ?? $searchParams['date_end'] ?? '';
+    
+    if ($mode == 3) {
+      $dateEnd = $dateStart;
+    } else {
+      if (empty($dateEnd) || $dateEnd < $dateStart) {
+        $days = $this->input->get('days') ?? $searchParams['days'] ?? 1;
+        $dateEnd = date('Y-m-d', strtotime($dateStart . ' +' . ($days - 1) . ' days'));
+      }
+    }
 
     $params = [
       'mode' => $mode,
-      'date_start' => $this->input->get('date_start'),
-      'date_end' => $this->input->get('date_end'),
+      'date_start' => $dateStart,
+      'date_end' => $dateEnd,
       'id_car' => $id_car,
       'driver' => $driver
     ];
+
+    if ($mode == 3) {
+      $params['from'] = $this->input->get('from') ?? $this->input->get('airport_from') ?? $searchParams['from'] ?? $searchParams['pickup_name'] ?? '';
+      $params['to'] = $this->input->get('to') ?? $this->input->get('airport_to') ?? $searchParams['to'] ?? $searchParams['pickup_detail'] ?? '';
+      $params['pickup_name'] = $params['from'];
+      $params['pickup_detail'] = $params['to'];
+    }
 
     // Corrected: Use display_price to get the specific price calculation for a car (backend-calculated)
     $priceResponse = $this->apiclient->get("booking_car/display_price", $params);
     $data['price_data'] = $priceResponse->data ?? null;
 
     // Fetch catalog to get car info (name, etc.)
-    $searchParams = $this->session->userdata('car_search_params') ?? $this->input->get();
-    $catalogResponse = $this->apiclient->get("booking_car/get_car", [
+    $catalogParams = [
       'mode' => $mode,
-      'date_start' => $params['date_start'],
-      'date_end' => $params['date_end'],
+      'date_start' => $dateStart,
+      'date_end' => $dateEnd,
       'pickup_lat' => $searchParams['pickup_lat'] ?? 0,
       'pickup_long' => $searchParams['pickup_long'] ?? 0,
       'pickup_name' => $searchParams['pickup_name'] ?? '',
       'pickup_detail' => $searchParams['pickup_detail'] ?? ''
-    ]);
+    ];
+    if ($mode == 3) {
+      $catalogParams['from'] = $params['from'] ?? ($searchParams['from'] ?? $searchParams['pickup_name'] ?? '');
+      $catalogParams['to'] = $params['to'] ?? ($searchParams['to'] ?? $searchParams['pickup_detail'] ?? '');
+      if (empty($catalogParams['pickup_name'])) $catalogParams['pickup_name'] = $catalogParams['from'];
+      if (empty($catalogParams['pickup_detail'])) $catalogParams['pickup_detail'] = $catalogParams['to'];
+    }
+    $catalogResponse = $this->apiclient->get("booking_car/get_car", $catalogParams);
     $cars = $catalogResponse->data ?? [];
     $data['car_info'] = null;
     if (is_array($cars)) {
@@ -100,6 +152,8 @@ class Car_rental extends CI_Controller{
     }
 
     $data['search_params'] = $this->input->get();
+    $data['search_params']['date_start'] = $dateStart;
+    $data['search_params']['date_end'] = $dateEnd;
     $data['id_car'] = $id_car;
     $data['mode'] = $mode;
     $data['driver'] = $driver;
@@ -136,7 +190,12 @@ class Car_rental extends CI_Controller{
 
     // Handle form POST (user submits step 1)
     if ($this->input->post()) {
-      $this->session->set_userdata('car_booking_details', $this->input->post());
+      $postData = $this->input->post();
+      if (($selected['mode'] ?? 1) == 3) {
+        $postData['from'] = $postData['from'] ?? $postData['pickup_name'] ?? $selected['search_params']['from'] ?? '';
+        $postData['to'] = $postData['to'] ?? $postData['dropoff_name'] ?? $postData['pickup_detail'] ?? $selected['search_params']['to'] ?? '';
+      }
+      $this->session->set_userdata('car_booking_details', $postData);
       redirect(base_url('car_rental/booking_step2'));
       return;
     }
