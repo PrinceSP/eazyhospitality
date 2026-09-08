@@ -1,17 +1,17 @@
 <?php
-  $modeLabels = [1 => 'Airport Transfer', 2 => 'Rent with Driver', 3 => 'Rent without Driver'];
-  $modeLabel = $modeLabels[$mode] ?? 'Rent with Driver';
-  $modeBadgeColor = ($mode == 1) ? '#17a2b8' : (($mode == 2) ? '#1a47c7' : '#e67e22');
-  $car_info = $selected['car_info'];
-  $price_data = $selected['price_data'];
-  $search_params = $selected['search_params'];
+$modeLabels = [1 => 'Airport Transfer', 2 => 'Rent with Driver', 3 => 'Rent without Driver'];
+$modeLabel = $modeLabels[$mode] ?? 'Rent with Driver';
+$modeBadgeColor = ($mode == 1) ? '#17a2b8' : (($mode == 2) ? '#1a47c7' : '#e67e22');
+$car_info = $selected['car_info'];
+$price_data = $selected['price_data'];
+$search_params = $selected['search_params'];
 ?>
 
 <!-- Back Button Navigation -->
 <nav class="car-booking-topbar" aria-label="Booking navigation">
   <div class="container">
-    <a href="<?= base_url('car_rental/display_price/'.($selected['id_car'] ?? '').'?'.http_build_query(array_merge($search_params, ['mode' => $mode]))) ?>" 
-       class="car-back-btn" aria-label="Go back to car details">
+    <a href="<?= base_url('car_rental/display_price/' . ($selected['id_car'] ?? '') . '?' . http_build_query(array_merge($search_params, ['mode' => $mode]))) ?>"
+      class="car-back-btn" aria-label="Go back to car details">
       <span aria-hidden="true">←</span> Back to Car Details
     </a>
   </div>
@@ -123,14 +123,18 @@
                   <div class="col-md-6">
                     <div class="booking-field">
                       <label>Time</label>
-                      <div class="row">
-                        <div class="col-6">
-                          <input type="number" class="booking-input" name="pickup_hour" min="0" max="23" value="10" style="text-align:center;">
-                        </div>
-                        <div class="col-6">
-                          <input type="number" class="booking-input" name="pickup_min" min="0" max="59" value="00" style="text-align:center;">
-                        </div>
-                      </div>
+                      <select class="booking-input" name="pickup_time" required>
+                        <?php 
+                        $selected_pickup_time = $search_params['time'] ?? '10:00';
+                        for ($h = 0; $h < 24; $h++) {
+                          for ($m = 0; $m < 60; $m += 10) {
+                            $time_str = sprintf("%02d:%02d", $h, $m);
+                            $selected = ($time_str == $selected_pickup_time) ? 'selected' : '';
+                            echo "<option value=\"$time_str\" $selected>$time_str</option>";
+                          }
+                        }
+                        ?>
+                      </select>
                     </div>
                   </div>
                 </div>
@@ -164,14 +168,18 @@
                     </div>
                     <div class="col-md-4">
                       <label><strong>Time</strong></label>
-                      <div class="row">
-                        <div class="col-6">
-                          <input type="number" class="booking-input" name="pickup_hour" min="0" max="23" value="10" style="text-align:center;">
-                        </div>
-                        <div class="col-6">
-                          <input type="number" class="booking-input" name="pickup_min" min="0" max="59" value="00" style="text-align:center;">
-                        </div>
-                      </div>
+                      <select class="booking-input" name="pickup_time" required>
+                        <?php 
+                        $selected_pickup_time = $search_params['time'] ?? '10:00';
+                        for ($h = 0; $h < 24; $h++) {
+                          for ($m = 0; $m < 60; $m += 10) {
+                            $time_str = sprintf("%02d:%02d", $h, $m);
+                            $selected = ($time_str == $selected_pickup_time) ? 'selected' : '';
+                            echo "<option value=\"$time_str\" $selected>$time_str</option>";
+                          }
+                        }
+                        ?>
+                      </select>
                     </div>
                   </div>
                 </div>
@@ -195,14 +203,18 @@
                     </div>
                     <div class="col-md-4">
                       <label><strong>Time</strong></label>
-                      <div class="row">
-                        <div class="col-6">
-                          <input type="number" class="booking-input" name="dropoff_hour" min="0" max="23" value="10" style="text-align:center;">
-                        </div>
-                        <div class="col-6">
-                          <input type="number" class="booking-input" name="dropoff_min" min="0" max="59" value="00" style="text-align:center;">
-                        </div>
-                      </div>
+                      <select class="booking-input" name="dropoff_time" required>
+                        <?php 
+                        $selected_dropoff_time = '10:00';
+                        for ($h = 0; $h < 24; $h++) {
+                          for ($m = 0; $m < 60; $m += 10) {
+                            $time_str = sprintf("%02d:%02d", $h, $m);
+                            $selected = ($time_str == $selected_dropoff_time) ? 'selected' : '';
+                            echo "<option value=\"$time_str\" $selected>$time_str</option>";
+                          }
+                        }
+                        ?>
+                      </select>
                     </div>
                   </div>
                 </div>
@@ -230,7 +242,7 @@
               <input type="hidden" name="pickup_detail" value="<?= $search_params['pickup_detail'] ?? '' ?>">
               <input type="hidden" name="dropoff_lat" value="<?= $search_params['pickup_lat'] ?? 0 ?>">
               <input type="hidden" name="dropoff_long" value="<?= $search_params['pickup_long'] ?? 0 ?>">
-              <input type="hidden" name="pickup_time" id="pickup_time_hidden" value="10:00">
+
             </div>
           </div>
 
@@ -247,28 +259,28 @@
 
           <!-- Rent Policy -->
           <div class="booking-accordion" onclick="toggleAccordion('rentPolicy')">
-            <span>Rent Policy</span>
+            <span>Rental Policy</span>
             <span class="booking-accordion-icon" id="rentPolicyIcon">▾</span>
           </div>
           <div id="rentPolicy" class="booking-accordion-body" style="display: none;">
             <?php if ($mode == 2): ?>
-            <ul>
-              <li>Rental duration per day is <strong>12 hours</strong></li>
-              <li>Overtime charged at <strong>Rp 50,000 per hour</strong></li>
-              <li>If overtime exceeds 6 hours, a full day's charge applies</li>
-              <li>Driver accommodation costs <strong>Rp 150,000 per night</strong> (if vehicle and driver are used past 23:59 WITA)</li>
-            </ul>
+              <ul>
+                <li>Rental duration per day is <strong>12 hours</strong></li>
+                <li>Overtime charged at <strong>10% of the rental fee per additional hour</strong></li>
+                <li>If overtime exceeds 6 hours, a full day's charge applies</li>
+                <li>Driver accommodation costs <strong>Rp 150,000 per night</strong> (if vehicle and driver are used past 23:59 WITA)</li>
+              </ul>
             <?php elseif ($mode == 3): ?>
-            <ul>
-              <li>Rental duration per day is <strong>24 hours</strong></li>
-              <li>Overtime charged at <strong>Rp 50,000 per hour</strong></li>
-              <li>If overtime exceeds 6 hours, a full day's charge applies</li>
-            </ul>
+              <ul>
+                <li>Rental duration per day is <strong>24 hours</strong></li>
+                <li>Overtime charged at <strong>10% of the rental fee per additional hour</strong></li>
+                <li>If overtime exceeds 6 hours, a full day's charge applies</li>
+              </ul>
             <?php else: ?>
-            <ul>
-              <li>Airport transfer service with driver</li>
-              <li>One-way transfer only</li>
-            </ul>
+              <ul>
+                <li>Airport transfer service with driver</li>
+                <li>One-way transfer only</li>
+              </ul>
             <?php endif; ?>
           </div>
 
@@ -298,8 +310,25 @@
         <aside class="col-lg-5">
           <div class="booking-summary-card">
             <div class="booking-summary-image">
-              <img src="<?= $car_info->image ?? base_url('asset/img/villa.webp') ?>" alt="<?= $car_info->car_name ?>">
-            </div>
+            <?php
+            $cardThumb = '';
+            if (isset($car_info->photo) && is_array($car_info->photo)) {
+              foreach ($car_info->photo as $img) {
+                if (preg_match('/_6\.(jpg|jpeg|png|webp)$/i', $img)) {
+                  $cardThumb = $img;
+                  break;
+                }
+              }
+              if (!$cardThumb && !empty($car_info->photo)) {
+                $cardThumb = $car_info->photo[0];
+              }
+            }
+            if (!$cardThumb) {
+              $cardThumb = $car_info->image ?? base_url('asset/img/villa.webp');
+            }
+            ?>
+            <img src="<?= $cardThumb ?>" alt="<?= $car_info->car_name ?>">
+          </div>
             <h4 class="booking-summary-name"><?= $car_info->car_name ?></h4>
             <p class="booking-summary-mode" style="color: <?= $modeBadgeColor ?>;"><?= $modeLabel ?></p>
 
@@ -325,10 +354,10 @@
             <div class="booking-summary-price-section">
               <h5 class="booking-summary-price-title">Detail Price</h5>
               <?php if (isset($price_data->driver_price) && $price_data->driver_price > 0): ?>
-              <div class="booking-summary-price-row">
-                <span>Driver Fee</span>
-                <span>Rp. <?= number_format($price_data->driver_price, 0, ',', '.') ?></span>
-              </div>
+                <div class="booking-summary-price-row">
+                  <span>Driver Fee</span>
+                  <span>Rp. <?= number_format($price_data->driver_price, 0, ',', '.') ?></span>
+                </div>
               <?php endif; ?>
               <div class="booking-summary-price-row">
                 <span>Taxes</span>
@@ -341,7 +370,7 @@
             </div>
 
             <div class="booking-summary-total">
-              <span>Grand Total</span>
+              <span>Total</span>
               <span class="booking-summary-total-price">Rp. <?= number_format($price_data->total ?? 0, 0, ',', '.') ?></span>
             </div>
           </div>
@@ -353,219 +382,226 @@
 </main>
 
 <style>
-/* ===== Step 1: Booking Form Sections (page-specific) ===== */
-.booking-section {
-  margin-bottom: 20px;
-}
-.booking-section-title {
-  font-size: 20px;
-  font-weight: 700;
-  color: #1a1a2e;
-  margin-bottom: 16px;
-}
-.booking-section-body {
-  background: #f9fafb;
-  border-radius: 10px;
-  padding: 20px;
-  border: 1px solid #eee;
-}
-.booking-field {
-  margin-bottom: 14px;
-}
-.booking-field label {
-  display: block;
-  font-size: 13px;
-  color: #555;
-  margin-bottom: 5px;
-  font-weight: 500;
-}
-.booking-input {
-  width: 100%;
-  padding: 10px 12px;
-  border: 1px solid #ddd;
-  border-radius: 6px;
-  font-size: 14px;
-  color: #222;
-  background: #fff;
-  transition: border-color 0.2s;
-  -webkit-appearance: none;
-  appearance: none;
-}
-.booking-input:focus {
-  border-color: #1a47c7;
-  outline: none;
-  box-shadow: 0 0 0 2px rgba(26, 71, 199, 0.1);
-}
-.booking-field-hint {
-  font-size: 12px;
-  color: #999;
-  margin-top: 4px;
-}
-.booking-field-icon-wrap {
-  position: relative;
-}
-.booking-field-icon {
-  position: absolute;
-  left: 10px;
-  top: 50%;
-  transform: translateY(-50%);
-  font-size: 16px;
-  font-style: normal;
-}
-.booking-input.with-icon {
-  padding-left: 34px;
-}
+  /* ===== Step 1: Booking Form Sections (page-specific) ===== */
+  .booking-section {
+    margin-bottom: 20px;
+  }
 
-/* ===== Accordion (page-specific) ===== */
-.booking-accordion {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 16px 20px;
-  background: #f9fafb;
-  border: 1px solid #eee;
-  border-radius: 8px;
-  cursor: pointer;
-  margin-bottom: 8px;
-  font-size: 15px;
-  font-weight: 600;
-  color: #333;
-  transition: background 0.2s;
-}
-.booking-accordion:hover {
-  background: #f0f2f5;
-}
-.booking-accordion-icon {
-  font-size: 16px;
-  color: #999;
-}
-.booking-accordion-body {
-  padding: 12px 20px 16px;
-  background: #fff;
-  border: 1px solid #eee;
-  border-top: none;
-  border-radius: 0 0 8px 8px;
-  margin-bottom: 8px;
-  margin-top: -9px;
-}
-.booking-accordion-body ul {
-  padding-left: 20px;
-  margin: 0;
-}
-.booking-accordion-body li {
-  padding: 4px 0;
-  font-size: 13px;
-  color: #555;
-}
+  .booking-section-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: #1a1a2e;
+    margin-bottom: 16px;
+  }
 
-/* Map preview */
-.step1-map-preview {
-  border: 1px solid #e0e0e0;
-  border-radius: 8px;
-  background: #f0f0f0;
-}
+  .booking-section-body {
+    background: #f9fafb;
+    border-radius: 10px;
+    padding: 20px;
+    border: 1px solid #eee;
+  }
+
+  .booking-field {
+    margin-bottom: 14px;
+  }
+
+  .booking-field label {
+    display: block;
+    font-size: 13px;
+    color: #555;
+    margin-bottom: 5px;
+    font-weight: 500;
+  }
+
+  .booking-input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 14px;
+    color: #222;
+    background: #fff;
+    transition: border-color 0.2s;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
+  .booking-input:focus {
+    border-color: #1a47c7;
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(26, 71, 199, 0.1);
+  }
+
+  .booking-field-hint {
+    font-size: 12px;
+    color: #999;
+    margin-top: 4px;
+  }
+
+  .booking-field-icon-wrap {
+    position: relative;
+  }
+
+  .booking-field-icon {
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 16px;
+    font-style: normal;
+  }
+
+  .booking-input.with-icon {
+    padding-left: 34px;
+  }
+
+  /* ===== Accordion (page-specific) ===== */
+  .booking-accordion {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 20px;
+    background: #f9fafb;
+    border: 1px solid #eee;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-bottom: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #333;
+    transition: background 0.2s;
+  }
+
+  .booking-accordion:hover {
+    background: #f0f2f5;
+  }
+
+  .booking-accordion-icon {
+    font-size: 16px;
+    color: #999;
+  }
+
+  .booking-accordion-body {
+    padding: 12px 20px 16px;
+    background: #fff;
+    border: 1px solid #eee;
+    border-top: none;
+    border-radius: 0 0 8px 8px;
+    margin-bottom: 8px;
+    margin-top: -9px;
+  }
+
+  .booking-accordion-body ul {
+    padding-left: 20px;
+    margin: 0;
+  }
+
+  .booking-accordion-body li {
+    padding: 4px 0;
+    font-size: 13px;
+    color: #555;
+  }
+
+  /* Map preview */
+  .step1-map-preview {
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    background: #f0f0f0;
+  }
 </style>
 
 <script>
-// WCAG-accessible accordion toggle
-function toggleAccordion(id) {
+  // WCAG-accessible accordion toggle
+  function toggleAccordion(id) {
     var el = document.getElementById(id);
     var icon = document.getElementById(id + 'Icon');
     var trigger = el.previousElementSibling;
     if (el.style.display === 'none') {
-        el.style.display = 'block';
-        icon.textContent = '▴';
-        if (trigger) trigger.setAttribute('aria-expanded', 'true');
+      el.style.display = 'block';
+      icon.textContent = '▴';
+      if (trigger) trigger.setAttribute('aria-expanded', 'true');
     } else {
-        el.style.display = 'none';
-        icon.textContent = '▾';
-        if (trigger) trigger.setAttribute('aria-expanded', 'false');
+      el.style.display = 'none';
+      icon.textContent = '▾';
+      if (trigger) trigger.setAttribute('aria-expanded', 'false');
     }
-}
+  }
 
-// Make accordions keyboard accessible
-document.querySelectorAll('.booking-accordion').forEach(function(acc) {
+  // Make accordions keyboard accessible
+  document.querySelectorAll('.booking-accordion').forEach(function(acc) {
     acc.setAttribute('tabindex', '0');
     acc.setAttribute('role', 'button');
     acc.setAttribute('aria-expanded', 'false');
     acc.addEventListener('keydown', function(e) {
-        if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            this.click();
-        }
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        this.click();
+      }
     });
-});
+  });
 
-// Combine hour/min into pickup_time hidden field before submit
-document.getElementById('step1Form').addEventListener('submit', function() {
-    var hour = document.querySelector('[name="pickup_hour"]');
-    var min = document.querySelector('[name="pickup_min"]');
-    if (hour && min) {
-        var h = String(hour.value).padStart(2, '0');
-        var m = String(min.value).padStart(2, '0');
-        document.getElementById('pickup_time_hidden').value = h + ':' + m;
-    }
-});
+
 </script>
 
 <!-- Google Maps Places Autocomplete for Step 1 -->
 <script>
-function initStep1Maps() {
+  function initStep1Maps() {
     var autocompleteOptions = {
-        types: ['establishment', 'geocode'],
-        componentRestrictions: { country: 'id' },
-        fields: ['formatted_address', 'geometry', 'name']
+      types: ['establishment', 'geocode'],
+      componentRestrictions: {
+        country: 'id'
+      },
+      fields: ['formatted_address', 'geometry', 'name']
     };
 
     // Pick-up Location
     var pickupSelect = document.querySelector('[name="pickup_name"]');
     if (pickupSelect && pickupSelect.tagName === 'SELECT') {
-        // Convert select to text input for autocomplete
-        var textInput = document.createElement('input');
-        textInput.type = 'text';
-        textInput.name = pickupSelect.name;
-        textInput.id = 'step1_pickup_input';
-        textInput.className = pickupSelect.className;
-        textInput.placeholder = 'Search location...';
-        textInput.value = pickupSelect.value;
-        textInput.required = pickupSelect.required;
-        textInput.setAttribute('autocomplete', 'off');
-        pickupSelect.parentNode.replaceChild(textInput, pickupSelect);
+      // Convert select to text input for autocomplete
+      var textInput = document.createElement('input');
+      textInput.type = 'text';
+      textInput.name = pickupSelect.name;
+      textInput.id = 'step1_pickup_input';
+      textInput.className = pickupSelect.className;
+      textInput.placeholder = 'Search location...';
+      textInput.value = pickupSelect.value;
+      textInput.required = pickupSelect.required;
+      textInput.setAttribute('autocomplete', 'off');
+      pickupSelect.parentNode.replaceChild(textInput, pickupSelect);
 
-        var pickupAC = new google.maps.places.Autocomplete(textInput, autocompleteOptions);
-        pickupAC.addListener('place_changed', function() {
-            var place = pickupAC.getPlace();
-            if (place.geometry) {
-                document.querySelector('[name="pickup_lat"]').value = place.geometry.location.lat();
-                document.querySelector('[name="pickup_long"]').value = place.geometry.location.lng();
-            }
-        });
+      var pickupAC = new google.maps.places.Autocomplete(textInput, autocompleteOptions);
+      pickupAC.addListener('place_changed', function() {
+        var place = pickupAC.getPlace();
+        if (place.geometry) {
+          document.querySelector('[name="pickup_lat"]').value = place.geometry.location.lat();
+          document.querySelector('[name="pickup_long"]').value = place.geometry.location.lng();
+        }
+      });
     }
 
     // Drop-off Location
     var dropoffSelect = document.querySelector('[name="dropoff_name"]');
     if (dropoffSelect && dropoffSelect.tagName === 'SELECT') {
-        var textInput2 = document.createElement('input');
-        textInput2.type = 'text';
-        textInput2.name = dropoffSelect.name;
-        textInput2.id = 'step1_dropoff_input';
-        textInput2.className = dropoffSelect.className;
-        textInput2.placeholder = 'Search location...';
-        textInput2.value = dropoffSelect.value;
-        textInput2.required = dropoffSelect.required;
-        textInput2.setAttribute('autocomplete', 'off');
-        dropoffSelect.parentNode.replaceChild(textInput2, dropoffSelect);
+      var textInput2 = document.createElement('input');
+      textInput2.type = 'text';
+      textInput2.name = dropoffSelect.name;
+      textInput2.id = 'step1_dropoff_input';
+      textInput2.className = dropoffSelect.className;
+      textInput2.placeholder = 'Search location...';
+      textInput2.value = dropoffSelect.value;
+      textInput2.required = dropoffSelect.required;
+      textInput2.setAttribute('autocomplete', 'off');
+      dropoffSelect.parentNode.replaceChild(textInput2, dropoffSelect);
 
-        var dropoffAC = new google.maps.places.Autocomplete(textInput2, autocompleteOptions);
-        dropoffAC.addListener('place_changed', function() {
-            var place = dropoffAC.getPlace();
-            if (place.geometry) {
-                document.querySelector('[name="dropoff_lat"]').value = place.geometry.location.lat();
-                document.querySelector('[name="dropoff_long"]').value = place.geometry.location.lng();
-            }
-        });
+      var dropoffAC = new google.maps.places.Autocomplete(textInput2, autocompleteOptions);
+      dropoffAC.addListener('place_changed', function() {
+        var place = dropoffAC.getPlace();
+        if (place.geometry) {
+          document.querySelector('[name="dropoff_lat"]').value = place.geometry.location.lat();
+          document.querySelector('[name="dropoff_long"]').value = place.geometry.location.lng();
+        }
+      });
     }
-}
+  }
 </script>
 <script src="https://maps.googleapis.com/maps/api/js?key=<?= $google_maps_api_key ?? '' ?>&libraries=places&v=weekly&callback=initStep1Maps" async defer></script>
-

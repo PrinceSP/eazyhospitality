@@ -482,17 +482,15 @@ Key classes:
 
 ---
 
-## 17. Dummy Lat/Long Placeholders
+## 17. Location Coordinates (from Google Maps Autocomplete)
 
-Until Google Maps API billing is enabled, the following dummy coordinates are used as fallback defaults:
+Latitude and longitude values are **no longer hardcoded**. They are populated exclusively from the Google Maps Places Autocomplete `place_changed` event when the user selects an exact location.
 
-| Parameter | Latitude | Longitude | Description |
-|-----------|----------|-----------|-------------|
-| `pickup_lat` / `pickup_long` | -8.743437267305424 | 115.16631225912063 | Pickup location (default) |
-| From (Airport Transfer) | -8.743437267305424 | 115.16631225912063 | Airport origin |
-| To (Airport Transfer) | -8.696335898770847 | 115.17078635222275 | Airport destination |
+- **Search form:** Hidden fields `pickup_lat` and `pickup_long` start empty and are filled when the user picks a location from the autocomplete dropdown.
+- **Form validation:** Submission is blocked with an alert if coordinates are missing, prompting the user to select a location from autocomplete suggestions.
+- **Booking Step 1:** Coordinates from the search step are carried forward via session; autocomplete on step 1 updates `pickup_lat`/`pickup_long` and `dropoff_lat`/`dropoff_long`.
 
-> **Note:** Once Google Maps billing is enabled, these will be replaced by the Places Autocomplete selection. No code changes needed — the autocomplete `place_changed` event overwrites these values.
+> **Note:** The Google Maps API key must have Places API and Maps JavaScript API enabled with billing active for autocomplete to function.
 
 ---
 

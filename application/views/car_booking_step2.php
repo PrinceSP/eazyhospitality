@@ -1,17 +1,17 @@
 <?php
-  $modeLabels = [1 => 'Airport Transfer', 2 => 'Rent with Driver', 3 => 'Rent without Driver'];
-  $modeLabel = $modeLabels[$mode] ?? 'Rent with Driver';
-  $modeBadgeColor = ($mode == 1) ? '#17a2b8' : (($mode == 2) ? '#1a47c7' : '#e67e22');
-  $car_info = $selected['car_info'];
-  $price_data = $selected['price_data'];
-  $search_params = $selected['search_params'];
+$modeLabels = [1 => 'Airport Transfer', 2 => 'Rent with Driver', 3 => 'Rent without Driver'];
+$modeLabel = $modeLabels[$mode] ?? 'Rent with Driver';
+$modeBadgeColor = ($mode == 1) ? '#17a2b8' : (($mode == 2) ? '#1a47c7' : '#e67e22');
+$car_info = $selected['car_info'];
+$price_data = $selected['price_data'];
+$search_params = $selected['search_params'];
 ?>
 
 <!-- Back Button Navigation -->
 <nav class="car-booking-topbar" aria-label="Booking navigation">
   <div class="container">
-    <a href="<?= base_url('car_rental/booking_step1') ?>" 
-       class="car-back-btn" aria-label="Go back to edit your information">
+    <a href="<?= base_url('car_rental/booking_step1') ?>"
+      class="car-back-btn" aria-label="Go back to edit your information">
       <span aria-hidden="true">←</span> Back to Your Information
     </a>
   </div>
@@ -69,7 +69,7 @@
           </div>
           <div class="review-field">
             <span class="review-label">Pick-up Time</span>
-            <span class="review-value"><?= $details['pickup_time'] ?? '10:00' ?>AM</span>
+            <span class="review-value"><?= $details['pickup_time'] ?? '10:00' ?></span>
           </div>
         </div>
 
@@ -80,21 +80,21 @@
             <span class="review-label">Drop-off Location</span>
             <span class="review-value"><?= $details['dropoff_name'] ?? '-' ?></span>
           </div>
-          <?php if (isset($details['dropoff_time']) || isset($details['dropoff_hour'])): ?>
-          <div class="review-field">
-            <span class="review-label">Drop-off Time</span>
-            <span class="review-value"><?= $details['dropoff_time'] ?? ($details['dropoff_hour'] ?? '10') . ':' . ($details['dropoff_min'] ?? '00') ?>AM</span>
-          </div>
+          <?php if (isset($details['dropoff_time'])): ?>
+            <div class="review-field">
+              <span class="review-label">Drop-off Time</span>
+              <span class="review-value"><?= $details['dropoff_time'] ?? '10:00' ?></span>
+            </div>
           <?php endif; ?>
         </div>
 
         <!-- Special Request (if provided) -->
         <?php if (!empty($details['notes'])): ?>
-        <h3 class="review-section-title">Car Rental Special Request <span style="color: #999; font-weight: 400;">(optional)</span></h3>
-        <div class="review-card">
-          <p style="margin: 0; color: #333;"><?= htmlspecialchars($details['notes']) ?></p>
-          <p style="margin: 8px 0 0; font-size: 12px; color: #777;">Free</p>
-        </div>
+          <h3 class="review-section-title">Car Rental Special Request <span style="color: #999; font-weight: 400;">(optional)</span></h3>
+          <div class="review-card">
+            <p style="margin: 0; color: #333;"><?= htmlspecialchars($details['notes']) ?></p>
+            <p style="margin: 8px 0 0; font-size: 12px; color: #777;">Free</p>
+          </div>
         <?php endif; ?>
 
         <!-- Continue to Payment Button -->
@@ -108,7 +108,24 @@
       <aside class="col-lg-5">
         <div class="booking-summary-card">
           <div class="booking-summary-image">
-            <img src="<?= $car_info->image ?? base_url('asset/img/villa.webp') ?>" alt="<?= $car_info->car_name ?>">
+            <?php
+            $cardThumb = '';
+            if (isset($car_info->photo) && is_array($car_info->photo)) {
+              foreach ($car_info->photo as $img) {
+                if (preg_match('/_6\.(jpg|jpeg|png|webp)$/i', $img)) {
+                  $cardThumb = $img;
+                  break;
+                }
+              }
+              if (!$cardThumb && !empty($car_info->photo)) {
+                $cardThumb = $car_info->photo[0];
+              }
+            }
+            if (!$cardThumb) {
+              $cardThumb = $car_info->image ?? base_url('asset/img/villa.webp');
+            }
+            ?>
+            <img src="<?= $cardThumb ?>" alt="<?= $car_info->car_name ?>">
           </div>
           <h4 class="booking-summary-name"><?= $car_info->car_name ?></h4>
           <p class="booking-summary-mode" style="color: <?= $modeBadgeColor ?>;"><?= $modeLabel ?></p>
@@ -135,10 +152,10 @@
           <div class="booking-summary-price-section">
             <h5 class="booking-summary-price-title">Detail Price</h5>
             <?php if (isset($price_data->driver_price) && $price_data->driver_price > 0): ?>
-            <div class="booking-summary-price-row">
-              <span>Driver Fee</span>
-              <span>Rp. <?= number_format($price_data->driver_price, 0, ',', '.') ?></span>
-            </div>
+              <div class="booking-summary-price-row">
+                <span>Driver Fee</span>
+                <span>Rp. <?= number_format($price_data->driver_price, 0, ',', '.') ?></span>
+              </div>
             <?php endif; ?>
             <div class="booking-summary-price-row">
               <span>Taxes</span>
@@ -151,7 +168,7 @@
           </div>
 
           <div class="booking-summary-total">
-            <span>Grand Total</span>
+            <span>Total</span>
             <span class="booking-summary-total-price">Rp. <?= number_format($price_data->total ?? 0, 0, ',', '.') ?></span>
           </div>
         </div>
@@ -162,48 +179,55 @@
 </main>
 
 <style>
-/* ===== Step 2: Review Sections (page-specific) ===== */
-body {
-  background-color: #f4f6f9;
-  font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-}
-.review-section-title {
-  font-size: 20px;
-  font-weight: 700;
-  color: #1a1a2e;
-  margin-top: 24px;
-  margin-bottom: 14px;
-}
-.review-card {
-  background: #f9fafb;
-  border-radius: 10px;
-  padding: 20px;
-  border: 1px solid #eee;
-  margin-bottom: 10px;
-}
-.review-field {
-  padding: 8px 0;
-  border-bottom: 1px solid #eee;
-}
-.review-field:last-child {
-  border-bottom: none;
-}
-.review-value-name {
-  font-size: 16px;
-  font-weight: 600;
-  color: #1a1a2e;
-}
-.review-label {
-  display: block;
-  font-size: 12px;
-  color: #1a47c7;
-  font-weight: 500;
-  margin-bottom: 2px;
-}
-.review-value {
-  display: block;
-  font-size: 15px;
-  color: #1a1a2e;
-  font-weight: 500;
-}
+  /* ===== Step 2: Review Sections (page-specific) ===== */
+  body {
+    background-color: #f4f6f9;
+    font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+
+  .review-section-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: #1a1a2e;
+    margin-top: 24px;
+    margin-bottom: 14px;
+  }
+
+  .review-card {
+    background: #f9fafb;
+    border-radius: 10px;
+    padding: 20px;
+    border: 1px solid #eee;
+    margin-bottom: 10px;
+  }
+
+  .review-field {
+    padding: 8px 0;
+    border-bottom: 1px solid #eee;
+  }
+
+  .review-field:last-child {
+    border-bottom: none;
+  }
+
+  .review-value-name {
+    font-size: 16px;
+    font-weight: 600;
+    color: #1a1a2e;
+  }
+
+  .review-label {
+    display: block;
+    font-size: 12px;
+    color: #1a47c7;
+    font-weight: 500;
+    margin-bottom: 2px;
+  }
+
+  .review-value {
+    display: block;
+    font-size: 15px;
+    color: #1a1a2e;
+    font-weight: 500;
+  }
 </style>
