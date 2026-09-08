@@ -1,7 +1,27 @@
 <?php
-$modeLabels = [1 => 'Airport Transfer', 2 => 'Rent with Driver', 3 => 'Rent without Driver'];
+// EXPERIMENTAL TOGGLE: Set to false to revert back to normal Google Maps autocomplete search for all locations.
+$experimental_lock_locations = true;
+$locked_locations_list = [
+  [
+    'name' => 'I Gusti Ngurah Rai International Airport',
+    'lat'  => '-8.748169',
+    'lng'  => '115.167172'
+  ],
+  [
+    'name' => 'Anagata Tanjung Benoa Bali',
+    'lat'  => '-8.761895',
+    'lng'  => '115.221664'
+  ],
+  [
+    'name' => 'Eazy Carwash',
+    'lat'  => '-8.670458',
+    'lng'  => '115.170425'
+  ]
+];
+
+$modeLabels = [1 => 'Rent with Driver', 2 => 'Rent without Driver', 3 => 'Airport Transfer'];
 $modeLabel = $modeLabels[$mode] ?? 'Rent with Driver';
-$modeBadgeColor = ($mode == 1) ? '#17a2b8' : (($mode == 2) ? '#1a47c7' : '#e67e22');
+$modeBadgeColor = ($mode == 1) ? '#1a47c7' : (($mode == 2) ? '#e67e22' : '#17a2b8');
 $car_info = $selected['car_info'];
 $price_data = $selected['price_data'];
 $search_params = $selected['search_params'];
@@ -49,10 +69,20 @@ $search_params = $selected['search_params'];
           <div class="booking-section">
             <h3 class="booking-section-title">Contact Details</h3>
             <div class="booking-section-body">
+              <div class="booking-field" style="margin-bottom: 20px; padding-bottom: 15px; border-bottom: 1px dashed #eee;">
+                <label style="display: block; margin-bottom: 10px; cursor: pointer; font-weight: 600; color: #1a1a2e;">
+                  <input type="radio" id="selfbook_car" name="bookfor" value="1" checked style="margin-right: 8px;">
+                  <span>I'm booking for myself</span>
+                </label>
+                <label style="display: block; cursor: pointer; font-weight: 600; color: #1a1a2e;">
+                  <input type="radio" id="otherbook_car" name="bookfor" value="2" style="margin-right: 8px;">
+                  <span>I'm booking for another person</span>
+                </label>
+              </div>
               <div class="row">
                 <div class="col-md-3">
                   <div class="booking-field">
-                    <label>Title*</label>
+                    <label>Title<span style="color: red;">*</span></label>
                     <select class="booking-input" name="title" required>
                       <option value="Mr">Mr.</option>
                       <option value="Mrs">Mrs.</option>
@@ -62,13 +92,13 @@ $search_params = $selected['search_params'];
                 </div>
                 <div class="col-md-9">
                   <div class="booking-field">
-                    <label>Fullname*</label>
+                    <label>Fullname<span style="color: red;">*</span></label>
                     <input type="text" class="booking-input" name="customer_name_guest" value="<?= $this->session->userdata('customer_name') ?? '' ?>" required>
                   </div>
                 </div>
               </div>
               <div class="booking-field">
-                <label>Email*</label>
+                <label>Email<span style="color: red;">*</span></label>
                 <input type="email" class="booking-input" name="email_guest" value="<?= $this->session->userdata('email') ?? '' ?>" required>
               </div>
               <div class="row">
@@ -88,7 +118,7 @@ $search_params = $selected['search_params'];
                 </div>
                 <div class="col-md-9">
                   <div class="booking-field">
-                    <label>Mobile number*</label>
+                    <label>Mobile number<span style="color: red;">*</span></label>
                     <input type="text" class="booking-input" name="phone_guest" value="<?= $this->session->userdata('phone_number') ?? '' ?>" required>
                   </div>
                 </div>
@@ -102,16 +132,31 @@ $search_params = $selected['search_params'];
 
           <div class="booking-section">
             <div class="booking-section-body">
-              <?php if ($mode == 1): ?>
+              <?php if ($mode == 3): ?>
                 <!-- Airport Transfer: From / To -->
+                <input type="hidden" name="from" id="step1_from_hidden" value="<?= htmlspecialchars($search_params['from'] ?? $search_params['pickup_name'] ?? '') ?>">
+                <input type="hidden" name="to" id="step1_to_hidden" value="<?= htmlspecialchars($search_params['to'] ?? $search_params['pickup_detail'] ?? '') ?>">
                 <div class="booking-field">
-                  <label><strong>Pick-up Location</strong></label>
+                  <label><strong>From (Pick-up Location)</strong></label>
                   <div class="booking-field-icon-wrap">
                     <span class="booking-field-icon">📍</span>
-                    <select class="booking-input with-icon" name="pickup_name" required>
-                      <option value="<?= $search_params['pickup_name'] ?? '' ?>"><?= $search_params['pickup_name'] ?? 'Select location' ?></option>
-                    </select>
+                    <?php if ($experimental_lock_locations): ?>
+                      <select class="booking-input with-icon experimental-location-select" name="pickup_name" data-target-lat="pickup_lat" data-target-lng="pickup_long" required>
+                        <option value="">Select location</option>
+                        <?php foreach ($locked_locations_list as $loc): ?>
+                          <option value="<?= htmlspecialchars($loc['name']) ?>" data-lat="<?= $loc['lat'] ?>" data-lng="<?= $loc['lng'] ?>" <?= (($search_params['from'] ?? $search_params['pickup_name'] ?? '') == $loc['name']) ? 'selected' : '' ?>><?= htmlspecialchars($loc['name']) ?></option>
+                        <?php endforeach; ?>
+                      </select>
+                    <?php else: ?>
+                      <select class="booking-input with-icon" name="pickup_name" required>
+                        <option value="<?= $search_params['from'] ?? $search_params['pickup_name'] ?? '' ?>"><?= $search_params['from'] ?? $search_params['pickup_name'] ?? 'Select location' ?></option>
+                      </select>
+                    <?php endif; ?>
                   </div>
+                </div>
+                <div class="booking-field" style="margin-top: 10px;">
+                  <label>Pick-up Location Details / Notes</label>
+                  <input type="text" class="booking-input" name="pickup_location_notes" placeholder="e.g. Specific lobby, terminal, or landmark details">
                 </div>
                 <div class="row">
                   <div class="col-md-6">
@@ -124,10 +169,10 @@ $search_params = $selected['search_params'];
                     <div class="booking-field">
                       <label>Time</label>
                       <select class="booking-input" name="pickup_time" required>
-                        <?php 
+                        <?php
                         $selected_pickup_time = $search_params['time'] ?? '10:00';
                         for ($h = 0; $h < 24; $h++) {
-                          for ($m = 0; $m < 60; $m += 10) {
+                          for ($m = 0; $m < 60; $m += 30) {
                             $time_str = sprintf("%02d:%02d", $h, $m);
                             $selected = ($time_str == $selected_pickup_time) ? 'selected' : '';
                             echo "<option value=\"$time_str\" $selected>$time_str</option>";
@@ -138,16 +183,38 @@ $search_params = $selected['search_params'];
                     </div>
                   </div>
                 </div>
-                <p class="booking-field-hint" style="color: #1a47c7;">**location's notes (optional)</p>
+                <p class="booking-field-hint" style="color: red;">**location's notes (optional)</p>
                 <hr>
                 <div class="booking-field">
-                  <label><strong>Drop-off Location</strong></label>
+                  <label><strong>To (Drop-off Location)</strong></label>
                   <div class="booking-field-icon-wrap">
                     <span class="booking-field-icon">📍</span>
-                    <input type="text" class="booking-input with-icon" name="dropoff_name" placeholder="Destination address" required>
+                    <?php if ($experimental_lock_locations): ?>
+                      <select class="booking-input with-icon experimental-location-select" name="dropoff_name" data-target-lat="dropoff_lat" data-target-lng="dropoff_long" required>
+                        <option value="">Select location</option>
+                        <?php foreach ($locked_locations_list as $loc): ?>
+                          <option value="<?= htmlspecialchars($loc['name']) ?>" data-lat="<?= $loc['lat'] ?>" data-lng="<?= $loc['lng'] ?>" <?= (($search_params['to'] ?? $search_params['pickup_detail'] ?? '') == $loc['name']) ? 'selected' : '' ?>><?= htmlspecialchars($loc['name']) ?></option>
+                        <?php endforeach; ?>
+                      </select>
+                    <?php else: ?>
+                      <input type="text" class="booking-input with-icon" name="dropoff_name" placeholder="Destination address" value="<?= htmlspecialchars($search_params['to'] ?? $search_params['pickup_detail'] ?? '') ?>" required>
+                    <?php endif; ?>
                   </div>
                 </div>
-                <p class="booking-field-hint" style="color: #1a47c7;">**location's notes (optional)</p>
+                <div class="booking-field" style="margin-top: 10px;">
+                  <label>Drop-off Location Details / Notes</label>
+                  <input type="text" class="booking-input" name="dropoff_location_notes" placeholder="e.g. Specific address, hotel lobby, or villa name">
+                </div>
+                <p class="booking-field-hint" style="color: red;">**location's notes (optional)</p>
+                <hr>
+                <div class="booking-field">
+                  <label><strong>Flight Details</strong></label>
+                  <div class="booking-field-icon-wrap">
+                    <span class="booking-field-icon">✈️</span>
+                    <input type="text" class="booking-input with-icon" name="flight_details" placeholder="e.g. Flight GA-402 arriving at 14:30" required>
+                  </div>
+                </div>
+                <p class="booking-field-hint" style="color: red;">**flight number and arrival/departure schedule</p>
 
               <?php else: ?>
                 <!-- With/Without Driver: Pick-up & Drop-off -->
@@ -157,22 +224,31 @@ $search_params = $selected['search_params'];
                       <label><strong>Pick-up Location</strong></label>
                       <div class="booking-field-icon-wrap">
                         <span class="booking-field-icon">📍</span>
-                        <select class="booking-input with-icon" name="pickup_name" required>
-                          <option value="<?= $search_params['pickup_name'] ?? '' ?>"><?= $search_params['pickup_name'] ?? 'Select location' ?></option>
-                          <option value="Ubud Monkey Forest">Ubud Monkey Forest</option>
-                          <option value="Seminyak Beach">Seminyak Beach</option>
-                          <option value="Kuta Beach">Kuta Beach</option>
-                          <option value="Ngurah Rai Airport">Ngurah Rai Airport</option>
-                        </select>
+                        <?php if ($experimental_lock_locations): ?>
+                          <select class="booking-input with-icon experimental-location-select" name="pickup_name" data-target-lat="pickup_lat" data-target-lng="pickup_long" required>
+                            <option value="">Select location</option>
+                            <?php foreach ($locked_locations_list as $loc): ?>
+                              <option value="<?= htmlspecialchars($loc['name']) ?>" data-lat="<?= $loc['lat'] ?>" data-lng="<?= $loc['lng'] ?>" <?= (($search_params['pickup_name'] ?? '') == $loc['name']) ? 'selected' : '' ?>><?= htmlspecialchars($loc['name']) ?></option>
+                            <?php endforeach; ?>
+                          </select>
+                        <?php else: ?>
+                          <select class="booking-input with-icon" name="pickup_name" required>
+                            <option value="<?= $search_params['pickup_name'] ?? '' ?>"><?= $search_params['pickup_name'] ?? 'Select location' ?></option>
+                            <option value="Ubud Monkey Forest">Ubud Monkey Forest</option>
+                            <option value="Seminyak Beach">Seminyak Beach</option>
+                            <option value="Kuta Beach">Kuta Beach</option>
+                            <option value="Ngurah Rai Airport">Ngurah Rai Airport</option>
+                          </select>
+                        <?php endif; ?>
                       </div>
                     </div>
                     <div class="col-md-4">
                       <label><strong>Time</strong></label>
                       <select class="booking-input" name="pickup_time" required>
-                        <?php 
+                        <?php
                         $selected_pickup_time = $search_params['time'] ?? '10:00';
                         for ($h = 0; $h < 24; $h++) {
-                          for ($m = 0; $m < 60; $m += 10) {
+                          for ($m = 0; $m < 60; $m += 30) {
                             $time_str = sprintf("%02d:%02d", $h, $m);
                             $selected = ($time_str == $selected_pickup_time) ? 'selected' : '';
                             echo "<option value=\"$time_str\" $selected>$time_str</option>";
@@ -183,7 +259,11 @@ $search_params = $selected['search_params'];
                     </div>
                   </div>
                 </div>
-                <p class="booking-field-hint" style="color: #1a47c7;">**location's notes (optional)</p>
+                <div class="booking-field" style="margin-top: 10px;">
+                  <label>Pick-up Location Details / Notes</label>
+                  <input type="text" class="booking-input" name="pickup_location_notes" placeholder="e.g. Specific lobby, hotel name, or landmark details">
+                </div>
+                <p class="booking-field-hint" style="color: red;">**location's notes (optional)</p>
 
                 <hr>
 
@@ -193,21 +273,30 @@ $search_params = $selected['search_params'];
                       <label><strong>Drop-off Location</strong></label>
                       <div class="booking-field-icon-wrap">
                         <span class="booking-field-icon">📍</span>
-                        <select class="booking-input with-icon" name="dropoff_name" required>
-                          <option value="<?= $search_params['pickup_name'] ?? '' ?>"><?= $search_params['pickup_name'] ?? 'Select location' ?></option>
-                          <option value="Springhill Villas & Resort">Springhill Villas & Resort</option>
-                          <option value="Ubud Monkey Forest">Ubud Monkey Forest</option>
-                          <option value="Ngurah Rai Airport">Ngurah Rai Airport</option>
-                        </select>
+                        <?php if ($experimental_lock_locations): ?>
+                          <select class="booking-input with-icon experimental-location-select" name="dropoff_name" data-target-lat="dropoff_lat" data-target-lng="dropoff_long" required>
+                            <option value="">Select location</option>
+                            <?php foreach ($locked_locations_list as $loc): ?>
+                              <option value="<?= htmlspecialchars($loc['name']) ?>" data-lat="<?= $loc['lat'] ?>" data-lng="<?= $loc['lng'] ?>"><?= htmlspecialchars($loc['name']) ?></option>
+                            <?php endforeach; ?>
+                          </select>
+                        <?php else: ?>
+                          <select class="booking-input with-icon" name="dropoff_name" required>
+                            <option value="<?= $search_params['pickup_name'] ?? '' ?>"><?= $search_params['pickup_name'] ?? 'Select location' ?></option>
+                            <option value="Springhill Villas & Resort">Springhill Villas & Resort</option>
+                            <option value="Ubud Monkey Forest">Ubud Monkey Forest</option>
+                            <option value="Ngurah Rai Airport">Ngurah Rai Airport</option>
+                          </select>
+                        <?php endif; ?>
                       </div>
                     </div>
                     <div class="col-md-4">
                       <label><strong>Time</strong></label>
                       <select class="booking-input" name="dropoff_time" required>
-                        <?php 
+                        <?php
                         $selected_dropoff_time = '10:00';
                         for ($h = 0; $h < 24; $h++) {
-                          for ($m = 0; $m < 60; $m += 10) {
+                          for ($m = 0; $m < 60; $m += 30) {
                             $time_str = sprintf("%02d:%02d", $h, $m);
                             $selected = ($time_str == $selected_dropoff_time) ? 'selected' : '';
                             echo "<option value=\"$time_str\" $selected>$time_str</option>";
@@ -218,7 +307,11 @@ $search_params = $selected['search_params'];
                     </div>
                   </div>
                 </div>
-                <p class="booking-field-hint" style="color: #1a47c7;">**location's notes (optional)</p>
+                <div class="booking-field" style="margin-top: 10px;">
+                  <label>Drop-off Location Details / Notes</label>
+                  <input type="text" class="booking-input" name="dropoff_location_notes" placeholder="e.g. Specific address, hotel lobby, or villa name">
+                </div>
+                <p class="booking-field-hint" style="color: red;">**location's notes (optional)</p>
 
                 <hr>
 
@@ -226,17 +319,16 @@ $search_params = $selected['search_params'];
                   <label><strong>Zone Location</strong></label>
                   <div class="booking-field-icon-wrap">
                     <span class="booking-field-icon">📍</span>
-                    <select class="booking-input with-icon" name="zone">
-                      <option value="zone_1">Zone 1</option>
-                      <option value="zone_2">Zone 2</option>
-                      <option value="inside_town">Inside Town</option>
-                      <option value="outside_town">Outside Town</option>
+                    <select class="booking-input with-icon" disabled style="background-color: #e9ecef; cursor: not-allowed; color: #495057; font-weight: 600;">
+                      <option value="Zone 0" selected>Zone 0</option>
                     </select>
+                    <input type="hidden" name="zone" value="Zone 0">
                   </div>
                 </div>
               <?php endif; ?>
 
               <!-- Hidden fields for coordinates -->
+              <input type="hidden" id="step1_date_start" value="<?= $search_params['date_start'] ?? date('Y-m-d') ?>">
               <input type="hidden" name="pickup_lat" value="<?= $search_params['pickup_lat'] ?? 0 ?>">
               <input type="hidden" name="pickup_long" value="<?= $search_params['pickup_long'] ?? 0 ?>">
               <input type="hidden" name="pickup_detail" value="<?= $search_params['pickup_detail'] ?? '' ?>">
@@ -263,18 +355,20 @@ $search_params = $selected['search_params'];
             <span class="booking-accordion-icon" id="rentPolicyIcon">▾</span>
           </div>
           <div id="rentPolicy" class="booking-accordion-body" style="display: none;">
-            <?php if ($mode == 2): ?>
+            <?php if ($mode == 1): ?>
               <ul>
                 <li>Rental duration per day is <strong>12 hours</strong></li>
                 <li>Overtime charged at <strong>10% of the rental fee per additional hour</strong></li>
                 <li>If overtime exceeds 6 hours, a full day's charge applies</li>
                 <li>Driver accommodation costs <strong>Rp 150,000 per night</strong> (if vehicle and driver are used past 23:59 WITA)</li>
+                <li>Additional Pick-up and Drop-off Fee (Outside Zone 0)</li>
               </ul>
-            <?php elseif ($mode == 3): ?>
+            <?php elseif ($mode == 2): ?>
               <ul>
                 <li>Rental duration per day is <strong>24 hours</strong></li>
                 <li>Overtime charged at <strong>10% of the rental fee per additional hour</strong></li>
                 <li>If overtime exceeds 6 hours, a full day's charge applies</li>
+                <li>The vehicle must be returned with the same fuel level as provided at pickup. Refueling charges may apply if the fuel level is lower upon return.</li>
               </ul>
             <?php else: ?>
               <ul>
@@ -310,25 +404,25 @@ $search_params = $selected['search_params'];
         <aside class="col-lg-5">
           <div class="booking-summary-card">
             <div class="booking-summary-image">
-            <?php
-            $cardThumb = '';
-            if (isset($car_info->photo) && is_array($car_info->photo)) {
-              foreach ($car_info->photo as $img) {
-                if (preg_match('/_6\.(jpg|jpeg|png|webp)$/i', $img)) {
-                  $cardThumb = $img;
-                  break;
+              <?php
+              $cardThumb = '';
+              if (isset($car_info->photo) && is_array($car_info->photo)) {
+                foreach ($car_info->photo as $img) {
+                  if (preg_match('/_6\.(jpg|jpeg|png|webp)$/i', $img)) {
+                    $cardThumb = $img;
+                    break;
+                  }
+                }
+                if (!$cardThumb && !empty($car_info->photo)) {
+                  $cardThumb = $car_info->photo[0];
                 }
               }
-              if (!$cardThumb && !empty($car_info->photo)) {
-                $cardThumb = $car_info->photo[0];
+              if (!$cardThumb) {
+                $cardThumb = $car_info->image ?? base_url('asset/img/villa.webp');
               }
-            }
-            if (!$cardThumb) {
-              $cardThumb = $car_info->image ?? base_url('asset/img/villa.webp');
-            }
-            ?>
-            <img src="<?= $cardThumb ?>" alt="<?= $car_info->car_name ?>">
-          </div>
+              ?>
+              <img src="<?= $cardThumb ?>" alt="<?= $car_info->car_name ?>">
+            </div>
             <h4 class="booking-summary-name"><?= $car_info->car_name ?></h4>
             <p class="booking-summary-mode" style="color: <?= $modeBadgeColor ?>;"><?= $modeLabel ?></p>
 
@@ -347,15 +441,25 @@ $search_params = $selected['search_params'];
               <h5 class="booking-summary-price-title">Detail Price</h5>
               <div class="booking-summary-price-row">
                 <span><?= $price_data->night ?? 1 ?> days x 1 unit</span>
-                <span>Rp. <?= number_format($price_data->price ?? 0, 0, ',', '.') ?></span>
+                <span>
+                  <?php if (isset($car_info->base_price) && $car_info->base_price > ($car_info->price ?? 0) && $this->session->userdata('token') != ""): ?>
+                <span style="text-decoration: line-through; color: #777; font-size: 0.9em; margin-right: 5px;">Rp <?= number_format($car_info->base_price * ($price_data->night ?? 1), 0, ',', '.') ?></span><br>
+              <?php endif; ?>
+                Rp <?= number_format($car_info->price ?? 0, 0, ',', '.') ?>
+                </span>
               </div>
             </div>
 
             <div class="booking-summary-price-section">
               <h5 class="booking-summary-price-title">Detail Price</h5>
-              <?php if (isset($price_data->driver_price) && $price_data->driver_price > 0): ?>
+              <?php if ($mode == 1 || $mode == 3): ?>
                 <div class="booking-summary-price-row">
-                  <span>Driver Fee</span>
+                  <span>Driver and Fuel</span>
+                  <span>Included</span>
+                </div>
+              <?php elseif (isset($price_data->driver_price) && $price_data->driver_price > 0): ?>
+                <div class="booking-summary-price-row">
+                  <span>Driver and Fuel</span>
                   <span>Rp. <?= number_format($price_data->driver_price, 0, ',', '.') ?></span>
                 </div>
               <?php endif; ?>
@@ -370,7 +474,7 @@ $search_params = $selected['search_params'];
             </div>
 
             <div class="booking-summary-total">
-              <span>Total</span>
+              <span>Grand Total</span>
               <span class="booking-summary-total-price">Rp. <?= number_format($price_data->total ?? 0, 0, ',', '.') ?></span>
             </div>
           </div>
@@ -430,6 +534,11 @@ $search_params = $selected['search_params'];
     border-color: #1a47c7;
     outline: none;
     box-shadow: 0 0 0 2px rgba(26, 71, 199, 0.1);
+  }
+
+  select.booking-input {
+    -webkit-appearance: auto;
+    appearance: auto;
   }
 
   .booking-field-hint {
@@ -539,13 +648,16 @@ $search_params = $selected['search_params'];
       }
     });
   });
-
-
 </script>
 
 <!-- Google Maps Places Autocomplete for Step 1 -->
 <script>
+  window.EXPERIMENTAL_LOCK_LOCATIONS = <?= $experimental_lock_locations ? 'true' : 'false' ?>;
+
   function initStep1Maps() {
+    if (window.EXPERIMENTAL_LOCK_LOCATIONS) {
+      return; // Skip replacing selects with Google Maps Autocomplete inputs when locations are locked
+    }
     var autocompleteOptions = {
       types: ['establishment', 'geocode'],
       componentRestrictions: {
@@ -603,5 +715,130 @@ $search_params = $selected['search_params'];
       });
     }
   }
+
+  document.addEventListener('DOMContentLoaded', function() {
+    if (window.EXPERIMENTAL_LOCK_LOCATIONS) {
+      document.querySelectorAll('.experimental-location-select').forEach(function(sel) {
+        function updateCoords() {
+          var opt = sel.options[sel.selectedIndex];
+          if (opt && opt.getAttribute('data-lat') && opt.getAttribute('data-lng')) {
+            var latField = document.querySelector('[name="' + sel.getAttribute('data-target-lat') + '"]');
+            var lngField = document.querySelector('[name="' + sel.getAttribute('data-target-lng') + '"]');
+            if (latField) latField.value = opt.getAttribute('data-lat');
+            if (lngField) lngField.value = opt.getAttribute('data-lng');
+          }
+        }
+        sel.addEventListener('change', updateCoords);
+        if (sel.value) updateCoords();
+      });
+    }
+
+    var selfBook = document.getElementById('selfbook_car');
+    var otherBook = document.getElementById('otherbook_car');
+    var nameInput = document.querySelector('input[name="customer_name_guest"]');
+    var emailInput = document.querySelector('input[name="email_guest"]');
+    var phoneInput = document.querySelector('input[name="phone_guest"]');
+    var defaultName = <?= json_encode($this->session->userdata('customer_name') ?? '') ?>;
+    var defaultEmail = <?= json_encode($this->session->userdata('email') ?? '') ?>;
+    var defaultPhone = <?= json_encode($this->session->userdata('phone_number') ?? '') ?>;
+    if (selfBook && otherBook) {
+      selfBook.addEventListener('change', function() {
+        if (this.checked && nameInput) {
+          nameInput.value = defaultName;
+          emailInput.value = defaultEmail;
+          phoneInput.value = defaultPhone;
+        }
+      });
+      otherBook.addEventListener('change', function() {
+        if (this.checked && nameInput) {
+          nameInput.value = '';
+          emailInput.value = '';
+          phoneInput.value = '';
+          nameInput.focus();
+        }
+      });
+    }
+
+    // 24-hour validation for step 1
+    function checkStep1TooClose() {
+      var timeEl = document.querySelector('select[name="pickup_time"]');
+      var dateEl = document.querySelector('input[name="pickup_date"]') || document.getElementById('step1_date_start');
+      if (!timeEl || !dateEl) return false;
+      var dateStr = dateEl.value;
+      var timeStr = timeEl.value;
+      if (!dateStr || !timeStr) return false;
+      var parts = dateStr.split('-');
+      var tParts = timeStr.split(':');
+      if (parts.length !== 3 || tParts.length !== 2) return false;
+      var pickupDate = new Date(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, parseInt(parts[2], 10), parseInt(tParts[0], 10), parseInt(tParts[1], 10), 0);
+      var now = new Date();
+      return ((pickupDate.getTime() - now.getTime()) < 24 * 60 * 60 * 1000);
+    }
+
+    var step1Form = document.getElementById('step1Form');
+    if (step1Form) {
+      step1Form.addEventListener('submit', function(e) {
+        if (checkStep1TooClose()) {
+          e.preventDefault();
+          var dlg = document.getElementById('pickupCloseDialog');
+          if (dlg) {
+            dlg.style.display = 'flex';
+            var modBtn = document.getElementById('modifySearchBtn');
+            if (modBtn) modBtn.focus();
+          }
+          return false;
+        }
+        var modeVal = <?= json_encode((int)$mode) ?>;
+        if (modeVal === 3) {
+          var pickupEl = step1Form.querySelector('[name="pickup_name"]');
+          var dropoffEl = step1Form.querySelector('[name="dropoff_name"]');
+          var fromHidden = step1Form.querySelector('#step1_from_hidden');
+          var toHidden = step1Form.querySelector('#step1_to_hidden');
+          if (pickupEl && fromHidden) fromHidden.value = pickupEl.value;
+          if (dropoffEl && toHidden) toHidden.value = dropoffEl.value;
+        }
+      });
+    }
+
+    var pickupTimeSelect = document.querySelector('select[name="pickup_time"]');
+    if (pickupTimeSelect) {
+      pickupTimeSelect.addEventListener('change', function() {
+        if (checkStep1TooClose()) {
+          var dlg = document.getElementById('pickupCloseDialog');
+          if (dlg) {
+            dlg.style.display = 'flex';
+            var modBtn = document.getElementById('modifySearchBtn');
+            if (modBtn) modBtn.focus();
+          }
+        }
+      });
+    }
+
+    var modBtn = document.getElementById('modifySearchBtn');
+    if (modBtn) {
+      modBtn.addEventListener('click', function() {
+        var dlg = document.getElementById('pickupCloseDialog');
+        if (dlg) dlg.style.display = 'none';
+        if (pickupTimeSelect) pickupTimeSelect.focus();
+      });
+    }
+  });
 </script>
+
+<!-- 24-Hour Pickup Dialog Modal -->
+<div id="pickupCloseDialog" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; z-index:99999; background:rgba(26, 26, 46, 0.75); backdrop-filter: blur(4px); align-items:center; justify-content:center;" role="dialog" aria-modal="true" aria-labelledby="dialogTitle" aria-describedby="dialogBody">
+  <div style="background:#fff; border-radius:16px; max-width:480px; width:90%; padding:30px; box-shadow:0 20px 40px rgba(0,0,0,0.2); text-align:center; position:relative;">
+    <div style="width:64px; height:64px; background:#ffeaa7; color:#d63031; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:32px; margin:0 auto 18px;">⚠️</div>
+    <h3 id="dialogTitle" style="font-size:20px; font-weight:700; color:#1a1a2e; margin-bottom:12px;">Sorry, Your Pickup Time Is Too Close</h3>
+    <p id="dialogBody" style="font-size:15px; color:#555; line-height:1.6; margin-bottom:24px;">To ensure vehicle availability and service preparation, bookings must be made at least 24 hours before pickup. For urgent requests, please contact Eazy Rental Admin.</p>
+    <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+      <a href="https://api.whatsapp.com/send?phone=+6281139617176&text=Hello,%20I%20need%20urgent%20assistance%20for%20a%20car%20rental%20booking%20within%2024%20hours" target="_blank" class="car-continue-btn" style="background:#25D366; border:none; color:#fff; text-decoration:none; padding:12px 24px; border-radius:8px; font-weight:600; display:inline-flex; align-items:center; gap:8px;">
+        <span>💬</span> Contact Admin
+      </a>
+      <button type="button" id="modifySearchBtn" class="car-continue-btn" style="background:#1a47c7; border:none; color:#fff; padding:12px 24px; border-radius:8px; font-weight:600; cursor:pointer;">
+        Modify Search
+      </button>
+    </div>
+  </div>
+</div>
 <script src="https://maps.googleapis.com/maps/api/js?key=<?= $google_maps_api_key ?? '' ?>&libraries=places&v=weekly&callback=initStep1Maps" async defer></script>
