@@ -1,10 +1,10 @@
 <?php
-  $selected = $payment['selected'];
-  $details  = $payment['details'];
-  $car_info = $selected['car_info'];
-  $price_data = $selected['price_data'];
-  $modeLabels = [1 => 'Airport Transfer', 2 => 'Rent with Driver', 3 => 'Rent without Driver'];
-  $modeLabel = $modeLabels[$selected['mode']] ?? 'Rent with Driver';
+$selected = $payment['selected'];
+$details  = $payment['details'];
+$car_info = $selected['car_info'];
+$price_data = $selected['price_data'];
+$modeLabels = [1 => 'Rent with Driver', 2 => 'Rent without Driver', 3 => 'Airport Transfer'];
+$modeLabel = $modeLabels[$selected['mode']] ?? 'Rent with Driver';
 ?>
 
 <!-- Step Progress Bar -->
@@ -34,18 +34,22 @@
       background-color: #f4f6f9;
       font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     }
+
     .payment-container {
       margin-top: 40px;
       margin-bottom: 60px;
     }
+
     .card {
       border-radius: 12px;
       border: none;
       box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
     }
+
     .card h5 {
       font-weight: 600;
     }
+
     .method-option {
       cursor: pointer;
       border: 1px solid #dee2e6;
@@ -54,26 +58,32 @@
       transition: all 0.2s ease-in-out;
       margin-bottom: 12px;
     }
+
     .method-option:hover {
       border-color: #007bff;
       background-color: #f0f7ff;
     }
+
     .method-option.active {
       border-color: #007bff;
       background-color: #e7f1ff;
     }
+
     .method-option input {
       margin-right: 10px;
     }
+
     .bank-dropdown {
       display: none;
       margin-top: 15px;
     }
+
     .bank-logos {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 12px;
     }
+
     .bank-logo {
       border: 1px solid #dee2e6;
       border-radius: 8px;
@@ -83,18 +93,22 @@
       background: #fff;
       transition: all 0.2s ease;
     }
+
     .bank-logo:hover {
       border-color: #007bff;
       background: #f0f7ff;
     }
+
     .bank-logo.active {
       border-color: #007bff;
       background: #e7f1ff;
     }
+
     .bank-logo img {
       max-width: 80px;
       height: auto;
     }
+
     .price-item {
       display: flex;
       justify-content: space-between;
@@ -103,22 +117,26 @@
       color: #333;
       border-bottom: 1px dashed #e5e5e5;
     }
+
     .price-item:last-child {
       border-bottom: none;
     }
+
     .price-total {
       font-weight: 700;
       font-size: 1.15rem;
       margin-top: 15px;
       border-top: 2px solid #dee2e6;
       padding-top: 12px;
-      color: #000;
+      color: #d63031;
     }
+
     #proceedBtn {
       font-weight: 600;
       padding: 12px;
       border-radius: 8px;
     }
+
     input[name='paymentMethod'] {
       -webkit-appearance: none;
       appearance: none;
@@ -201,10 +219,10 @@
               <span>Rp <?= number_format($price_data->price ?? 0, 0, ',', '.') ?></span>
             </div>
             <?php if (isset($price_data->driver_price) && $price_data->driver_price > 0): ?>
-            <div class="price-item">
-              <span>Driver Fee</span>
-              <span>Rp <?= number_format($price_data->driver_price, 0, ',', '.') ?></span>
-            </div>
+              <div class="price-item">
+                <span>Driver and Fuel</span>
+                <span>Rp <?= number_format($price_data->driver_price, 0, ',', '.') ?></span>
+              </div>
             <?php endif; ?>
             <div class="price-item">
               <span>Taxes</span>
@@ -219,8 +237,8 @@
               <span id="admissionFee">Rp 0</span>
             </div>
             <div class="price-item price-total">
-              <span>Total Price</span>
-              <span id="totalPrice">Rp <?= number_format($price_data->total ?? 0, 0, ',', '.') ?></span>
+              <span style="color: #d63031;">Grand Total</span>
+              <span id="totalPrice" style="color: #d63031;">Rp <?= number_format($price_data->total ?? 0, 0, ',', '.') ?></span>
             </div>
           </div>
         </div>
@@ -260,7 +278,9 @@
 
     options.forEach(function(option) {
       option.addEventListener('click', function() {
-        options.forEach(function(o) { o.classList.remove('active'); });
+        options.forEach(function(o) {
+          o.classList.remove('active');
+        });
         option.classList.add('active');
 
         var input = option.querySelector('input');
@@ -292,7 +312,9 @@
 
     function selectBank(bank, el) {
       selectedBank = bank;
-      document.querySelectorAll(".bank-logo").forEach(function(b) { b.classList.remove("active"); });
+      document.querySelectorAll(".bank-logo").forEach(function(b) {
+        b.classList.remove("active");
+      });
       el.classList.add("active");
     }
   </script>
