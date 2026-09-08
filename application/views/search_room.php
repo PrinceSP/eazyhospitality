@@ -26,7 +26,7 @@ if($project->id == 4)
 				<p>Kids Play Area</p>
 			</li>
 			<li>
-				<img src="'.base_url().'asset/facilities/breakfast.png" alt="Breakfast" />
+				<img src="'.base_url().'asset/img/icons/BREAKFAST.png" alt="Breakfast" />
 				<p>Breakfast</p>
 			</li>
 			<li>
@@ -38,7 +38,7 @@ if($project->id == 4)
 				<p>No Vaping</p>
 			</li>
 			<li>
-				<img src="'.base_url().'asset/facilities/bathtub.png" alt="Pool" />
+				<img src="'.base_url().'asset/img/icons/BATHTUB.png" alt="Bathtub" />
 				<p>Bathtub</p>
 			</li>
 			<li>
