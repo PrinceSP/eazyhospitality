@@ -1,7 +1,7 @@
 <?php
 defined('BASEPATH') or exit('No direct script access allowed');
 
-class Tac extends CI_Controller
+class Tac extends MY_Controller
 {
 	public function index()
 	{

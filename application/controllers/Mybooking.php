@@ -1,7 +1,7 @@
 <?php
 defined('BASEPATH') OR exit('No direct script access allowed');
 
-class Mybooking extends CI_Controller {
+class Mybooking extends MY_Controller {
 
 	public function index()
 	{

@@ -1,7 +1,7 @@
 <?php
 defined('BASEPATH') or exit('No direct script access allowed');
 
-class Payment_methods extends CI_Controller
+class Payment_methods extends MY_Controller
 {
   public function index()
   {

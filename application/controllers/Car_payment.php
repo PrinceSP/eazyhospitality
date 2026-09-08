@@ -1,7 +1,7 @@
 <?php
 defined('BASEPATH') OR exit('No direct script access allowed');
 
-class Car_payment extends CI_Controller {
+class Car_payment extends MY_Controller {
 
 	public function index()
 	{

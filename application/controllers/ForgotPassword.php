@@ -1,7 +1,7 @@
 <?php
 defined('BASEPATH') or exit('No direct script access allowed');
 
-class ForgotPassword extends CI_Controller
+class ForgotPassword extends MY_Controller
 {
 	public function index()
 	{

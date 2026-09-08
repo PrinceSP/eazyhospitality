@@ -1,7 +1,7 @@
 <?php
 defined('BASEPATH') OR exit('No direct script access allowed');
 
-class Myproperty extends CI_Controller {
+class Myproperty extends MY_Controller {
 
 	public function index()
 	{

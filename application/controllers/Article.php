@@ -1,7 +1,7 @@
 <?php
 defined('BASEPATH') OR exit('No direct script access allowed');
 
-class Article extends CI_Controller {
+class Article extends MY_Controller {
 	public function index()
 	{
 		$response = $this->apiclient->get("booking/get_project", [], 300); // Cache for 5 minutes
