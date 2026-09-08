@@ -1,7 +1,7 @@
 <?php
-$modeLabels = [1 => 'Airport Transfer', 2 => 'Rent with Driver', 3 => 'Rent without Driver'];
+$modeLabels = [1 => 'Rent with Driver', 2 => 'Rent without Driver', 3 => 'Airport Transfer'];
 $modeLabel = $modeLabels[$mode] ?? 'Rent with Driver';
-$modeBadgeColor = ($mode == 1) ? '#17a2b8' : (($mode == 2) ? '#1a47c7' : '#e67e22');
+$modeBadgeColor = ($mode == 1) ? '#1a47c7' : (($mode == 2) ? '#e67e22' : '#17a2b8');
 $car_info = $selected['car_info'];
 $price_data = $selected['price_data'];
 $search_params = $selected['search_params'];
@@ -47,43 +47,67 @@ $search_params = $selected['search_params'];
         <!-- Contact Details -->
         <h3 class="review-section-title">Contact Details</h3>
         <div class="review-card">
+          <?php if (isset($details['bookfor'])): ?>
+            <div class="review-field" style="margin-bottom: 8px; border-bottom: 1px dashed #eee; padding-bottom: 8px;">
+              <span class="review-label">Booking For</span>
+              <span class="review-value" style="font-weight: 600; color: #1a47c7;"><?= ($details['bookfor'] == 2) ? "Another person" : "Myself" ?></span>
+            </div>
+          <?php endif; ?>
           <div class="review-field">
             <span class="review-value-name"><?= ($details['title'] ?? '') . ' ' . ($details['customer_name_guest'] ?? '') ?></span>
           </div>
           <div class="review-field">
-            <span class="review-label">Email*</span>
+            <span class="review-label">Email<span style="color: red;">*</span></span>
             <span class="review-value"><?= $details['email_guest'] ?? '' ?></span>
           </div>
           <div class="review-field">
-            <span class="review-label">Mobile number*</span>
+            <span class="review-label">Mobile number<span style="color: red;">*</span></span>
             <span class="review-value"><?= ($details['country_code'] ?? '+62') . ($details['phone_guest'] ?? '') ?></span>
           </div>
         </div>
 
         <!-- Pick-up Details -->
-        <h3 class="review-section-title">Pick-up Details</h3>
+        <h3 class="review-section-title"><?= (($selected['mode'] ?? 1) == 3) ? 'From (Pick-up Details)' : 'Pick-up Details' ?></h3>
         <div class="review-card">
           <div class="review-field">
-            <span class="review-label">Pick-up Location</span>
-            <span class="review-value"><?= $details['pickup_name'] ?? $search_params['pickup_name'] ?? '-' ?></span>
+            <span class="review-label"><?= (($selected['mode'] ?? 1) == 3) ? 'From Location' : 'Pick-up Location' ?></span>
+            <span class="review-value"><?= $details['from'] ?? $details['pickup_name'] ?? $search_params['from'] ?? $search_params['pickup_name'] ?? '-' ?></span>
           </div>
           <div class="review-field">
             <span class="review-label">Pick-up Time</span>
             <span class="review-value"><?= $details['pickup_time'] ?? '10:00' ?></span>
           </div>
+          <?php if (!empty($details['flight_details'])): ?>
+            <div class="review-field" style="margin-top: 8px; border-top: 1px dashed #eee; padding-top: 8px;">
+              <span class="review-label">Flight Details</span>
+              <span class="review-value" style="font-weight: 600; color: #1a1a2e;">✈️ <?= htmlspecialchars($details['flight_details']) ?></span>
+            </div>
+          <?php endif; ?>
+          <?php if (!empty($details['pickup_location_notes'])): ?>
+            <div class="review-field" style="margin-top: 6px;">
+              <span class="review-label">Pick-up Notes / Details</span>
+              <span class="review-value"><?= htmlspecialchars($details['pickup_location_notes']) ?></span>
+            </div>
+          <?php endif; ?>
         </div>
 
         <!-- Drop-off Details -->
-        <h3 class="review-section-title">Drop-off Details</h3>
+        <h3 class="review-section-title"><?= (($selected['mode'] ?? 1) == 3) ? 'To (Drop-off Details)' : 'Drop-off Details' ?></h3>
         <div class="review-card">
           <div class="review-field">
-            <span class="review-label">Drop-off Location</span>
-            <span class="review-value"><?= $details['dropoff_name'] ?? '-' ?></span>
+            <span class="review-label"><?= (($selected['mode'] ?? 1) == 3) ? 'To Location' : 'Drop-off Location' ?></span>
+            <span class="review-value"><?= $details['to'] ?? $details['dropoff_name'] ?? $details['pickup_detail'] ?? $search_params['to'] ?? $search_params['pickup_detail'] ?? '-' ?></span>
           </div>
           <?php if (isset($details['dropoff_time'])): ?>
             <div class="review-field">
               <span class="review-label">Drop-off Time</span>
               <span class="review-value"><?= $details['dropoff_time'] ?? '10:00' ?></span>
+            </div>
+          <?php endif; ?>
+          <?php if (!empty($details['dropoff_location_notes'])): ?>
+            <div class="review-field" style="margin-top: 6px;">
+              <span class="review-label">Drop-off Notes / Details</span>
+              <span class="review-value"><?= htmlspecialchars($details['dropoff_location_notes']) ?></span>
             </div>
           <?php endif; ?>
         </div>
@@ -145,15 +169,25 @@ $search_params = $selected['search_params'];
             <h5 class="booking-summary-price-title">Detail Price</h5>
             <div class="booking-summary-price-row">
               <span><?= $price_data->night ?? 1 ?> days x 1 unit</span>
-              <span>Rp. <?= number_format($price_data->price ?? 0, 0, ',', '.') ?></span>
+              <span>
+                <?php if (isset($car_info->base_price) && $car_info->base_price > ($car_info->price ?? 0) && $this->session->userdata('token') != ""): ?>
+                <span style="text-decoration: line-through; color: #777; font-size: 0.9em; margin-right: 5px;">Rp <?= number_format($car_info->base_price * ($price_data->night ?? 1), 0, ',', '.') ?></span><br>
+              <?php endif; ?>
+              Rp <?= number_format($car_info->price ?? 0, 0, ',', '.') ?>
+              </span>
             </div>
           </div>
 
           <div class="booking-summary-price-section">
             <h5 class="booking-summary-price-title">Detail Price</h5>
-            <?php if (isset($price_data->driver_price) && $price_data->driver_price > 0): ?>
+            <?php if ($mode == 1 || $mode == 3): ?>
               <div class="booking-summary-price-row">
-                <span>Driver Fee</span>
+                <span>Driver and Fuel</span>
+                <span>Included</span>
+              </div>
+            <?php elseif (isset($price_data->driver_price) && $price_data->driver_price > 0): ?>
+              <div class="booking-summary-price-row">
+                <span>Driver and Fuel</span>
                 <span>Rp. <?= number_format($price_data->driver_price, 0, ',', '.') ?></span>
               </div>
             <?php endif; ?>
@@ -168,7 +202,7 @@ $search_params = $selected['search_params'];
           </div>
 
           <div class="booking-summary-total">
-            <span>Total</span>
+            <span>Grand Total</span>
             <span class="booking-summary-total-price">Rp. <?= number_format($price_data->total ?? 0, 0, ',', '.') ?></span>
           </div>
         </div>
