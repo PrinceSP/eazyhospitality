@@ -13,7 +13,11 @@
   <link href="<?= base_url() ?>asset/css/style.css" rel="stylesheet">
   <link href="<?= base_url() ?>asset/css/vendors.css" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-  <link href="<?= base_url() ?>asset/css/custom.css" type="text/css" rel="stylesheet">
+  <?php
+  $cssVer = file_exists(FCPATH . 'asset/css/custom.css') ? filemtime(FCPATH . 'asset/css/custom.css') : '1.1';
+  $jsVer = file_exists(FCPATH . 'asset/js/app-logic.js') ? filemtime(FCPATH . 'asset/js/app-logic.js') : '1.1';
+  ?>
+  <link href="<?= base_url('asset/css/custom.css?v=' . $cssVer) ?>" type="text/css" rel="stylesheet">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-X22VT3RL6Q"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -26,15 +30,30 @@
     gtag('config', 'G-X22VT3RL6Q');
   </script>
   <script>
+    <?php
+    $currentUri = trim($this->uri->uri_string(), '/');
+    $knownHeroRoutes = ['', 'home', 'home/index', 'login', 'register', 'register/aktifasi', 'faq', 'car_rental'];
+    $hasHeroInContent = isset($content) && (
+        strpos($content, 'carousel-home') !== false ||
+        strpos($content, 'parallax-window') !== false ||
+        strpos($content, 'login-bg-img') !== false ||
+        strpos($content, 'id="hero"') !== false ||
+        strpos($content, 'car-hero-banner') !== false
+    );
+    $isTransparentHero = in_array($currentUri, $knownHeroRoutes) || $hasHeroInContent;
+    $navClass = $isTransparentHero ? 'nav-transparent' : 'nav-solid';
+    $initialLogo = $isTransparentHero ? base_url('asset/img/mhi_putih.png') : base_url('asset/img/mhi.png');
+    ?>
     const APP_CONFIG = {
       baseUrl: '<?= base_url() ?>',
       apiImg: '<?= $this->config->item('api_img') ?>',
       currentUrl: '<?= current_url() ?>',
       profileUrl: '<?= base_url("profile") ?>',
-      projectId: '<?= $projectId ?? "" ?>'
+      projectId: '<?= $projectId ?? "" ?>',
+      isHeroPage: <?= $isTransparentHero ? 'true' : 'false' ?>
     };
   </script>
-  <script src="<?= base_url() ?>asset/js/app-logic.js" defer></script>
+  <script src="<?= base_url('asset/js/app-logic.js?v=' . $jsVer) ?>" defer></script>
 </head>
 
 <body style="background-color: <?= current_url() == base_url("profile") ? '#fff' : '#f5f5f5'; ?>">
@@ -48,40 +67,35 @@
     </div>
   </div>
 
-  <section id="headerHome" class="top-nav">
-    <a id="logoImg" href="<?= base_url() ?>">
-      <img id="imgLogo" src="<?= base_url() ?>asset/img/logo.png" style="height:60px;width:100px;margin-left:70px;z-index:1000;" alt="EAZY HOSPITALITY" data-retina="true">
+  <section id="headerHome" class="top-nav <?= $navClass ?>">
+    <a id="logoImg" class="nav-brand-logo" href="<?= base_url() ?>" aria-label="Eazy Hospitality">
+      <img id="imgLogo" src="<?= $initialLogo ?>" alt="EAZY HOSPITALITY" style="height: 42px; width: auto; max-width: 180px; max-height: 44px; object-fit: contain; display: block;" height="42">
     </a>
-    <input id="menu-toggle" type="checkbox" />
+    <input id="menu-toggle" type="checkbox" aria-label="Toggle navigation" />
     <label class='menu-button-container' for="menu-toggle">
       <div class='menu-button'></div>
     </label>
     <ul class="menu">
-      <?php
-      $fontFamily = "font-family: Optimistic Text,-apple-system,ui-sans-serif,system-ui,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica Neue,Arial,Noto Sans,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;";
-      if ($this->session->userdata('token') != "") {
-        echo '
-          <li class="submenu"><a style="' . $fontFamily . ' font-size:1rem; !important;" class="nav-link" href="' . base_url() . '">Home</a></li>
-          <li class="submenu"><a style="' . $fontFamily . ' font-size:1rem; !important;" class="nav-link" href="' . base_url('car_rental') . '">Car Rental</a></li>
-          <li class="submenu"><a style="' . $fontFamily . ' font-size:1rem; !important;" class="nav-link" href="' . base_url('myproperty') . '">My Property</a></li>
-          <li class="submenu"><a style="' . $fontFamily . ' font-size:1rem; !important;" class="nav-link" href="' . base_url('profile') . '">Profile</a></li>
-          <li class="submenu"><a style="' . $fontFamily . ' font-size:1rem; !important;" class="nav-link" href="' . base_url('mybooking') . '">My Booking</a></li>
-          <li class="submenu"><a style="' . $fontFamily . ' font-size:1rem; !important;" class="nav-link btn btn-outline-primary rounded" href="' . base_url("login/logout") . '">Sign Out</a></li>
-        ';
-      } else {
-        echo '
-          <li class="submenu"><a style="' . $fontFamily . ' font-size:1rem; !important;" class="nav-link" href="' . base_url() . '">Home</a></li>
-          <li class="submenu"><a style="' . $fontFamily . ' font-size:1rem; !important;" class="nav-link" href="' . base_url('car_rental') . '">Car Rental</a></li>
-          <li class="dropdown submenu"><a style="' . $fontFamily . ' font-size:1rem; !important;" class="nav-link btn btn-outline-light rounded" href="' . base_url('login') . '">Login</a></li>
-        ';
-      }
-      ?>
+      <?php if ($this->session->userdata('token') != ""): ?>
+        <li class="submenu"><a class="nav-link" href="<?= base_url() ?>">Home</a></li>
+        <li class="submenu"><a class="nav-link" href="<?= base_url('car_rental') ?>">Car Rental</a></li>
+        <li class="submenu"><a class="nav-link" href="<?= base_url('myproperty') ?>">My Property</a></li>
+        <li class="submenu"><a class="nav-link" href="<?= base_url('profile') ?>">Profile</a></li>
+        <li class="submenu"><a class="nav-link" href="<?= base_url('mybooking') ?>">My Booking</a></li>
+        <li class="submenu"><a class="nav-link nav-auth-btn <?= $isTransparentHero ? 'btn btn-outline-light' : 'btn btn-outline-primary' ?> rounded-pill" href="<?= base_url("login/logout") ?>">Sign Out</a></li>
+      <?php else: ?>
+        <li class="submenu"><a class="nav-link" href="<?= base_url() ?>">Home</a></li>
+        <li class="submenu"><a class="nav-link" href="<?= base_url('car_rental') ?>">Car Rental</a></li>
+        <li class="submenu"><a class="nav-link nav-auth-btn <?= $isTransparentHero ? 'btn btn-outline-light' : 'btn btn-primary text-white' ?> rounded-pill" href="<?= base_url('login') ?>">Login</a></li>
+      <?php endif; ?>
     </ul>
   </section>
   <?= $content ?>
 
   <?php
-  if (current_url() == base_url('profile') || current_url() == base_url('login')) {
+  $noFooterRoutes = ['profile', 'login', 'register', 'register/aktifasi', 'register_success', 'register_activation', 'forgotpassword'];
+  $pageUri = trim($this->uri->uri_string(), '/');
+  if (in_array($pageUri, $noFooterRoutes) || current_url() == base_url('profile') || current_url() == base_url('login') || current_url() == base_url('register')) {
     echo NULL;
   } else { ?>
     <footer>

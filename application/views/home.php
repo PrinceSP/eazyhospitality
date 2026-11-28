@@ -17,49 +17,49 @@
    <div class="owl-carousel owl-theme">
      <div class="owl-slide cover" style="background-image:url(asset/img/villa.webp);">
      </div>
-     <div class="owl-slide cover" style="background-image:url(<?= $api_img ?>Cover5.jpg )">
-       <div class="opacity-mask d-flex align-items-center" data-opacity-mask="rgba(0, 0, 0, 0.5)">
-         <div class="container">
-           <div class="row justify-content-center justify-content-md-start">
-             <div class="col-lg-12 static">
-               <div class="slide-text text-center white">
-                 <img class="royalTulip" src="<?= $api_img ?>Icon5.png" />
-                 <h2 class="titleMainhehe owl-slide-animated owl-slide-title">Anagata Tanjung Benoa Bali</h2>
-               </div>
-             </div>
-           </div>
-         </div>
-       </div>
-     </div>
-     <div class="owl-slide cover" style="background-image:url(<?= $api_img ?>Cover4.jpg )">
-       <div class="opacity-mask d-flex align-items-center" data-opacity-mask="rgba(0, 0, 0, 0.5)">
-         <div class="container">
-           <div class="row justify-content-center justify-content-md-start">
-             <div class="col-lg-12 static">
-               <div class="slide-text text-center white">
-                 <img class="royalTulip" src="<?= $api_img ?>Icon4.png" />
-                 <h2 class="titleMainhehe owl-slide-animated owl-slide-title">Royal Tulip Springhill Jimbaran Bali</h2>
-               </div>
-             </div>
-           </div>
-         </div>
-       </div>
-     </div>
-     <div class="owl-slide cover" style="background-image:url(<?= $api_img ?>Cover7.jpg )">
-       <div class="opacity-mask d-flex align-items-center" data-opacity-mask="rgba(0, 0, 0, 0.5)">
-         <div class="container">
-           <div class="row justify-content-center justify-content-md-start">
-             <div class="col-lg-12 static">
-               <div class="slide-text text-center white">
-                 <img class="royalTulip" src="<?= $api_img ?>Icon7.png" />
-                 <h2 class="titleMainhehe owl-slide-animated owl-slide-title">Anagata Canggu Bali</h2>
-               </div>
-             </div>
-           </div>
-         </div>
-       </div>
-     </div>
-   </div>
+      <div class="owl-slide cover" style="background-image:url(<?= $api_img ?>Cover5.jpg )">
+        <div class="opacity-mask d-flex align-items-center" data-opacity-mask="rgba(0, 0, 0, 0.5)">
+          <div class="container">
+            <div class="row justify-content-center justify-content-md-start">
+              <div class="col-lg-12 static">
+                <div class="slide-text text-center white">
+                  <img class="royalTulip" src="<?= $api_img ?>Icon5.png" alt="Anagata Tanjung Benoa Bali" style="display: inline-block; height: 90px; width: 90px; max-height: 90px; max-width: 90px; object-fit: contain; margin: 0 auto 16px auto;" height="90" width="90" />
+                  <h2 class="titleMainhehe owl-slide-animated owl-slide-title">Anagata Tanjung Benoa Bali</h2>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="owl-slide cover" style="background-image:url(<?= $api_img ?>Cover4.jpg )">
+        <div class="opacity-mask d-flex align-items-center" data-opacity-mask="rgba(0, 0, 0, 0.5)">
+          <div class="container">
+            <div class="row justify-content-center justify-content-md-start">
+              <div class="col-lg-12 static">
+                <div class="slide-text text-center white">
+                  <img class="royalTulip" src="<?= $api_img ?>Icon4.png" alt="Royal Tulip Springhill Jimbaran Bali" style="display: inline-block; height: 90px; width: 90px; max-height: 90px; max-width: 90px; object-fit: contain; margin: 0 auto 16px auto;" height="90" width="90" />
+                  <h2 class="titleMainhehe owl-slide-animated owl-slide-title">Royal Tulip Springhill Jimbaran Bali</h2>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="owl-slide cover" style="background-image:url(<?= $api_img ?>Cover7.jpg )">
+        <div class="opacity-mask d-flex align-items-center" data-opacity-mask="rgba(0, 0, 0, 0.5)">
+          <div class="container">
+            <div class="row justify-content-center justify-content-md-start">
+              <div class="col-lg-12 static">
+                <div class="slide-text text-center white">
+                  <img class="royalTulip" src="<?= $api_img ?>Icon7.png" alt="Anagata Canggu Bali" style="display: inline-block; height: 90px; width: 90px; max-height: 90px; max-width: 90px; object-fit: contain; margin: 0 auto 16px auto;" height="90" width="90" />
+                  <h2 class="titleMainhehe owl-slide-animated owl-slide-title">Anagata Canggu Bali</h2>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
    <main>
      <div id="hotels" class="container margin_60">
        <div class="main_title">

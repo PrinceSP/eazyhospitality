@@ -1,12 +1,46 @@
 <?php
-$selected = $payment['selected'];
-$details  = $payment['details'];
-$car_info = $selected['car_info'];
-$price_data = $selected['price_data'];
+$isPending = !empty($is_pending) && !empty($pending_booking);
 $modeLabels = [1 => 'Rent with Driver', 2 => 'Rent without Driver', 3 => 'Airport Transfer'];
-$modeLabel = $modeLabels[$selected['mode']] ?? 'Rent with Driver';
+
+if ($isPending) {
+  $carName = $pending_booking['car_name'] ?? 'Car Rental';
+  $modeLabel = $pending_booking['mode_label'] ?? ($modeLabels[$pending_booking['mode'] ?? 1] ?? 'Rent with Driver');
+  $backUrl = base_url('mybooking?tab=cars');
+  $backLabel = 'Back to My Booking';
+  $headingText = 'Change Payment Method';
+  $submitLabel = 'Update & Proceed to Payment';
+  $confirmMessage = 'Change payment method and proceed to payment?';
+  $formAction = base_url('car_payment/change_method');
+  $formMethod = 'POST';
+  $baseTotal = (float) ($pending_booking['price'] ?? 0);
+} else {
+  $selected = $payment['selected'];
+  $details  = $payment['details'];
+  $car_info = $selected['car_info'];
+  $price_data = $selected['price_data'];
+  $carName = $car_info->car_name ?? 'Car Rental';
+  $modeLabel = $modeLabels[$selected['mode']] ?? 'Rent with Driver';
+  $backUrl = base_url('car_rental/booking_step2');
+  $backLabel = 'Back to Review';
+  $headingText = 'Choose Payment Method';
+  $submitLabel = 'Proceed to Payment';
+  $confirmMessage = 'Do you want to proceed with the payment?';
+  $formAction = base_url('car_payment');
+  $formMethod = 'GET';
+  $baseTotal = (float) ($price_data->total ?? 0);
+}
+
+$carBanks = [
+  ['code' => 'BRI',     'img' => 'https://raw.githubusercontent.com/PrinceSP/bank-images/89994d75b33f121c3d3ac787a97317e8d0fe6f92/BRI.webp'],
+  ['code' => 'BNI',     'img' => 'https://raw.githubusercontent.com/PrinceSP/bank-images/89994d75b33f121c3d3ac787a97317e8d0fe6f92/BNI.webp'],
+  ['code' => 'Mandiri', 'img' => 'https://raw.githubusercontent.com/PrinceSP/bank-images/89994d75b33f121c3d3ac787a97317e8d0fe6f92/MANDIRI.webp'],
+  ['code' => 'Permata', 'img' => 'https://raw.githubusercontent.com/PrinceSP/bank-images/89994d75b33f121c3d3ac787a97317e8d0fe6f92/PERMATA.webp'],
+  ['code' => 'BSI',     'img' => 'https://raw.githubusercontent.com/PrinceSP/bank-images/89994d75b33f121c3d3ac787a97317e8d0fe6f92/BSI.webp'],
+  ['code' => 'CIMB',    'img' => 'https://raw.githubusercontent.com/PrinceSP/bank-images/89994d75b33f121c3d3ac787a97317e8d0fe6f92/CIMB.webp'],
+];
 ?>
 
+<?php if (!$isPending): ?>
 <!-- Step Progress Bar -->
 <div class="step-progress-bar" role="navigation" aria-label="Booking progress">
   <div class="step-progress-inner">
@@ -27,8 +61,9 @@ $modeLabel = $modeLabels[$selected['mode']] ?? 'Rent with Driver';
   </div>
 </div>
 <div class="step-divider-3"></div>
+<?php endif; ?>
 
-<main id="main-content" role="main">
+<main>
   <style>
     body {
       background-color: #f4f6f9;
@@ -40,14 +75,46 @@ $modeLabel = $modeLabels[$selected['mode']] ?? 'Rent with Driver';
       margin-bottom: 60px;
     }
 
-    .card {
+    .payment-container .card {
       border-radius: 12px;
       border: none;
       box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
     }
 
-    .card h5 {
+    .payment-container .card h5,
+    .payment-legend {
       font-weight: 600;
+      font-size: 1.25rem;
+      line-height: 1.3;
+    }
+
+    /* Override Bootstrap 5's floated legend so radio options below never misalign */
+    .payment-fieldset {
+      border: 0;
+      padding: 0;
+      margin: 0;
+      min-inline-size: 0;
+    }
+
+    .payment-legend {
+      float: none;
+      display: block;
+      inline-size: 100%;
+      padding: 0;
+      margin: 0 0 0.75rem 0;
+      color: #212529;
+    }
+
+    .payment-methods-list {
+      clear: both;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .method-item {
+      position: relative;
+      min-inline-size: 0;
     }
 
     .method-option {
@@ -55,8 +122,11 @@ $modeLabel = $modeLabels[$selected['mode']] ?? 'Rent with Driver';
       border: 1px solid #dee2e6;
       border-radius: 8px;
       padding: 15px;
-      transition: all 0.2s ease-in-out;
-      margin-bottom: 12px;
+      min-block-size: 52px;
+      inline-size: 100%;
+      margin: 0;
+      background-color: #fff;
+      transition: border-color 0.2s ease-in-out, background-color 0.2s ease-in-out;
     }
 
     .method-option:hover {
@@ -64,54 +134,159 @@ $modeLabel = $modeLabels[$selected['mode']] ?? 'Rent with Driver';
       background-color: #f0f7ff;
     }
 
+    .method-radio:checked + .method-option,
     .method-option.active {
       border-color: #007bff;
       background-color: #e7f1ff;
     }
 
-    .method-option input {
-      margin-right: 10px;
+    .method-radio:focus-visible + .method-option {
+      outline: 3px solid #0b57d0;
+      outline-offset: 2px;
     }
 
+    .method-indicator {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 2px solid #767676;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: border-color 0.2s ease;
+    }
+
+    .method-radio:checked + .method-option .method-indicator {
+      border-color: #007bff;
+    }
+
+    .method-radio:checked + .method-option .method-indicator::after {
+      content: "";
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background-color: #007bff;
+    }
+
+    /* Bank selection grid */
     .bank-dropdown {
-      display: none;
-      margin-top: 15px;
+      container-type: inline-size;
+      margin-block-start: 12px;
+      margin-block-end: 4px;
+      inline-size: 100%;
     }
 
     .bank-logos {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      inline-size: 100%;
+    }
+
+    @container (max-width: 310px) {
+      .bank-logos {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 380px) {
+      .bank-logos {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
     }
 
     .bank-logo {
+      -webkit-appearance: none;
+      appearance: none;
+      position: relative;
+      display: grid;
+      place-items: center;
+      inline-size: 100%;
+      min-inline-size: 0;
+      block-size: 72px;
+      padding: 8px;
+      margin: 0;
+      box-sizing: border-box;
       border: 1px solid #dee2e6;
       border-radius: 8px;
-      padding: 10px;
-      text-align: center;
+      background-color: #fff;
       cursor: pointer;
-      background: #fff;
-      transition: all 0.2s ease;
+      transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
     }
 
     .bank-logo:hover {
       border-color: #007bff;
-      background: #f0f7ff;
+      background-color: #f0f7ff;
+    }
+
+    .bank-logo:focus-visible {
+      outline: 3px solid #0b57d0;
+      outline-offset: 2px;
+      z-index: 1;
     }
 
     .bank-logo.active {
       border-color: #007bff;
-      background: #e7f1ff;
+      background-color: #e7f1ff;
+      box-shadow: inset 0 0 0 1px #007bff;
+    }
+
+    .bank-check {
+      display: none;
+      position: absolute;
+      inset-block-start: 4px;
+      inset-inline-end: 6px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      line-height: 1;
+      color: #007bff;
+      pointer-events: none;
+    }
+
+    .bank-logo.active .bank-check {
+      display: block;
     }
 
     .bank-logo img {
-      max-width: 80px;
-      height: auto;
+      display: block;
+      inline-size: auto;
+      block-size: auto;
+      max-inline-size: min(76px, 100%);
+      max-block-size: 54px;
+      aspect-ratio: 1 / 1;
+      object-fit: contain;
+      pointer-events: none;
+    }
+
+    .pending-summary-meta {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px 16px;
+      margin-block-start: 12px;
+      margin-block-end: 4px;
+      padding: 12px 14px;
+      background-color: #f8f9fa;
+      border-radius: 8px;
+      font-size: 0.9rem;
+    }
+
+    .pending-summary-label {
+      color: #6c757d;
+      font-size: 0.8rem;
+      margin-block-end: 2px;
+    }
+
+    .pending-summary-value {
+      font-weight: 600;
+      color: #212529;
+      word-break: break-word;
     }
 
     .price-item {
       display: flex;
       justify-content: space-between;
+      gap: 12px;
       padding: 8px 0;
       font-size: 0.95rem;
       color: #333;
@@ -125,197 +300,326 @@ $modeLabel = $modeLabels[$selected['mode']] ?? 'Rent with Driver';
     .price-total {
       font-weight: 700;
       font-size: 1.15rem;
-      margin-top: 15px;
+      margin-block-start: 15px;
       border-top: 2px solid #dee2e6;
-      padding-top: 12px;
+      padding-block-start: 12px;
       color: #d63031;
+    }
+
+    @media (min-width: 992px) {
+      .payment-summary-card {
+        position: sticky;
+        top: 24px;
+      }
     }
 
     #proceedBtn {
       font-weight: 600;
-      padding: 12px;
+      padding: 12px 16px;
       border-radius: 8px;
+      min-block-size: 48px;
+      line-height: 1.35;
     }
 
-    input[name='paymentMethod'] {
-      -webkit-appearance: none;
-      appearance: none;
+    #proceedBtn:focus-visible {
+      outline: 3px solid #0b57d0;
+      outline-offset: 2px;
     }
   </style>
 
   <div class="container payment-container">
-    <button onclick="window.location.href='<?= base_url('car_rental/booking_step2') ?>'" class="btn btn-outline-secondary mb-4">
-      ← Back to Review
-    </button>
+    <a href="<?= $backUrl ?>" class="btn btn-outline-secondary mb-4">
+      ← <?= htmlspecialchars($backLabel, ENT_QUOTES, 'UTF-8') ?>
+    </a>
 
-    <div class="row">
+    <div class="row align-items-start">
       <!-- Left: Payment Methods -->
       <div class="col-lg-5 mb-4">
         <div class="card p-4">
-          <h5 class="mb-4">Choose Payment Method</h5>
+          <form id="carPaymentMethodForm" action="<?= $formAction ?>" method="<?= $formMethod ?>" novalidate>
+            <?php if ($isPending): ?>
+              <input type="hidden" name="booking_id" value="<?= htmlspecialchars($pending_booking['booking_id'], ENT_QUOTES, 'UTF-8') ?>">
+            <?php endif; ?>
+            <input type="hidden" name="method" id="resolvedMethodInput" value="">
 
-          <!-- Bank Transfer -->
-          <label class="method-option d-flex align-items-center">
-            <input type="radio" name="paymentMethod" value="bank">
-            <div>
-              <div class="font-weight-bold">Bank Transfer</div>
-            </div>
-          </label>
-          <div id="bankDropdown" class="bank-dropdown">
-            <div class="bank-logos">
-              <div class="bank-logo" onclick="selectBank('BRI', this)">
-                <img src="https://raw.githubusercontent.com/PrinceSP/bank-images/89994d75b33f121c3d3ac787a97317e8d0fe6f92/BRI.webp" alt="BRI">
-              </div>
-              <div class="bank-logo" onclick="selectBank('BNI', this)">
-                <img src="https://raw.githubusercontent.com/PrinceSP/bank-images/89994d75b33f121c3d3ac787a97317e8d0fe6f92/BNI.webp" alt="BNI">
-              </div>
-              <div class="bank-logo" onclick="selectBank('Mandiri', this)">
-                <img src="https://raw.githubusercontent.com/PrinceSP/bank-images/89994d75b33f121c3d3ac787a97317e8d0fe6f92/MANDIRI.webp" alt="Mandiri">
-              </div>
-              <div class="bank-logo" onclick="selectBank('Permata', this)">
-                <img src="https://raw.githubusercontent.com/PrinceSP/bank-images/89994d75b33f121c3d3ac787a97317e8d0fe6f92/PERMATA.webp" alt="Permata">
-              </div>
-              <div class="bank-logo" onclick="selectBank('BSI', this)">
-                <img src="https://raw.githubusercontent.com/PrinceSP/bank-images/89994d75b33f121c3d3ac787a97317e8d0fe6f92/BSI.webp" alt="BSI">
-              </div>
-              <div class="bank-logo" onclick="selectBank('CIMB', this)">
-                <img src="https://raw.githubusercontent.com/PrinceSP/bank-images/89994d75b33f121c3d3ac787a97317e8d0fe6f92/CIMB.webp" alt="CIMB">
-              </div>
-            </div>
-          </div>
+            <fieldset class="payment-fieldset">
+              <legend class="payment-legend"><?= htmlspecialchars($headingText, ENT_QUOTES, 'UTF-8') ?></legend>
+              <?php if ($isPending): ?>
+                <p class="text-muted small mb-3">Select a new payment method for your pending car rental booking.</p>
+              <?php endif; ?>
 
-          <!-- QRIS -->
-          <label class="method-option d-flex align-items-center">
-            <input type="radio" name="paymentMethod" value="qris">
-            <div>
-              <div class="font-weight-bold">QRIS</div>
-            </div>
-          </label>
+              <div class="payment-methods-list">
+                <!-- Bank Transfer -->
+                <div class="method-item">
+                  <input type="radio" id="car-method-bank" name="paymentMethod" value="bank" class="visually-hidden method-radio">
+                  <label for="car-method-bank" class="method-option d-flex align-items-center justify-content-between">
+                    <span class="fw-bold">Bank Transfer</span>
+                    <span class="method-indicator" aria-hidden="true"></span>
+                  </label>
 
-          <!-- Credit Card -->
-          <label class="method-option d-flex align-items-center">
-            <input type="radio" name="paymentMethod" value="cc">
-            <div>
-              <div class="font-weight-bold">Credit Card</div>
-            </div>
-          </label>
+                  <div id="bankDropdown" class="bank-dropdown" hidden>
+                    <p class="small text-muted mb-2" id="carBankSelectionLabel">Choose Virtual Account Bank</p>
+                    <div class="bank-logos" role="group" aria-labelledby="carBankSelectionLabel">
+                      <?php foreach ($carBanks as $bank): ?>
+                        <button
+                          type="button"
+                          class="bank-logo"
+                          data-bank="<?= htmlspecialchars($bank['code'], ENT_QUOTES, 'UTF-8') ?>"
+                          aria-pressed="false"
+                          aria-label="Bank <?= htmlspecialchars($bank['code'], ENT_QUOTES, 'UTF-8') ?>"
+                        >
+                          <span class="bank-check" aria-hidden="true">✓</span>
+                          <img src="<?= htmlspecialchars($bank['img'], ENT_QUOTES, 'UTF-8') ?>" alt="<?= htmlspecialchars($bank['code'], ENT_QUOTES, 'UTF-8') ?>" width="80" height="80">
+                        </button>
+                      <?php endforeach; ?>
+                    </div>
+                  </div>
+                </div>
 
-          <button id="proceedBtn" class="btn btn-primary btn-block mt-4" disabled>
-            Proceed to Payment
-          </button>
+                <!-- QRIS -->
+                <div class="method-item">
+                  <input type="radio" id="car-method-qris" name="paymentMethod" value="qris" class="visually-hidden method-radio">
+                  <label for="car-method-qris" class="method-option d-flex align-items-center justify-content-between">
+                    <span class="fw-bold">QRIS</span>
+                    <span class="method-indicator" aria-hidden="true"></span>
+                  </label>
+                </div>
+
+                <!-- Credit Card -->
+                <div class="method-item">
+                  <input type="radio" id="car-method-cc" name="paymentMethod" value="cc" class="visually-hidden method-radio">
+                  <label for="car-method-cc" class="method-option d-flex align-items-center justify-content-between">
+                    <span class="fw-bold">Credit Card</span>
+                    <span class="method-indicator" aria-hidden="true"></span>
+                  </label>
+                </div>
+              </div>
+            </fieldset>
+
+            <div
+              id="paymentError"
+              class="alert alert-danger mt-3 mb-0<?= !empty($payment_error) ? '' : ' d-none' ?>"
+              role="alert"
+              aria-live="assertive"
+            ><?= !empty($payment_error) ? htmlspecialchars((string) $payment_error, ENT_QUOTES, 'UTF-8') : '' ?></div>
+
+            <button type="submit" id="proceedBtn" class="btn btn-primary w-100 mt-4">
+              <?= htmlspecialchars($submitLabel, ENT_QUOTES, 'UTF-8') ?>
+            </button>
+          </form>
         </div>
       </div>
 
       <!-- Right: Price Breakdown -->
       <div class="col-lg-7">
-        <div class="card p-4">
-          <h5 class="mb-2"><?= $car_info->car_name ?></h5>
-          <small class="text-muted"><?= $modeLabel ?></small>
-          <hr>
-          <h5 class="mb-4">Price Breakdown</h5>
-          <div id="priceList">
-            <div class="price-item">
-              <span><?= $price_data->night ?? 1 ?> day(s) x 1 unit</span>
-              <span>Rp <?= number_format($price_data->price ?? 0, 0, ',', '.') ?></span>
-            </div>
-            <?php if (isset($price_data->driver_price) && $price_data->driver_price > 0): ?>
-              <div class="price-item">
-                <span>Driver and Fuel</span>
-                <span>Rp <?= number_format($price_data->driver_price, 0, ',', '.') ?></span>
+        <div class="card p-4 payment-summary-card">
+          <?php if ($isPending): ?>
+            <div class="d-flex justify-content-between align-items-start gap-2 mb-1">
+              <div>
+                <h5 class="mb-1"><?= htmlspecialchars($carName, ENT_QUOTES, 'UTF-8') ?></h5>
+                <small class="text-muted"><?= htmlspecialchars($modeLabel, ENT_QUOTES, 'UTF-8') ?></small>
               </div>
-            <?php endif; ?>
-            <div class="price-item">
-              <span>Taxes</span>
-              <span>Included</span>
+              <span class="badge bg-success">Pending</span>
             </div>
-            <div class="price-item">
-              <span>Service Fee</span>
-              <span>Rp <?= number_format($price_data->service_charge ?? 0, 0, ',', '.') ?></span>
+
+            <div class="pending-summary-meta">
+              <div>
+                <div class="pending-summary-label">Pick-up Date</div>
+                <div class="pending-summary-value"><?= htmlspecialchars($pending_booking['date_start'], ENT_QUOTES, 'UTF-8') ?></div>
+              </div>
+              <div>
+                <div class="pending-summary-label">Drop-off Date</div>
+                <div class="pending-summary-value"><?= htmlspecialchars($pending_booking['date_end'], ENT_QUOTES, 'UTF-8') ?></div>
+              </div>
+              <div>
+                <div class="pending-summary-label">Guest Name</div>
+                <div class="pending-summary-value"><?= htmlspecialchars($pending_booking['customer_name'], ENT_QUOTES, 'UTF-8') ?></div>
+              </div>
+              <div>
+                <div class="pending-summary-label">Booking ID</div>
+                <div class="pending-summary-value">#<?= htmlspecialchars($pending_booking['booking_id'], ENT_QUOTES, 'UTF-8') ?></div>
+              </div>
             </div>
-            <div class="price-item">
-              <span>Payment Charge</span>
-              <span id="admissionFee">Rp 0</span>
+
+            <hr>
+            <h5 class="mb-3">Price Breakdown</h5>
+            <div id="priceList">
+              <div class="price-item">
+                <span><?= (int) ($pending_booking['days'] ?? 1) ?> day(s) x 1 unit</span>
+                <span class="text-nowrap">Rp <?= number_format($baseTotal, 0, ',', '.') ?></span>
+              </div>
+              <div class="price-item">
+                <span>Payment Charge</span>
+                <span id="admissionFee" class="text-nowrap">Rp 0</span>
+              </div>
+              <div class="price-item price-total">
+                <span style="color: #d63031;">Grand Total</span>
+                <span id="totalPrice" class="text-nowrap" style="color: #d63031;">Rp <?= number_format($baseTotal, 0, ',', '.') ?></span>
+              </div>
             </div>
-            <div class="price-item price-total">
-              <span style="color: #d63031;">Grand Total</span>
-              <span id="totalPrice" style="color: #d63031;">Rp <?= number_format($price_data->total ?? 0, 0, ',', '.') ?></span>
+            <p class="text-muted small mt-3 mb-0">Payment charge is estimated by method. Final payable amount will be confirmed on the payment gateway.</p>
+          <?php else: ?>
+            <h5 class="mb-2"><?= htmlspecialchars($carName, ENT_QUOTES, 'UTF-8') ?></h5>
+            <small class="text-muted"><?= htmlspecialchars($modeLabel, ENT_QUOTES, 'UTF-8') ?></small>
+            <hr>
+            <h5 class="mb-4">Price Breakdown</h5>
+            <div id="priceList">
+              <div class="price-item">
+                <span><?= $price_data->night ?? 1 ?> day(s) x 1 unit</span>
+                <span class="text-nowrap">Rp <?= number_format($car_info->price ?? 0, 0, ',', '.') ?></span>
+              </div>
+              <?php if (isset($price_data->driver_price) && $price_data->driver_price > 0): ?>
+                <div class="price-item">
+                  <span>Driver and Fuel</span>
+                  <span>Included</span>
+                </div>
+              <?php endif; ?>
+              <div class="price-item">
+                <span>Taxes</span>
+                <span>Included</span>
+              </div>
+              <div class="price-item">
+                <span>Service Fee</span>
+                <span class="text-nowrap">Rp <?= number_format($price_data->service_charge ?? 0, 0, ',', '.') ?></span>
+              </div>
+              <div class="price-item">
+                <span>Payment Charge</span>
+                <span id="admissionFee" class="text-nowrap">Rp 0</span>
+              </div>
+              <div class="price-item price-total">
+                <span style="color: #d63031;">Grand Total</span>
+                <span id="totalPrice" class="text-nowrap" style="color: #d63031;">Rp <?= number_format(($car_info->price ?? 0) + ($price_data->service_charge ?? 0), 0, ',', '.') ?></span>
+              </div>
             </div>
-          </div>
+          <?php endif; ?>
         </div>
       </div>
     </div>
   </div>
 
   <script>
-    const baseTotal = <?= (float) ($price_data->total ?? 0) ?>;
-    let selectedMethod = "";
-    let selectedBank = "";
+    (function() {
+      const baseTotal = <?= json_encode($baseTotal) ?>;
+      const defaultSubmitLabel = <?= json_encode($submitLabel) ?>;
+      const confirmMessage = <?= json_encode($confirmMessage) ?>;
 
-    function formatRupiah(number) {
-      return 'Rp ' + number.toLocaleString('id-ID');
-    }
+      const form = document.getElementById('carPaymentMethodForm');
+      const radios = Array.from(document.querySelectorAll('input[name="paymentMethod"]'));
+      const bankDropdown = document.getElementById('bankDropdown');
+      const bankButtons = Array.from(document.querySelectorAll('.bank-logo'));
+      const resolvedMethodInput = document.getElementById('resolvedMethodInput');
+      const proceedBtn = document.getElementById('proceedBtn');
+      const errorBox = document.getElementById('paymentError');
 
-    function updatePrices(method) {
-      let admissionFee = 0;
-      let totalPrice = baseTotal;
+      let selectedMethod = '';
+      let selectedBank = '';
 
-      if (method === 'bank') {
-        admissionFee = 15000;
-      } else if (method === 'qris') {
-        admissionFee = Math.round(baseTotal * 0.01);
-      } else if (method === 'cc') {
-        admissionFee = Math.round(baseTotal * 0.035);
+      function formatRupiah(number) {
+        return 'Rp\u00A0' + Math.round(number).toLocaleString('id-ID');
       }
-      totalPrice += admissionFee;
 
-      document.getElementById('admissionFee').innerText = formatRupiah(admissionFee);
-      document.getElementById('totalPrice').innerText = formatRupiah(totalPrice);
-    }
+      function showError(message) {
+        errorBox.textContent = message;
+        errorBox.classList.remove('d-none');
+      }
 
-    const options = document.querySelectorAll('.method-option');
-    const proceedBtn = document.getElementById('proceedBtn');
-    const bankDropdown = document.getElementById("bankDropdown");
+      function clearError() {
+        errorBox.textContent = '';
+        errorBox.classList.add('d-none');
+      }
 
-    options.forEach(function(option) {
-      option.addEventListener('click', function() {
-        options.forEach(function(o) {
-          o.classList.remove('active');
+      function updatePrices(method) {
+        let admissionFee = 0;
+        let totalPrice = baseTotal;
+
+        if (method === 'bank') {
+          admissionFee = 15000;
+        } else if (method === 'qris') {
+          admissionFee = Math.round(baseTotal * 0.01);
+        } else if (method === 'cc') {
+          admissionFee = Math.round(baseTotal * 0.035);
+        }
+        totalPrice += admissionFee;
+
+        document.getElementById('admissionFee').textContent = formatRupiah(admissionFee);
+        document.getElementById('totalPrice').textContent = formatRupiah(totalPrice);
+        proceedBtn.textContent = defaultSubmitLabel + ' (' + formatRupiah(totalPrice) + ')';
+      }
+
+      radios.forEach(function(radio) {
+        radio.addEventListener('change', function() {
+          selectedMethod = radio.value;
+          clearError();
+          updatePrices(selectedMethod);
+
+          if (selectedMethod === 'bank') {
+            bankDropdown.hidden = false;
+          } else {
+            bankDropdown.hidden = true;
+            selectedBank = '';
+            bankButtons.forEach(function(btn) {
+              btn.classList.remove('active');
+              btn.setAttribute('aria-pressed', 'false');
+            });
+          }
         });
-        option.classList.add('active');
+      });
 
-        var input = option.querySelector('input');
-        input.checked = true;
-        selectedMethod = input.value;
-        updatePrices(input.value);
+      bankButtons.forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          selectedBank = btn.getAttribute('data-bank') || '';
+          clearError();
+          bankButtons.forEach(function(b) {
+            const isSelected = b === btn;
+            b.classList.toggle('active', isSelected);
+            b.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+          });
+        });
+      });
 
-        if (selectedMethod === "bank") {
-          bankDropdown.style.display = "block";
-        } else {
-          bankDropdown.style.display = "none";
-          selectedBank = "";
+      form.addEventListener('submit', function(e) {
+        if (!selectedMethod) {
+          e.preventDefault();
+          showError('Please choose a payment method before proceeding.');
+          if (radios.length > 0) {
+            radios[0].focus();
+          }
+          return;
         }
 
+        if (selectedMethod === 'bank' && !selectedBank) {
+          e.preventDefault();
+          showError('Please select a bank before proceeding.');
+          if (bankButtons.length > 0) {
+            bankButtons[0].focus();
+          }
+          return;
+        }
+
+        if (!confirm(confirmMessage)) {
+          e.preventDefault();
+          return;
+        }
+
+        resolvedMethodInput.value = selectedMethod === 'bank'
+          ? selectedBank.toLowerCase()
+          : selectedMethod.toLowerCase();
+
+        proceedBtn.disabled = true;
+        proceedBtn.textContent = 'Processing...';
+      });
+
+      window.addEventListener('pageshow', function() {
         proceedBtn.disabled = false;
-        proceedBtn.onclick = function() {
-          if (selectedMethod === "bank" && !selectedBank) {
-            alert("Please select a bank before proceeding.");
-            return;
-          }
-
-          if (confirm("Do you want to proceed the payment?")) {
-            var method = selectedMethod === "bank" ? selectedBank.toLowerCase() : selectedMethod.toLowerCase();
-            window.location.href = "<?= base_url('car_payment') ?>?method=" + method;
-          }
-        };
+        const checkedRadio = form.querySelector('input[name="paymentMethod"]:checked');
+        if (checkedRadio) {
+          selectedMethod = checkedRadio.value;
+          updatePrices(selectedMethod);
+          bankDropdown.hidden = selectedMethod !== 'bank';
+        } else {
+          proceedBtn.textContent = defaultSubmitLabel;
+        }
       });
-    });
-
-    function selectBank(bank, el) {
-      selectedBank = bank;
-      document.querySelectorAll(".bank-logo").forEach(function(b) {
-        b.classList.remove("active");
-      });
-      el.classList.add("active");
-    }
+    })();
   </script>
 </main>

@@ -72,4 +72,123 @@ class MY_Controller extends CI_Controller
             ->set_content_type('application/json', 'utf-8')
             ->set_output(json_encode($data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
     }
+
+    /**
+     * Extract a readable error message from varied backend API error response shapes.
+     *
+     * @param mixed $response
+     * @return string
+     */
+    protected function extract_api_error($response): string
+    {
+        if (is_string($response) && trim($response) !== '') {
+            return trim($response);
+        }
+
+        if (is_object($response)) {
+            if (!empty($response->message) && is_string($response->message)) {
+                return trim($response->message);
+            }
+            if (!empty($response->problems) && is_array($response->problems)) {
+                return implode('; ', array_map('strval', $response->problems));
+            }
+            if (!empty($response->details) && is_string($response->details)) {
+                return trim($response->details);
+            }
+            if (!empty($response->error) && is_string($response->error)) {
+                return trim($response->error);
+            }
+        }
+
+        return 'Unknown error';
+    }
+
+    /**
+     * Extract and validate a hosted payment gateway URL from a backend API response.
+     *
+     * @param mixed $response
+     * @return string|null
+     */
+    protected function extract_payment_url($response): ?string
+    {
+        $url = null;
+        if (is_object($response)) {
+            $url = $response->payment_page_url ?? ($response->data->payment_page_url ?? null);
+        }
+
+        if (!is_string($url)) {
+            return null;
+        }
+
+        $url = trim($url);
+        if ($url === '' || !preg_match('#^https?://#i', $url) || !filter_var($url, FILTER_VALIDATE_URL)) {
+            return null;
+        }
+
+        return $url;
+    }
+
+    /**
+     * Determine whether a room booking list item is still pending payment.
+     *
+     * @param mixed $booking
+     * @return bool
+     */
+    protected function is_room_booking_pending($booking): bool
+    {
+        if (!is_object($booking)) {
+            return false;
+        }
+
+        return strcasecmp(trim((string) ($booking->active ?? '')), 'Open') === 0;
+    }
+
+    /**
+     * Determine whether a car rental booking list item is still pending payment.
+     *
+     * @param mixed $booking
+     * @return bool
+     */
+    protected function is_car_booking_pending($booking): bool
+    {
+        if (!is_object($booking)) {
+            return false;
+        }
+
+        $rawStatus = strtoupper(trim((string) ($booking->transaction_status ?? '')));
+        if (in_array($rawStatus, ['SETTLED', 'PAID', 'CANCELLED', 'EXPIRED'], true)) {
+            return false;
+        }
+
+        if (isset($booking->active) && ($booking->active === 0 || $booking->active === '0' || $booking->active === false)) {
+            return false;
+        }
+
+        return true;
+    }
+
+    /**
+     * Compute a positive booking duration (in days/nights) between two dates safely.
+     *
+     * @param string|null $dateStart
+     * @param string|null $dateEnd
+     * @param int         $minDays
+     * @return int
+     */
+    protected function calculate_booking_duration(?string $dateStart, ?string $dateEnd, int $minDays = 1): int
+    {
+        if (empty($dateStart) || empty($dateEnd)) {
+            return $minDays;
+        }
+
+        try {
+            $start = new DateTime($dateStart);
+            $end = new DateTime($dateEnd);
+            $diff = $end->diff($start);
+            $days = (int) ($diff->days ?: $diff->d);
+            return max($minDays, $days);
+        } catch (Exception $e) {
+            return $minDays;
+        }
+    }
 }

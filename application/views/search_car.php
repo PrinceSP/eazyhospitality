@@ -213,7 +213,7 @@ $currentModeLabel = $modeLabels[$currentMode] ?? 'With Driver';
           $cardThumb = '';
           foreach ($carPhotos as $p) {
             if (preg_match('/_6\.(jpg|jpeg|png|webp)$/i', $p)) {
-              $cardThumb = $p;
+              $cardThumb = $car->car_name === "Daihatsu Ayla" ? "https://admin.eazyproperty.co.id/images/car/8/AYLA.jpg" : $p;
               break;
             }
           }

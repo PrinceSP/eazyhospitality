@@ -3,88 +3,88 @@
  */
 
 document.addEventListener("DOMContentLoaded", function () {
-    // 1. Header & Logo Responsive Logic
-    const logo1 = document.getElementById("coverZeroLogo1");
-    const logo2 = document.getElementById("coverZeroLogo2");
+    // 1. Responsive Cover Logic
     const navbar = document.getElementById("headerHome");
-    const elementToRemove = document.getElementById("logoImg");
     const menuToggle = document.getElementById("menu-toggle");
-    const titleMain = document.getElementsByClassName("titleMainhehe");
-    const royalTulip = document.getElementsByClassName("royalTulip");
     const coverWeb = document.getElementById("coverWeb");
-    const mediaQuery = window.matchMedia("(max-width: 900px)");
 
-    const arrTitle = Array.from(titleMain);
-    const imgsTulip = Array.from(royalTulip);
-
-    function handleMediaQueryChange(mq) {
-        if (!navbar || !logo1 || !logo2) return;
-
-        if (mq.matches) {
-            if (elementToRemove && elementToRemove.parentNode === navbar) {
-                navbar.removeChild(elementToRemove);
-            }
-            logo1.style.cssText = "height: 75px; width: 75px; position: absolute; top: 40%; left: 5%;";
-            logo2.style.cssText = "height: 75px; width: 75px; position: absolute; top: 40%; left: 20%;";
-            if (coverWeb) coverWeb.style.backgroundImage = `url(${APP_CONFIG.apiImg}Cover00.jpg)`;
-            arrTitle.forEach(item => item.style.fontSize = "1.25rem");
-            imgsTulip.forEach(item => item.style.cssText = "height:100px;width:100px;position:absolute;top:1%;left:40%;");
-        } else {
-            if (elementToRemove && menuToggle) {
-                navbar.insertBefore(elementToRemove, menuToggle);
-            }
-            logo1.style.cssText = "height: 125px; width: 125px; position: absolute; top: 1%; left: 40%;";
-            logo2.style.cssText = "height: 125px; width: 125px; position: absolute; top: 1%; left: 50%;";
-            if (coverWeb) coverWeb.style.backgroundImage = `url(${APP_CONFIG.apiImg}Cover0.jpg)`;
-            arrTitle.forEach(item => item.style.fontSize = "2.5rem");
+    if (coverWeb && typeof APP_CONFIG !== "undefined" && APP_CONFIG.apiImg) {
+        const mediaQuery = window.matchMedia("(max-width: 900px)");
+        const handleCoverChange = (mq) => {
+            coverWeb.style.backgroundImage = mq.matches
+                ? `url(${APP_CONFIG.apiImg}Cover00.jpg)`
+                : `url(${APP_CONFIG.apiImg}Cover0.jpg)`;
+        };
+        handleCoverChange(mediaQuery);
+        if (mediaQuery.addEventListener) {
+            mediaQuery.addEventListener("change", handleCoverChange);
+        } else if (mediaQuery.addListener) {
+            mediaQuery.addListener(handleCoverChange);
         }
     }
 
-    if (mediaQuery) {
-        handleMediaQueryChange(mediaQuery);
-        mediaQuery.addListener(handleMediaQueryChange);
-    }
-
-    // 2. Sticky Navbar & Logo Toggle
+    // 2. Sticky Navbar & Logo Dynamic Switching
     if (navbar) {
         const imgLogo = document.getElementById("imgLogo");
-        const itemMenu = document.getElementsByClassName("nav-link");
-        const sticky = navbar.offsetTop;
-        const navLinks = Array.from(itemMenu);
-
-        const isProfilePage = APP_CONFIG.currentUrl === APP_CONFIG.profileUrl;
+        const navLinks = Array.from(navbar.querySelectorAll(".nav-link"));
+        const heroElement = document.querySelector("#carousel-home, .parallax-window, #hero.login, .login-bg-img, .car-hero-banner");
+        const isHeroPage = Boolean(heroElement) || Boolean(typeof APP_CONFIG !== 'undefined' && APP_CONFIG.isHeroPage);
         const logoDark = `${APP_CONFIG.baseUrl}asset/img/mhi.png`;
         const logoLight = `${APP_CONFIG.baseUrl}asset/img/mhi_putih.png`;
 
-        if (imgLogo) {
-            imgLogo.src = isProfilePage ? logoDark : logoLight;
-        }
-
+        // Update active page indicators
+        const currentCleanUrl = window.location.href.split('?')[0].replace(/\/+$/, '');
         navLinks.forEach(item => {
-            item.style.color = isProfilePage ? '#000' : '#fff';
-            if (item.href === window.location.href) {
+            const cleanItemUrl = item.href.replace(/\/+$/, '');
+            if (cleanItemUrl === currentCleanUrl) {
                 item.setAttribute("aria-current", "page");
             }
         });
 
-        window.addEventListener('scroll', () => {
-            if (window.pageYOffset > sticky) {
-                navLinks.forEach(item => item.style.color = "#000");
-                if (imgLogo) imgLogo.src = logoDark;
-                navbar.classList.add("stickyNav");
+        // Sync navbar styling with scroll position
+        const updateNavbarState = () => {
+            const isScrolled = window.pageYOffset > 50;
+            if (!isHeroPage || isScrolled) {
+                navbar.classList.add("stickyNav", "nav-solid");
+                navbar.classList.remove("nav-transparent");
+                if (imgLogo && !imgLogo.src.endsWith("mhi.png")) {
+                    imgLogo.src = logoDark;
+                }
             } else {
-                navLinks.forEach(item => item.style.color = isProfilePage ? '#000' : '#fff');
-                if (imgLogo) imgLogo.src = isProfilePage ? logoDark : logoLight;
-                navbar.classList.remove("stickyNav");
+                navbar.classList.remove("stickyNav", "nav-solid");
+                navbar.classList.add("nav-transparent");
+                if (imgLogo && !imgLogo.src.endsWith("mhi_putih.png")) {
+                    imgLogo.src = logoLight;
+                }
             }
-        }, { passive: true });
+        };
+
+        updateNavbarState();
+        window.addEventListener('scroll', updateNavbarState, { passive: true });
+
+        // Close mobile drawer when clicking outside or clicking nav links
+        if (menuToggle) {
+            document.addEventListener('click', (e) => {
+                if (menuToggle.checked && !navbar.contains(e.target)) {
+                    menuToggle.checked = false;
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    if (menuToggle.checked) menuToggle.checked = false;
+                });
+            });
+        }
     }
 
     // 3. Modals & UI Interactions
     const modal = document.getElementById("myModal");
     const descModal = document.getElementById("descModal");
     const inTheArea = document.getElementById("inTheArea");
-    const spans = Array.from(document.getElementsByClassName("cross-stand-alone"));
+    const projectMaps = document.getElementById("projectMaps");
+    const exitMapsBtn = document.getElementById("exitMaps");
+    const spans = Array.from(document.querySelectorAll(".cross-stand-alone, .btn-close-modal"));
     const detailsInfo = Array.from(document.getElementsByClassName("detailsInfo"));
     const modelContent = Array.from(document.getElementsByClassName("modal-content"));
     const modalImageDialogs = Array.from(document.getElementsByClassName("modal-dialogCustom"));
@@ -92,33 +92,105 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const closeAllModals = () => {
         if (modal) modal.style.display = "none";
-        if (descModal) descModal.style.display = "none";
+        if (descModal) {
+            descModal.style.display = "none";
+            const descCards = descModal.querySelectorAll(".modal-content");
+            descCards.forEach(card => {
+                card.classList.remove("active");
+                card.style.display = "none";
+            });
+        }
         if (inTheArea) inTheArea.style.display = "none";
+        if (projectMaps) projectMaps.style.display = "none";
+        modalImageDialogs.forEach(dialog => { dialog.style.display = "none"; });
+        document.body.classList.remove("modal-open");
         const mainContent = document.getElementById('mainContent');
-        if (mainContent) mainContent.style.zIndex = 1;
+        if (mainContent) mainContent.style.zIndex = "";
     };
 
+    // Close button event listeners
     spans.forEach(span => {
-        span.onclick = closeAllModals;
-    });
-
-    detailsInfo.forEach(info => {
-        info.addEventListener("click", function () {
-            document.getElementById('mainContent').style.zIndex = 5;
-            if (descModal) descModal.style.display = "flex";
-            modelContent.forEach(item => {
-                item.style.display = (item.id === this.id) ? "flex" : "none";
-            });
+        span.addEventListener("click", function (e) {
+            e.stopPropagation();
+            closeAllModals();
         });
     });
 
-    roomImages.forEach(img => {
-        img.addEventListener("click", function () {
-            if (modal) modal.style.display = "flex";
-            document.getElementById('mainContent').style.zIndex = 5;
-            modalImageDialogs.forEach(dialog => {
-                dialog.style.display = (dialog.id === this.id) ? "flex" : "none";
+    // Backdrop dismissal (click outside content)
+    [modal, descModal, inTheArea, projectMaps].forEach(m => {
+        if (!m) return;
+        m.addEventListener("click", function (e) {
+            if (e.target === this || e.target.classList.contains("modal-dialogCustom")) {
+                closeAllModals();
+            }
+        });
+    });
+
+    // Escape key dismissal
+    document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" || e.key === "Esc") {
+            closeAllModals();
+        }
+    });
+
+    // Exit Maps button handler
+    if (exitMapsBtn && projectMaps) {
+        exitMapsBtn.addEventListener("click", function (e) {
+            e.preventDefault();
+            closeAllModals();
+        });
+    }
+
+    // Room Details Info Modal
+    detailsInfo.forEach(info => {
+        info.addEventListener("click", function (e) {
+            e.preventDefault();
+            if (!descModal) return;
+            const roomId = this.id;
+            const descCards = descModal.querySelectorAll(".modal-content");
+            let found = false;
+            descCards.forEach(card => {
+                if (card.id === roomId || card.id === `desc-${roomId}` || card.dataset.roomId === roomId) {
+                    card.classList.add("active");
+                    card.style.display = "flex";
+                    found = true;
+                } else {
+                    card.classList.remove("active");
+                    card.style.display = "none";
+                }
             });
+            if (found) {
+                descModal.style.display = "flex";
+                document.body.classList.add("modal-open");
+            }
+        });
+    });
+
+    // Room Images Gallery Modal
+    roomImages.forEach(img => {
+        img.addEventListener("click", function (e) {
+            e.preventDefault();
+            if (!modal) return;
+            modal.style.display = "flex";
+            document.body.classList.add("modal-open");
+            let targetDialog = null;
+            modalImageDialogs.forEach(dialog => {
+                if (dialog.id === this.id) {
+                    dialog.style.display = "flex";
+                    targetDialog = dialog;
+                } else {
+                    dialog.style.display = "none";
+                }
+            });
+
+            // Re-sync carousel slide position
+            if (targetDialog && window.bootstrap && bootstrap.Carousel) {
+                const carouselEl = targetDialog.querySelector(".carousel");
+                if (carouselEl) {
+                    const inst = bootstrap.Carousel.getOrCreateInstance(carouselEl);
+                    inst.to(0);
+                }
+            }
         });
     });
 
@@ -127,54 +199,240 @@ document.addEventListener("DOMContentLoaded", function () {
     if (readMoreBtns[0]) {
         readMoreBtns[0].addEventListener("click", (e) => {
             e.preventDefault();
-            if (modal) modal.style.display = "flex";
-            document.getElementById('mainContent').style.zIndex = 5;
+            if (modal) {
+                modal.style.display = "flex";
+                document.body.classList.add("modal-open");
+            }
         });
     }
     if (readMoreBtns[1]) {
         readMoreBtns[1].addEventListener("click", (e) => {
             e.preventDefault();
-            if (inTheArea) inTheArea.style.display = "flex";
-            document.getElementById('mainContent').style.zIndex = 5;
+            if (inTheArea) {
+                inTheArea.style.display = "flex";
+                document.body.classList.add("modal-open");
+            }
         });
     }
 
-    // 5. Password Toggle
-    const togglePassword = document.querySelector('#togglePassword');
-    const passwordInput = document.querySelector('#passwords');
-    if (togglePassword && passwordInput) {
-        togglePassword.addEventListener('click', function () {
-            const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
-            passwordInput.setAttribute('type', type);
-            this.classList.toggle('bi-eye');
+    // 5. Universal Password Visibility Toggles
+    const passwordToggleBtns = document.querySelectorAll('.password-toggle-btn, #togglePassword');
+    passwordToggleBtns.forEach(btn => {
+        btn.addEventListener('click', function (e) {
+            e.preventDefault();
+            const container = this.closest('.inputBox') || this.parentElement;
+            const input = container ? container.querySelector('input[type="password"], input[type="text"]') : null;
+            if (!input) return;
+
+            const isCurrentlyPassword = input.type === 'password';
+            input.type = isCurrentlyPassword ? 'text' : 'password';
+            const icon = this.querySelector('i') || this;
+            icon.classList.toggle('bi-eye', isCurrentlyPassword);
+            icon.classList.toggle('bi-eye-slash', !isCurrentlyPassword);
         });
+    });
+
+    // 5b. Multi-Step Registration Wizard
+    const registerForm = document.getElementById('registerForm');
+    if (registerForm) {
+        const pane1 = document.getElementById('stepPane1');
+        const pane2 = document.getElementById('stepPane2');
+        const node1 = document.getElementById('stepNode1');
+        const node2 = document.getElementById('stepNode2');
+        const badge1 = document.getElementById('stepBadge1');
+        const connector = document.getElementById('stepConnector');
+        const subtitle = document.getElementById('stepSubtitle');
+        const btnToStep2 = document.getElementById('btnToStep2');
+        const btnBackToStep1 = document.getElementById('btnBackToStep1');
+
+        // Step 1 Fields
+        const idKtp = document.getElementById('regIdKtp');
+        const customerName = document.getElementById('regCustomerName');
+        const phone = document.getElementById('regPhone');
+        const errorIdKtp = document.getElementById('errorIdKtp');
+        const errorCustomerName = document.getElementById('errorCustomerName');
+        const errorPhone = document.getElementById('errorPhone');
+
+        // Step 2 Fields
+        const email = document.getElementById('regEmail');
+        const password = document.getElementById('regPassword');
+        const repassword = document.getElementById('regRepassword');
+        const errorEmail = document.getElementById('errorEmail');
+        const errorPassword = document.getElementById('errorPassword');
+        const errorRepassword = document.getElementById('errorRepassword');
+
+        const goToStep2 = () => {
+            if (!pane1 || !pane2) return;
+            pane1.classList.remove('active');
+            pane2.classList.add('active');
+            if (node1) {
+                node1.classList.remove('active');
+                node1.classList.add('completed');
+            }
+            if (badge1) badge1.innerHTML = '<i class="bi bi-check-lg"></i>';
+            if (connector) connector.classList.add('completed');
+            if (node2) node2.classList.add('active');
+            if (subtitle) subtitle.textContent = "Step 2 of 2: Security & Credentials";
+            if (email) email.focus();
+        };
+
+        const goToStep1 = () => {
+            if (!pane1 || !pane2) return;
+            pane2.classList.remove('active');
+            pane1.classList.add('active');
+            if (node2) node2.classList.remove('active');
+            if (connector) connector.classList.remove('completed');
+            if (node1) {
+                node1.classList.remove('completed');
+                node1.classList.add('active');
+            }
+            if (badge1) badge1.textContent = '1';
+            if (subtitle) subtitle.textContent = "Step 1 of 2: Personal Information";
+            if (idKtp) idKtp.focus();
+        };
+
+        // Helper to show/clear field error feedback with input highlights
+        const showFieldError = (input, errorEl) => {
+            if (input) input.classList.add('is-invalid');
+            if (errorEl) errorEl.classList.remove('d-none');
+        };
+
+        const clearFieldError = (input, errorEl) => {
+            if (input) input.classList.remove('is-invalid');
+            if (errorEl) errorEl.classList.add('d-none');
+        };
+
+        // Live input clearance of errors
+        [idKtp, customerName, phone, email, password, repassword].forEach(input => {
+            if (input) {
+                input.addEventListener('input', () => {
+                    input.classList.remove('is-invalid');
+                    const fieldGroup = input.closest('.form-group-field') || input.closest('.inputBox') || input.parentElement;
+                    const err = fieldGroup ? fieldGroup.querySelector('.field-error-feedback') : null;
+                    if (err) err.classList.add('d-none');
+                });
+            }
+        });
+
+        if (btnToStep2) {
+            btnToStep2.addEventListener('click', () => {
+                let isValid = true;
+                let firstInvalid = null;
+
+                if (!idKtp.value.trim() || idKtp.value.trim().length < 4) {
+                    showFieldError(idKtp, errorIdKtp);
+                    if (!firstInvalid) firstInvalid = idKtp;
+                    isValid = false;
+                } else {
+                    clearFieldError(idKtp, errorIdKtp);
+                }
+
+                if (!customerName.value.trim()) {
+                    showFieldError(customerName, errorCustomerName);
+                    if (!firstInvalid) firstInvalid = customerName;
+                    isValid = false;
+                } else {
+                    clearFieldError(customerName, errorCustomerName);
+                }
+
+                const cleanPhone = phone.value.replace(/\D/g, '');
+                if (!cleanPhone || cleanPhone.length < 8) {
+                    showFieldError(phone, errorPhone);
+                    if (!firstInvalid) firstInvalid = phone;
+                    isValid = false;
+                } else {
+                    clearFieldError(phone, errorPhone);
+                }
+
+                if (isValid) {
+                    goToStep2();
+                } else if (firstInvalid) {
+                    firstInvalid.focus();
+                }
+            });
+        }
+
+        if (btnBackToStep1) {
+            btnBackToStep1.addEventListener('click', () => {
+                goToStep1();
+            });
+        }
+
+        registerForm.addEventListener('submit', (e) => {
+            let isValid = true;
+            let firstInvalid = null;
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            if (!email.value.trim() || !emailRegex.test(email.value.trim())) {
+                showFieldError(email, errorEmail);
+                if (!firstInvalid) firstInvalid = email;
+                isValid = false;
+            } else {
+                clearFieldError(email, errorEmail);
+            }
+
+            if (!password.value || password.value.length < 8) {
+                showFieldError(password, errorPassword);
+                if (!firstInvalid) firstInvalid = password;
+                isValid = false;
+            } else {
+                clearFieldError(password, errorPassword);
+            }
+
+            if (!repassword.value || repassword.value !== password.value) {
+                showFieldError(repassword, errorRepassword);
+                if (!firstInvalid) firstInvalid = repassword;
+                isValid = false;
+            } else {
+                clearFieldError(repassword, errorRepassword);
+            }
+
+            if (!isValid) {
+                e.preventDefault();
+                if (firstInvalid) firstInvalid.focus();
+            }
+        });
+
+        // If server re-rendered with password errors, automatically jump to step 2
+        const serverAlert = document.getElementById('serverValidationAlert');
+        if (serverAlert && serverAlert.textContent.toLowerCase().includes('password')) {
+            goToStep2();
+        }
     }
 
     // 6. Check-in/out Date Labels
     const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
     const formatDate = (val) => {
+        if (!val) return '';
         const parts = val.split("-");
-        if (parts.length < 2) return val;
-        const monthIdx = Number(parts[1]) - 1;
-        parts[1] = months[monthIdx];
-        return parts.join('-');
+        if (parts.length === 3) {
+            const monthIdx = Number(parts[1]) - 1;
+            const monthName = months[monthIdx] || parts[1];
+            if (parts[0].length === 4) {
+                return `${parts[2]}-${monthName}-${parts[0]}`;
+            }
+            return `${parts[0]}-${monthName}-${parts[2]}`;
+        }
+        return val;
     };
 
-    const checkInInput = document.getElementsByClassName("checkInInput")[0];
-    if (checkInInput) {
-        checkInInput.onchange = (e) => {
-            const label = document.getElementById("checkinLabel");
-            if (label) label.textContent = formatDate(e.target.value);
+    const updateDateLabel = (input, labelId) => {
+        if (!input) return;
+        const handler = () => {
+            const label = document.getElementById(labelId);
+            if (label && input.value) {
+                label.textContent = formatDate(input.value);
+            }
         };
-    }
+        input.addEventListener('change', handler);
+        input.addEventListener('input', handler);
+        if (window.jQuery) {
+            window.jQuery(input).on('changeDate', handler);
+        }
+    };
 
-    const checkOutInput = document.getElementsByClassName("checkoutInput")[0];
-    if (checkOutInput) {
-        checkOutInput.onchange = (e) => {
-            const label = document.getElementById("checkoutLabel");
-            if (label) label.textContent = formatDate(e.target.value);
-        };
-    }
+    updateDateLabel(document.querySelector(".checkInInput, #checkin"), "checkinLabel");
+    updateDateLabel(document.querySelector(".checkoutInput, #checkout"), "checkoutLabel");
 
     // 7. Tabs logic
     const radioBtns = document.querySelectorAll(".tabs__radio");
@@ -238,11 +496,13 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    if (bankBtn) {
-        bankBtn.onclick = () => document.getElementById("submitBank").submit();
+    const submitBankForm = document.getElementById("submitBank");
+    if (bankBtn && submitBankForm) {
+        bankBtn.onclick = () => submitBankForm.submit();
     }
-    if (tekanBtn) {
-        tekanBtn.onclick = () => document.getElementById("gender").submit();
+    const genderForm = document.getElementById("gender");
+    if (tekanBtn && genderForm) {
+        tekanBtn.onclick = () => genderForm.submit();
     }
 
     // 9. Banner Actions

@@ -44,6 +44,10 @@ class Mybooking extends MY_Controller {
 			$data['car_error'] = 'Unable to connect to the car rental service. Please try again later.';
 		}
 
+		$data['active_tab'] = ($this->input->get('tab') === 'cars') ? 'cars' : 'rooms';
+		$data['flash_error'] = $this->session->flashdata('mybooking_error');
+		$data['flash_success'] = $this->session->flashdata('mybooking_success');
+
 		$data['content'] = $this->load->view("history", $data, TRUE);
 		$this->load->view("template", $data);
 	}
@@ -56,6 +60,12 @@ class Mybooking extends MY_Controller {
 		}
 
 		$id = $this->uri->segment(3);
+		if (empty($id)) {
+			redirect(base_url('mybooking'));
+			return;
+		}
+
+		$data["booking_id"] = $id;
 		$data["status"] = $this->uri->segment(4);
 		
 		$response = $this->apiclient->get("booking/" . $id . "/detail");

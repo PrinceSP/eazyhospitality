@@ -313,49 +313,47 @@ else
 			<aside class="col-lg-4">
 				<div class="box_style_1 expose">
 					<h3 class="inner">Check Availability</h3>
-					<form method="post" action="<?=base_url('cek/room') ?>"  id="myform">
-					<div class="row">
-						<div class="col-md-6">
-							<div class="form-group">
-								<label style="font-size:1rem;"><i class="icon-calendar-7"></i> Check-In</label>
-								<input style="font-size:1rem;" class="date-pick form-control" id="checkin" data-date-format="yyyy-mm-dd" name="start_date" type="text" autocomplete="off" value="<?=date("Y-m-d")?>">
+					<form method="post" action="<?=base_url('cek/room') ?>" id="myform">
+					<div class="row g-2 mb-3">
+						<div class="col-6">
+							<div class="form-group mb-0">
+								<label style="font-size: 0.875rem; font-weight: 500;"><i class="icon-calendar-7"></i> Check-In</label>
+								<input class="date-pick form-control" id="checkin" data-date-format="yyyy-mm-dd" name="start_date" type="text" autocomplete="off" value="<?=date("Y-m-d")?>">
 							</div>
 						</div>
-						<div class="col-md-6">
-							<div class="form-group">
-								<label style="font-size:1rem;"><i class="icon-calendar-7"></i> Check-Out</label>
-								<input style="font-size:1rem;" class="date-pick form-control" id="checkout" data-date-format="yyyy-mm-dd" name="end_date" type="text" autocomplete="off" value="<?=date("Y-m-d", strtotime(' +1 day'))?>">
-							</div>
-						</div>
-					</div>
-					<div class="col-md-12">
-						<div class="form-group row align-items-center justify-content-between">
-							<label style="font-size:1rem;">Room(s)</label>
-							<div class="numbers-row">
-								<input style="font-size:1rem;" type="number" min="0" max="10" value="1" id="room_count" class="qty2 form-control" name="room_count">
-							</div>
-						</div>
-						<div class="form-group row align-items-center justify-content-between">
-							<label style="font-size:1rem;">Adult(s) (age 10+)</label>
-							<div class="numbers-row">
-								<input style="font-size:1rem;" type="number" min="0" max="10" value="2" id="adults" class="qty2 form-control" name="adult">
-							</div>
-						</div>
-						<div class="form-group row align-items-center justify-content-between">
-								<label style="font-size:1rem;">Children (10 years old)</label>
-							<div class="numbers-row">
-								<input style="font-size:1rem;" type="number" min="0" max="2" value="0" id="children" class="qty2 form-control" name="children">
+						<div class="col-6">
+							<div class="form-group mb-0">
+								<label style="font-size: 0.875rem; font-weight: 500;"><i class="icon-calendar-7"></i> Check-Out</label>
+								<input class="date-pick form-control" id="checkout" data-date-format="yyyy-mm-dd" name="end_date" type="text" autocomplete="off" value="<?=date("Y-m-d", strtotime(' +1 day'))?>">
 							</div>
 						</div>
 					</div>
-					<br>
-					<br>
+					<div class="qty-group mb-3">
+						<div class="qty-row-item mb-3">
+							<label class="qty-label">Room(s)</label>
+							<div class="numbers-row">
+								<input type="number" min="0" max="10" value="1" id="room_count" class="qty2 form-control" name="room_count">
+							</div>
+						</div>
+						<div class="qty-row-item mb-3">
+							<label class="qty-label">Adult(s) <span class="text-muted" style="font-size: 0.8125rem;">(age 10+)</span></label>
+							<div class="numbers-row">
+								<input type="number" min="0" max="10" value="2" id="adults" class="qty2 form-control" name="adult">
+							</div>
+						</div>
+						<div class="qty-row-item mb-3">
+							<label class="qty-label">Children <span class="text-muted" style="font-size: 0.8125rem;">(10 yrs old)</span></label>
+							<div class="numbers-row">
+								<input type="number" min="0" max="2" value="0" id="children" class="qty2 form-control" name="children">
+							</div>
+						</div>
+					</div>
 
 					<input type="hidden" name="coverImage" value="<?=$project->cover_web[0] ?>"/>
 					<input type="hidden" name="prdproj" value="<?=$project->id ?>"/>
 					<input type="hidden" name="prdprojnm" value="<?=$project->name ?>"/>
 					<input type="hidden" name="prdprojloc" value="<?=$project->location ?>"/>
-					<input type="submit" class="btn_full" value="Check now" id="tekan" style="font-size:1rem;margin-bottom:18px;margin-top:30px;"/>
+					<input type="submit" class="btn_full" value="Check now" id="tekan"/>
 				</form>
 			 </div>
 			</aside>
@@ -423,7 +421,7 @@ else
 		<div class="modal-content">
       <div class="modal-header">
         <h3 class="modal-title">About The Hotel</h3>
-				<span class="cross-stand-alone"></span>
+				<button type="button" class="cross-stand-alone" aria-label="Close"></button>
       </div>
       <div class="modal-body">
 				<p style="font-size:1rem;text-align:justify;"><?=$project->description?></p>
@@ -434,7 +432,7 @@ else
 		<div class="modal-content">
       <div class="modal-header">
         <h3 class="modal-title">In The Area</h3>
-				<span class="cross-stand-alone"></span>
+				<button type="button" class="cross-stand-alone" aria-label="Close"></button>
       </div>
       <div class="modal-body">
 				<p style="font-size:1rem;text-align:justify;"><?=$project->location?></p>

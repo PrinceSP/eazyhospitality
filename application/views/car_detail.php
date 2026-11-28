@@ -2,7 +2,6 @@
 $modeLabels = [1 => 'Rent with Driver', 2 => 'Rent without Driver', 3 => 'Airport Transfer'];
 $modeLabel = $modeLabels[$mode] ?? 'Rent with Driver';
 $modeBadgeColor = ($mode == 1) ? '#28a745' : (($mode == 2) ? '#ffc107' : '#17a2b8');
-print_r($car_info);
 ?>
 
 <main>
@@ -19,7 +18,7 @@ print_r($car_info);
                             if (isset($car_info->photo) && is_array($car_info->photo)) {
                                 foreach ($car_info->photo as $img) {
                                     if (preg_match('/_6\.(jpg|jpeg|png|webp)$/i', $img)) {
-                                        $cardThumb = $img;
+                                        $cardThumb = $car_info->car_name === "Daihatsu Ayla" ? "https://admin.eazyproperty.co.id/images/car/8/AYLA.jpg" : $img;
                                         break;
                                     }
                                 }
@@ -228,7 +227,7 @@ apply if the fuel level is lower upon return.</li>
                             </tr>
                             <tr class="total">
                                 <td><strong style="color: #d63031;">Grand Total</strong></td>
-                                <td class="text-end"><strong style="color: #d63031;">Rp <?= number_format($car_info->price ?? 0, 0, ',', '.') ?></strong></td>
+                                <td class="text-end"><strong style="color: #d63031;">Rp <?= number_format($car_info->price+$price_data->service_charge ?? 0, 0, ',', '.') ?></strong></td>
                             </tr>
                         </tbody>
                     </table>

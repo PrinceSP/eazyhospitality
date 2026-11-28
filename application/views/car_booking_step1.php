@@ -92,14 +92,18 @@ $search_params = $selected['search_params'];
                 </div>
                 <div class="col-md-9">
                   <div class="booking-field">
-                    <label>Fullname<span style="color: red;">*</span></label>
-                    <input type="text" class="booking-input" name="customer_name_guest" value="<?= $this->session->userdata('customer_name') ?? '' ?>" required>
+                    <label for="customer_name_guest">Fullname<span style="color: red;">*</span></label>
+                    <input type="text" id="customer_name_guest" class="booking-input" name="customer_name_guest" value="<?= htmlspecialchars($this->session->userdata('customer_name') ?? '') ?>" required>
                   </div>
                 </div>
               </div>
               <div class="booking-field">
-                <label>Email<span style="color: red;">*</span></label>
-                <input type="email" class="booking-input" name="email_guest" value="<?= $this->session->userdata('email') ?? '' ?>" required>
+                <label for="id_ktp_guest">ID Card / KTP / Passport<span style="color: red;">*</span></label>
+                <input type="text" id="id_ktp_guest" class="booking-input" name="id_ktp_guest" value="<?= htmlspecialchars($this->session->userdata('ktp') ?? '') ?>" placeholder="Enter ID Card / KTP / Passport number" autocomplete="off" required>
+              </div>
+              <div class="booking-field">
+                <label for="email_guest">Email<span style="color: red;">*</span></label>
+                <input type="email" id="email_guest" class="booking-input" name="email_guest" value="<?= htmlspecialchars($this->session->userdata('email') ?? '') ?>" required>
               </div>
               <div class="row">
                 <div class="col-md-3">
@@ -328,12 +332,12 @@ $search_params = $selected['search_params'];
               <?php endif; ?>
 
               <!-- Hidden fields for coordinates -->
-              <input type="hidden" id="step1_date_start" value="<?= $search_params['date_start'] ?? date('Y-m-d') ?>">
-              <input type="hidden" name="pickup_lat" value="<?= $search_params['pickup_lat'] ?? 0 ?>">
-              <input type="hidden" name="pickup_long" value="<?= $search_params['pickup_long'] ?? 0 ?>">
-              <input type="hidden" name="pickup_detail" value="<?= $search_params['pickup_detail'] ?? '' ?>">
-              <input type="hidden" name="dropoff_lat" value="<?= $search_params['pickup_lat'] ?? 0 ?>">
-              <input type="hidden" name="dropoff_long" value="<?= $search_params['pickup_long'] ?? 0 ?>">
+              <input type="hidden" id="step1_date_start" value="<?= htmlspecialchars($search_params['date_start'] ?? date('Y-m-d')) ?>">
+              <input type="hidden" name="pickup_lat" value="<?= (isset($search_params['pickup_lat']) && $search_params['pickup_lat'] !== '') ? htmlspecialchars($search_params['pickup_lat']) : 0 ?>">
+              <input type="hidden" name="pickup_long" value="<?= (isset($search_params['pickup_long']) && $search_params['pickup_long'] !== '') ? htmlspecialchars($search_params['pickup_long']) : 0 ?>">
+              <input type="hidden" name="pickup_detail" value="<?= htmlspecialchars($search_params['pickup_detail'] ?? '') ?>">
+              <input type="hidden" name="dropoff_lat" value="<?= (isset($search_params['pickup_lat']) && $search_params['pickup_lat'] !== '') ? htmlspecialchars($search_params['pickup_lat']) : 0 ?>">
+              <input type="hidden" name="dropoff_long" value="<?= (isset($search_params['pickup_long']) && $search_params['pickup_long'] !== '') ? htmlspecialchars($search_params['pickup_long']) : 0 ?>">
 
             </div>
           </div>
@@ -409,7 +413,7 @@ $search_params = $selected['search_params'];
               if (isset($car_info->photo) && is_array($car_info->photo)) {
                 foreach ($car_info->photo as $img) {
                   if (preg_match('/_6\.(jpg|jpeg|png|webp)$/i', $img)) {
-                    $cardThumb = $img;
+                    $cardThumb = $car_info->car_name === "Daihatsu Ayla" ? "https://admin.eazyproperty.co.id/images/car/8/AYLA.jpg" : $img;
                     break;
                   }
                 }
@@ -475,7 +479,7 @@ $search_params = $selected['search_params'];
 
             <div class="booking-summary-total">
               <span>Grand Total</span>
-              <span class="booking-summary-total-price">Rp. <?= number_format($price_data->total ?? 0, 0, ',', '.') ?></span>
+              <span class="booking-summary-total-price">Rp. <?= number_format($car_info->price+$price_data->service_charge ?? 0, 0, ',', '.') ?></span>
             </div>
           </div>
         </aside>
@@ -736,15 +740,18 @@ $search_params = $selected['search_params'];
     var selfBook = document.getElementById('selfbook_car');
     var otherBook = document.getElementById('otherbook_car');
     var nameInput = document.querySelector('input[name="customer_name_guest"]');
+    var ktpInput = document.querySelector('input[name="id_ktp_guest"]');
     var emailInput = document.querySelector('input[name="email_guest"]');
     var phoneInput = document.querySelector('input[name="phone_guest"]');
     var defaultName = <?= json_encode($this->session->userdata('customer_name') ?? '') ?>;
+    var defaultKtp = <?= json_encode($this->session->userdata('ktp') ?? '') ?>;
     var defaultEmail = <?= json_encode($this->session->userdata('email') ?? '') ?>;
     var defaultPhone = <?= json_encode($this->session->userdata('phone_number') ?? '') ?>;
     if (selfBook && otherBook) {
       selfBook.addEventListener('change', function() {
         if (this.checked && nameInput) {
           nameInput.value = defaultName;
+          if (ktpInput) ktpInput.value = defaultKtp;
           emailInput.value = defaultEmail;
           phoneInput.value = defaultPhone;
         }
@@ -752,6 +759,7 @@ $search_params = $selected['search_params'];
       otherBook.addEventListener('change', function() {
         if (this.checked && nameInput) {
           nameInput.value = '';
+          if (ktpInput) ktpInput.value = '';
           emailInput.value = '';
           phoneInput.value = '';
           nameInput.focus();

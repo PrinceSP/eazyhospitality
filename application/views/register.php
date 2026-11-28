@@ -1,64 +1,199 @@
-<main>
+<main id="mainContent" class="login-page-main">
   <section id="hero" class="login">
-    <div class="container">
-      <img style="background-size: cover;height:100%;width:100%;filter: blur(4px);-webkit-filter: blur(4px);position:fixed;top:0;left:0;" src="<?= $this->config->item('api_img') ?>Cover0.jpg" alt="backgroundImage" />
+    <img class="login-bg-img" src="<?= base_url('asset/img/bg_login.webp') ?>" alt="Eazy Hospitality Background">
+    <div class="login-bg-overlay"></div>
+    <div class="container position-relative" style="z-index: 2;">
       <div class="row justify-content-center">
-        <div class="col-xl-4 col-lg-5 col-md-6 col-sm-8">
-          <div id="login" style="margin-top: 100px">
-            <div class="text-center">
-              <img style="height:125px;width:125px;" src="<?= base_url() ?>/asset/img/eazyDark.png" />
-              <img style="height:115px;width:115px;" src="<?= base_url() ?>/asset/img/hotbizDark.png" />
-            </div>
-            <hr>
-            <?php
-            if (isset($alert)) {
-              echo "<div width='100%' style='background-color: #f8c063; padding: 10px; font-weight: bold; text-align: center; margin-bottom: 20px'><i class=\"fa fa-fw fa-check\"></i> " . $alert . "</div>";
-            }
-            $fontFamily = "font-family: Optimistic Text,-apple-system,ui-sans-serif,system-ui,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica Neue,Arial,Noto Sans,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;";
+        <div class="col-xl-5 col-lg-6 col-md-8 col-sm-10 col-11">
+          <div id="registerCard" class="login-card register-card">
 
-            ?>
-            <form method="post">
-              <div class="customize mb-3">
-                <label style="<?= $fontFamily ?>">ID Card No*.</label>
-                <input type="text" name="id_ktp" placeholder="Enter your ID Card No" autocomplete="off" required>
+            <div class="text-center mb-3">
+              <h3 class="login-title">Create Account</h3>
+              <p class="login-subtitle" id="stepSubtitle">Step 1 of 2: Personal Information</p>
+            </div>
+
+            <!-- Step Progress Indicator -->
+            <div class="step-indicator" id="registerStepIndicator">
+              <div class="step-item active" id="stepNode1">
+                <div class="step-number" id="stepBadge1">1</div>
+                <span class="step-label">Personal</span>
               </div>
-              <div class="customize mb-3">
-                <label style="<?= $fontFamily ?>">Fullname*</label>
-                <input type="text" name="customer_name" placeholder="Enter your ID card name" autocomplete="off" required>
+              <div class="step-line" id="stepConnector"></div>
+              <div class="step-item" id="stepNode2">
+                <div class="step-number" id="stepBadge2">2</div>
+                <span class="step-label">Security</span>
               </div>
-              <div class="customize mb-3">
-                <label style="<?= $fontFamily ?>">Email*</label>
-                <input type="text" name="email" placeholder="Enter your Email" autocomplete="off" required>
+            </div>
+
+            <?php if (isset($alert) && $alert): ?>
+              <div class="alert alert-danger d-flex align-items-center py-2 px-3 small rounded-3 mb-3" role="alert">
+                <i class="bi bi-exclamation-circle-fill me-2 fs-6 flex-shrink-0"></i>
+                <div><?= html_escape($alert) ?></div>
               </div>
-              <div class="customize mb-3">
-                <label style="<?= $fontFamily ?>">Mobile Number*</label>
-                <input type="text" name="phone_number_1" placeholder="e.g 628123456xxxx" autocomplete="off" required>
+            <?php endif; ?>
+
+            <?php if (validation_errors()): ?>
+              <div class="alert alert-danger py-2 px-3 small rounded-3 mb-3" role="alert" id="serverValidationAlert">
+                <?= validation_errors() ?>
               </div>
-              <div class="customize mb-3">
-                <label style="<?= $fontFamily ?>">Password*</label>
-                <input type="password" name="password" placeholder="Enter your Password" autocomplete="off" required>
-                <?php echo form_error('password'); ?>
+            <?php endif; ?>
+
+            <form method="post" action="<?= base_url('register') ?>" id="registerForm" class="register-form" novalidate>
+              
+              <!-- STEP 1: Personal Details -->
+              <div class="step-pane active" id="stepPane1">
+                <div class="form-group-field mb-3">
+                  <div class="inputBox">
+                    <input
+                      type="text"
+                      name="id_ktp"
+                      id="regIdKtp"
+                      required
+                      placeholder=" "
+                      value="<?= set_value('id_ktp') ?>"
+                      autoComplete="off"
+                      autoFocus />
+                    <label for="regIdKtp">ID Card / KTP No.*</label>
+                  </div>
+                  <div class="field-error-feedback d-none" id="errorIdKtp">
+                    <i class="bi bi-exclamation-circle-fill"></i>
+                    <span>Please enter your ID card number.</span>
+                  </div>
+                </div>
+
+                <div class="form-group-field mb-3">
+                  <div class="inputBox">
+                    <input
+                      type="text"
+                      name="customer_name"
+                      id="regCustomerName"
+                      required
+                      placeholder=" "
+                      value="<?= set_value('customer_name') ?>"
+                      autoComplete="name" />
+                    <label for="regCustomerName">Full Name (as in ID)*</label>
+                  </div>
+                  <div class="field-error-feedback d-none" id="errorCustomerName">
+                    <i class="bi bi-exclamation-circle-fill"></i>
+                    <span>Please enter your full name.</span>
+                  </div>
+                </div>
+
+                <div class="form-group-field mb-2">
+                  <div class="inputBox">
+                    <input
+                      type="tel"
+                      name="phone_number_1"
+                      id="regPhone"
+                      required
+                      placeholder=" "
+                      value="<?= set_value('phone_number_1') ?>"
+                      autoComplete="tel" />
+                    <label for="regPhone">Mobile Phone Number*</label>
+                  </div>
+                  <div class="field-error-feedback d-none" id="errorPhone">
+                    <i class="bi bi-exclamation-circle-fill"></i>
+                    <span>Please enter your mobile phone number.</span>
+                  </div>
+                </div>
+                <div class="field-hint mb-3">
+                  <i class="bi bi-info-circle"></i>
+                  <span>Format: e.g. 628123456789</span>
+                </div>
+
+                <div class="step-actions">
+                  <button type="button" class="btn btn-primary w-100 step-btn-next" id="btnToStep2">
+                    <span>Continue to Security</span>
+                    <i class="bi bi-arrow-right ms-1"></i>
+                  </button>
+                </div>
               </div>
-              <div class="customize mb-5">
-                <label style="<?= $fontFamily ?>">Retype your Password*</label>
-                <input type="password" name="repassword" placeholder="Enter your Password" autocomplete="off">
-                <?php echo form_error('repassword'); ?>
-              </div>
-              <div class="customize">
-                <button style="<?= $fontFamily ?>font-size:1.187rem;font-weight:600;" type="submit" class="btn btn-primary col-md-12">Register</button>
+
+              <!-- STEP 2: Account Security -->
+              <div class="step-pane" id="stepPane2">
+                <div class="form-group-field mb-3">
+                  <div class="inputBox">
+                    <input
+                      type="email"
+                      name="email"
+                      id="regEmail"
+                      required
+                      placeholder=" "
+                      value="<?= set_value('email') ?>"
+                      autoComplete="email" />
+                    <label for="regEmail">Email Address*</label>
+                  </div>
+                  <div class="field-error-feedback d-none" id="errorEmail">
+                    <i class="bi bi-exclamation-circle-fill"></i>
+                    <span>Please enter a valid email address.</span>
+                  </div>
+                </div>
+
+                <div class="form-group-field mb-2">
+                  <div class="inputBox">
+                    <input
+                      type="password"
+                      name="password"
+                      id="regPassword"
+                      required
+                      minlength="8"
+                      placeholder=" "
+                      autoComplete="new-password" />
+                    <label for="regPassword">Password (min. 8 chars)*</label>
+                    <button type="button" class="password-toggle-btn" id="toggleRegPassword" aria-label="Toggle password visibility">
+                      <i class="bi bi-eye-slash"></i>
+                    </button>
+                  </div>
+                  <div class="field-error-feedback d-none" id="errorPassword">
+                    <i class="bi bi-exclamation-circle-fill"></i>
+                    <span>Password must be at least 8 characters.</span>
+                  </div>
+                </div>
+                <div class="field-hint mb-3">
+                  <i class="bi bi-shield-check"></i>
+                  <span>Minimum 8 characters with letters & numbers.</span>
+                </div>
+
+                <div class="form-group-field mb-3">
+                  <div class="inputBox">
+                    <input
+                      type="password"
+                      name="repassword"
+                      id="regRepassword"
+                      required
+                      placeholder=" "
+                      autoComplete="new-password" />
+                    <label for="regRepassword">Confirm Password*</label>
+                    <button type="button" class="password-toggle-btn" id="toggleRegRepassword" aria-label="Toggle password visibility">
+                      <i class="bi bi-eye-slash"></i>
+                    </button>
+                  </div>
+                  <div class="field-error-feedback d-none" id="errorRepassword">
+                    <i class="bi bi-exclamation-circle-fill"></i>
+                    <span>Passwords do not match.</span>
+                  </div>
+                </div>
+
+                <div class="step-actions">
+                  <button type="button" class="btn step-btn-back" id="btnBackToStep1">
+                    <i class="bi bi-arrow-left me-1"></i>
+                    <span>Back</span>
+                  </button>
+                  <button type="submit" class="btn btn-primary register-submit-btn" id="btnSubmitRegister">
+                    <span>Create Account</span>
+                    <i class="bi bi-check2-circle ms-1"></i>
+                  </button>
+                </div>
               </div>
             </form>
-            <hr>
-            <span style="<?= $fontFamily ?>color:#40507a;font-size:1rem">Already have an account? <a href="<?= base_url("login"); ?>" style="text-decoration:underline;color:#00f;font-weight:600;">Log in</a></span>
+
+            <div class="login-card-footer text-center pt-3 border-top mt-3">
+              <span class="text-muted">Already have an account? </span>
+              <a href="<?= base_url("login") ?>" class="register-link fw-semibold">Log in</a>
+            </div>
           </div>
         </div>
       </div>
     </div>
   </section>
 </main>
-
-<div id="myModal" class="modal">
-  <span class="close">&times;</span>
-  <img class="modal-content" id="img01">
-  <div id="caption"></div>
-</div>

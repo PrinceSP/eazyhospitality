@@ -150,7 +150,7 @@ class Car_rental extends MY_Controller {
         }
     }
 
-    $data['search_params'] = $this->input->get();
+    $data['search_params'] = array_merge(is_array($searchParams) ? $searchParams : [], $this->input->get() ?: []);
     $data['search_params']['date_start'] = $dateStart;
     $data['search_params']['date_end'] = $dateEnd;
     $data['id_car'] = $id_car;
@@ -190,6 +190,10 @@ class Car_rental extends MY_Controller {
     // Handle form POST (user submits step 1)
     if ($this->input->post()) {
       $postData = $this->input->post();
+      $postData['id_ktp_guest'] = trim((string) ($postData['id_ktp_guest'] ?? ''));
+      if ($postData['id_ktp_guest'] === '') {
+        $postData['id_ktp_guest'] = trim((string) ($this->session->userdata('ktp') ?? ''));
+      }
       if (($selected['mode'] ?? 1) == 3) {
         $postData['from'] = $postData['from'] ?? $postData['pickup_name'] ?? $selected['search_params']['from'] ?? '';
         $postData['to'] = $postData['to'] ?? $postData['dropoff_name'] ?? $postData['pickup_detail'] ?? $selected['search_params']['to'] ?? '';
@@ -197,6 +201,24 @@ class Car_rental extends MY_Controller {
       $this->session->set_userdata('car_booking_details', $postData);
       redirect(base_url('car_rental/booking_step2'));
       return;
+    }
+
+    // Backfill KTP / phone_number into session if missing (e.g. sessions created prior to login update)
+    if (empty($this->session->userdata('ktp')) || empty($this->session->userdata('phone_number'))) {
+      $profileResponse = $this->apiclient->get("users/profile");
+      $profileData = $profileResponse->data ?? null;
+      if ($profileData) {
+        $sessionPatch = [];
+        if (empty($this->session->userdata('ktp')) && !empty($profileData->id_ktp)) {
+          $sessionPatch['ktp'] = $profileData->id_ktp;
+        }
+        if (empty($this->session->userdata('phone_number')) && !empty($profileData->phone_number_1)) {
+          $sessionPatch['phone_number'] = $profileData->phone_number_1;
+        }
+        if (!empty($sessionPatch)) {
+          $this->session->set_userdata($sessionPatch);
+        }
+      }
     }
 
     // GET: show form
@@ -236,14 +258,108 @@ class Car_rental extends MY_Controller {
   {
     if (!$this->session->userdata('token')) {
       redirect(base_url('login'));
+      return;
     }
 
     $paymentData = $this->session->userdata('car_payment_data');
     if (!$paymentData) {
       redirect(base_url('car_rental'));
+      return;
     }
 
+    $data['is_pending'] = false;
     $data['payment'] = $paymentData;
+    $data['payment_error'] = $this->session->flashdata('payment_error');
+    $data['page_title'] = 'Choose Payment Method | Eazy Hospitality';
+    $data['content'] = $this->load->view("car_payment_methods", $data, TRUE);
+    $this->load->view("withoutfoothead", $data);
+  }
+
+  /**
+   * Display the car payment method screen to change the payment method
+   * for an existing pending car rental booking from My Booking.
+   *
+   * @param string|null $bookingId
+   */
+  public function pending_payment_methods($bookingId = null)
+  {
+    if (!$this->session->userdata('token')) {
+      redirect(base_url('login'));
+      return;
+    }
+
+    $bookingId = trim((string) ($bookingId ?? ''));
+    if ($bookingId === '') {
+      $this->session->set_flashdata('mybooking_error', 'Invalid car booking ID.');
+      redirect(base_url('mybooking?tab=cars'));
+      return;
+    }
+
+    try {
+      $carResponse = $this->apiclient->get("booking_car/list");
+    } catch (Exception $e) {
+      log_message('error', 'Pending car booking fetch exception: ' . $e->getMessage());
+      $this->session->set_flashdata('mybooking_error', 'Unable to connect to the car rental service. Please try again later.');
+      redirect(base_url('mybooking?tab=cars'));
+      return;
+    }
+
+    if (isset($carResponse->status) && $carResponse->status == 0) {
+      log_message('error', 'Pending car booking fetch API error: ' . $this->extract_api_error($carResponse));
+      $this->session->set_flashdata('mybooking_error', 'Failed to verify car booking details: ' . $this->extract_api_error($carResponse));
+      redirect(base_url('mybooking?tab=cars'));
+      return;
+    }
+
+    $carBookings = $carResponse->data ?? [];
+    $matchedCar = null;
+    if (is_array($carBookings)) {
+      foreach ($carBookings as $item) {
+        $itemId = is_object($item) ? (string) ($item->id ?? ($item->id_booking ?? '')) : '';
+        if ($itemId !== '' && $itemId === $bookingId) {
+          $matchedCar = $item;
+          break;
+        }
+      }
+    }
+
+    if (!$matchedCar) {
+      $this->session->set_flashdata('mybooking_error', 'Pending car rental booking was not found.');
+      redirect(base_url('mybooking?tab=cars'));
+      return;
+    }
+
+    if (!$this->is_car_booking_pending($matchedCar)) {
+      $this->session->set_flashdata('mybooking_error', 'Payment method can only be changed while a booking is still pending.');
+      redirect(base_url('mybooking?tab=cars'));
+      return;
+    }
+
+    $modeLabels = [1 => 'Rent with Driver', 2 => 'Rent without Driver', 3 => 'Airport Transfer'];
+    $mode = isset($matchedCar->mode) ? (int) $matchedCar->mode : 1;
+    $dateStart = (string) ($matchedCar->date_start ?? '-');
+    $dateEnd = (string) ($matchedCar->date_end ?? '-');
+    $days = isset($matchedCar->night) && (int) $matchedCar->night > 0
+      ? (int) $matchedCar->night
+      : (isset($matchedCar->days) && (int) $matchedCar->days > 0
+        ? (int) $matchedCar->days
+        : ($mode === 3 ? 1 : $this->calculate_booking_duration($dateStart, $dateEnd, 1)));
+
+    $data['is_pending'] = true;
+    $data['pending_booking'] = [
+      'booking_id'    => (string) ($matchedCar->id ?? $matchedCar->id_booking),
+      'car_name'      => (string) ($matchedCar->car_name ?? ($matchedCar->name ?? 'Car Rental')),
+      'mode'          => $mode,
+      'mode_label'    => $modeLabels[$mode] ?? 'Rent with Driver',
+      'date_start'    => $dateStart,
+      'date_end'      => $dateEnd,
+      'days'          => $days,
+      'customer_name' => (string) ($matchedCar->customer_name ?? ($matchedCar->customer_name_guest ?? '-')),
+      'price'         => (float) ($matchedCar->price ?? ($matchedCar->total ?? 0)),
+    ];
+    $data['payment_error'] = $this->session->flashdata('payment_error');
+    $data['page_title'] = 'Change Payment Method | Eazy Hospitality';
+
     $data['content'] = $this->load->view("car_payment_methods", $data, TRUE);
     $this->load->view("withoutfoothead", $data);
   }

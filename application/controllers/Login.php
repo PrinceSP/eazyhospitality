@@ -32,16 +32,17 @@ class Login extends MY_Controller {
 
 			if ($datares) {
 				$this->session->set_userdata([
-					"username" => $datares->username,
-					"customer_name" => $datares->customer_name,
-					"ktp" => $datares->id_ktp,
-					"email" => $datares->email,
+					"username" => $datares->username ?? '',
+					"customer_name" => $datares->customer_name ?? '',
+					"ktp" => $datares->id_ktp ?? '',
+					"email" => $datares->email ?? '',
+					"phone_number" => $datares->phone_number_1 ?? '',
 					"lot" => $profileResponse->lot ?? 0,
 					"lot_entrusted" => $profileResponse->lot_entrusted ?? 0,
 					"free_lot_total" => $profileResponse->free_lot_total ?? 0,
 					"free_lot_used" => $profileResponse->free_lot_used ?? 0,
 					"free_lot_remaining" => $profileResponse->free_lot_remaining ?? 0,
-					"tnc" => $datares->tnc
+					"tnc" => $datares->tnc ?? 0
 				]);
 			}
 

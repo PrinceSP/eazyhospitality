@@ -54,11 +54,15 @@ $search_params = $selected['search_params'];
             </div>
           <?php endif; ?>
           <div class="review-field">
-            <span class="review-value-name"><?= ($details['title'] ?? '') . ' ' . ($details['customer_name_guest'] ?? '') ?></span>
+            <span class="review-value-name"><?= htmlspecialchars(($details['title'] ?? '') . ' ' . ($details['customer_name_guest'] ?? '')) ?></span>
+          </div>
+          <div class="review-field">
+            <span class="review-label">ID Card / KTP / Passport<span style="color: red;">*</span></span>
+            <span class="review-value"><?= htmlspecialchars(!empty($details['id_ktp_guest']) ? $details['id_ktp_guest'] : ($this->session->userdata('ktp') ?? '-')) ?></span>
           </div>
           <div class="review-field">
             <span class="review-label">Email<span style="color: red;">*</span></span>
-            <span class="review-value"><?= $details['email_guest'] ?? '' ?></span>
+            <span class="review-value"><?= htmlspecialchars($details['email_guest'] ?? '') ?></span>
           </div>
           <div class="review-field">
             <span class="review-label">Mobile number<span style="color: red;">*</span></span>
@@ -137,7 +141,7 @@ $search_params = $selected['search_params'];
             if (isset($car_info->photo) && is_array($car_info->photo)) {
               foreach ($car_info->photo as $img) {
                 if (preg_match('/_6\.(jpg|jpeg|png|webp)$/i', $img)) {
-                  $cardThumb = $img;
+                  $cardThumb = $car_info->car_name === "Daihatsu Ayla" ? "https://admin.eazyproperty.co.id/images/car/8/AYLA.jpg" : $img;
                   break;
                 }
               }
@@ -203,7 +207,7 @@ $search_params = $selected['search_params'];
 
           <div class="booking-summary-total">
             <span>Grand Total</span>
-            <span class="booking-summary-total-price">Rp. <?= number_format($price_data->total ?? 0, 0, ',', '.') ?></span>
+            <span class="booking-summary-total-price">Rp. <?= number_format($car_info->price+$price_data->service_charge ?? 0, 0, ',', '.') ?></span>
           </div>
         </div>
       </aside>

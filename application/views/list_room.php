@@ -29,70 +29,84 @@ else
  <div class="container margin_60">
    <div class="row">
      <div class="col-lg-12">
-       <div id="tools" class="p-3 mb-2 rounded">
-         <form method="post" action="<?=base_url('cek/room') ?>"  id="myform">
-           <section class="d-flex row justify-content-around ">
-             <section class="">
-               <?php
-                 $date_1=date_create($datapost['start_date']);
-                 $date_2=date_create($datapost['end_date']);
-               ?>
-               <div class="dropdown show">
-                 <a class="btn btn-primary dropdown-toggle" href="#" role="button" id="dropdownMenuLink" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                   <i class="icon-calendar"></i> <span id="checkinLabel"><?=date_format($date_1,"d-M-Y")?></span> - <span id="checkoutLabel"><?=date_format($date_2,"d-M-Y")?></span>
-                   &nbsp;&nbsp;&nbsp;&nbsp;
-                 </a>
-                   <div class="dropdown-menu p-3 col-md-12" aria-labelledby="dropdownMenuLink">
-                     <div class="row">
-                       <div class="col-md-6">
-                         <div class="form-group">
-                           <label><i class="icon-calendar-7"></i> Check-In</label>
-                           <input class="date-pick form-control checkInInput" id="checkin" data-date-format="yyyy-mm-dd" name="start_date" type="text" value="<?=$datapost["start_date"]?>">
-                         </div>
-                       </div>
-                       <div class="col-md-6">
-                         <div class="form-group">
-                           <label><i class="icon-calendar-7"></i> Check-Out</label>
-                           <input class="date-pick form-control checkoutInput" id="checkout" data-date-format="yyyy-mm-dd" name="end_date" type="text" value="<?=$datapost["end_date"]?>" max="2024-08-31">
-                         </div>
-                       </div>
-                     </div>
-                   </div>
-               </div>
-             </section>
-             <section class="dropdown show">
-               <a class="btn btn-primary dropdown-toggle" href="#" role="button" id="dropdownMenuLink" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                 <i class="icon-users"></i> <span id="adults" class="autoValue"><?=$datapost['adult']?></span> Adults, <span id="children" class="autoValue"><?=$datapost['children']?></span> Childrens, <span id="room_count" class="autoValue"><?=$datapost['room_count']?></span> Rooms
-               </a>
-               <div class="dropdown-menu box_style_1 col-md-12" aria-labelledby="dropdownMenuLink">
-                 <div class="form-group row align-items-center justify-content-between">
-                   <label>Rooms</label>
-                   <div class="numbers-row">
-                     <input type="number" min="0" max="10" value=<?=$datapost['room_count']?> id="room_count" class="roomCountValue qty2 form-control" name="room_count">
-                   </div>
-                 </div>
-                 <div class="form-group row align-items-center justify-content-between">
-                   <label>Adult</label>
-                   <div class="numbers-row">
-                     <input type="number" min="0" max="10" value=<?=$datapost['adult']?> id="adults" class="adultValue qty2 form-control" name="adult">
-                   </div>
-                 </div>
-                 <div class="form-group row align-items-center justify-content-between">
-                   <label>Children</label>
-                   <div class="numbers-row">
-                     <input type="number" min="0" max="2" value=<?=$datapost['children']?> id="children" class="childrenValue qty2 form-control" name="children">
-                   </div>
-                 </div>
-               </div>
-             </section>
-             <input type="hidden" name="coverImage" id="coverImage" value="<?=$datapost["coverImage"] ?>"/>
-             <input type="hidden" name="prdproj" id="prdproj" value="<?=$datapost["prdproj"] ?>"/>
-             <input type="hidden" name="prdprojnm" id="prdprojnm" value="<?=$datapost["prdprojnm"] ?>"/>
-             <input type="hidden" name="prdprojloc" id="prdprojloc" value="<?=$datapost["prdprojloc"] ?>"/>
-             <input type="submit" class="btn btn-outline-primary " data-bs-toggle="button" value="Update and Check" id="tekan" />
-           </section>
-         </form>
-       </div>
+        <div id="tools" class="tools-container mb-4">
+          <form method="post" action="<?=base_url('cek/room') ?>" id="myform">
+            <div class="tools-bar">
+              
+              <!-- Dates Dropdown -->
+              <div class="tools-item dropdown">
+                <?php
+                  $date_1 = date_create($datapost['start_date']);
+                  $date_2 = date_create($datapost['end_date']);
+                ?>
+                <button class="btn tools-btn dropdown-toggle" type="button" id="dropdownDates" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
+                  <span class="d-flex align-items-center">
+                    <i class="icon-calendar text-primary"></i>
+                    <span><span id="checkinLabel"><?=date_format($date_1,"d-M-Y")?></span> &ndash; <span id="checkoutLabel"><?=date_format($date_2,"d-M-Y")?></span></span>
+                  </span>
+                </button>
+                <div class="dropdown-menu tools-dropdown-menu p-3" aria-labelledby="dropdownDates">
+                  <h6 class="dropdown-header px-0 text-dark fw-bold mb-2">Select Stay Dates</h6>
+                  <div class="row g-2">
+                    <div class="col-6">
+                      <div class="form-group mb-0">
+                        <label class="form-label small fw-semibold text-muted mb-1"><i class="icon-calendar-7"></i> Check-In</label>
+                        <input class="date-pick form-control checkInInput" id="checkin" data-date-format="yyyy-mm-dd" name="start_date" type="text" value="<?=$datapost["start_date"]?>" autocomplete="off">
+                      </div>
+                    </div>
+                    <div class="col-6">
+                      <div class="form-group mb-0">
+                        <label class="form-label small fw-semibold text-muted mb-1"><i class="icon-calendar-7"></i> Check-Out</label>
+                        <input class="date-pick form-control checkoutInput" id="checkout" data-date-format="yyyy-mm-dd" name="end_date" type="text" value="<?=$datapost["end_date"]?>" autocomplete="off">
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Guests Dropdown -->
+              <div class="tools-item dropdown">
+                <button class="btn tools-btn dropdown-toggle" type="button" id="dropdownGuests" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
+                  <span class="d-flex align-items-center">
+                    <i class="icon-users text-primary"></i>
+                    <span><span id="adults" class="autoValue"><?=$datapost['adult']?></span> Adults, <span id="children" class="autoValue"><?=$datapost['children']?></span> Children, <span id="room_count" class="autoValue"><?=$datapost['room_count']?></span> Rooms</span>
+                  </span>
+                </button>
+                <div class="dropdown-menu tools-dropdown-menu p-3" aria-labelledby="dropdownGuests">
+                  <h6 class="dropdown-header px-0 text-dark fw-bold mb-2">Guests & Rooms</h6>
+                  <div class="qty-row-item mb-3">
+                    <label class="qty-label">Rooms</label>
+                    <div class="numbers-row">
+                      <input type="number" min="1" max="10" value="<?=$datapost['room_count']?>" id="room_count" class="roomCountValue qty2 form-control" name="room_count">
+                    </div>
+                  </div>
+                  <div class="qty-row-item mb-3">
+                    <label class="qty-label">Adults <small class="text-muted">(age 10+)</small></label>
+                    <div class="numbers-row">
+                      <input type="number" min="1" max="10" value="<?=$datapost['adult']?>" id="adults" class="adultValue qty2 form-control" name="adult">
+                    </div>
+                  </div>
+                  <div class="qty-row-item mb-1">
+                    <label class="qty-label">Children <small class="text-muted">(&lt; 10 yrs)</small></label>
+                    <div class="numbers-row">
+                      <input type="number" min="0" max="5" value="<?=$datapost['children']?>" id="children" class="childrenValue qty2 form-control" name="children">
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <input type="hidden" name="coverImage" id="coverImage" value="<?=$datapost["coverImage"] ?>"/>
+              <input type="hidden" name="prdproj" id="prdproj" value="<?=$datapost["prdproj"] ?>"/>
+              <input type="hidden" name="prdprojnm" id="prdprojnm" value="<?=$datapost["prdprojnm"] ?>"/>
+              <input type="hidden" name="prdprojloc" id="prdprojloc" value="<?=$datapost["prdprojloc"] ?>"/>
+              
+              <!-- Submit Button -->
+              <button type="submit" class="btn btn-primary tools-submit-btn" id="tekan">
+                <i class="bi bi-search me-1"></i> Update and Check
+              </button>
+            </div>
+          </form>
+        </div>
        <?php
        if(count($room) == 0){
          echo '
@@ -267,46 +281,57 @@ else
 </main>
 <div id="descModal" class="modal">
   <?php
-  for ($i=0; $i < count($room); $i++) {
-    $mainBedroom = $room[$i]->name == "Anagata Tanjung Benoa Bali" && $room[$i]->room_type == "Anagata Suite" ? '
-      <div class="modal-header" style="margin:0;padding-top:0;">
-        <h3 class="modal-title">Main Bedroom</h3>
+  for ($i = 0; $i < count($room); $i++) {
+    $mainBedroomSection = ($room[$i]->name == "Anagata Tanjung Benoa Bali" && $room[$i]->room_type == "Anagata Suite" && !empty($room[$i]->mainbedroom)) ? '
+      <div class="room-desc-section">
+        <h5 class="room-desc-heading"><i class="icon-star text-warning me-2"></i>Main Bedroom</h5>
+        <p class="room-desc-text">' . nl2br(htmlspecialchars($room[$i]->mainbedroom)) . '</p>
       </div>
-      <div class="modal-body" style="padding-top:0;padding-bottom:0;">
-        <p style="font-size:1rem;text-align:justify;margin:0;">' . $room[$i]->mainbedroom . '</p>
+    ' : '';
+
+    $multifunctionSection = ($room[$i]->name == "Anagata Tanjung Benoa Bali" && !empty($room[$i]->multifunctionroom)) ? '
+      <div class="room-desc-section">
+        <h5 class="room-desc-heading"><i class="icon-th-large text-primary me-2"></i>Multifunction Room</h5>
+        <p class="room-desc-text">' . nl2br(htmlspecialchars($room[$i]->multifunctionroom)) . '</p>
       </div>
-    ' : NULL;
-    $multifunction = $room[$i]->name == "Anagata Tanjung Benoa Bali" ? '
-      <div class="modal-header" style="margin:0;padding-top:0;">
-        <h3 class="modal-title">Multifunction Room</h3>
+    ' : '';
+
+    $infoSection = !empty($room[$i]->info) ? '
+      <div class="room-desc-section">
+        <h5 class="room-desc-heading"><i class="icon-info-circled text-primary me-2"></i>Overview</h5>
+        <p class="room-desc-text">' . nl2br(htmlspecialchars($room[$i]->info)) . '</p>
       </div>
-      <div class="modal-body" style="padding-top:0;padding-bottom:0;">
-        <p style="font-size:1rem;text-align:justify;margin:0;">'.$room[$i]->multifunctionroom.'</p>
+    ' : '';
+
+    $bedroomSection = !empty($room[$i]->bedroom) ? '
+      <div class="room-desc-section">
+        <h5 class="room-desc-heading"><i class="icon-bed text-primary me-2"></i>Bedroom</h5>
+        <p class="room-desc-text">' . nl2br(htmlspecialchars($room[$i]->bedroom)) . '</p>
       </div>
-    ' : NULL;
+    ' : '';
+
+    $bathroomSection = !empty($room[$i]->bathroom) ? '
+      <div class="room-desc-section">
+        <h5 class="room-desc-heading"><i class="icon-bath text-primary me-2"></i>Bathroom</h5>
+        <p class="room-desc-text">' . nl2br(htmlspecialchars($room[$i]->bathroom)) . '</p>
+      </div>
+    ' : '';
 
     echo '
-      <div id="'.$room[$i]->id.'" class="modal-content">
-        <div class="modal-header" style="margin:0;padding-top:0;">
-          <h3 class="modal-title">Info</h3>
-          <span class="cross-stand-alone"></span>
+      <div id="desc-' . $room[$i]->id . '" class="modal-content room-desc-card" data-room-id="' . $room[$i]->id . '">
+        <div class="modal-header">
+          <div>
+            <h3 class="modal-title">' . htmlspecialchars($room[$i]->room_type) . '</h3>
+            <p class="text-muted small mb-0">' . htmlspecialchars($room[$i]->name) . ' &bull; Room Details</p>
+          </div>
+          <button type="button" class="cross-stand-alone" aria-label="Close"></button>
         </div>
-        <div class="modal-body" style="padding-top:0;padding-bottom:0;">
-          <p style="font-size:1rem;text-align:justify;margin:0;">'.$room[$i]->info.'</p>
-        </div>
-        '.$mainBedroom.'
-        <div class="modal-header" style="margin:0;padding-top:0;">
-          <h3 class="modal-title">Bedroom</h3>
-        </div>
-        <div class="modal-body" style="padding-top:0;padding-bottom:0;">
-          <p style="font-size:1rem;text-align:justify;margin:0;">'.$room[$i]->bedroom.'</p>
-        </div>
-        '.$multifunction.'
-        <div class="modal-header" style="margin:0;padding-top:0;">
-          <h3 class="modal-title">Bathroom</h3>
-        </div>
-        <div class="modal-body" style="padding-top:0;padding-bottom:0;">
-          <p style="font-size:1rem;text-align:justify;"">'.$room[$i]->bathroom.'</p>
+        <div class="modal-body room-desc-body">
+          ' . $infoSection . '
+          ' . $mainBedroomSection . '
+          ' . $bedroomSection . '
+          ' . $multifunctionSection . '
+          ' . $bathroomSection . '
         </div>
       </div>
     ';
@@ -320,21 +345,22 @@ else
       echo '
       <div id="' . $room[$i]->id . '" class="modal-dialogCustom">
        <div class="modal-images">
-        <span class="cross-stand-alone" style="z-index:9999;background-color:#fff !important;border-radius:10px;position:absolute !important;right:-20px;top-20px;"></span>
+        <button type="button" class="cross-stand-alone" aria-label="Close"></button>
         <div class="modal-body-custom">
          <div id="carouselExampleIndicators' . $room[$i]->id . '" class="carousel slide" data-bs-ride="carousel">
-          <ol class="carousel-indicators">
+          <div class="carousel-indicators">
       ';
 
       for ($j = 0; $j < count($room[$i]->photo); $j++) {
         $active = $j == 0 ? "active" : "";
+        $current = $j == 0 ? 'aria-current="true"' : '';
         echo '
-          <li data-bs-target="#carouselExampleIndicators' . $room[$i]->id . '" data-bs-slide-to="' . $j . '" class="' . $active . '"></li>
+          <button type="button" data-bs-target="#carouselExampleIndicators' . $room[$i]->id . '" data-bs-slide-to="' . $j . '" class="' . $active . '" ' . $current . ' aria-label="Slide ' . ($j + 1) . '"></button>
         ';
       }
 
       echo '
-        </ol>
+        </div>
         <div class="carousel-inner">';
 
       for ($j = 0; $j < count($room[$i]->photo); $j++) {
@@ -347,14 +373,14 @@ else
 
       echo '
             </div>
-            <a style="z-index:999;"class="carousel-control-prev" href="#carouselExampleIndicators' . $room[$i]->id . '" role="button" data-bs-slide="prev">
-              <span style="z-index:99;"class="carousel-control-prev-icon"></span>
-              <span style="z-index:99;"class="visually-hidden sr-only">Previous</span>
-            </a>
-            <a style="z-index:999;"class="carousel-control-next" href="#carouselExampleIndicators' . $room[$i]->id . '" role="button" data-bs-slide="next">
-              <span style="z-index:99;"class="carousel-control-next-icon"></span>
-              <span style="z-index:99;"class="visually-hidden sr-only">Next</span>
-            </a>
+            <button type="button" class="carousel-control-prev" data-bs-target="#carouselExampleIndicators' . $room[$i]->id . '" data-bs-slide="prev">
+              <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+              <span class="visually-hidden">Previous</span>
+            </button>
+            <button type="button" class="carousel-control-next" data-bs-target="#carouselExampleIndicators' . $room[$i]->id . '" data-bs-slide="next">
+              <span class="carousel-control-next-icon" aria-hidden="true"></span>
+              <span class="visually-hidden">Next</span>
+            </button>
            </div>
           </div>
          </div>

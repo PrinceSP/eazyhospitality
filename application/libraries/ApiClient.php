@@ -101,7 +101,9 @@ class ApiClient
     private function request($method, $url, $data = null)
     {
         $ch = curl_init($url);
-        $headers = [];
+        $headers = [
+            'Accept: application/json',
+        ];
 
         // Add Authorization header if token exists
         $token = $this->CI->session->userdata('token');
@@ -113,7 +115,7 @@ class ApiClient
             CURLOPT_SSL_VERIFYPEER => 0,
             CURLOPT_RETURNTRANSFER => true,
             CURLOPT_FOLLOWLOCATION => true,
-            CURLOPT_TIMEOUT => 10, // 10 second timeout
+            CURLOPT_TIMEOUT => 30, // 30 second timeout (allows payment gateway calls)
             CURLOPT_CONNECTTIMEOUT => 5, // 5 second connection timeout
             CURLOPT_CUSTOMREQUEST => $method,
             CURLOPT_HTTPHEADER => $headers,
@@ -129,17 +131,42 @@ class ApiClient
         curl_setopt_array($ch, $curlOptions);
         $response = curl_exec($ch);
         $error = curl_error($ch);
+        $httpCode = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
         curl_close($ch);
 
         if ($error) {
             log_message('error', 'API Client Error: ' . $error);
-            return (object)['status' => 0, 'message' => 'Connection Error: ' . $error];
+            return (object)['status' => 0, 'http_code' => $httpCode, 'message' => 'Connection Error: ' . $error];
         }
 
         $decoded = json_decode($response);
         if (json_last_error() !== JSON_ERROR_NONE) {
-            log_message('error', 'API Client JSON Decode Error: ' . json_last_error_msg() . ' | Response: ' . substr($response, 0, 100));
-            return (object)['status' => 0, 'message' => 'Invalid Response Format'];
+            $trimmed = trim((string) $response);
+            log_message(
+                'error',
+                'API Client JSON Decode Error (HTTP ' . $httpCode . '): ' . json_last_error_msg()
+                . ' | URL: ' . $url
+                . ' | Response: ' . substr($trimmed, 0, 500)
+            );
+
+            $isHtml = stripos($trimmed, '<html') !== false || stripos($trimmed, '<!doctype') !== false;
+            if (!$isHtml && $trimmed !== '' && strlen($trimmed) <= 200) {
+                $errorMessage = $trimmed;
+            } elseif (defined('ENVIRONMENT') && ENVIRONMENT === 'development' && $trimmed !== '') {
+                $plain = trim(preg_replace('/\s+/', ' ', strip_tags($trimmed)));
+                $errorMessage = 'Invalid Response Format (HTTP ' . $httpCode . '): ' . substr($plain, 0, 200);
+            } else {
+                $errorMessage = 'Invalid Response Format' . ($httpCode ? ' (HTTP ' . $httpCode . ')' : '');
+            }
+
+            return (object)['status' => 0, 'http_code' => $httpCode, 'message' => $errorMessage];
+        }
+
+        if (!is_object($decoded) && !is_array($decoded)) {
+            $msg = (is_string($decoded) && trim($decoded) !== '')
+                ? trim($decoded)
+                : 'Unexpected API response' . ($httpCode ? ' (HTTP ' . $httpCode . ')' : '');
+            return (object)['status' => 0, 'http_code' => $httpCode, 'message' => $msg];
         }
 
         return $decoded;

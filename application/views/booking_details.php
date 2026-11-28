@@ -1,11 +1,19 @@
 <?php
   $buttons = "";
+  $pendingBookingId = (string) ($booking_id ?? ($room->id ?? ''));
   switch ($status) {
     case 'Open':
+      $payNowLink = !empty($room->payment_page_url)
+        ? '<a class="btn btn-success text-light" href="' . htmlspecialchars((string) $room->payment_page_url, ENT_QUOTES, 'UTF-8') . '">Pay Now</a>'
+        : '';
+      $changePaymentLink = $pendingBookingId !== ''
+        ? '<a class="btn btn-warning text-dark fw-semibold" href="' . base_url('payment_methods/pending/' . rawurlencode($pendingBookingId)) . '"><i class="bi bi-credit-card me-1" aria-hidden="true"></i>Payment Method</a>'
+        : '';
       $buttons = '
           <hr>
-          <div class="booking-details-content">
-            <a type="button" name="buttonReceipt" class="btn btn-success text-light" href="'.$room->payment_page_url.'">Pay Now</a>
+          <div class="booking-details-content flex-wrap" style="gap: 12px;">
+            ' . $payNowLink . '
+            ' . $changePaymentLink . '
           </div>
           <br>
         </div>
@@ -38,7 +46,7 @@
       <h3>Hotel Details</h3>
       <hr>
       <div class="booking-details-content">
-        <img src="<?=$room->project_photo[1] ?>" alt="image">
+        <img src="<?=$room->project_photo[1] ?>" alt="img-hotel">
         <div class="hotel-info">
           <div>
             <h4><strong><?=$room->project_name ?></strong></h4>

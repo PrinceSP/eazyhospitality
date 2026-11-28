@@ -104,4 +104,90 @@ class Payment extends MY_Controller {
 			show_error("Failed to generate payment page: " . ($paymentResponse->message ?? 'Unknown error'), 500, 'Payment Processing Failed');
 		}
 	}
+
+	public function change_method()
+	{
+		if (!$this->session->userdata('token')) {
+			redirect(base_url('login'));
+			return;
+		}
+
+		if (strtoupper((string) $this->input->method(TRUE)) !== 'POST') {
+			redirect(base_url('mybooking'));
+			return;
+		}
+
+		$bookingId = trim((string) $this->input->post('booking_id'));
+		$method = strtolower(trim((string) $this->input->post('method')));
+
+		if ($bookingId === '') {
+			$this->session->set_flashdata('mybooking_error', 'Booking ID is required to change the payment method.');
+			redirect(base_url('mybooking'));
+			return;
+		}
+
+		$allowedMethods = ['bri', 'bni', 'mandiri', 'permata', 'bsi', 'cimb', 'bjb', 'sampoerna', 'bnc', 'qris', 'cc'];
+		if ($method === '' || !in_array($method, $allowedMethods, true)) {
+			$this->session->set_flashdata('payment_error', 'Please select a valid payment method before proceeding.');
+			redirect(base_url('payment_methods/pending/' . rawurlencode($bookingId)));
+			return;
+		}
+
+		// Verify ownership and that the booking is still pending before regenerating payment
+		try {
+			$listResponse = $this->apiclient->get("booking/list");
+		} catch (Exception $e) {
+			log_message('error', 'Change room payment method list check exception: ' . $e->getMessage());
+			$this->session->set_flashdata('payment_error', 'Unable to connect to the booking service. Please try again later.');
+			redirect(base_url('payment_methods/pending/' . rawurlencode($bookingId)));
+			return;
+		}
+
+		if (isset($listResponse->status) && $listResponse->status == 0) {
+			log_message('error', 'Change room payment method list check error: ' . $this->extract_api_error($listResponse));
+			$this->session->set_flashdata('payment_error', 'Failed to verify booking status: ' . $this->extract_api_error($listResponse));
+			redirect(base_url('payment_methods/pending/' . rawurlencode($bookingId)));
+			return;
+		}
+
+		$matchedBooking = null;
+		$bookings = $listResponse->data ?? [];
+		if (is_array($bookings)) {
+			foreach ($bookings as $item) {
+				if (is_object($item) && isset($item->id) && (string) $item->id === $bookingId) {
+					$matchedBooking = $item;
+					break;
+				}
+			}
+		}
+
+		if (!$matchedBooking || !$this->is_room_booking_pending($matchedBooking)) {
+			$this->session->set_flashdata('mybooking_error', 'This booking is no longer pending and its payment method cannot be changed.');
+			redirect(base_url('mybooking'));
+			return;
+		}
+
+		// Re-initiate payment using the existing booking ID and newly chosen payment method
+		try {
+			$paymentResponse = $this->apiclient->post("payment/pay/mhi", [
+				"id"     => $bookingId,
+				"method" => $method
+			]);
+		} catch (Exception $e) {
+			log_message('error', 'Change room payment method pay exception: ' . $e->getMessage());
+			$this->session->set_flashdata('payment_error', 'Unable to connect to the payment service. Please try again later.');
+			redirect(base_url('payment_methods/pending/' . rawurlencode($bookingId)));
+			return;
+		}
+
+		$paymentUrl = $this->extract_payment_url($paymentResponse);
+		if ($paymentUrl !== null) {
+			redirect($paymentUrl);
+			return;
+		}
+
+		log_message('error', 'Change room payment method pay failed: ' . json_encode($paymentResponse));
+		$this->session->set_flashdata('payment_error', 'Failed to generate payment page: ' . $this->extract_api_error($paymentResponse));
+		redirect(base_url('payment_methods/pending/' . rawurlencode($bookingId)));
+	}
 }

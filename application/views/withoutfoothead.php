@@ -43,6 +43,7 @@
   <a href="#main-content" class="sr-only-focusable">Skip to main content</a>
   <div id="main-content">
     <?= $content ?>
+  </div>
   <script src="<?= base_url() ?>asset/js/jquery-3.7.1.min.js"></script>
   <script src="<?= base_url() ?>asset/js/jquery-migrate-3.4.1.min.js"></script>
   <script src="<?= base_url() ?>asset/js/common_scripts_min.js"></script>
