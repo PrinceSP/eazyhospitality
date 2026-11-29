@@ -27,7 +27,7 @@ document.addEventListener("DOMContentLoaded", function () {
     if (navbar) {
         const imgLogo = document.getElementById("imgLogo");
         const navLinks = Array.from(navbar.querySelectorAll(".nav-link"));
-        const heroElement = document.querySelector("#carousel-home, .parallax-window, #hero.login, .login-bg-img, .car-hero-banner");
+        const heroElement = document.querySelector("#carousel-home, .parallax-window, #hero.login, .login-bg-img, .car-hero-banner, .villa-hero-banner");
         const isHeroPage = Boolean(heroElement) || Boolean(typeof APP_CONFIG !== 'undefined' && APP_CONFIG.isHeroPage);
         const logoDark = `${APP_CONFIG.baseUrl}asset/img/mhi.png`;
         const logoLight = `${APP_CONFIG.baseUrl}asset/img/mhi_putih.png`;

@@ -4,7 +4,7 @@
       <div style="margin-top: 100px;">
         <?php
         if ($this->session->userdata('token') != "") {
-          $activeTab = (isset($active_tab) && $active_tab === 'cars') ? 'cars' : 'rooms';
+          $activeTab = (isset($active_tab) && in_array($active_tab, ['rooms', 'villa', 'cars'], true)) ? $active_tab : 'rooms';
         ?>
 
         <!-- Section Tabs -->
@@ -164,6 +164,18 @@
             <span aria-hidden="true">🏨</span> Room Bookings
           </button>
           <button
+            id="tab-btn-villa"
+            class="history-tab-btn<?= $activeTab === 'villa' ? ' active' : '' ?>"
+            type="button"
+            role="tab"
+            data-tab="villa"
+            aria-selected="<?= $activeTab === 'villa' ? 'true' : 'false' ?>"
+            aria-controls="tab-villa"
+            tabindex="<?= $activeTab === 'villa' ? '0' : '-1' ?>"
+          >
+            <span aria-hidden="true">🏡</span> Anagata Villa
+          </button>
+          <button
             id="tab-btn-cars"
             class="history-tab-btn<?= $activeTab === 'cars' ? ' active' : '' ?>"
             type="button"
@@ -269,6 +281,140 @@
                 echo '<div class="history-empty-state">
                   <h5>No Room Bookings</h5>
                   <p>You haven\'t made any room bookings yet.</p>
+                </div>';
+              endif;
+              ?>
+            </div>
+          </div>
+        </div>
+
+        <!-- Anagata Villa Bookings Section -->
+        <div
+          id="tab-villa"
+          class="history-tab-content<?= $activeTab === 'villa' ? ' active' : '' ?>"
+          role="tabpanel"
+          aria-labelledby="tab-btn-villa"
+          <?= $activeTab === 'villa' ? '' : 'hidden' ?>
+        >
+          <div class="row">
+            <div class="col-sm-12">
+              <?php
+              if (!empty($villa_error)): ?>
+                <div class="history-error-alert">
+                  <span class="error-icon" aria-hidden="true">⚠️</span>
+                  <div class="error-text">
+                    <strong>Failed to load Anagata Villa bookings</strong>
+                    <?= htmlspecialchars((string) $villa_error, ENT_QUOTES, 'UTF-8') ?>
+                  </div>
+                  <a href="<?= base_url('mybooking?tab=villa') ?>" class="btn-retry"><span aria-hidden="true">🔄</span> Retry</a>
+                </div>
+              <?php elseif (isset($villa) && is_array($villa) && count($villa) > 0):
+                for ($i = 0; $i < count($villa); $i++) {
+                  $villaItem = $villa[$i];
+                  $villaBookingId = (string) ($villaItem->id ?? ($villaItem->id_booking ?? ''));
+                  $rawVillaStatus = trim((string) ($villaItem->transaction_status ?? $villaItem->active ?? $villaItem->status ?? 'Open'));
+                  $upperVillaStatus = strtoupper($rawVillaStatus);
+
+                  if (in_array($upperVillaStatus, ['SETTLED', 'PAID'], true)) {
+                    $villaStatusLabel = 'Paid';
+                    $villaColor = '#5BB73A';
+                    $isVillaPending = false;
+                  } elseif (in_array($upperVillaStatus, ['CANCELLED', 'CANCELED'], true) || (isset($villaItem->active) && ($villaItem->active === 0 || $villaItem->active === '0' || $villaItem->active === false))) {
+                    $villaStatusLabel = 'Cancelled';
+                    $villaColor = '#FF0000';
+                    $isVillaPending = false;
+                  } elseif ($upperVillaStatus === 'EXPIRED') {
+                    $villaStatusLabel = 'Expired';
+                    $villaColor = '#000';
+                    $isVillaPending = false;
+                  } else {
+                    $villaStatusLabel = 'Pending';
+                    $villaColor = '#5BB73A';
+                    $isVillaPending = true;
+                  }
+
+                  $villaImg = base_url('asset/img/villa.webp');
+                  if (!empty($villaItem->villa_photo) && is_array($villaItem->villa_photo)) {
+                    $villaImg = (string) $villaItem->villa_photo[0];
+                  } elseif (!empty($villaItem->room_photo) && is_array($villaItem->room_photo)) {
+                    $villaImg = (string) $villaItem->room_photo[0];
+                  } elseif (!empty($villaItem->photo) && is_array($villaItem->photo)) {
+                    $villaImg = (string) $villaItem->photo[0];
+                  }
+
+                  $villaTitle = htmlspecialchars((string) ($villaItem->name ?? $villaItem->villa_name ?? 'Anagata Villa Tanah Lot'), ENT_QUOTES, 'UTF-8');
+                  $villaType = htmlspecialchars((string) ($villaItem->room_type ?? 'Private Pool Villa'), ENT_QUOTES, 'UTF-8');
+                  $villaGuest = htmlspecialchars((string) ($villaItem->customer_name ?? $this->session->userdata('customer_name') ?? '-'), ENT_QUOTES, 'UTF-8');
+                  $villaDateStart = htmlspecialchars((string) ($villaItem->date_start ?? '-'), ENT_QUOTES, 'UTF-8');
+                  $villaDateEnd = htmlspecialchars((string) ($villaItem->date_end ?? '-'), ENT_QUOTES, 'UTF-8');
+                  $villaPurchasedOn = (string) ($villaItem->purchased_on ?? $villaItem->created_at ?? '-');
+                  if (is_numeric($villaPurchasedOn) && strlen($villaPurchasedOn) > 10) {
+                    $villaPurchasedOn = date('Y-m-d H:i:s', (int) ($villaPurchasedOn / 1000));
+                  } elseif (is_numeric($villaPurchasedOn)) {
+                    $villaPurchasedOn = date('Y-m-d H:i:s', (int) $villaPurchasedOn);
+                  }
+                  $villaPurchasedOnEsc = htmlspecialchars($villaPurchasedOn, ENT_QUOTES, 'UTF-8');
+                  $villaPrice = (float) ($villaItem->total ?? $villaItem->price ?? 0);
+                  $villaContextLabel = $villaTitle . ' (' . $villaDateStart . ')';
+                  $villaDetailHref = base_url('villa/booking_details/' . rawurlencode($villaBookingId) . '/' . rawurlencode($rawVillaStatus));
+                  $villaPayUrl = (string) ($villaItem->payment_page_url ?? $villaItem->invoice_url ?? '');
+
+                  $villaExtraBtns = '';
+                  if ($isVillaPending) {
+                    if ($villaPayUrl !== '') {
+                      $villaExtraBtns .= '<a href="' . htmlspecialchars($villaPayUrl, ENT_QUOTES, 'UTF-8') . '" class="btn btn-success text-light btn-md">Pay Now<span class="visually-hidden"> for ' . $villaContextLabel . '</span></a>';
+                    }
+                    if ($villaBookingId !== '') {
+                      $villaExtraBtns .= '<a href="' . base_url('villa_payment_methods/pending/' . rawurlencode($villaBookingId)) . '" class="btn btn-warning text-dark btn-md"><i class="bi bi-credit-card" aria-hidden="true"></i> Payment Method<span class="visually-hidden"> for ' . $villaContextLabel . '</span></a>';
+                    }
+                  }
+
+                echo '
+                <div class="strip_all_tour_list wow fadeIn" data-wow-delay="0.1s" style="visibility: visible; animation-delay: 0.1s; animation-name: fadeIn; box-shadow:none !important;">
+                  <section class="row custom-row">
+                    <div class="col-lg-3">
+                      <section class="img_list">
+                        <a href="' . $villaDetailHref . '"><img src="' . htmlspecialchars($villaImg, ENT_QUOTES, 'UTF-8') . '" alt="' . $villaTitle . '"></a>
+                      </section>
+                    </div>
+                    <div class="dates col-lg-1">
+                      <section>
+                        <p>Check In</p>
+                        <p>' . $villaDateStart . '</p>
+                      </section>
+                      <section>
+                        <p>Check Out</p>
+                        <p>' . $villaDateEnd . '</p>
+                      </section>
+                    </div>
+                    <div class="col-md-5 tour_list_desc preview-container">
+                      <section id="title">
+                        <h3><strong>' . $villaTitle . '</strong></h3>
+                        <p class="room_type_callout" style="background-color:' . $villaColor . '">' . $villaStatusLabel . '</p>
+                      </section>
+                      <p style="display:inline-block;padding:4px 10px;background-color:#94662c;color:#fff;border-radius:4px;font-size:12px;font-weight:600;">' . $villaType . '</p>
+                      </br>
+                      <h6>Guest Name: ' . $villaGuest . '</h6>
+                      <h6>Booked On: ' . $villaPurchasedOnEsc . '</h6>
+                    </div>
+                    <div class="col-lg-3" style="display:flex;flex-direction:column;align-items:center;justify-content:center;">
+                      <section id="title">
+                        <h3><strong>Rp.' . number_format($villaPrice, 0, ',', '.') . '</strong></h3>
+                      </section>
+                      <div class="history-action-buttons">
+                        <a href="' . $villaDetailHref . '" class="btn btn-outline-primary btn-md">Booking Details<span class="visually-hidden"> for ' . $villaContextLabel . '</span></a>
+                        ' . $villaExtraBtns . '
+                      </div>
+                    </div>
+                  </section>
+                </div>
+                ';
+                }
+              else:
+                echo '<div class="history-empty-state">
+                  <h5>No Anagata Villa Bookings</h5>
+                  <p>You haven\'t made any Anagata Villa bookings yet.</p>
+                  <a href="' . base_url('villa') . '" class="btn btn-warning text-dark fw-semibold mt-2 px-4">Explore Anagata Villa</a>
                 </div>';
               endif;
               ?>

@@ -17,6 +17,10 @@ class Cek extends MY_Controller
 		$datares = $projectResponse->data ?? [];
 		
 		$projectid = $this->uri->segment('3');
+		if ((string) $projectid === '8') {
+			redirect(base_url('villa'));
+			return;
+		}
 		$project_data = "";
 		foreach ($datares as $project) {
 			if ($project->id == $projectid) {
@@ -26,6 +30,10 @@ class Cek extends MY_Controller
 		}
 		if (empty($project_data)) {
 			redirect(base_url());
+			return;
+		}
+		if (stripos((string) ($project_data->name ?? ''), 'villa') !== false) {
+			redirect(base_url('villa'));
 			return;
 		}
 

@@ -14,6 +14,7 @@
   <link href="<?= base_url() ?>asset/css/vendors.css" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
   <link href="<?= base_url() ?>asset/css/custom.css" type="text/css" rel="stylesheet">
+  <?= $css ?? '' ?>
   <!-- Skip navigation link for WCAG 2.4.1 -->
   <style>
     .sr-only-focusable {

@@ -25,7 +25,27 @@ class Home extends MY_Controller
 		}
 
 		$projectResponse = $this->apiclient->get("booking/get_project", [], 300); // Cache for 5 minutes
-		$data['project'] = $projectResponse->data ?? [];
+		$allProjects = (is_object($projectResponse) && isset($projectResponse->data) && is_array($projectResponse->data))
+			? $projectResponse->data
+			: [];
+
+		$hotelProjects = [];
+		$villaProject = null;
+		foreach ($allProjects as $proj) {
+			if (!is_object($proj)) {
+				continue;
+			}
+			$projId = (string) ($proj->id ?? '');
+			$projName = (string) ($proj->name ?? '');
+			if ($projId === '8' || stripos($projName, 'villa') !== false) {
+				$villaProject = $proj;
+				continue;
+			}
+			$hotelProjects[] = $proj;
+		}
+
+		$data['project'] = $hotelProjects;
+		$data['villa_project'] = $villaProject;
 		$data['content'] = $this->load->view("home", $data, TRUE);
 		$this->load->view("template", $data);
 	}

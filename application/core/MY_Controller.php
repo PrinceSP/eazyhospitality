@@ -89,6 +89,9 @@ class MY_Controller extends CI_Controller
             if (!empty($response->message) && is_string($response->message)) {
                 return trim($response->message);
             }
+            if (isset($response->data) && is_object($response->data) && !empty($response->data->message) && is_string($response->data->message)) {
+                return trim($response->data->message);
+            }
             if (!empty($response->problems) && is_array($response->problems)) {
                 return implode('; ', array_map('strval', $response->problems));
             }
@@ -105,6 +108,7 @@ class MY_Controller extends CI_Controller
 
     /**
      * Extract and validate a hosted payment gateway URL from a backend API response.
+     * Supports Midtrans/MHI (payment_page_url) and Xendit (invoice_url, payment_page_url, url).
      *
      * @param mixed $response
      * @return string|null
@@ -113,7 +117,26 @@ class MY_Controller extends CI_Controller
     {
         $url = null;
         if (is_object($response)) {
-            $url = $response->payment_page_url ?? ($response->data->payment_page_url ?? null);
+            $candidates = [
+                $response->payment_page_url ?? null,
+                $response->invoice_url ?? null,
+                $response->checkout_url ?? null,
+                $response->redirect_url ?? null,
+                $response->url ?? null,
+            ];
+            if (isset($response->data) && is_object($response->data)) {
+                $candidates[] = $response->data->payment_page_url ?? null;
+                $candidates[] = $response->data->invoice_url ?? null;
+                $candidates[] = $response->data->checkout_url ?? null;
+                $candidates[] = $response->data->redirect_url ?? null;
+                $candidates[] = $response->data->url ?? null;
+            }
+            foreach ($candidates as $candidate) {
+                if (is_string($candidate) && trim($candidate) !== '') {
+                    $url = $candidate;
+                    break;
+                }
+            }
         }
 
         if (!is_string($url)) {
@@ -141,6 +164,45 @@ class MY_Controller extends CI_Controller
         }
 
         return strcasecmp(trim((string) ($booking->active ?? '')), 'Open') === 0;
+    }
+
+    /**
+     * Determine whether a villa booking list item is still pending payment.
+     * Supports both active ("Open") and Xendit transaction_status ("PENDING", "UNPAID", "OPEN").
+     *
+     * @param mixed $booking
+     * @return bool
+     */
+    protected function is_villa_booking_pending($booking): bool
+    {
+        if (!is_object($booking)) {
+            return false;
+        }
+
+        $activeStr = trim((string) ($booking->active ?? ''));
+        if ($activeStr !== '') {
+            if (strcasecmp($activeStr, 'Open') === 0 || strcasecmp($activeStr, 'Pending') === 0) {
+                return true;
+            }
+            if (in_array(strtolower($activeStr), ['settled', 'paid', 'cancelled', 'expired', '0', 'false'], true)) {
+                return false;
+            }
+        }
+
+        $rawStatus = strtoupper(trim((string) ($booking->transaction_status ?? ($booking->status ?? ''))));
+        if (in_array($rawStatus, ['SETTLED', 'PAID', 'CANCELLED', 'CANCELED', 'EXPIRED', 'FAILED'], true)) {
+            return false;
+        }
+
+        if (in_array($rawStatus, ['PENDING', 'OPEN', 'UNPAID', 'WAITING'], true)) {
+            return true;
+        }
+
+        if (isset($booking->active) && ($booking->active === 0 || $booking->active === '0' || $booking->active === false)) {
+            return false;
+        }
+
+        return $rawStatus === '' && $activeStr === '';
     }
 
     /**

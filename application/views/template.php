@@ -18,6 +18,7 @@
   $jsVer = file_exists(FCPATH . 'asset/js/app-logic.js') ? filemtime(FCPATH . 'asset/js/app-logic.js') : '1.1';
   ?>
   <link href="<?= base_url('asset/css/custom.css?v=' . $cssVer) ?>" type="text/css" rel="stylesheet">
+  <?= $css ?? '' ?>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-X22VT3RL6Q"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -32,13 +33,14 @@
   <script>
     <?php
     $currentUri = trim($this->uri->uri_string(), '/');
-    $knownHeroRoutes = ['', 'home', 'home/index', 'login', 'register', 'register/aktifasi', 'faq', 'car_rental'];
+    $knownHeroRoutes = ['', 'home', 'home/index', 'login', 'register', 'register/aktifasi', 'faq', 'car_rental', 'villa'];
     $hasHeroInContent = isset($content) && (
         strpos($content, 'carousel-home') !== false ||
         strpos($content, 'parallax-window') !== false ||
         strpos($content, 'login-bg-img') !== false ||
         strpos($content, 'id="hero"') !== false ||
-        strpos($content, 'car-hero-banner') !== false
+        strpos($content, 'car-hero-banner') !== false ||
+        strpos($content, 'villa-hero-banner') !== false
     );
     $isTransparentHero = in_array($currentUri, $knownHeroRoutes) || $hasHeroInContent;
     $navClass = $isTransparentHero ? 'nav-transparent' : 'nav-solid';
@@ -78,6 +80,7 @@
     <ul class="menu">
       <?php if ($this->session->userdata('token') != ""): ?>
         <li class="submenu"><a class="nav-link" href="<?= base_url() ?>">Home</a></li>
+        <li class="submenu"><a class="nav-link" href="<?= base_url('villa') ?>">Anagata Villa</a></li>
         <li class="submenu"><a class="nav-link" href="<?= base_url('car_rental') ?>">Car Rental</a></li>
         <li class="submenu"><a class="nav-link" href="<?= base_url('myproperty') ?>">My Property</a></li>
         <li class="submenu"><a class="nav-link" href="<?= base_url('profile') ?>">Profile</a></li>
@@ -85,6 +88,7 @@
         <li class="submenu"><a class="nav-link nav-auth-btn <?= $isTransparentHero ? 'btn btn-outline-light' : 'btn btn-outline-primary' ?> rounded-pill" href="<?= base_url("login/logout") ?>">Sign Out</a></li>
       <?php else: ?>
         <li class="submenu"><a class="nav-link" href="<?= base_url() ?>">Home</a></li>
+        <li class="submenu"><a class="nav-link" href="<?= base_url('villa') ?>">Anagata Villa</a></li>
         <li class="submenu"><a class="nav-link" href="<?= base_url('car_rental') ?>">Car Rental</a></li>
         <li class="submenu"><a class="nav-link nav-auth-btn <?= $isTransparentHero ? 'btn btn-outline-light' : 'btn btn-primary text-white' ?> rounded-pill" href="<?= base_url('login') ?>">Login</a></li>
       <?php endif; ?>
@@ -136,9 +140,10 @@
           <div class="col-md-3">
             <h3>DISCOVER</h3>
             <ul>
-              <li><a href="#hotels">Our Hotels</a></li>
-              <li><a href="#bali">Bali</a></li>
-              <li><a href="#eazy">Video Gallery</a></li>
+              <li><a href="<?= base_url('#hotels') ?>">Our Hotels</a></li>
+              <li><a href="<?= base_url('villa') ?>">Anagata Villa</a></li>
+              <li><a href="<?= base_url('#bali') ?>">Bali</a></li>
+              <li><a href="<?= base_url('#eazy') ?>">Video Gallery</a></li>
               <li><a href="https://www.youtube.com/@indonesiajamansekarang" target="blank">Testimonies</a></li>
             </ul>
           </div>

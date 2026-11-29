@@ -11,8 +11,10 @@ class Mybooking extends MY_Controller {
 		}
 
 		$data['room'] = [];
+		$data['villa'] = [];
 		$data['car'] = [];
 		$data['room_error'] = null;
+		$data['villa_error'] = null;
 		$data['car_error'] = null;
 
 
@@ -30,6 +32,22 @@ class Mybooking extends MY_Controller {
 			$data['room_error'] = 'Unable to connect to the booking service. Please try again later.';
 		}
 
+		// Fetch Anagata Villa booking history
+		try {
+			$villaResponse = $this->apiclient->get("booking_villa/list");
+			if (is_object($villaResponse) && isset($villaResponse->status) && ($villaResponse->status === false || $villaResponse->status === 0 || $villaResponse->status === '0')) {
+				log_message('error', 'Villa booking list API error: ' . $this->extract_api_error($villaResponse));
+				$data['villa_error'] = $this->extract_api_error($villaResponse);
+			} else {
+				$data['villa'] = (is_object($villaResponse) && isset($villaResponse->data) && is_array($villaResponse->data))
+					? $villaResponse->data
+					: [];
+			}
+		} catch (Exception $e) {
+			log_message('error', 'Villa booking list exception: ' . $e->getMessage());
+			$data['villa_error'] = 'Unable to connect to the villa booking service. Please try again later.';
+		}
+
 		// Fetch car rental booking history
 		try {
 			$carResponse = $this->apiclient->get("booking_car/list");
@@ -44,7 +62,8 @@ class Mybooking extends MY_Controller {
 			$data['car_error'] = 'Unable to connect to the car rental service. Please try again later.';
 		}
 
-		$data['active_tab'] = ($this->input->get('tab') === 'cars') ? 'cars' : 'rooms';
+		$requestedTab = (string) $this->input->get('tab');
+		$data['active_tab'] = in_array($requestedTab, ['rooms', 'villa', 'cars'], true) ? $requestedTab : 'rooms';
 		$data['flash_error'] = $this->session->flashdata('mybooking_error');
 		$data['flash_success'] = $this->session->flashdata('mybooking_success');
 

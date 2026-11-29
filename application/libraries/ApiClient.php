@@ -66,13 +66,24 @@ class ApiClient
     }
 
     /**
-     * Send a POST request
+     * Send a POST request (form-urlencoded)
      */
     public function post($endpoint, $data = [])
     {
         self::clear_request_cache();
         $url = $this->api_url . $endpoint;
         return $this->request('POST', $url, $data);
+    }
+
+    /**
+     * Send a POST request with a JSON payload (Content-Type: application/json)
+     */
+    public function post_json($endpoint, $data = [])
+    {
+        self::clear_request_cache();
+        $url = $this->api_url . $endpoint;
+        $jsonPayload = json_encode($data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+        return $this->request('POST', $url, $jsonPayload, ['Content-Type: application/json']);
     }
 
     /**
@@ -98,12 +109,12 @@ class ApiClient
     /**
      * Core request handler
      */
-    private function request($method, $url, $data = null)
+    private function request($method, $url, $data = null, $extraHeaders = [])
     {
         $ch = curl_init($url);
-        $headers = [
+        $headers = array_merge([
             'Accept: application/json',
-        ];
+        ], $extraHeaders);
 
         // Add Authorization header if token exists
         $token = $this->CI->session->userdata('token');
@@ -121,7 +132,7 @@ class ApiClient
             CURLOPT_HTTPHEADER => $headers,
         ];
 
-        if ($method !== 'GET' && !empty($data)) {
+        if ($method !== 'GET' && $data !== null && $data !== []) {
             if ($method === 'POST') {
                 $curlOptions[CURLOPT_POST] = 1;
             }

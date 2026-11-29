@@ -1,5 +1,8 @@
  <?php
   $api_img = $this->config->item('api_img');
+  $villaCover = (isset($villa_project) && is_object($villa_project) && !empty($villa_project->cover_web[0]))
+    ? (string) $villa_project->cover_web[0]
+    : $api_img . 'Villa_1.jpg';
   $tnc = $this->session->userdata("tnc");
   $tncDisplay = $tnc == "0" ? "display:flex;" : "display:none;";
   $freeTickets = [
@@ -15,7 +18,18 @@
 
  <div id="carousel-home">
    <div class="owl-carousel owl-theme">
-     <div class="owl-slide cover" style="background-image:url(asset/img/villa.webp);">
+     <div class="owl-slide cover" style="background-image:url(<?= htmlspecialchars($villaCover, ENT_QUOTES, 'UTF-8') ?>);">
+       <div class="opacity-mask d-flex align-items-center" data-opacity-mask="rgba(0, 0, 0, 0.45)">
+         <div class="container">
+           <div class="row justify-content-center justify-content-md-start">
+             <div class="col-lg-12 static">
+               <div class="slide-text text-center white">
+                 <h2 class="titleMainhehe owl-slide-animated owl-slide-title">Anagata Villa Tanah Lot Bali</h2>
+               </div>
+             </div>
+           </div>
+         </div>
+       </div>
      </div>
       <div class="owl-slide cover" style="background-image:url(<?= $api_img ?>Cover5.jpg )">
         <div class="opacity-mask d-flex align-items-center" data-opacity-mask="rgba(0, 0, 0, 0.5)">
@@ -69,26 +83,49 @@
          <div class="col-sm-12 col-md-12">
            <div class="row small-gutters mt-md-0 mt-sm-2">
              <?php
-              $name = array("Anagata", "Royal Tulip Springhill ", "Anagata");
-              $desc = array("Tanjung Benoa Bali", "Jimbaran Bali", "Canggu Bali");
+              $hotelMetaById = [
+                '5' => ['name' => 'Anagata', 'desc' => 'Tanjung Benoa Bali', 'banner' => 'Lavaya', 'icon_size' => 80, 'icon_top' => '-65%'],
+                '4' => ['name' => 'Royal Tulip Springhill', 'desc' => 'Jimbaran Bali', 'banner' => 'Royal Tulip', 'icon_size' => 100, 'icon_top' => '-70%'],
+                '7' => ['name' => 'Anagata', 'desc' => 'Canggu Bali', 'banner' => 'Tamora', 'icon_size' => 80, 'icon_top' => '-65%'],
+              ];
 
-              for ($i = 0; $i < count($project); $i++) {
-                $img = $i == 1 ? '<img style="height:100px;width:100px;position:absolute;top:-70%;left:37%;" src="' . $project[1]->icon_web[0] . '"/>' : '<img style="height:80px;width:80px;position:absolute;top:-65%;left:37%;"src="' . $project[$i]->icon_web[0] . '"/>';
-                if ($project[$i]->id == 4) {
-                  $banner_proj = 'Royal Tulip';
-                } elseif ($project[$i]->id == 5) {
-                  $banner_proj = 'Lavaya';
-                } else {
-                  $banner_proj = 'Tamora';
+              foreach (($project ?? []) as $hotel) {
+                if (!is_object($hotel)) {
+                  continue;
                 }
+                $projId = (string) ($hotel->id ?? '');
+                $projNameFull = (string) ($hotel->name ?? '');
+                if ($projId === '8' || stripos($projNameFull, 'villa') !== false) {
+                  continue;
+                }
+
+                $meta = $hotelMetaById[$projId] ?? [
+                  'name'      => $projNameFull !== '' ? $projNameFull : 'Hotel',
+                  'desc'      => '',
+                  'banner'    => '',
+                  'icon_size' => 80,
+                  'icon_top'  => '-65%',
+                ];
+
+                $iconSrc = (isset($hotel->icon_web) && is_array($hotel->icon_web) && !empty($hotel->icon_web[0]))
+                  ? (string) $hotel->icon_web[0]
+                  : '';
+                $img = $iconSrc !== ''
+                  ? '<img style="height:' . (int) $meta['icon_size'] . 'px;width:' . (int) $meta['icon_size'] . 'px;position:absolute;top:' . $meta['icon_top'] . ';left:37%;" src="' . htmlspecialchars($iconSrc, ENT_QUOTES, 'UTF-8') . '" alt="" />'
+                  : '';
+
+                $cardPhoto = $meta['banner'] !== ''
+                  ? $api_img . $meta['banner'] . '_560x480.jpg'
+                  : ((isset($hotel->cover_web) && is_array($hotel->cover_web) && !empty($hotel->cover_web[0])) ? (string) $hotel->cover_web[0] : base_url('asset/img/villa.webp'));
+
                 echo '
               <div class="col-sm-4">
-                <a href="' . base_url('cek/index/' . $project[$i]->id) . '">
-                  <img src="' . $api_img . $banner_proj . '_560x480.jpg" alt="" class="img-fluid">
+                <a href="' . base_url('cek/index/' . rawurlencode($projId)) . '">
+                  <img src="' . htmlspecialchars($cardPhoto, ENT_QUOTES, 'UTF-8') . '" alt="' . htmlspecialchars(trim($meta['name'] . ' ' . $meta['desc']), ENT_QUOTES, 'UTF-8') . '" class="img-fluid">
                   <div class="wrapper">
                   ' . $img . '
-                    <h2>' . $name[$i] . '</h2>
-                    <h2 style="margin-bottom:10px;">' . $desc[$i] . '</h2>
+                    <h2>' . htmlspecialchars($meta['name'], ENT_QUOTES, 'UTF-8') . '</h2>
+                    <h2 style="margin-bottom:10px;">' . htmlspecialchars($meta['desc'], ENT_QUOTES, 'UTF-8') . '</h2>
                   </div>
                 </a>
               </div>
@@ -96,6 +133,42 @@
               }
               ?>
 
+           </div>
+         </div>
+       </div>
+     </div>
+
+     <!-- Anagata Villa Tanah Lot Featured Entry Point -->
+     <div id="anagata-villa" class="container margin_60 pt-0">
+       <div class="main_title">
+         <h2>Exclusive Private <span>Villa</span></h2>
+         <p>Reserve our private single-unit sanctuary near the serene coastline of Tanah Lot, Bali.</p>
+       </div>
+       <div class="home-villa-feature-card">
+         <div class="row g-0 align-items-stretch">
+           <div class="col-lg-6 home-villa-feature-media">
+             <a href="<?= base_url('villa') ?>" aria-label="Explore Anagata Villa Tanah Lot Bali">
+               <img src="<?= htmlspecialchars($villaCover, ENT_QUOTES, 'UTF-8') ?>" alt="Anagata Villa Tanah Lot Bali — Private Pool &amp; Living Pavilion" class="img-fluid">
+               <span class="home-villa-badge"><i class="bi bi-gem me-1" aria-hidden="true"></i> Exclusive 1 Unit</span>
+             </a>
+           </div>
+           <div class="col-lg-6 home-villa-feature-body">
+             <span class="home-villa-kicker">Tanah Lot, Tabanan • Bali</span>
+             <h3>Anagata Villa Tanah Lot</h3>
+             <p class="home-villa-desc">
+               Enjoy complete privacy with your family or closest companions in a dedicated Balinese pool villa. Base rate covers up to 7 adult guests with customizable breakfast, extra double bed, and private airport transfer add-ons.
+             </p>
+             <ul class="home-villa-highlights">
+               <li><i class="bi bi-house-heart-fill" aria-hidden="true"></i> 1 Exclusive Private Villa Unit</li>
+               <li><i class="bi bi-people-fill" aria-hidden="true"></i> Up to 7 Adults Base Occupancy</li>
+               <li><i class="bi bi-calendar-check-fill" aria-hidden="true"></i> Real-Time Locked Date Calendar (Min. H+3)</li>
+               <li><i class="bi bi-water" aria-hidden="true"></i> Private Pool, Kitchenette &amp; Dining Pavilion</li>
+             </ul>
+             <div class="home-villa-actions">
+               <a href="<?= base_url('villa') ?>" class="btn home-villa-cta">
+                 Explore &amp; Check Availability <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
+               </a>
+             </div>
            </div>
          </div>
        </div>
@@ -109,7 +182,7 @@
          </div>
 
          <button class="banner_2" type="button" name="button">
-           <div class="wrapper d-flex align-items-center opacity-mask" data-opacity-mask="rgba(0, 0, 0, 0.3)" style="background-image: url('<?php echo base_url(); ?>/asset/img/coverArticle.webp');background-position:center;background-size:cover;">
+           <div class="wrapper d-flex align-items-center opacity-mask" data-opacity-mask="rgba(0, 0, 0, 0.3)" style="background-image: url('<?= base_url('asset/img/coverArticle.webp') ?>');background-position:center;background-size:cover;">
            </div>
          </button>
        </div>
@@ -123,14 +196,14 @@
 
        <div class="owl-carousel owl-theme list_carousel add_bottom_30">
          <?php
-          $projectVideos = array(array("/asset/videos/ASuite.mp4", "Anagata Suite"), array("/asset/videos/FSuite.mp4", "Family Suite"), array("/asset/videos/Lobby.mp4", "Lobby"), array("/asset/videos/Premium.mp4", "Premium Room"), array("/asset/videos/Swimpool.mp4", "Swimming Pool"), array("/asset/videos/Units.mp4", "Anagata's Rooms"));
+          $projectVideos = array(array("asset/videos/ASuite.mp4", "Anagata Suite"), array("asset/videos/FSuite.mp4", "Family Suite"), array("asset/videos/Lobby.mp4", "Lobby"), array("asset/videos/Premium.mp4", "Premium Room"), array("asset/videos/Swimpool.mp4", "Swimming Pool"), array("asset/videos/Units.mp4", "Anagata's Rooms"));
           for ($i = 0; $i < count($projectVideos); $i++) {
             echo '
         <div class="item">
           <div class="hotel_container">
             <div class="ribbon_3 popular"><span>Featured</span></div>
             <video width="320" height="240" controls controlsList="nodownload">
-              <source src="' . base_url() . $projectVideos[$i][0] . '" type="video/mp4">
+              <source src="' . base_url($projectVideos[$i][0]) . '" type="video/mp4">
               Your browser does not support the video tag.
             </video>
             <div class="hotel_title">
@@ -146,7 +219,7 @@
        </div>
 
        <p class="text-center nopadding">
-         <a href="#" class="btn_1">View all Hotels</a>
+         <a href="#hotels" class="btn_1">View all Hotels</a>
        </p>
      </div>
 
@@ -159,18 +232,17 @@
 
        <div class="row">
          <div class="col-lg-6">
-           <a class="box_news" href="<?= base_url() ?>/asset/img/newsletter/pdf/juli.pdf">
-             <figure><img src="<?= base_url() ?>/asset/img/newsletter/img/juli.jpeg" alt="">
+           <a class="box_news" href="<?= base_url('asset/img/newsletter/pdf/juli.pdf') ?>">
+             <figure><img src="<?= base_url('asset/img/newsletter/img/juli.jpeg') ?>" alt="">
              </figure>
              <h4 class="font-weight-bold">Menguak Keindahan yang Terlupakan</h4>
              <p>Pantai Tegal Wangi, sebuah surga tersembunyi di Bali yang sering kali luput dari pandangan wisatawan, namun begitu dikagumi oleh penduduk setempat.</p>
            </a>
          </div>
          <div class="col-lg-6">
-           <a class="box_news" href="<?= base_url() ?>/asset/img/newsletter/pdf/august.pdf">
-             <figure><img src="<?= base_url() ?>/asset/img/newsletter/img/august.jpeg" alt="">
+           <a class="box_news" href="<?= base_url('asset/img/newsletter/pdf/august.pdf') ?>">
+             <figure><img src="<?= base_url('asset/img/newsletter/img/august.jpeg') ?>" alt="">
              </figure>
-             </ul>
              <h4 class="font-weight-bold">Kemegahan Budaya Bali Sambut Hari Kemerdekaan RI</h4>
              <p>Perayaan Hari Kemerdekaan Republik Indonesia yang ke-79 dirayakan dengan penuh seman- gat hingga ke berbagai pelosok daerah, termasuk di Bali.</p>
            </a>
