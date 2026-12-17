@@ -119,7 +119,7 @@ $modeBadgeColor = ($mode == 1) ? '#28a745' : (($mode == 2) ? '#ffc107' : '#17a2b
                                     <img src="<?= base_url() ?>rentcar/svgs/ticket_entrance.svg" alt="" width="20" height="20" aria-hidden="true"> Entrance tickets
                                 </li>
                                 <li style="padding: 8px 0; display:flex; align-items:center; gap:10px;">
-                                    <img src="<?= base_url() ?>rentcar/svgs/tip.svg" alt="" width="20" height="20" aria-hidden="true"> Tip
+                                    <img src="<?= base_url() ?>rentcar/svgs/tip.svg" alt="" width="20" height="20" aria-hidden="true"> Tips
                                 </li>
                             <?php elseif ($mode == 2): ?>
                                 <li style="padding: 8px 0; display:flex; align-items:center; gap:10px;">
@@ -142,15 +142,15 @@ $modeBadgeColor = ($mode == 1) ? '#28a745' : (($mode == 2) ? '#ffc107' : '#17a2b
                                 <li><strong>Driver and Fuel is included</strong></li>
                                 <li>Rental duration per day is <strong>12 hours</strong></li>
                                 <li>Overtime charged at <strong>10% of the rental fee per additional hour</strong></li>
-                                <li>If overtime exceeds 6 hours, a full day's charge applies</li>
+                                <li>If overtime exceeds 10 hours, a full day's charge applies</li>
                                 <li>Driver accommodation costs <strong>Rp 150,000 per night</strong> (if vehicle and driver are used past 23:59 WITA)</li>
                                 <li>Additional pick-up and drop-off fee (outside Zone 0):
                                     <ul style="margin-top: 6px; margin-bottom: 6px; padding-left: 20px; list-style-type: disc;">
-                                        <li>Zone 1: Rp 50,000</li>
-                                        <li>Zone 2: Rp 100,000</li>
-                                        <li>Zone 3: Rp 150,000</li>
-                                        <li>Zone 4: Rp 200,000</li>
-                                        <li>Zone 5: Rp 250,000</li>
+                                        <li>Zone 1: Rp 100.000</li>
+                                        <li>Zone 2: Rp 150.000</li>
+                                        <li>Zone 3: Rp 200.000</li>
+                                        <li>Zone 4: Rp 250.000</li>
+                                        <li>Zone 5: Rp 350.000</li>
                                     </ul>
                                 </li>
                             </ul>
@@ -158,7 +158,7 @@ $modeBadgeColor = ($mode == 1) ? '#28a745' : (($mode == 2) ? '#ffc107' : '#17a2b
                             <ul>
                                 <li>Rental duration per day is <strong>24 hours</strong></li>
                                 <li>Overtime charged at <strong>10% of the rental fee per additional hour</strong></li>
-                                <li>If overtime exceeds 6 hours, a full day's charge applies</li>
+                                <li>If overtime exceeds 10 hours, a full day's charge applies</li>
                                 <li>The vehicle must be returned with the same fuel level as provided at pickup. Refueling charges may
 apply if the fuel level is lower upon return.</li>
                             </ul>
@@ -241,17 +241,17 @@ apply if the fuel level is lower upon return.</li>
                     <div style="padding: 10px 0;">
                         <img src="<?= base_url() ?>rentcar/baliZone.webp" alt="Bali rental zone map - click to enlarge" class="img-fluid rounded" style="width:100%; margin-bottom:15px; cursor:pointer;" onclick="openZoneModal()" role="button" tabindex="0" aria-label="View full size zone map" onkeydown="if(event.key==='Enter')openZoneModal()">
                         <h6><strong>Zona 0</strong></h6>
-                        <p style="font-size: 13px; margin-bottom: 10px;">Kuta, Legian, Seminyak, Jimbaran, Nusa Dua, Tanjung Benoa</p>
+                        <p style="font-size: 13px; margin-bottom: 10px;">Jimbaran, Nusa Dua, Tanjung Benoa, Kuta, Legian, Seminyak</p>
                         <h6><strong>Zona 1</strong></h6>
-                        <p style="font-size: 13px; margin-bottom: 10px;">Denpasar, Sanur, Canggu, Uluwatu</p>
+                        <p style="font-size: 13px; margin-bottom: 10px;">Canggu, Denpasar, Sanur, Uluwatu</p>
                         <h6><strong>Zona 2</strong></h6>
-                        <p style="font-size: 13px; margin-bottom: 10px;">Mengwi, Tanah Lot, Tabanan, Gianyar, Ubud, Klungkung</p>
+                        <p style="font-size: 13px; margin-bottom: 10px;">Mengwi, Tanah Lot, Tabanan, Ubud, Gianyar, Klungkung</p>
                         <h6><strong>Zona 3</strong></h6>
-                        <p style="font-size: 13px; margin-bottom: 10px;">Bedugul, Bangli, Besakih, Padang Bai</p>
+                        <p style="font-size: 13px; margin-bottom: 10px;">Bedugul, Angsri, Auman, Bangli, Besakih, Padang Bai</p>
                         <h6><strong>Zona 4</strong></h6>
-                        <p style="font-size: 13px; margin-bottom: 10px;">Negara, Belimbingsari, Kintamani, Kubu</p>
+                        <p style="font-size: 13px; margin-bottom: 10px;">Belimbingsari, Negara, Kintamani, Kubu</p>
                         <h6><strong>Zona 5</strong></h6>
-                        <p style="font-size: 13px; margin-bottom: 10px;">Gilimanuk, Singaraja, Lovina</p>
+                        <p style="font-size: 13px; margin-bottom: 10px;">Gilimanuk, Lovina, Singaraja</p>
                     </div>
                 </div>
             </aside>

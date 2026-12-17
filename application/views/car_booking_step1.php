@@ -363,15 +363,23 @@ $search_params = $selected['search_params'];
               <ul>
                 <li>Rental duration per day is <strong>12 hours</strong></li>
                 <li>Overtime charged at <strong>10% of the rental fee per additional hour</strong></li>
-                <li>If overtime exceeds 6 hours, a full day's charge applies</li>
+                <li>If overtime exceeds 10 hours, a full day's charge applies</li>
                 <li>Driver accommodation costs <strong>Rp 150,000 per night</strong> (if vehicle and driver are used past 23:59 WITA)</li>
-                <li>Additional Pick-up and Drop-off Fee (Outside Zone 0)</li>
+                <li>Additional pick-up and drop-off fee (outside Zone 0):
+                  <ul style="margin-top: 6px; margin-bottom: 6px; padding-left: 20px; list-style-type: disc;">
+                    <li>Zone 1: Rp 100.000</li>
+                    <li>Zone 2: Rp 150.000</li>
+                    <li>Zone 3: Rp 200.000</li>
+                    <li>Zone 4: Rp 250.000</li>
+                    <li>Zone 5: Rp 350.000</li>
+                  </ul>
+                </li>
               </ul>
             <?php elseif ($mode == 2): ?>
               <ul>
                 <li>Rental duration per day is <strong>24 hours</strong></li>
                 <li>Overtime charged at <strong>10% of the rental fee per additional hour</strong></li>
-                <li>If overtime exceeds 6 hours, a full day's charge applies</li>
+                <li>If overtime exceeds 10 hours, a full day's charge applies</li>
                 <li>The vehicle must be returned with the same fuel level as provided at pickup. Refueling charges may apply if the fuel level is lower upon return.</li>
               </ul>
             <?php else: ?>

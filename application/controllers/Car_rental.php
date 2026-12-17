@@ -270,6 +270,7 @@ class Car_rental extends MY_Controller {
     $data['is_pending'] = false;
     $data['payment'] = $paymentData;
     $data['payment_error'] = $this->session->flashdata('payment_error');
+    $data['driver_unavailable'] = $this->session->flashdata('driver_unavailable');
     $data['page_title'] = 'Choose Payment Method | Eazy Hospitality';
     $data['content'] = $this->load->view("car_payment_methods", $data, TRUE);
     $this->load->view("withoutfoothead", $data);

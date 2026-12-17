@@ -724,9 +724,11 @@ Rental modes are standardized across the car module:
   {
     "status": "1",
     "id": 5012,
+    "driver": 1,
     "message": "Car booking created"
   }
   ```
+- **Driver Unavailability Handling:** If the response contains `"driver": 0` (or `"drive": 0`, top-level or nested inside `data`) for a driver-included booking (or when no booking ID is created), `Car_payment::index()` skips `booking_car/pay`, preserves session state, sets `driver_unavailable` flashdata, and redirects back to `/car_rental/car_payment_methods` to display the **Driver Availability** WhatsApp + QR modal.
 
 ---
 
@@ -999,7 +1001,7 @@ The following table documents all web endpoints exposed by the CodeIgniter front
 - **Payment Fee Calculation:**
   - Bank Transfer: Fixed Rp 15.000 fee added in the view.
   - QRIS: 1% dynamic surcharge.
-  - Credit Card: 3.5% dynamic surcharge.
+  - Credit Card: 3.9% dynamic surcharge.
 
 ---
 

@@ -513,7 +513,7 @@ $banks = [
         } else if (method === 'qris') {
           admissionFee = Math.round(baseRoomPrice * 0.01);
         } else if (method === 'cc') {
-          admissionFee = Math.round(baseRoomPrice * 0.035);
+          admissionFee = Math.round(baseRoomPrice * 0.039);
         }
         totalPrice += admissionFee;
 

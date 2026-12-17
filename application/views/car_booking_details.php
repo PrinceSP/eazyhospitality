@@ -649,11 +649,20 @@ $whatsappText = rawurlencode('Halo, I need assistance with my Car Rental Booking
                 <ul class="car-detail-policy-list mb-3">
                   <?php if ($carMode === 1): ?>
                     <li>Rental duration per day is 12 hours.</li>
-                    <li>Overtime is charged at Rp 50.000/hour; exceeding 6 hours incurs a full day's charge.</li>
+                    <li>Overtime is charged at Rp 50.000/hour; exceeding 10 hours incurs a full day's charge.</li>
                     <li>Driver accommodation is Rp 150.000/night if used past 23:59 WITA.</li>
+                    <li>Additional pick-up and drop-off fee (outside Zone 0):
+                      <ul class="mt-1 mb-0">
+                        <li>Zone 1: Rp 100.000</li>
+                        <li>Zone 2: Rp 150.000</li>
+                        <li>Zone 3: Rp 200.000</li>
+                        <li>Zone 4: Rp 250.000</li>
+                        <li>Zone 5: Rp 350.000</li>
+                      </ul>
+                    </li>
                   <?php elseif ($carMode === 2): ?>
                     <li>Rental duration per day is 24 hours (self-drive).</li>
-                    <li>Overtime is charged at Rp 50.000/hour; exceeding 6 hours incurs a full day's charge.</li>
+                    <li>Overtime is charged at Rp 50.000/hour; exceeding 10 hours incurs a full day's charge.</li>
                     <li>Valid driver's license (SIM A / International Driving Permit) and ID card required upon handover.</li>
                   <?php else: ?>
                     <li>One-way airport transfer service according to scheduled pick-up date and time.</li>

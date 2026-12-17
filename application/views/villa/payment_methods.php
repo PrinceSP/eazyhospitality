@@ -666,7 +666,7 @@ $villaBanks = [
         } else if (method === 'QRIS') {
           fee = Math.round(basePrice * 0.01);
         } else if (method === 'CC') {
-          fee = Math.round(basePrice * 0.035);
+          fee = Math.round(basePrice * 0.039);
         }
         latestTotal = basePrice + fee;
         document.getElementById('villaAdmissionFee').textContent = formatRupiah(fee);

@@ -203,7 +203,7 @@ Based on mockups, this page should show:
   - Mode 3: Car, Pickup according to location, Taxes, Free pickup/drop-off in Area
   - Mode 1: Car, Driver, Airport pickup, Taxes
 - **Service Excludes** list (mode-specific):
-  - Mode 2: Fuel Charges, Parking fees, Toll fees, Driver's meals, Overtime, Entrance tickets, Tip
+  - Mode 2: Fuel Charges, Parking fees, Toll fees, Driver's meals, Overtime, Entrance tickets, Tips
   - Mode 3: Fuel Charges, Parking fees, Toll fees, Driver
   - Mode 1: Fuel Charges, Parking fees, Toll fees
 - **Rent Policy** (collapsible accordion):
@@ -273,7 +273,7 @@ The car rental payment should follow the **exact same pattern** as room booking:
    - POSTs to `booking_car/pay` with `id` + `method` → gets `payment_page_url`
    - Redirects user to payment gateway
 
-> **Note:** The payment charge (admission fee per payment method) may still be calculated on the frontend for display purposes, following the same pattern as `payment_methods.php` (bank=15000, qris=1%, cc=3.5%). Confirm with backend if this is also returned by the API.
+> **Note:** The payment charge (admission fee per payment method) may still be calculated on the frontend for display purposes, following the same pattern as `payment_methods.php` (bank=15000, qris=1%, cc=3.9%). Confirm with backend if this is also returned by the API.
 
 ---
 
@@ -293,14 +293,14 @@ The car rental payment should follow the **exact same pattern** as room booking:
 
 ### Mode 1 (With Driver)
 - Rental duration per day is 12 hours
-- Overtime charged at Rp 50,000 per hour; if overtime exceeds 6 hours, a full day's charge applies
+- Overtime charged at Rp 50,000 per hour; if overtime exceeds 10 hours, a full day's charge applies
 - Driver accommodation costs Rp 150,000 per night (if vehicle and driver are used past 23:59 WITA)
 - *This addition doesn't include driver accommodation*
 
 ### Mode 2 (Without Driver)
 - Rental duration per day is 24 hours
 - Overtime charged at Rp 50,000 per hour
-- If overtime exceeds 6 hours, a full day's charge applies
+- If overtime exceeds 10 hours, a full day's charge applies
 - *This addition doesn't include driver accommodation*
 
 ### Mode 3 (Airport Transport)
@@ -521,7 +521,7 @@ All service icons are sourced from `rentcar/svgs/`:
 | Driver's meals | `driver_meal.svg` | Exclude (mode 1) |
 | Overtime charges | `overtime.svg` | Exclude (mode 1) |
 | Entrance tickets | `ticket_entrance.svg` | Exclude (mode 1) |
-| Tip | `tip.svg` | Exclude (mode 1) |
+| Tips | `tip.svg` | Exclude (mode 1) |
 
 ---
 

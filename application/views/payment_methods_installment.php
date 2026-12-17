@@ -252,7 +252,7 @@
       } else if (method === 'qris') {
         admissionFee = Math.round(baseRoomPrice * 0.01);
       } else if (method === 'cc') {
-        admissionFee = Math.round(baseRoomPrice * 0.035);
+        admissionFee = Math.round(baseRoomPrice * 0.039);
       } else if (method === 'merchant') {
         admissionFee = 10000;
       }
