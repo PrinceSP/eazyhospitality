@@ -3476,144 +3476,250 @@ h1 {
 }
 
 /* ==========================================================================
-   Homepage Entry Point — Anagata Villa Tanah Lot Featured Card
+   Homepage Entry Point Grid — Hotels (Row 1) & Car Rental / Villa / Stego (Row 2)
    ========================================================================== */
-.home-villa-feature-card {
-  background: #ffffff;
-  border: 1px solid #e6dfd5;
-  border-radius: 16px;
-  overflow: hidden;
-  box-shadow: 0 14px 36px rgba(27, 36, 43, 0.09);
+.home-entry-grid .home-entry-row-secondary {
+  margin-top: 10px;
 }
 
-.home-villa-feature-media {
-  position: relative;
-  min-height: 320px;
-  background: #1b242b;
-  overflow: hidden;
-}
-
-.home-villa-feature-media a {
+.home-entry-grid .home-entry-card {
   display: block;
+  position: relative;
+  left: 0;
+  top: 0;
   width: 100%;
-  height: 100%;
+  aspect-ratio: 7 / 6;
+  height: auto;
+  overflow: hidden;
+  background-color: #0f172a;
 }
 
-.home-villa-feature-media img {
+.home-entry-grid .home-entry-card::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 46%;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.42) 0%, rgba(0, 0, 0, 0) 100%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.home-entry-grid .home-entry-card-car::before {
+  height: 44%;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.48) 0%, rgba(0, 0, 0, 0.14) 55%, rgba(0, 0, 0, 0) 100%);
+}
+
+.home-entry-grid .home-entry-card .entry-card-bg {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center;
   display: block;
-  transition: transform 0.35s ease;
 }
 
-.home-villa-feature-card:hover .home-villa-feature-media img {
-  transform: scale(1.03);
+.home-entry-grid .home-entry-card-car .entry-card-bg {
+  object-position: center 45%;
 }
 
-.home-villa-badge {
+.home-entry-grid .home-entry-card .wrapper {
+  z-index: 2;
+}
+
+.home-entry-grid .home-entry-card .wrapper h2 {
+  font-size: 1.0625rem;
+  line-height: 1.22;
+}
+
+.home-entry-grid .entry-card-logo {
   position: absolute;
-  top: 16px;
-  left: 16px;
-  display: inline-flex;
-  align-items: center;
-  padding: 6px 14px;
-  border-radius: 999px;
-  background: rgba(27, 36, 43, 0.85);
-  color: #f6dfc0;
-  font-size: 0.8rem;
-  font-weight: 600;
-  letter-spacing: 0.03em;
-  border: 1px solid rgba(235, 198, 145, 0.45);
-}
-
-.home-villa-feature-body {
-  padding: 32px 34px;
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  background: linear-gradient(180deg, #ffffff 0%, #faf7f2 100%);
-}
-
-.home-villa-kicker {
-  display: inline-block;
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #94662c;
-  margin-bottom: 6px;
-}
-
-.home-villa-feature-body h3 {
-  font-size: 1.75rem;
-  font-weight: 700;
-  color: #1b242b;
-  margin: 0 0 12px 0;
-}
-
-.home-villa-desc {
-  color: #525f69;
-  font-size: 0.95rem;
-  line-height: 1.65;
-  margin-bottom: 18px;
-}
-
-.home-villa-highlights {
-  list-style: none;
-  padding: 0;
-  margin: 0 0 24px 0;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px 14px;
-}
-
-.home-villa-highlights li {
-  display: flex;
   align-items: center;
-  gap: 8px;
-  font-size: 0.875rem;
+  justify-content: center;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.5));
+}
+
+.home-entry-grid .entry-card-logo img {
+  object-fit: contain;
+  transform: none !important;
+  max-width: 124px;
+}
+
+.home-entry-grid .entry-card-logo img.entry-card-logo-villa {
+  width: 124px;
+  height: 124px;
+  margin-top: -14px;
+}
+
+.home-entry-grid .entry-card-logo-emblem {
+  top: 10px;
+  color: #ffffff;
+  text-align: center;
+  line-height: 1.1;
+  padding-top: 0;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
+}
+
+.home-entry-grid .entry-emblem-icon {
+  font-size: 1.5rem;
+  line-height: 1;
+  margin-bottom: 3px;
+  display: block;
+}
+
+.home-entry-grid .entry-emblem-title {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  white-space: nowrap;
+}
+
+.home-entry-grid .entry-emblem-sub {
+  font-size: 0.54rem;
   font-weight: 500;
-  color: #1b242b;
+  letter-spacing: 0.28em;
+  opacity: 0.92;
+  margin-top: 2px;
 }
 
-.home-villa-highlights li i {
-  color: #b58342;
-  flex-shrink: 0;
+/* Blurred & Unclickable Upcoming Project Card (Stego) */
+.home-entry-grid .entry-card-locked {
+  cursor: not-allowed;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
-.home-villa-cta {
+.home-entry-grid .entry-card-locked::before {
+  display: none;
+}
+
+.home-entry-grid .entry-card-locked .entry-card-bg-blurred {
+  filter: blur(16px) brightness(0.62) saturate(0.65);
+  -webkit-filter: blur(16px) brightness(0.62) saturate(0.65);
+  transform: scale(1.18) !important;
+  transition: none !important;
+}
+
+.home-entry-grid .entry-card-locked-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: rgba(15, 23, 42, 0.36);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  pointer-events: none;
+}
+
+.home-entry-grid .entry-card-locked-center {
+  position: absolute;
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 3;
+  pointer-events: none;
+  text-align: center;
+  width: max-content;
+  max-width: 85%;
+}
+
+.home-entry-grid .entry-card-locked-badge {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  padding: 12px 26px;
-  min-height: 48px;
-  border-radius: 10px;
-  background: linear-gradient(135deg, #b58342 0%, #94662c 100%);
-  color: #ffffff !important;
+  gap: 7px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.58);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: rgba(255, 255, 255, 0.94);
+  font-size: 0.78rem;
   font-weight: 600;
-  font-size: 0.95rem;
-  border: none;
-  box-shadow: 0 6px 18px rgba(181, 131, 66, 0.28);
-  text-decoration: none;
-  transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
 }
 
-.home-villa-cta:hover {
-  filter: brightness(1.05);
-  transform: translateY(-1px);
-  box-shadow: 0 8px 22px rgba(181, 131, 66, 0.36);
-  color: #ffffff !important;
+.home-entry-grid .entry-card-locked .wrapper {
+  width: 100%;
+  background: transparent;
+  background: -webkit-linear-gradient(top, transparent, rgba(0, 0, 0, 0.92));
+  background: linear-gradient(to bottom, transparent, rgba(0, 0, 0, 0.92));
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  line-height: 1;
+  padding: 100px 20px 20px 20px;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.home-entry-grid .entry-card-locked .wrapper h2 {
+  color: rgba(255, 255, 255, 0.82);
+  text-transform: uppercase;
+  font-weight: 700;
+  font-size: 1.0625rem;
+  line-height: 1.22;
+  margin: 0;
+  transform: translateY(20px) translateZ(0);
+}
+
+@media (max-width: 991px) {
+  .home-entry-grid .home-entry-card .wrapper,
+  .home-entry-grid .entry-card-locked .wrapper {
+    padding: 72px 14px 16px 14px;
+  }
+  .home-entry-grid .home-entry-card .wrapper h2,
+  .home-entry-grid .entry-card-locked .wrapper h2 {
+    font-size: 0.95rem;
+  }
+  .home-entry-grid .entry-card-logo {
+    top: 12px;
+  }
+  .home-entry-grid .entry-card-logo img {
+    max-height: 64px;
+    max-width: 64px;
+  }
+  .home-entry-grid .entry-card-logo img.entry-card-logo-villa {
+    width: 90px;
+    height: 90px;
+    max-width: 90px;
+    max-height: 90px;
+    margin-top: -10px;
+  }
+  .home-entry-grid .entry-card-logo-emblem {
+    top: 8px;
+  }
+  .home-entry-grid .entry-emblem-icon {
+    font-size: 1.25rem;
+  }
+  .home-entry-grid .entry-emblem-title {
+    font-size: 0.64rem;
+  }
+  .home-entry-grid .entry-card-locked-badge {
+    padding: 6px 12px;
+    font-size: 0.7rem;
+  }
 }
 
 @media (max-width: 767px) {
-  .home-villa-feature-body {
-    padding: 24px 20px;
+  .home-entry-grid .home-entry-row-secondary {
+    margin-top: 0;
   }
-  .home-villa-highlights {
-    grid-template-columns: 1fr;
+  .home-entry-grid .home-entry-card {
+    aspect-ratio: auto;
+    height: 210px;
+    margin-bottom: 10px;
   }
-  .home-villa-cta {
-    width: 100%;
+  .home-entry-grid .home-entry-card .wrapper,
+  .home-entry-grid .entry-card-locked .wrapper {
+    padding: 64px 16px 16px 16px;
+  }
+  .home-entry-grid .home-entry-card .wrapper h2,
+  .home-entry-grid .entry-card-locked .wrapper h2 {
+    font-size: 1.0625rem;
   }
 }

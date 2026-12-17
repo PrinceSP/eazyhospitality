@@ -446,33 +446,47 @@
                 $modeLabels = [1 => 'With Driver', 2 => 'Without Driver', 3 => 'Airport Transfer'];
                 for ($i = 0; $i < count($car); $i++) {
                   $carItem = $car[$i];
-                  $carBookingId = (string) ($carItem->id ?? ($carItem->id_booking ?? ''));
+                  if (!is_object($carItem)) {
+                    continue;
+                  }
+                  $carBookingId = trim((string) ($carItem->id ?? $carItem->id_booking ?? $carItem->booking_id ?? ''));
                   
-                  // Map transaction_status to user-friendly label
-                  $rawStatus = isset($carItem->transaction_status) ? strtoupper(trim((string) $carItem->transaction_status)) : '';
-                  if ($rawStatus === 'SETTLED' || $rawStatus === 'PAID') {
+                  // Map transaction_status (with safe fallback to status/active) to user-friendly label
+                  $rawCarStatusText = trim((string) ($carItem->transaction_status ?? ''));
+                  if ($rawCarStatusText === '' && isset($carItem->status) && is_string($carItem->status)) {
+                    $rawCarStatusText = trim($carItem->status);
+                  }
+                  if ($rawCarStatusText === '' && isset($carItem->active) && is_string($carItem->active) && !is_numeric($carItem->active)) {
+                    $rawCarStatusText = trim($carItem->active);
+                  }
+                  $rawStatus = strtoupper($rawCarStatusText);
+                  if (in_array($rawStatus, ['SETTLED', 'SETTLEMENT', 'PAID', 'CAPTURE', 'SUCCESS', 'COMPLETED', 'CONFIRMED'], true)) {
                     $carStatus = 'Paid';
                     $carColor = '#5BB73A';
-                  } elseif ($rawStatus === 'CANCELLED' || (isset($carItem->active) && ($carItem->active === 0 || $carItem->active === '0' || $carItem->active === false))) {
+                    $carStatusSegment = $rawCarStatusText !== '' ? $rawCarStatusText : 'Settled';
+                  } elseif (in_array($rawStatus, ['CANCELLED', 'CANCELED'], true) || (isset($carItem->active) && ($carItem->active === 0 || $carItem->active === '0' || $carItem->active === false))) {
                     $carStatus = 'Cancelled';
                     $carColor = '#FF0000';
+                    $carStatusSegment = $rawCarStatusText !== '' ? $rawCarStatusText : 'Cancelled';
                   } elseif ($rawStatus === 'EXPIRED') {
                     $carStatus = 'Expired';
                     $carColor = '#000';
+                    $carStatusSegment = $rawCarStatusText !== '' ? $rawCarStatusText : 'Expired';
                   } else {
                     $carStatus = 'Pending';
                     $carColor = '#5BB73A';
+                    $carStatusSegment = $rawCarStatusText !== '' ? $rawCarStatusText : 'Open';
                   }
 
                   $carMode = isset($carItem->mode) ? (int)$carItem->mode : 1;
                   $carModeLabel = $modeLabels[$carMode] ?? 'With Driver';
                   $carName = $carItem->car_name ?? $carItem->name ?? 'Car Rental';
                   $carPhotos = [];
-                  if (isset($carItem->car_photo) && is_array($carItem->car_photo)) {
-                    $carPhotos = $carItem->car_photo;
-                  } elseif (isset($carItem->car_image)) {
+                  if (!empty($carItem->car_photo)) {
+                    $carPhotos = is_array($carItem->car_photo) ? $carItem->car_photo : [$carItem->car_photo];
+                  } elseif (!empty($carItem->car_image)) {
                     $carPhotos = is_array($carItem->car_image) ? $carItem->car_image : [$carItem->car_image];
-                  } elseif (isset($carItem->photo)) {
+                  } elseif (!empty($carItem->photo)) {
                     $carPhotos = is_array($carItem->photo) ? $carItem->photo : [$carItem->photo];
                   }
 
@@ -483,16 +497,16 @@
                       break;
                     }
                   }
-                  if (!$carImage && !empty($carPhotos)) {
+                  if (!$carImage && !empty($carPhotos) && is_string($carPhotos[0])) {
                     $carImage = $carPhotos[0];
                   }
-                  $carPrice = $carItem->price ?? $carItem->total ?? 0;
+                  $carPrice = (float) ($carItem->price ?? $carItem->total ?? 0);
                   $carDateStart = $carItem->date_start ?? '-';
                   $carDateEnd = $carItem->date_end ?? '-';
                   $carGuestName = $carItem->customer_name ?? $carItem->customer_name_guest ?? '-';
                   
                   $carPurchasedOn = $carItem->purchased_on ?? $carItem->created_at ?? '-';
-                  if (is_numeric($carPurchasedOn) && strlen($carPurchasedOn) > 10) {
+                  if (is_numeric($carPurchasedOn) && strlen((string) $carPurchasedOn) > 10) {
                     $carPurchasedOn = date('Y-m-d H:i:s', (int)($carPurchasedOn / 1000));
                   } elseif (is_numeric($carPurchasedOn)) {
                     $carPurchasedOn = date('Y-m-d H:i:s', (int)$carPurchasedOn);
@@ -502,26 +516,38 @@
                   $carDateStartEsc = htmlspecialchars((string) $carDateStart, ENT_QUOTES, 'UTF-8');
                   $carDateEndEsc = htmlspecialchars((string) $carDateEnd, ENT_QUOTES, 'UTF-8');
                   $carContextLabel = $carNameEsc . ' (' . $carDateStartEsc . ')';
+                  $carDetailHref = $carBookingId !== ''
+                    ? base_url('car_rental/booking_details/' . rawurlencode($carBookingId) . '/' . rawurlencode($carStatusSegment))
+                    : '';
 
-                  $carActionButtons = '';
+                  $carButtonsHtml = '';
+                  if ($carDetailHref !== '') {
+                    $carButtonsHtml .= '<a href="' . $carDetailHref . '" class="btn btn-outline-primary btn-md">Booking Details<span class="visually-hidden"> for ' . $carContextLabel . '</span></a>';
+                  }
                   if ($carStatus === 'Pending') {
-                    $pendingBtns = '';
                     if (!empty($carItem->payment_page_url)) {
-                      $pendingBtns .= '<a href="' . htmlspecialchars((string) $carItem->payment_page_url, ENT_QUOTES, 'UTF-8') . '" class="btn btn-success text-light btn-md">Pay Now<span class="visually-hidden"> for ' . $carContextLabel . '</span></a>';
+                      $carButtonsHtml .= '<a href="' . htmlspecialchars((string) $carItem->payment_page_url, ENT_QUOTES, 'UTF-8') . '" class="btn btn-success text-light btn-md">Pay Now<span class="visually-hidden"> for ' . $carContextLabel . '</span></a>';
                     }
                     if ($carBookingId !== '') {
-                      $pendingBtns .= '<a href="' . base_url('car_rental/pending_payment_methods/' . rawurlencode($carBookingId)) . '" class="btn btn-warning text-dark btn-md"><i class="bi bi-credit-card" aria-hidden="true"></i> Payment Method<span class="visually-hidden"> for ' . $carContextLabel . '</span></a>';
+                      $carButtonsHtml .= '<a href="' . base_url('car_rental/pending_payment_methods/' . rawurlencode($carBookingId)) . '" class="btn btn-warning text-dark btn-md"><i class="bi bi-credit-card" aria-hidden="true"></i> Payment Method<span class="visually-hidden"> for ' . $carContextLabel . '</span></a>';
                     }
-                    if ($pendingBtns !== '') {
-                      $carActionButtons = '<div class="history-action-buttons">' . $pendingBtns . '</div>';
-                    }
+                  }
+                  $carActionButtons = $carButtonsHtml !== ''
+                    ? '<div class="history-action-buttons">' . $carButtonsHtml . '</div>'
+                    : '';
+
+                  $carMediaHtml = $carImage
+                    ? '<img src="' . htmlspecialchars((string) $carImage, ENT_QUOTES, 'UTF-8') . '" alt="' . ($carDetailHref !== '' ? '' : $carNameEsc) . '">'
+                    : '<div style="width:100%;height:150px;background:#555;display:flex;align-items:center;justify-content:center;color:#aaa;border-radius:4px;"><span aria-hidden="true">🚗</span> No Image</div>';
+                  if ($carDetailHref !== '') {
+                    $carMediaHtml = '<a href="' . $carDetailHref . '" aria-label="Booking Details for ' . $carContextLabel . '" style="text-decoration:none;display:block;">' . $carMediaHtml . '</a>';
                   }
                 echo '
                 <div class="strip_all_tour_list wow fadeIn" data-wow-delay="0.1s" style="visibility: visible; animation-delay: 0.1s; animation-name: fadeIn; box-shadow:none !important;">
                   <section class="row custom-row">
                     <div class="col-lg-3">
                       <section class="img_list">
-                        ' . ($carImage ? '<img src="' . htmlspecialchars((string) $carImage, ENT_QUOTES, 'UTF-8') . '" alt="' . $carNameEsc . '">' : '<div style="width:100%;height:150px;background:#555;display:flex;align-items:center;justify-content:center;color:#aaa;border-radius:4px;">🚗 No Image</div>') . '
+                        ' . $carMediaHtml . '
                       </section>
                     </div>
                     <div class="dates col-lg-1">
@@ -540,7 +566,7 @@
                         <p class="room_type_callout" style="background-color:' . $carColor . '">' . $carStatus . '</p>
                       </section>
                       <span class="car-mode-badge mode-' . $carMode . '">' . $carModeLabel . '</span>
-                      </br>
+                      <br>
                       <h6>Guest Name: ' . htmlspecialchars((string) $carGuestName, ENT_QUOTES, 'UTF-8') . '</h6>
                       <h6>Booked On: ' . htmlspecialchars((string) $carPurchasedOn, ENT_QUOTES, 'UTF-8') . '</h6>
                     </div>

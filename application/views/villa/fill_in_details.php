@@ -216,7 +216,7 @@ $endReadable = $date2Obj ? date_format($date2Obj, 'd F Y') : $endDate;
             <div class="row g-3 mb-4">
               <div class="col-sm-6">
                 <div class="villa-field mb-0">
-                  <label for="villaCheckinTime">Preferred Check-In Time</label>
+                  <label for="villaCheckinTime">Check-In Time</label>
                   <span id="villaCheckinHint" class="villa-hint">Standard villa check-in from 14:00 WITA</span>
                   <input
                     type="time"
@@ -231,7 +231,7 @@ $endReadable = $date2Obj ? date_format($date2Obj, 'd F Y') : $endDate;
               </div>
               <div class="col-sm-6">
                 <div class="villa-field mb-0">
-                  <label for="villaCheckoutTime">Preferred Check-Out Time</label>
+                  <label for="villaCheckoutTime">Check-Out Time</label>
                   <span id="villaCheckoutHint" class="villa-hint">Standard villa check-out by 12:00 WITA</span>
                   <input
                     type="time"

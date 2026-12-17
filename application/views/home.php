@@ -3,6 +3,12 @@
   $villaCover = (isset($villa_project) && is_object($villa_project) && !empty($villa_project->cover_web[0]))
     ? (string) $villa_project->cover_web[0]
     : $api_img . 'Villa_1.jpg';
+  $villaCardPhoto = (isset($villa_project) && is_object($villa_project) && !empty($villa_project->photo_web[0]))
+    ? (string) $villa_project->photo_web[0]
+    : $api_img . 'Anagata Villa_560x480.jpg';
+  $villaIcon = (isset($villa_project) && is_object($villa_project) && !empty($villa_project->icon_web[0]))
+    ? (string) $villa_project->icon_web[0]
+    : $api_img . 'Icon8.png';
   $tnc = $this->session->userdata("tnc");
   $tncDisplay = $tnc == "0" ? "display:flex;" : "display:none;";
   $freeTickets = [
@@ -79,14 +85,15 @@
        <div class="main_title">
          <h2>Choose Your <span>Hotel</span></h2>
        </div>
-       <div class="row small-gutters categories_grid">
+       <div class="row small-gutters categories_grid home-entry-grid">
          <div class="col-sm-12 col-md-12">
+           <!-- Row 1: 3 Hotel Entry Points -->
            <div class="row small-gutters mt-md-0 mt-sm-2">
              <?php
               $hotelMetaById = [
-                '5' => ['name' => 'Anagata', 'desc' => 'Tanjung Benoa Bali', 'banner' => 'Lavaya', 'icon_size' => 80, 'icon_top' => '-65%'],
-                '4' => ['name' => 'Royal Tulip Springhill', 'desc' => 'Jimbaran Bali', 'banner' => 'Royal Tulip', 'icon_size' => 100, 'icon_top' => '-70%'],
-                '7' => ['name' => 'Anagata', 'desc' => 'Canggu Bali', 'banner' => 'Tamora', 'icon_size' => 80, 'icon_top' => '-65%'],
+                '5' => ['name' => 'Anagata', 'desc' => 'Tanjung Benoa Bali', 'banner' => 'Lavaya', 'icon_size' => 80],
+                '4' => ['name' => 'Royal Tulip Springhill', 'desc' => 'Jimbaran Bali', 'banner' => 'Royal Tulip', 'icon_size' => 100],
+                '7' => ['name' => 'Anagata', 'desc' => 'Canggu Bali', 'banner' => 'Tamora', 'icon_size' => 80],
               ];
 
               foreach (($project ?? []) as $hotel) {
@@ -104,14 +111,13 @@
                   'desc'      => '',
                   'banner'    => '',
                   'icon_size' => 80,
-                  'icon_top'  => '-65%',
                 ];
 
                 $iconSrc = (isset($hotel->icon_web) && is_array($hotel->icon_web) && !empty($hotel->icon_web[0]))
                   ? (string) $hotel->icon_web[0]
                   : '';
-                $img = $iconSrc !== ''
-                  ? '<img style="height:' . (int) $meta['icon_size'] . 'px;width:' . (int) $meta['icon_size'] . 'px;position:absolute;top:' . $meta['icon_top'] . ';left:37%;" src="' . htmlspecialchars($iconSrc, ENT_QUOTES, 'UTF-8') . '" alt="" />'
+                $logoHtml = $iconSrc !== ''
+                  ? '<div class="entry-card-logo"><img style="height:' . (int) $meta['icon_size'] . 'px;width:' . (int) $meta['icon_size'] . 'px;" src="' . htmlspecialchars($iconSrc, ENT_QUOTES, 'UTF-8') . '" alt="" /></div>'
                   : '';
 
                 $cardPhoto = $meta['banner'] !== ''
@@ -120,10 +126,10 @@
 
                 echo '
               <div class="col-sm-4">
-                <a href="' . base_url('cek/index/' . rawurlencode($projId)) . '">
-                  <img src="' . htmlspecialchars($cardPhoto, ENT_QUOTES, 'UTF-8') . '" alt="' . htmlspecialchars(trim($meta['name'] . ' ' . $meta['desc']), ENT_QUOTES, 'UTF-8') . '" class="img-fluid">
+                <a class="home-entry-card" href="' . base_url('cek/index/' . rawurlencode($projId)) . '">
+                  <img src="' . htmlspecialchars($cardPhoto, ENT_QUOTES, 'UTF-8') . '" alt="' . htmlspecialchars(trim($meta['name'] . ' ' . $meta['desc']), ENT_QUOTES, 'UTF-8') . '" class="img-fluid entry-card-bg">
+                  ' . $logoHtml . '
                   <div class="wrapper">
-                  ' . $img . '
                     <h2>' . htmlspecialchars($meta['name'], ENT_QUOTES, 'UTF-8') . '</h2>
                     <h2 style="margin-bottom:10px;">' . htmlspecialchars($meta['desc'], ENT_QUOTES, 'UTF-8') . '</h2>
                   </div>
@@ -132,42 +138,54 @@
             ';
               }
               ?>
-
            </div>
-         </div>
-       </div>
-     </div>
 
-     <!-- Anagata Villa Tanah Lot Featured Entry Point -->
-     <div id="anagata-villa" class="container margin_60 pt-0">
-       <div class="main_title">
-         <h2>Exclusive Private <span>Villa</span></h2>
-         <p>Reserve our private single-unit sanctuary near the serene coastline of Tanah Lot, Bali.</p>
-       </div>
-       <div class="home-villa-feature-card">
-         <div class="row g-0 align-items-stretch">
-           <div class="col-lg-6 home-villa-feature-media">
-             <a href="<?= base_url('villa') ?>" aria-label="Explore Anagata Villa Tanah Lot Bali">
-               <img src="<?= htmlspecialchars($villaCover, ENT_QUOTES, 'UTF-8') ?>" alt="Anagata Villa Tanah Lot Bali — Private Pool &amp; Living Pavilion" class="img-fluid">
-               <span class="home-villa-badge"><i class="bi bi-gem me-1" aria-hidden="true"></i> Exclusive 1 Unit</span>
-             </a>
-           </div>
-           <div class="col-lg-6 home-villa-feature-body">
-             <span class="home-villa-kicker">Tanah Lot, Tabanan • Bali</span>
-             <h3>Anagata Villa Tanah Lot</h3>
-             <p class="home-villa-desc">
-               Enjoy complete privacy with your family or closest companions in a dedicated Balinese pool villa. Base rate covers up to 7 adult guests with customizable breakfast, extra double bed, and private airport transfer add-ons.
-             </p>
-             <ul class="home-villa-highlights">
-               <li><i class="bi bi-house-heart-fill" aria-hidden="true"></i> 1 Exclusive Private Villa Unit</li>
-               <li><i class="bi bi-people-fill" aria-hidden="true"></i> Up to 7 Adults Base Occupancy</li>
-               <li><i class="bi bi-calendar-check-fill" aria-hidden="true"></i> Real-Time Locked Date Calendar (Min. H+3)</li>
-               <li><i class="bi bi-water" aria-hidden="true"></i> Private Pool, Kitchenette &amp; Dining Pavilion</li>
-             </ul>
-             <div class="home-villa-actions">
-               <a href="<?= base_url('villa') ?>" class="btn home-villa-cta">
-                 Explore &amp; Check Availability <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
+           <!-- Row 2: Car Rental, Anagata Villa, and Stego (Coming Soon) -->
+           <div class="row small-gutters home-entry-row-secondary">
+             <div class="col-sm-4">
+               <a class="home-entry-card home-entry-card-car" href="<?= base_url('car_rental') ?>" aria-label="Car Rental — Explore Bali">
+                 <img src="<?= base_url('rentcar/car_rent_herobg.webp') ?>" alt="Eazy Car Rental Bali" class="img-fluid entry-card-bg">
+                 <div class="entry-card-logo entry-card-logo-emblem" aria-hidden="true">
+                   <i class="bi bi-car-front-fill entry-emblem-icon"></i>
+                   <span class="entry-emblem-title">EAZY RENTAL</span>
+                   <span class="entry-emblem-sub">BALI</span>
+                 </div>
+                 <div class="wrapper">
+                   <h2>Car Rental</h2>
+                   <h2 style="margin-bottom:10px;">Explore Bali</h2>
+                 </div>
                </a>
+             </div>
+
+             <div id="anagata-villa" class="col-sm-4">
+               <a class="home-entry-card" href="<?= base_url('villa') ?>" aria-label="Anagata Villa Tanah Lot Bali">
+                 <img src="<?= htmlspecialchars($villaCardPhoto, ENT_QUOTES, 'UTF-8') ?>" alt="Anagata Villa Tanah Lot Bali" class="img-fluid entry-card-bg">
+                 <?php if ($villaIcon !== ''): ?>
+                   <div class="entry-card-logo">
+                     <img class="entry-card-logo-villa" src="<?= htmlspecialchars($villaIcon, ENT_QUOTES, 'UTF-8') ?>" alt="" />
+                   </div>
+                 <?php endif; ?>
+                 <div class="wrapper">
+                   <h2>Anagata Villa</h2>
+                   <h2 style="margin-bottom:10px;">Tanah Lot Bali</h2>
+                 </div>
+               </a>
+             </div>
+
+             <div class="col-sm-4">
+               <div class="home-entry-card entry-card-locked" role="region" aria-label="Stego — Coming Soon, not yet available" aria-disabled="true">
+                 <img src="<?= base_url('asset/img/bg_login.webp') ?>" alt="Stego upcoming project preview" class="img-fluid entry-card-bg entry-card-bg-blurred">
+                 <div class="entry-card-locked-veil" aria-hidden="true"></div>
+                 <div class="entry-card-locked-center" aria-hidden="true">
+                   <span class="entry-card-locked-badge">
+                     <i class="bi bi-lock-fill"></i> Coming Soon
+                   </span>
+                 </div>
+                 <div class="wrapper">
+                   <h2>Stego</h2>
+                   <h2 style="margin-bottom:10px;">New Project</h2>
+                 </div>
+               </div>
              </div>
            </div>
          </div>

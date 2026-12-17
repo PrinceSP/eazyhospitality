@@ -68,7 +68,7 @@ class MY_Controller extends CI_Controller
     protected function json_response(mixed $data, int $status_code = 200): void
     {
         $this->output
-            ->set_status_code($status_code)
+            ->set_status_header($status_code)
             ->set_content_type('application/json', 'utf-8')
             ->set_output(json_encode($data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
     }
@@ -190,7 +190,7 @@ class MY_Controller extends CI_Controller
         }
 
         $rawStatus = strtoupper(trim((string) ($booking->transaction_status ?? ($booking->status ?? ''))));
-        if (in_array($rawStatus, ['SETTLED', 'PAID', 'CANCELLED', 'CANCELED', 'EXPIRED', 'FAILED'], true)) {
+        if (in_array($rawStatus, ['SETTLED', 'SETTLEMENT', 'PAID', 'CAPTURE', 'SUCCESS', 'COMPLETED', 'CONFIRMED', 'CANCELLED', 'CANCELED', 'EXPIRED', 'FAILED'], true)) {
             return false;
         }
 
@@ -218,7 +218,14 @@ class MY_Controller extends CI_Controller
         }
 
         $rawStatus = strtoupper(trim((string) ($booking->transaction_status ?? '')));
-        if (in_array($rawStatus, ['SETTLED', 'PAID', 'CANCELLED', 'EXPIRED'], true)) {
+        if ($rawStatus === '' && isset($booking->status) && is_string($booking->status)) {
+            $rawStatus = strtoupper(trim($booking->status));
+        }
+        if ($rawStatus === '' && isset($booking->active) && is_string($booking->active) && !is_numeric($booking->active)) {
+            $rawStatus = strtoupper(trim($booking->active));
+        }
+
+        if (in_array($rawStatus, ['SETTLED', 'SETTLEMENT', 'PAID', 'CAPTURE', 'SUCCESS', 'COMPLETED', 'CONFIRMED', 'CANCELLED', 'CANCELED', 'EXPIRED', 'FAILED'], true)) {
             return false;
         }
 

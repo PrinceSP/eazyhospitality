@@ -781,6 +781,16 @@ Rental modes are standardized across the car module:
 
 ---
 
+#### `GET /download/confirmation/car/{id}` & `GET /download/receipt/car/{id}`
+- **Purpose:** Download the PDF booking confirmation voucher or payment receipt for a paid car rental booking.
+- **Host Path:** Root-relative on `https://admin.eazyproperty.co.id` (outside `/api/v1/`).
+- **Called From:** [`Car_rental::download_confirmation()`](application/controllers/Car_rental.php), [`Car_rental::download_receipt()`](application/controllers/Car_rental.php) (server-side authenticated proxy via `ApiClient::download_file()`).
+- **HTTP Method:** `GET`
+- **Authentication Required:** Yes (`Authorization: Bearer <token>`, with automatic `?token=` fallback server-side)
+- **Response:** `application/pdf` binary stream.
+
+---
+
 ### 2.4 Membership Installments & Property Assets
 
 #### `GET installment/detail`
@@ -930,6 +940,9 @@ The following table documents all web endpoints exposed by the CodeIgniter front
 | `/car_rental/booking_step1` | [`Car_rental::booking_step1`](application/controllers/Car_rental.php) | `GET`, `POST` | Yes | Booking Step 1: Collects guest info and pickup details. |
 | `/car_rental/booking_step2` | [`Car_rental::booking_step2`](application/controllers/Car_rental.php) | `GET` | Yes | Booking Step 2: Read-only review order before payment. |
 | `/car_rental/car_payment_methods` | [`Car_rental::car_payment_methods`](application/controllers/Car_rental.php) | `GET` | Yes | Booking Step 3: Select bank/gateway for car rental. |
+| `/car_rental/booking_details/{id}/{status}` | [`Car_rental::booking_details`](application/controllers/Car_rental.php) | `GET` | Yes | Displays car rental voucher, itinerary, guest info, and receipt/payment actions from My Booking. |
+| `/car_rental/download_confirmation/{id}` | [`Car_rental::download_confirmation`](application/controllers/Car_rental.php) | `GET` | Yes | Streams the paid car booking confirmation PDF from `/download/confirmation/car/{id}`. |
+| `/car_rental/download_receipt/{id}` | [`Car_rental::download_receipt`](application/controllers/Car_rental.php) | `GET` | Yes | Streams the paid car booking receipt PDF from `/download/receipt/car/{id}`. |
 | `/car_rental/pending_payment_methods/{id}` | [`Car_rental::pending_payment_methods`](application/controllers/Car_rental.php) | `GET` | Yes | Select a new payment method for an existing pending car rental booking from My Booking. |
 | `/car_payment` | [`Car_payment::index`](application/controllers/Car_payment.php) | `GET` | Yes | Submits `booking_car/create` & redirects to payment URL. |
 | `/car_payment/change_method` | [`Car_payment::change_method`](application/controllers/Car_payment.php) | `POST` | Yes | Verifies pending car booking and re-calls `booking_car/pay` with the new method, redirecting to the new payment URL. |

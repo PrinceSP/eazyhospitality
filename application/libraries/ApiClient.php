@@ -107,6 +107,79 @@ class ApiClient
     }
 
     /**
+     * Download a binary/PDF file from an absolute URL using the active session Bearer token.
+     * Supports optional ?token= query parameter fallback for legacy Sails download routes.
+     *
+     * @param string $url
+     * @param bool   $appendTokenQuery
+     * @return array{http_code: int, content_type: string, content_disposition: string, location: string, body: string, error: string}
+     */
+    public function download_file(string $url, bool $appendTokenQuery = false): array
+    {
+        $token = $this->CI->session->userdata('token');
+        $targetUrl = $url;
+        if ($appendTokenQuery && !empty($token)) {
+            $separator = (strpos($targetUrl, '?') === false) ? '?' : '&';
+            $targetUrl .= $separator . 'token=' . rawurlencode((string) $token);
+        }
+
+        $headers = [
+            'Accept: application/pdf, application/octet-stream, application/json, */*',
+        ];
+        if (!empty($token)) {
+            $headers[] = 'Authorization: Bearer ' . $token;
+        }
+
+        $contentType = '';
+        $contentDisposition = '';
+        $location = '';
+
+        $ch = curl_init($targetUrl);
+        curl_setopt_array($ch, [
+            CURLOPT_SSL_VERIFYPEER => 0,
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_FOLLOWLOCATION => false,
+            CURLOPT_TIMEOUT        => 45,
+            CURLOPT_CONNECTTIMEOUT => 5,
+            CURLOPT_HTTPHEADER     => $headers,
+            CURLOPT_HEADERFUNCTION => static function ($curl, string $headerLine) use (&$contentType, &$contentDisposition, &$location): int {
+                $len = strlen($headerLine);
+                $parts = explode(':', $headerLine, 2);
+                if (count($parts) === 2) {
+                    $name = strtolower(trim($parts[0]));
+                    $value = trim($parts[1]);
+                    if ($name === 'content-type') {
+                        $contentType = $value;
+                    } elseif ($name === 'content-disposition') {
+                        $contentDisposition = $value;
+                    } elseif ($name === 'location') {
+                        $location = $value;
+                    }
+                }
+                return $len;
+            },
+        ]);
+
+        $body = curl_exec($ch);
+        $error = curl_error($ch);
+        $httpCode = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
+        curl_close($ch);
+
+        if ($error) {
+            log_message('error', 'API Client Download Error: ' . $error);
+        }
+
+        return [
+            'http_code'           => $httpCode,
+            'content_type'        => $contentType,
+            'content_disposition' => $contentDisposition,
+            'location'            => $location,
+            'body'                => is_string($body) ? $body : '',
+            'error'               => $error,
+        ];
+    }
+
+    /**
      * Core request handler
      */
     private function request($method, $url, $data = null, $extraHeaders = [])

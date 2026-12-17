@@ -276,6 +276,90 @@ class Car_rental extends MY_Controller {
   }
 
   /**
+   * Display booking details and voucher summary for a specific car rental
+   * reservation opened from My Booking.
+   *
+   * @param string|null $id
+   * @param string      $status
+   */
+  public function booking_details($id = null, $status = '')
+  {
+    if (!$this->get_auth_token()) {
+      redirect(base_url('login'));
+      return;
+    }
+
+    $bookingId = trim((string) ($id ?? $this->uri->segment(3) ?? ''));
+    if ($bookingId === '') {
+      redirect(base_url('mybooking?tab=cars'));
+      return;
+    }
+
+    $bookingStatus = trim((string) ($status !== '' ? $status : ($this->uri->segment(4) ?? '')));
+
+    $lookup = $this->fetch_car_booking_by_id($bookingId);
+    $booking = $lookup['booking'];
+    $apiError = $lookup['error'];
+
+    if ($booking === null && $apiError === null) {
+      $apiError = 'Car rental booking was not found.';
+    }
+
+    $mode = (is_object($booking) && isset($booking->mode)) ? (int) $booking->mode : 1;
+    $dateStart = is_object($booking) ? (string) ($booking->date_start ?? '-') : '-';
+    $dateEnd = is_object($booking) ? (string) ($booking->date_end ?? '-') : '-';
+    $days = 1;
+    if (is_object($booking)) {
+      $days = isset($booking->night) && (int) $booking->night > 0
+        ? (int) $booking->night
+        : (isset($booking->days) && (int) $booking->days > 0
+          ? (int) $booking->days
+          : ($mode === 3 ? 1 : $this->calculate_booking_duration($dateStart, $dateEnd, 1)));
+    }
+
+    $documents = is_object($booking)
+      ? $this->extract_booking_documents($booking)
+      : ['receipt_url' => '', 'confirmation_url' => '', 'extra_documents' => []];
+
+    $data['booking_id'] = $bookingId;
+    $data['status'] = $bookingStatus;
+    $data['booking'] = $booking;
+    $data['mode'] = $mode;
+    $data['days'] = $days;
+    $data['is_pending'] = is_object($booking)
+      ? $this->is_car_booking_pending($booking)
+      : in_array(strtoupper($bookingStatus), ['OPEN', 'PENDING', 'UNPAID'], true);
+    $data['payment_url'] = is_object($booking) ? ($this->extract_payment_url($booking) ?? '') : '';
+    $data['receipt_url'] = $documents['receipt_url'];
+    $data['confirmation_url'] = $documents['confirmation_url'];
+    $data['extra_documents'] = $documents['extra_documents'];
+    $data['download_error'] = $this->session->flashdata('car_detail_error');
+    $data['api_error'] = $apiError;
+
+    $this->render_view('car_booking_details', $data);
+  }
+
+  /**
+   * Proxy and download the car booking confirmation PDF from /download/confirmation/car/:id.
+   *
+   * @param string|null $id
+   */
+  public function download_confirmation($id = null)
+  {
+    $this->stream_car_booking_document('confirmation', $id);
+  }
+
+  /**
+   * Proxy and download the car booking receipt PDF from /download/receipt/car/:id.
+   *
+   * @param string|null $id
+   */
+  public function download_receipt($id = null)
+  {
+    $this->stream_car_booking_document('receipt', $id);
+  }
+
+  /**
    * Display the car payment method screen to change the payment method
    * for an existing pending car rental booking from My Booking.
    *
@@ -295,34 +379,14 @@ class Car_rental extends MY_Controller {
       return;
     }
 
-    try {
-      $carResponse = $this->apiclient->get("booking_car/list");
-    } catch (Exception $e) {
-      log_message('error', 'Pending car booking fetch exception: ' . $e->getMessage());
-      $this->session->set_flashdata('mybooking_error', 'Unable to connect to the car rental service. Please try again later.');
+    $lookup = $this->fetch_car_booking_by_id($bookingId);
+    if ($lookup['error'] !== null) {
+      $this->session->set_flashdata('mybooking_error', $lookup['error']);
       redirect(base_url('mybooking?tab=cars'));
       return;
     }
 
-    if (isset($carResponse->status) && $carResponse->status == 0) {
-      log_message('error', 'Pending car booking fetch API error: ' . $this->extract_api_error($carResponse));
-      $this->session->set_flashdata('mybooking_error', 'Failed to verify car booking details: ' . $this->extract_api_error($carResponse));
-      redirect(base_url('mybooking?tab=cars'));
-      return;
-    }
-
-    $carBookings = $carResponse->data ?? [];
-    $matchedCar = null;
-    if (is_array($carBookings)) {
-      foreach ($carBookings as $item) {
-        $itemId = is_object($item) ? (string) ($item->id ?? ($item->id_booking ?? '')) : '';
-        if ($itemId !== '' && $itemId === $bookingId) {
-          $matchedCar = $item;
-          break;
-        }
-      }
-    }
-
+    $matchedCar = $lookup['booking'];
     if (!$matchedCar) {
       $this->session->set_flashdata('mybooking_error', 'Pending car rental booking was not found.');
       redirect(base_url('mybooking?tab=cars'));
@@ -347,7 +411,7 @@ class Car_rental extends MY_Controller {
 
     $data['is_pending'] = true;
     $data['pending_booking'] = [
-      'booking_id'    => (string) ($matchedCar->id ?? $matchedCar->id_booking),
+      'booking_id'    => (string) ($matchedCar->id ?? $matchedCar->id_booking ?? $matchedCar->booking_id ?? $bookingId),
       'car_name'      => (string) ($matchedCar->car_name ?? ($matchedCar->name ?? 'Car Rental')),
       'mode'          => $mode,
       'mode_label'    => $modeLabels[$mode] ?? 'Rent with Driver',
@@ -362,5 +426,591 @@ class Car_rental extends MY_Controller {
 
     $data['content'] = $this->load->view("car_payment_methods", $data, TRUE);
     $this->load->view("withoutfoothead", $data);
+  }
+
+  /**
+   * Fetch the authenticated user's car rental booking by ID from booking_car/list.
+   *
+   * @param string $bookingId
+   * @return array{booking: ?object, error: ?string}
+   */
+  private function fetch_car_booking_by_id(string $bookingId): array
+  {
+    try {
+      $carResponse = $this->apiclient->get("booking_car/list");
+    } catch (Exception $e) {
+      log_message('error', 'Car booking fetch exception: ' . $e->getMessage());
+      return [
+        'booking' => null,
+        'error'   => 'Unable to connect to the car rental service. Please try again later.',
+      ];
+    }
+
+    if (is_object($carResponse) && isset($carResponse->status) && ($carResponse->status === false || $carResponse->status === 0 || $carResponse->status === '0')) {
+      $errMsg = $this->extract_api_error($carResponse);
+      log_message('error', 'Car booking fetch API error: ' . $errMsg);
+      return [
+        'booking' => null,
+        'error'   => 'Failed to verify car booking details: ' . $errMsg,
+      ];
+    }
+
+    $carBookings = (is_object($carResponse) && isset($carResponse->data) && is_array($carResponse->data))
+      ? $carResponse->data
+      : [];
+
+    foreach ($carBookings as $item) {
+      if (!is_object($item)) {
+        continue;
+      }
+      $itemId = trim((string) ($item->id ?? $item->id_booking ?? $item->booking_id ?? ''));
+      if ($itemId !== '' && $itemId === $bookingId) {
+        return [
+          'booking' => $item,
+          'error'   => null,
+        ];
+      }
+    }
+
+    return [
+      'booking' => null,
+      'error'   => null,
+    ];
+  }
+
+  /**
+   * Resolve document download URLs (receipt, booking confirmation, and any extra PDFs)
+   * from a car booking payload, supporting flat keys, arrays, nested objects,
+   * unencoded spaces, and relative API paths.
+   *
+   * @param object $booking
+   * @return array{receipt_url: string, confirmation_url: string, extra_documents: array<int, array{label: string, url: string}>}
+   */
+  private function extract_booking_documents(object $booking): array
+  {
+    $receiptKeys = [
+      'receipt', 'receipt_url', 'receipt_pdf', 'receipt_file', 'receipt_link',
+      'file_receipt', 'pdf_receipt', 'download_receipt',
+      'e_kwitansi', 'kwitansi', 'kwitansi_url', 'kwitansi_pdf',
+      'invoice_pdf', 'invoice_file', 'receiptUrl', 'receiptPdf', 'invoicePdf',
+    ];
+
+    $confirmationKeys = [
+      'confirmation', 'confirmation_url', 'confirmation_pdf', 'confirmation_file', 'confirmation_link',
+      'booking_confirmation', 'booking_confirmation_url', 'booking_confirmation_pdf', 'booking_confirmation_file',
+      'file_confirmation', 'pdf_confirmation', 'download_confirmation',
+      'voucher', 'voucher_url', 'voucher_pdf', 'voucher_file', 'e_voucher', 'evoucher',
+      'confirmationUrl', 'confirmationPdf', 'bookingConfirmation', 'bookingConfirmationUrl', 'voucherUrl',
+    ];
+
+    $genericDocKeys = [
+      'pdf', 'pdf_url', 'pdf_file', 'file_pdf', 'document', 'document_url', 'document_pdf',
+      'file', 'file_url', 'download_url', 'download_pdf', 'attachment', 'e_ticket', 'eticket',
+      'pdfUrl', 'pdfFile', 'documentUrl', 'fileUrl', 'downloadUrl',
+    ];
+
+    $receiptUrl = $this->find_document_url_by_keys($booking, $receiptKeys);
+    $confirmationUrl = $this->find_document_url_by_keys($booking, $confirmationKeys);
+    $extraDocuments = [];
+
+    $seenUrls = [];
+    if ($receiptUrl !== '') {
+      $seenUrls[$receiptUrl] = true;
+    }
+    if ($confirmationUrl !== '') {
+      $seenUrls[$confirmationUrl] = true;
+    }
+
+    $discovered = [];
+    $this->discover_document_urls($booking, $genericDocKeys, $discovered, '', 0);
+
+    foreach ($discovered as $entry) {
+      $url = $entry['url'];
+      if (isset($seenUrls[$url])) {
+        continue;
+      }
+
+      $hint = strtolower($entry['key'] . ' ' . $url);
+      if ($receiptUrl === '' && preg_match('/receipt|kwitansi|invoice/', $hint)) {
+        $receiptUrl = $url;
+        $seenUrls[$url] = true;
+      } elseif ($confirmationUrl === '' && preg_match('/confirm|voucher|booking|ticket|pdf|file|doc/', $hint)) {
+        $confirmationUrl = $url;
+        $seenUrls[$url] = true;
+      } else {
+        $extraDocuments[] = [
+          'label' => $this->format_document_label($entry['key']),
+          'url'   => $url,
+        ];
+        $seenUrls[$url] = true;
+      }
+    }
+
+    return [
+      'receipt_url'      => $receiptUrl,
+      'confirmation_url' => $confirmationUrl,
+      'extra_documents'  => $extraDocuments,
+    ];
+  }
+
+  /**
+   * Search a booking object (and common nested containers) for the first valid document URL
+   * matching any of the given property keys.
+   *
+   * @param object             $booking
+   * @param array<int, string> $keys
+   * @return string
+   */
+  private function find_document_url_by_keys(object $booking, array $keys): string
+  {
+    $containers = $this->collect_booking_containers($booking);
+    foreach ($containers as $container) {
+      foreach ($keys as $key) {
+        if (isset($container->{$key})) {
+          $url = $this->extract_url_from_value($container->{$key}, true);
+          if ($url !== '' && !$this->is_non_document_url($url)) {
+            return $url;
+          }
+        }
+      }
+    }
+
+    return '';
+  }
+
+  /**
+   * Recursively scan a booking payload for PDF or document download URLs under
+   * generic or unexpected field names while excluding photos and checkout links.
+   *
+   * @param mixed                                        $node
+   * @param array<int, string>                           $genericDocKeys
+   * @param array<int, array{key: string, url: string}>  $results
+   * @param string                                       $parentKey
+   * @param int                                          $depth
+   * @return void
+   */
+  private function discover_document_urls($node, array $genericDocKeys, array &$results, string $parentKey, int $depth): void
+  {
+    if ($depth > 3) {
+      return;
+    }
+
+    $excludedKeys = [
+      'payment_page_url', 'checkout_url', 'redirect_url', 'snap_url', 'xendit_url',
+      'car_photo', 'car_image', 'photo', 'photos', 'image', 'images',
+      'room_photo', 'project_photo', 'villa_photo', 'thumbnail', 'icon', 'avatar', 'cover',
+    ];
+
+    if (is_object($node)) {
+      $entries = get_object_vars($node);
+    } elseif (is_array($node)) {
+      $entries = $node;
+    } else {
+      return;
+    }
+
+    foreach ($entries as $rawKey => $val) {
+      $key = is_string($rawKey) ? $rawKey : $parentKey;
+      $lowerKey = strtolower($key);
+
+      if (in_array($lowerKey, $excludedKeys, true)) {
+        continue;
+      }
+
+      // Decode nested JSON strings (e.g. $booking->json)
+      if (is_string($val) && $lowerKey === 'json') {
+        $decoded = json_decode($val);
+        if (is_object($decoded) || is_array($decoded)) {
+          $this->discover_document_urls($decoded, $genericDocKeys, $results, $key, $depth + 1);
+        }
+        continue;
+      }
+
+      if (is_string($val)) {
+        $isExplicitGeneric = in_array($key, $genericDocKeys, true) || in_array($lowerKey, $genericDocKeys, true);
+        $looksLikeDoc = $isExplicitGeneric
+          || preg_match('/\.pdf(\?.*|#.*)?$/i', trim($val))
+          || preg_match('#/(download|confirmation|receipt|voucher|kwitansi|pdf)/#i', trim($val));
+
+        if ($looksLikeDoc) {
+          $normalized = $this->normalize_document_url($val, $isExplicitGeneric);
+          if ($normalized !== '' && !$this->is_non_document_url($normalized)) {
+            $results[] = ['key' => $key, 'url' => $normalized];
+          }
+        }
+      } elseif (is_array($val) || is_object($val)) {
+        $this->discover_document_urls($val, $genericDocKeys, $results, $key, $depth + 1);
+      }
+    }
+  }
+
+  /**
+   * Collect the root booking object plus common nested containers (decoded json, files, detail, etc.).
+   *
+   * @param object $booking
+   * @return array<int, object>
+   */
+  private function collect_booking_containers(object $booking): array
+  {
+    $containers = [$booking];
+    $nestedKeys = ['data', 'detail', 'details', 'files', 'documents', 'document', 'attachment', 'attachments', 'payment', 'transaction', 'invoice', 'meta', 'json'];
+
+    foreach ($nestedKeys as $nestedKey) {
+      if (!isset($booking->{$nestedKey})) {
+        continue;
+      }
+      $val = $booking->{$nestedKey};
+      if (is_object($val)) {
+        $containers[] = $val;
+      } elseif (is_string($val) && $nestedKey === 'json') {
+        $decoded = json_decode($val);
+        if (is_object($decoded)) {
+          $containers[] = $decoded;
+        }
+      }
+    }
+
+    return $containers;
+  }
+
+  /**
+   * Extract a normalized document URL from a string, array, or nested object value.
+   *
+   * @param mixed $val
+   * @param bool  $allowRelativePath
+   * @return string
+   */
+  private function extract_url_from_value($val, bool $allowRelativePath): string
+  {
+    if (is_string($val)) {
+      return $this->normalize_document_url($val, $allowRelativePath);
+    }
+
+    if (is_array($val)) {
+      foreach ($val as $item) {
+        $url = $this->extract_url_from_value($item, $allowRelativePath);
+        if ($url !== '') {
+          return $url;
+        }
+      }
+      return '';
+    }
+
+    if (is_object($val)) {
+      foreach (['url', 'link', 'href', 'path', 'file', 'pdf', 'download_url'] as $subKey) {
+        if (isset($val->{$subKey})) {
+          $url = $this->extract_url_from_value($val->{$subKey}, $allowRelativePath);
+          if ($url !== '') {
+            return $url;
+          }
+        }
+      }
+    }
+
+    return '';
+  }
+
+  /**
+   * Normalize and validate an HTTP(S) or API-relative document URL safely,
+   * encoding spaces and rejecting non-HTTP schemes.
+   *
+   * @param string $raw
+   * @param bool   $allowRelativePath
+   * @return string
+   */
+  private function normalize_document_url(string $raw, bool $allowRelativePath = false): string
+  {
+    $url = trim($raw);
+    if ($url === '' || $url === '-' || preg_match('/[\x00-\x1F\x7F]/', $url)) {
+      return '';
+    }
+
+    if (preg_match('/^(javascript|data|vbscript|file):/i', $url)) {
+      return '';
+    }
+
+    if (preg_match('#^https?://#i', $url)) {
+      $candidate = $url;
+    } elseif (strpos($url, '//') === 0) {
+      $candidate = 'https:' . $url;
+    } elseif (strpos($url, '/') === 0) {
+      $origin = $this->get_api_origin();
+      $candidate = $origin !== '' ? $origin . $url : '';
+    } elseif ($allowRelativePath && (preg_match('/\.pdf(\?.*|#.*)?$/i', $url) || preg_match('#^[a-z0-9_\-]+/[a-z0-9_\-\/. %]+$#i', $url))) {
+      $origin = $this->get_api_origin();
+      $candidate = $origin !== '' ? $origin . '/' . ltrim($url, '/') : '';
+    } else {
+      return '';
+    }
+
+    if ($candidate === '') {
+      return '';
+    }
+
+    $candidate = str_replace(' ', '%20', $candidate);
+    if (!preg_match('#^https?://#i', $candidate) || !filter_var($candidate, FILTER_VALIDATE_URL)) {
+      return '';
+    }
+
+    return $candidate;
+  }
+
+  /**
+   * Check whether a URL points to a non-document asset (image or hosted payment checkout page).
+   *
+   * @param string $url
+   * @return bool
+   */
+  private function is_non_document_url(string $url): bool
+  {
+    $path = (string) (parse_url($url, PHP_URL_PATH) ?? '');
+    if (preg_match('/\.(jpg|jpeg|png|webp|gif|svg|ico)$/i', $path)) {
+      return true;
+    }
+
+    $host = strtolower((string) (parse_url($url, PHP_URL_HOST) ?? ''));
+    if ((strpos($host, 'midtrans.com') !== false || strpos($host, 'xendit.co') !== false) && !preg_match('/\.pdf$/i', $path)) {
+      return true;
+    }
+
+    return false;
+  }
+
+  /**
+   * Resolve the API host origin (scheme + host + optional port) from config api_url.
+   *
+   * @return string
+   */
+  private function get_api_origin(): string
+  {
+    $apiUrl = is_object($this->config ?? null) ? (string) $this->config->item('api_url') : '';
+    if ($apiUrl === '') {
+      $apiUrl = 'https://admin.eazyproperty.co.id/api/v1/';
+    }
+
+    $parts = parse_url($apiUrl);
+    if (!is_array($parts) || empty($parts['scheme']) || empty($parts['host'])) {
+      return '';
+    }
+
+    $origin = $parts['scheme'] . '://' . $parts['host'];
+    if (!empty($parts['port'])) {
+      $origin .= ':' . $parts['port'];
+    }
+
+    return $origin;
+  }
+
+  /**
+   * Convert a raw API field name into a human-friendly download button label.
+   *
+   * @param string $key
+   * @return string
+   */
+  private function format_document_label(string $key): string
+  {
+    $clean = trim((string) preg_replace('/[_\-]+/', ' ', $key));
+    $clean = trim((string) preg_replace('/\b(url|link|file)\b/i', '', $clean));
+    if ($clean === '') {
+      return 'Download Document (PDF)';
+    }
+
+    return 'Download ' . ucwords(strtolower($clean));
+  }
+
+  /**
+   * Determine whether a car rental booking record is in a paid/confirmed state.
+   *
+   * @param object $booking
+   * @return bool
+   */
+  private function is_car_booking_paid(object $booking): bool
+  {
+    if (isset($booking->active) && ($booking->active === 0 || $booking->active === '0' || $booking->active === false)) {
+      return false;
+    }
+
+    $rawStatus = trim((string) ($booking->transaction_status ?? ''));
+    if ($rawStatus === '' && isset($booking->status) && is_string($booking->status)) {
+      $rawStatus = trim($booking->status);
+    }
+    if ($rawStatus === '' && isset($booking->active) && is_string($booking->active) && !is_numeric($booking->active)) {
+      $rawStatus = trim($booking->active);
+    }
+
+    return in_array(
+      strtoupper($rawStatus),
+      ['SETTLED', 'SETTLEMENT', 'PAID', 'CAPTURE', 'SUCCESS', 'COMPLETED', 'CONFIRMED'],
+      true
+    );
+  }
+
+  /**
+   * Server-side authenticated proxy for /download/{receipt|confirmation}/car/:id.
+   * Keeps the user's Bearer token out of HTML/browser URLs while supporting both
+   * Authorization header and ?token= query authentication on the backend.
+   *
+   * @param string      $type 'confirmation' or 'receipt'
+   * @param string|null $id
+   * @return void
+   */
+  private function stream_car_booking_document(string $type, $id = null): void
+  {
+    if (!in_array($type, ['confirmation', 'receipt'], true)) {
+      redirect(base_url('mybooking?tab=cars'));
+      return;
+    }
+
+    if (!$this->get_auth_token()) {
+      redirect(base_url('login'));
+      return;
+    }
+
+    $bookingId = trim((string) ($id ?? $this->uri->segment(3) ?? ''));
+    if ($bookingId === '' || !preg_match('/^[a-zA-Z0-9_\-]+$/', $bookingId)) {
+      $this->session->set_flashdata('mybooking_error', 'Invalid car booking ID.');
+      redirect(base_url('mybooking?tab=cars'));
+      return;
+    }
+
+    $detailRedirect = base_url('car_rental/booking_details/' . rawurlencode($bookingId));
+
+    $lookup = $this->fetch_car_booking_by_id($bookingId);
+    if ($lookup['error'] !== null) {
+      $this->session->set_flashdata('car_detail_error', $lookup['error']);
+      redirect($detailRedirect);
+      return;
+    }
+
+    $booking = $lookup['booking'];
+    if (!is_object($booking)) {
+      $this->session->set_flashdata('mybooking_error', 'Car rental booking was not found.');
+      redirect(base_url('mybooking?tab=cars'));
+      return;
+    }
+
+    if (!$this->is_car_booking_paid($booking)) {
+      $this->session->set_flashdata('car_detail_error', 'PDF documents are only available for paid car rental bookings.');
+      redirect($detailRedirect);
+      return;
+    }
+
+    $origin = $this->get_api_origin();
+    if ($origin === '') {
+      $this->session->set_flashdata('car_detail_error', 'Download service URL is not configured.');
+      redirect($detailRedirect);
+      return;
+    }
+
+    $endpointUrl = $origin . '/download/' . $type . '/car/' . rawurlencode($bookingId);
+    $label = $type === 'receipt' ? 'receipt' : 'booking confirmation';
+
+    $res = $this->apiclient->download_file($endpointUrl, false);
+    if (in_array((int) ($res['http_code'] ?? 0), [401, 403], true)) {
+      $res = $this->apiclient->download_file($endpointUrl, true);
+    }
+
+    if (!empty($res['error'])) {
+      $this->session->set_flashdata('car_detail_error', 'Unable to connect to the download service. Please try again later.');
+      redirect($detailRedirect);
+      return;
+    }
+
+    $httpCode = (int) ($res['http_code'] ?? 0);
+    $contentType = (string) ($res['content_type'] ?? '');
+    $body = (string) ($res['body'] ?? '');
+
+    if (in_array($httpCode, [301, 302, 303, 307, 308], true) && !empty($res['location'])) {
+      $redirectUrl = $this->normalize_document_url((string) $res['location'], false);
+      if ($redirectUrl !== '') {
+        redirect($redirectUrl);
+        return;
+      }
+    }
+
+    if ($httpCode !== 200) {
+      $decodedErr = json_decode($body);
+      $errDetail = is_object($decodedErr) ? $this->extract_api_error($decodedErr) : ('HTTP ' . $httpCode);
+      log_message('error', 'Car ' . $type . ' download failed for booking #' . $bookingId . ': ' . $errDetail);
+      $this->session->set_flashdata('car_detail_error', 'Unable to download ' . $label . ' PDF (' . $errDetail . ').');
+      redirect($detailRedirect);
+      return;
+    }
+
+    // Handle JSON responses (either an error object or a JSON wrapper containing a PDF URL)
+    $trimmedBody = ltrim($body);
+    if (stripos($contentType, 'application/json') !== false || ($trimmedBody !== '' && $trimmedBody[0] === '{')) {
+      $decoded = json_decode($body);
+      if (is_object($decoded)) {
+        $docUrl = $this->extract_url_from_value($decoded, false);
+        if ($docUrl === '') {
+          $docUrl = $this->find_document_url_by_keys($decoded, [$type, 'url', 'file', 'pdf', 'download_url', 'link', 'data']);
+        }
+        if ($docUrl !== '' && !$this->is_non_document_url($docUrl)) {
+          redirect($docUrl);
+          return;
+        }
+
+        $errMsg = $this->extract_api_error($decoded);
+        log_message('error', 'Car ' . $type . ' JSON error for booking #' . $bookingId . ': ' . $errMsg);
+        $this->session->set_flashdata('car_detail_error', 'Unable to download ' . $label . ' PDF: ' . $errMsg);
+        redirect($detailRedirect);
+        return;
+      }
+    }
+
+    $isPdfSignature = strncmp($body, '%PDF-', 5) === 0;
+    if ($body === '' || (stripos($contentType, 'text/html') !== false && !$isPdfSignature)) {
+      log_message('error', 'Car ' . $type . ' returned empty or non-PDF HTML body for booking #' . $bookingId);
+      $this->session->set_flashdata('car_detail_error', 'The ' . $label . ' file is not available right now. Please try again later.');
+      redirect($detailRedirect);
+      return;
+    }
+
+    $defaultFilename = 'car-booking-' . $type . '-' . $bookingId . '.pdf';
+    $filename = $this->extract_download_filename((string) ($res['content_disposition'] ?? ''), $defaultFilename);
+
+    $mimeType = 'application/pdf';
+    if (!$isPdfSignature && $contentType !== '' && stripos($contentType, 'application/pdf') === false && stripos($contentType, 'application/octet-stream') === false) {
+      $mimeParts = explode(';', $contentType);
+      $candidateMime = trim($mimeParts[0]);
+      if (preg_match('/^[a-z0-9.\-]+\/[a-z0-9.\-+]+$/i', $candidateMime)) {
+        $mimeType = $candidateMime;
+      }
+    }
+
+    $this->output
+      ->set_status_header(200)
+      ->set_header('Content-Type: ' . $mimeType)
+      ->set_header('Content-Disposition: attachment; filename="' . $filename . '"')
+      ->set_header('Content-Length: ' . strlen($body))
+      ->set_header('X-Content-Type-Options: nosniff')
+      ->set_header('Cache-Control: private, no-store, max-age=0')
+      ->set_output($body);
+  }
+
+  /**
+   * Extract and sanitize a safe attachment filename from an upstream Content-Disposition header.
+   *
+   * @param string $contentDisposition
+   * @param string $defaultFilename
+   * @return string
+   */
+  private function extract_download_filename(string $contentDisposition, string $defaultFilename): string
+  {
+    if ($contentDisposition !== '' && preg_match('/filename\*?=(?:UTF-8\'\')?["\']?([^"\';\r\n]+)["\']?/i', $contentDisposition, $m)) {
+      $rawName = rawurldecode(trim($m[1]));
+      $baseName = basename(str_replace('\\', '/', $rawName));
+      $safeName = preg_replace('/[^a-zA-Z0-9._\- ]+/', '_', $baseName);
+      $safeName = trim((string) $safeName, " ._-");
+      if ($safeName !== '') {
+        if (!preg_match('/\.pdf$/i', $safeName)) {
+          $safeName .= '.pdf';
+        }
+        return $safeName;
+      }
+    }
+
+    return $defaultFilename;
   }
 }
