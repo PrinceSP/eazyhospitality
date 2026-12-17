@@ -1,0 +1,10 @@
+---
+deployment:
+  tasks:
+    - export DEPLOYPATH=/home/eazyhospitality/public_html/
+    - /bin/cp -f index.php $DEPLOYPATH
+    - /bin/cp -f composer.json $DEPLOYPATH
+    - /bin/cp -Rf application $DEPLOYPATH
+    - /bin/cp -Rf system $DEPLOYPATH
+    - /bin/cp -Rf asset $DEPLOYPATH
+    - /bin/cp -Rf rentcar $DEPLOYPATH
