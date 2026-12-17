@@ -3523,11 +3523,14 @@ h1 {
 
 .home-entry-grid .home-entry-card .wrapper {
   z-index: 2;
+  text-align: center;
 }
 
-.home-entry-grid .home-entry-card .wrapper h2 {
-  font-size: 1.0625rem;
-  line-height: 1.22;
+.categories_grid.home-entry-grid .home-entry-card .wrapper h2 {
+  font-size: 21px;
+  font-size: 1.3125rem;
+  line-height: 1.2;
+  text-align: center;
 }
 
 .home-entry-grid .entry-card-logo {
@@ -3653,17 +3656,20 @@ h1 {
   bottom: 0;
   line-height: 1;
   padding: 100px 20px 20px 20px;
+  text-align: center;
   z-index: 3;
   pointer-events: none;
 }
 
-.home-entry-grid .entry-card-locked .wrapper h2 {
+.categories_grid.home-entry-grid .entry-card-locked .wrapper h2 {
   color: rgba(255, 255, 255, 0.82);
   text-transform: uppercase;
   font-weight: 700;
-  font-size: 1.0625rem;
-  line-height: 1.22;
+  font-size: 21px;
+  font-size: 1.3125rem;
+  line-height: 1.2;
   margin: 0;
+  text-align: center;
   transform: translateY(20px) translateZ(0);
 }
 
@@ -3672,9 +3678,9 @@ h1 {
   .home-entry-grid .entry-card-locked .wrapper {
     padding: 72px 14px 16px 14px;
   }
-  .home-entry-grid .home-entry-card .wrapper h2,
-  .home-entry-grid .entry-card-locked .wrapper h2 {
-    font-size: 0.95rem;
+  .categories_grid.home-entry-grid .home-entry-card .wrapper h2,
+  .categories_grid.home-entry-grid .entry-card-locked .wrapper h2 {
+    font-size: 1.05rem;
   }
   .home-entry-grid .entry-card-logo {
     top: 12px;
@@ -3718,8 +3724,9 @@ h1 {
   .home-entry-grid .entry-card-locked .wrapper {
     padding: 64px 16px 16px 16px;
   }
-  .home-entry-grid .home-entry-card .wrapper h2,
-  .home-entry-grid .entry-card-locked .wrapper h2 {
-    font-size: 1.0625rem;
+  .categories_grid.home-entry-grid .home-entry-card .wrapper h2,
+  .categories_grid.home-entry-grid .entry-card-locked .wrapper h2 {
+    font-size: 21px;
+    font-size: 1.3125rem;
   }
 }
