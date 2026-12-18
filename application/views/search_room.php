@@ -268,11 +268,11 @@ else
 }
  ?>
 
-<section class="parallax-window" data-parallax="scroll" data-image-src="<?=$project->cover_web[0]?>" data-natural-width="1400" data-natural-height="470">
+<section class="parallax-window" data-parallax="scroll" data-image-src="<?= safe_url($project->cover_web[0] ?? '') ?>" data-natural-width="1400" data-natural-height="470">
 	<div class="parallax-content-2" >
-		<img class="project-icon-responsive" src="<?=$project->icon_web[0]?>"/>
+		<img class="project-icon-responsive" src="<?= safe_url($project->icon_web[0] ?? '') ?>"/>
 		<div style="display:flex;align-items:center;justify-content:center;flex-direction:row;width:100%;">
-			<h1 style="text-align:center;"><?=$project->name ?></h1>
+			<h1 style="text-align:center;"><?= e($project->name ?? '') ?></h1>
 		</div>
 	</div>
 </section>
@@ -314,6 +314,7 @@ else
 				<div class="box_style_1 expose">
 					<h3 class="inner">Check Availability</h3>
 					<form method="post" action="<?=base_url('cek/room') ?>" id="myform">
+					<?= csrf_field() ?>
 					<div class="row g-2 mb-3">
 						<div class="col-6">
 							<div class="form-group mb-0">
@@ -349,10 +350,10 @@ else
 						</div>
 					</div>
 
-					<input type="hidden" name="coverImage" value="<?=$project->cover_web[0] ?>"/>
-					<input type="hidden" name="prdproj" value="<?=$project->id ?>"/>
-					<input type="hidden" name="prdprojnm" value="<?=$project->name ?>"/>
-					<input type="hidden" name="prdprojloc" value="<?=$project->location ?>"/>
+					<input type="hidden" name="coverImage" value="<?= safe_url($project->cover_web[0] ?? '') ?>"/>
+					<input type="hidden" name="prdproj" value="<?= e($project->id ?? '') ?>"/>
+					<input type="hidden" name="prdprojnm" value="<?= e($project->name ?? '') ?>"/>
+					<input type="hidden" name="prdprojloc" value="<?= e($project->location ?? '') ?>"/>
 					<input type="submit" class="btn_full" value="Check now" id="tekan"/>
 				</form>
 			 </div>
@@ -365,7 +366,7 @@ else
 			<div class="leftDesc">
 				<div class="description aboutTheHotel">
 					<div class="mores">
-						<h4 style="font-weight:700;">About <?=$project->name?></h4>
+						<h4 style="font-weight:700;">About <?= e($project->name ?? '') ?></h4>
 						<p class="readMoreBtn">Read More</p>
 					</div>
 					<div>

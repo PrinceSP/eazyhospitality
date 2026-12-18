@@ -5,9 +5,11 @@
   <meta charset="utf-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="<?= $page_description ?? 'Eazy Hospitality' ?>">
+  <meta name="description" content="<?= e($page_description ?? 'Eazy Hospitality') ?>">
   <meta name="author" content="Prince Siachin Pasombaran">
-  <title><?= $page_title ?? 'Eazy Hospitality' ?></title>
+  <meta name="csrf-name" content="<?= e($this->security->get_csrf_token_name()) ?>">
+  <meta name="csrf-token" content="<?= e($this->security->get_csrf_hash()) ?>">
+  <title><?= e($page_title ?? 'Eazy Hospitality') ?></title>
   <link rel="shortcut icon" href="<?= base_url() ?>/asset/img/singlemhi.png" type="image/x-icon">
   <link href="<?= base_url() ?>asset/css/bootstrap.min.css" rel="stylesheet">
   <link href="<?= base_url() ?>asset/css/style.css" rel="stylesheet">

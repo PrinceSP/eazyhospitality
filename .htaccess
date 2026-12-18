@@ -1,13 +1,43 @@
+# Disable directory browsing
+Options -Indexes
 
-# BEGIN WordPress
+# Block direct HTTP access to dotfiles (.env, .git, .htaccess, .cpanel.yml, etc.)
 <IfModule mod_rewrite.c>
 RewriteEngine On
+
+# Deny hidden files and directories (e.g. .env, .git/, .cpanel.yml)
+RewriteRule "(^|/)\." - [F,L]
+
+# Deny sensitive config, lock, and documentation files in web root
+RewriteRule ^(composer\.(json|lock|phar)|policy\.yml|license\.txt|readme\.rst|.*\.md)$ - [F,L,NC]
+
+# Front controller routing
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteRule ^(.*)$ index.php/$1 [L]
 </IfModule>
 
-# END WordPress
+# Fallback file access blocks if mod_rewrite is unavailable
+<FilesMatch "(^\.|^composer\.(json|lock|phar)$|^policy\.yml$|\.(env|md|rst|yml|yaml|bak|log|sql|ini)$)">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>
+
+# HTTP Security Headers (safe defaults compatible with inline scripts, Google Maps, and CDNs)
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), payment=(), usb=()"
+  Header always set Content-Security-Policy "frame-ancestors 'self'; object-src 'none'; base-uri 'self';"
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains" env=HTTPS
+  Header always unset X-Powered-By
+</IfModule>
 
 # php -- BEGIN cPanel-generated handler, do not edit
 # Set the “ea-php70” package as the default “PHP” programming language.

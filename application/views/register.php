@@ -39,6 +39,7 @@
             <?php endif; ?>
 
             <form method="post" action="<?= base_url('register') ?>" id="registerForm" class="register-form" novalidate>
+              <?= csrf_field() ?>
               
               <!-- STEP 1: Personal Details -->
               <div class="step-pane active" id="stepPane1">

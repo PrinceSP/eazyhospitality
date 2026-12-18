@@ -12,12 +12,12 @@
 		$lot = $lot_arr[1][1];
 	}
 	?>
- <section class="parallax-window" data-parallax="scroll" data-image-src="<?= $datapost['coverImage'] ?>" data-natural-width="1400" data-natural-height="470">
+ <section class="parallax-window" data-parallax="scroll" data-image-src="<?= safe_url($datapost['coverImage'] ?? '') ?>" data-natural-width="1400" data-natural-height="470">
  	<div class="parallax-content-2">
  		<div class="container">
  			<div class="row">
  				<div class="col-md-8">
- 					<h1><?= $datapost['prdprojnm'] ?></h1>
+ 					<h1><?= e($datapost['prdprojnm'] ?? '') ?></h1>
  				</div>
  			</div>
  		</div>
@@ -26,6 +26,7 @@
 
  <main>
  	<form method="post">
+ 		<?= csrf_field() ?>
  		<div class="container margin_60">
  			<div class="row">
  				<div class="col-lg-8">
@@ -57,22 +58,22 @@
  												<tr>
  													<td>Name</td>
  													<td width="20px" align="center">:</td>
- 													<td><?= $profile->customer_name ?></td>
+ 													<td><?= e($profile->customer_name ?? '') ?></td>
  												</tr>
  												<tr>
  													<td>ID Card</td>
  													<td width="20px" align="center">:</td>
- 													<td><?= $this->session->userdata('username') ?></td>
+ 													<td><?= e($this->session->userdata('username')) ?></td>
  												</tr>
  												<tr>
  													<td>Email</td>
  													<td width="20px" align="center">:</td>
- 													<td><?= $profile->email ?></td>
+ 													<td><?= e($profile->email ?? '') ?></td>
  												</tr>
  												<tr>
  													<td>Phone number</td>
  													<td width="20px" align="center">:</td>
- 													<td><?= $profile->phone_number_1 ?></td>
+ 													<td><?= e($profile->phone_number_1 ?? '') ?></td>
  												</tr>
  											</table>
  										</div>
@@ -91,22 +92,22 @@
  												<tr>
  													<td>Guest Name</td>
  													<td width="20px" align="center">:</td>
- 													<td><?= $guestname ?></td>
+ 													<td><?= e($guestname) ?></td>
  												</tr>
  												<tr>
  													<td>ID Card</td>
  													<td width="20px" align="center">:</td>
- 													<td><?= $id_card ?></td>
+ 													<td><?= e($id_card) ?></td>
  												</tr>
  												<tr>
  													<td>Email</td>
  													<td width="20px" align="center">:</td>
- 													<td><?= $email ?></td>
+ 													<td><?= e($email) ?></td>
  												</tr>
  												<tr>
  													<td>Phone number</td>
  													<td width="20px" align="center">:</td>
- 													<td><?= $mobile ?></td>
+ 													<td><?= e($mobile) ?></td>
  												</tr>
  											</table>
  										</div>
@@ -123,7 +124,7 @@
  										<div class="col-sm-6">
  											<div class="form-group">
  												<label>Free Night(s)</label>
- 												: <?= @$datapost['free_night'] ?>
+ 												: <?= (int) ($datapost['free_night'] ?? 0) ?>
  											</div>
  										</div>
  									</div>
@@ -138,15 +139,15 @@
  									<div class="row">
  										<div class="col-sm-6">
  											<div class="form-group">
- 												<p><?= @$datapost['check_in']; ?></p>
- 												<p><?= @$datapost['check_out']; ?></p>
- 												<p><?= @$datapost['crib']; ?></p>
- 												<p><?= @$datapost['birthday']; ?></p>
- 												<p><?= @$datapost['arrive']; ?></p>
- 												<p><?= @$datapost['honeymoon']; ?></p>
- 												<p><?= @$datapost['closeLift']; ?></p>
- 												<p><?= @$datapost['doubleBed']; ?></p>
- 												<p><?= @$datapost['twinBed']; ?></p>
+ 												<p><?= e($datapost['check_in'] ?? ''); ?></p>
+ 												<p><?= e($datapost['check_out'] ?? ''); ?></p>
+ 												<p><?= e($datapost['crib'] ?? ''); ?></p>
+ 												<p><?= e($datapost['birthday'] ?? ''); ?></p>
+ 												<p><?= e($datapost['arrive'] ?? ''); ?></p>
+ 												<p><?= e($datapost['honeymoon'] ?? ''); ?></p>
+ 												<p><?= e($datapost['closeLift'] ?? ''); ?></p>
+ 												<p><?= e($datapost['doubleBed'] ?? ''); ?></p>
+ 												<p><?= e($datapost['twinBed'] ?? ''); ?></p>
  											</div>
  										</div>
  									</div>
@@ -173,7 +174,7 @@
  							<tbody>
  								<tr>
  									<td colspan="2" align="center">
- 										<h5 style="color: #00aaff !important;"><?= $project->room_type; ?></h5>
+ 										<h5 style="color: #00aaff !important;"><?= e($project->room_type ?? ''); ?></h5>
  									</td>
  								</tr>
  								<tr>
@@ -197,7 +198,7 @@
  										Room(s)
  									</td>
  									<td class="text-end">
- 										<?= $datapost['room_count'] ?>
+ 										<?= (int) ($datapost['room_count'] ?? 1) ?>
  									</td>
  								</tr>
  								<tr>
@@ -205,7 +206,7 @@
  										Guest(s)
  									</td>
  									<td class="text-end">
- 										<?= $datapost['adult'] ?> Adult(s) - <?= $datapost['children'] ?> Children
+ 										<?= (int) ($datapost['adult'] ?? 1) ?> Adult(s) - <?= (int) ($datapost['children'] ?? 0) ?> Children
  									</td>
  								</tr>
  								<tr>
@@ -213,7 +214,7 @@
  										Night(s)
  									</td>
  									<td class="text-end">
- 										<?= $jarak->d ?>
+ 										<?= (int) ($jarak->days ?: $jarak->d) ?>
  									</td>
  								</tr>
  							</tbody>
@@ -225,8 +226,8 @@
  							<tbody>
  								<tr>
  									<td>
- 										<?= $datapost['room_count'] ?>x <?= $project->room_type; ?>
- 										<label>(<?= $jarak->d ?> night)</label>
+ 										<?= (int) ($datapost['room_count'] ?? 1) ?>x <?= e($project->room_type ?? ''); ?>
+ 										<label>(<?= (int) ($jarak->days ?: $jarak->d) ?> night)</label>
  									</td>
  									<td class="text-end">
  										<?php
@@ -269,7 +270,7 @@
 											foreach ($ch as $charge) {
 												echo '
 													<tr>
-														<td>' . ucfirst(str_replace("_", " ", $charge->display)) . '</td>
+														<td>' . e(ucfirst(str_replace("_", " ", (string) ($charge->display ?? '')))) . '</td>
 														<td class="text-end">Rp. ' . number_format(((float) $charge->price), 0, ',', '.') . '</td>
 													</tr>
 												';

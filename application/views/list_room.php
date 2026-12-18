@@ -13,12 +13,12 @@ else
  $banner_proj = 'Tamora';
 }
 ?>
- <section class="parallax-window" data-parallax="scroll" data-image-src="<?=$datapost['coverImage']?>" data-natural-width="1400" data-natural-height="470">
+ <section class="parallax-window" data-parallax="scroll" data-image-src="<?= safe_url($datapost['coverImage'] ?? '') ?>" data-natural-width="1400" data-natural-height="470">
 	<div class="parallax-content-2">
 		<div class="container">
 			<div class="row">
 				<div class="col-md-8">
-					<h1><?=$datapost['prdprojnm'] ?></h1>
+					<h1><?= e($datapost['prdprojnm'] ?? '') ?></h1>
 				</div>
 			</div>
 		</div>
@@ -31,6 +31,7 @@ else
      <div class="col-lg-12">
         <div id="tools" class="tools-container mb-4">
           <form method="post" action="<?=base_url('cek/room') ?>" id="myform">
+            <?= csrf_field() ?>
             <div class="tools-bar">
               
               <!-- Dates Dropdown -->
@@ -51,13 +52,13 @@ else
                     <div class="col-6">
                       <div class="form-group mb-0">
                         <label class="form-label small fw-semibold text-muted mb-1"><i class="icon-calendar-7"></i> Check-In</label>
-                        <input class="date-pick form-control checkInInput" id="checkin" data-date-format="yyyy-mm-dd" name="start_date" type="text" value="<?=$datapost["start_date"]?>" autocomplete="off">
+                        <input class="date-pick form-control checkInInput" id="checkin" data-date-format="yyyy-mm-dd" name="start_date" type="text" value="<?= e($datapost["start_date"] ?? '') ?>" autocomplete="off">
                       </div>
                     </div>
                     <div class="col-6">
                       <div class="form-group mb-0">
                         <label class="form-label small fw-semibold text-muted mb-1"><i class="icon-calendar-7"></i> Check-Out</label>
-                        <input class="date-pick form-control checkoutInput" id="checkout" data-date-format="yyyy-mm-dd" name="end_date" type="text" value="<?=$datapost["end_date"]?>" autocomplete="off">
+                        <input class="date-pick form-control checkoutInput" id="checkout" data-date-format="yyyy-mm-dd" name="end_date" type="text" value="<?= e($datapost["end_date"] ?? '') ?>" autocomplete="off">
                       </div>
                     </div>
                   </div>
@@ -69,7 +70,7 @@ else
                 <button class="btn tools-btn dropdown-toggle" type="button" id="dropdownGuests" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
                   <span class="d-flex align-items-center">
                     <i class="icon-users text-primary"></i>
-                    <span><span id="adults" class="autoValue"><?=$datapost['adult']?></span> Adults, <span id="children" class="autoValue"><?=$datapost['children']?></span> Children, <span id="room_count" class="autoValue"><?=$datapost['room_count']?></span> Rooms</span>
+                    <span><span id="adults" class="autoValue"><?= (int) ($datapost['adult'] ?? 1) ?></span> Adults, <span id="children" class="autoValue"><?= (int) ($datapost['children'] ?? 0) ?></span> Children, <span id="room_count" class="autoValue"><?= (int) ($datapost['room_count'] ?? 1) ?></span> Rooms</span>
                   </span>
                 </button>
                 <div class="dropdown-menu tools-dropdown-menu p-3" aria-labelledby="dropdownGuests">
@@ -77,28 +78,28 @@ else
                   <div class="qty-row-item mb-3">
                     <label class="qty-label">Rooms</label>
                     <div class="numbers-row">
-                      <input type="number" min="1" max="10" value="<?=$datapost['room_count']?>" id="room_count" class="roomCountValue qty2 form-control" name="room_count">
+                      <input type="number" min="1" max="10" value="<?= (int) ($datapost['room_count'] ?? 1) ?>" id="room_count" class="roomCountValue qty2 form-control" name="room_count">
                     </div>
                   </div>
                   <div class="qty-row-item mb-3">
                     <label class="qty-label">Adults <small class="text-muted">(age 10+)</small></label>
                     <div class="numbers-row">
-                      <input type="number" min="1" max="10" value="<?=$datapost['adult']?>" id="adults" class="adultValue qty2 form-control" name="adult">
+                      <input type="number" min="1" max="10" value="<?= (int) ($datapost['adult'] ?? 1) ?>" id="adults" class="adultValue qty2 form-control" name="adult">
                     </div>
                   </div>
                   <div class="qty-row-item mb-1">
                     <label class="qty-label">Children <small class="text-muted">(&lt; 10 yrs)</small></label>
                     <div class="numbers-row">
-                      <input type="number" min="0" max="5" value="<?=$datapost['children']?>" id="children" class="childrenValue qty2 form-control" name="children">
+                      <input type="number" min="0" max="5" value="<?= (int) ($datapost['children'] ?? 0) ?>" id="children" class="childrenValue qty2 form-control" name="children">
                     </div>
                   </div>
                 </div>
               </div>
 
-              <input type="hidden" name="coverImage" id="coverImage" value="<?=$datapost["coverImage"] ?>"/>
-              <input type="hidden" name="prdproj" id="prdproj" value="<?=$datapost["prdproj"] ?>"/>
-              <input type="hidden" name="prdprojnm" id="prdprojnm" value="<?=$datapost["prdprojnm"] ?>"/>
-              <input type="hidden" name="prdprojloc" id="prdprojloc" value="<?=$datapost["prdprojloc"] ?>"/>
+              <input type="hidden" name="coverImage" id="coverImage" value="<?= safe_url($datapost["coverImage"] ?? '') ?>"/>
+              <input type="hidden" name="prdproj" id="prdproj" value="<?= e($datapost["prdproj"] ?? '') ?>"/>
+              <input type="hidden" name="prdprojnm" id="prdprojnm" value="<?= e($datapost["prdprojnm"] ?? '') ?>"/>
+              <input type="hidden" name="prdprojloc" id="prdprojloc" value="<?= e($datapost["prdprojloc"] ?? '') ?>"/>
               
               <!-- Submit Button -->
               <button type="submit" class="btn btn-primary tools-submit-btn" id="tekan">

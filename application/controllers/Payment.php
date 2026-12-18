@@ -5,15 +5,22 @@ class Payment extends MY_Controller {
 
 	public function index()
 	{
-		$method = $this->input->get('method');
-
-		if (!$method) {
-			show_error('Payment method is required. Please go back and select a payment method.', 400, 'Missing Payment Method');
+		if (!$this->session->userdata('token')) {
+			redirect(base_url('login'));
 			return;
 		}
 
-		if (!$this->session->userdata('token')) {
-			redirect(base_url('login'));
+		if (strtoupper((string) $this->input->method(TRUE)) !== 'POST') {
+			redirect(base_url('payment_methods'));
+			return;
+		}
+
+		$method = strtolower(trim((string) $this->input->post('method')));
+		$allowedMethods = ['bri', 'bni', 'mandiri', 'permata', 'bsi', 'cimb', 'bjb', 'sampoerna', 'bnc', 'qris', 'cc'];
+
+		if ($method === '' || !in_array($method, $allowedMethods, true)) {
+			$this->session->set_flashdata('payment_error', 'Please select a valid payment method before proceeding.');
+			redirect(base_url('payment_methods'));
 			return;
 		}
 
@@ -27,10 +34,19 @@ class Payment extends MY_Controller {
 
 		$guestname = (($datapost2['bookfor'] ?? 1) == 1) ? $this->session->userdata('customer_name') : ($datapost2['customer_name'] ?? '');
 
-		$tgl1 = new DateTime($datapost['start_date']);
-		$tgl2 = new DateTime($datapost['end_date']);
+		try {
+			$tgl1 = new DateTime((string) ($datapost['start_date'] ?? ''));
+			$tgl2 = new DateTime((string) ($datapost['end_date'] ?? ''));
+		} catch (Exception $e) {
+			redirect(base_url());
+			return;
+		}
+		if ($tgl2 <= $tgl1) {
+			show_error('Invalid booking date range. Check-out date must be after check-in date.', 400, 'Invalid Dates');
+			return;
+		}
 		$jarak = $tgl2->diff($tgl1);
-		$numberDays = $jarak->days ?: ($jarak->d ?: 1);
+		$numberDays = max(1, (int) ($jarak->days ?: $jarak->d));
 
 		$special_request = [
 			"check_in"    => $datapost2['check_in'] ?? '',
@@ -56,14 +72,14 @@ class Payment extends MY_Controller {
 			"number_day"              => $numberDays,
 			"date_start"              => $datapost['start_date'],
 			"date_end"                => $datapost['end_date'],
-			"adult"                   => $datapost['adult'] ?? 1,
-			"child"                   => $datapost['children'] ?? 0,
-			"room_count"              => $datapost['room_count'] ?? 1,
-			"extra_single_bed"        => $datapost2['extra_single_bed'] ?? 0,
-			"extra_bed"               => $datapost2['extra_bed'] ?? 0,
-			"free_night"              => $datapost2['free_night'] ?? 0,
-			"upgrade_to_family_suite" => $datapost2['upgrade_to_family_suite'] ?? 0,
-			"breakfast"               => $datapost2['breakfast'] ?? 0,
+			"adult"                   => max(1, (int) ($datapost['adult'] ?? 1)),
+			"child"                   => max(0, (int) ($datapost['children'] ?? 0)),
+			"room_count"              => max(1, (int) ($datapost['room_count'] ?? 1)),
+			"extra_single_bed"        => max(0, (int) ($datapost2['extra_single_bed'] ?? 0)),
+			"extra_bed"               => max(0, (int) ($datapost2['extra_bed'] ?? 0)),
+			"free_night"              => max(0, min($numberDays, (int) ($datapost2['free_night'] ?? 0))),
+			"upgrade_to_family_suite" => max(0, (int) ($datapost2['upgrade_to_family_suite'] ?? 0)),
+			"breakfast"               => max(0, (int) ($datapost2['breakfast'] ?? 0)),
 		];
 
 		// 1. Create Booking
@@ -95,13 +111,14 @@ class Payment extends MY_Controller {
 			return;
 		}
 
-		if (isset($paymentResponse->payment_page_url)) {
+		$paymentUrl = $this->extract_payment_url($paymentResponse);
+		if ($paymentUrl !== null) {
 			// Clear room booking session data after successful payment
 			$this->session->unset_userdata(['datapost', 'datapost2', 'payment_data']);
-			redirect($paymentResponse->payment_page_url);
+			redirect($paymentUrl);
 		} else {
 			log_message('error', 'Room booking pay failed: ' . json_encode($paymentResponse));
-			show_error("Failed to generate payment page: " . ($paymentResponse->message ?? 'Unknown error'), 500, 'Payment Processing Failed');
+			show_error("Failed to generate payment page: " . $this->extract_api_error($paymentResponse), 500, 'Payment Processing Failed');
 		}
 	}
 

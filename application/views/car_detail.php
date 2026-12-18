@@ -295,7 +295,4 @@ apply if the fuel level is lower upon return.</li>
     document.addEventListener('keydown', function(e) {
         if (e.key === 'Escape') closeZoneModal();
     });
-
-    console.log("Car Info API Data:", <?= json_encode($car_info) ?>);
-    console.log("Price Data API Data:", <?= json_encode($price_data) ?>);
 </script>

@@ -130,9 +130,9 @@
   </style>
 
   <div class="container payment-container">
-    <button onclick="window.location.href='/'" class="btn btn-outline-secondary mb-4">
+    <a href="<?= base_url() ?>" class="btn btn-outline-secondary mb-4">
       ← back to home
-    </button>
+    </a>
 
     <div class="row">
       <!-- Left: Payment Methods -->
@@ -304,7 +304,32 @@
           }
 
           if (confirm("Do you want to proceed the payment ?")) {
-            window.location.href = `<?= base_url('/profile/installment_pay') ?>?method=${selectedMethod === "bank" ? selectedBank.toLowerCase() : (selectedMethod==="merchant" ? selectedMerchant.toLowerCase() : selectedMethod.toLowerCase())}`;
+            const chosenMethod = selectedMethod === "bank"
+              ? selectedBank.toLowerCase()
+              : (selectedMethod === "merchant" ? selectedMerchant.toLowerCase() : selectedMethod.toLowerCase());
+            const payForm = document.createElement('form');
+            payForm.method = 'POST';
+            payForm.action = <?= json_encode(base_url('profile/installment_pay'), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_SLASHES) ?>;
+            payForm.style.display = 'none';
+
+            const methodInput = document.createElement('input');
+            methodInput.type = 'hidden';
+            methodInput.name = 'method';
+            methodInput.value = chosenMethod;
+            payForm.appendChild(methodInput);
+
+            const csrfNameMeta = document.querySelector('meta[name="csrf-name"]');
+            const csrfTokenMeta = document.querySelector('meta[name="csrf-token"]');
+            if (csrfNameMeta && csrfTokenMeta && csrfNameMeta.content && csrfTokenMeta.content) {
+              const csrfInput = document.createElement('input');
+              csrfInput.type = 'hidden';
+              csrfInput.name = csrfNameMeta.content;
+              csrfInput.value = csrfTokenMeta.content;
+              payForm.appendChild(csrfInput);
+            }
+
+            document.body.appendChild(payForm);
+            payForm.submit();
           }
         };
       });

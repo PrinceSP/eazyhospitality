@@ -7,6 +7,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Eazy Hospitality">
   <meta name="author" content="Prince Siachin Pasombaran">
+  <meta name="csrf-name" content="<?= e($this->security->get_csrf_token_name()) ?>">
+  <meta name="csrf-token" content="<?= e($this->security->get_csrf_hash()) ?>">
   <title>Eazy Hospitality</title>
   <link rel="shortcut icon" href="<?= base_url() ?>/asset/img/singlemhi.png" type="image/x-icon">
   <link href="<?= base_url() ?>asset/css/bootstrap.min.css" rel="stylesheet">
@@ -46,14 +48,16 @@
     $navClass = $isTransparentHero ? 'nav-transparent' : 'nav-solid';
     $initialLogo = $isTransparentHero ? base_url('asset/img/mhi_putih.png') : base_url('asset/img/mhi.png');
     ?>
-    const APP_CONFIG = {
-      baseUrl: '<?= base_url() ?>',
-      apiImg: '<?= $this->config->item('api_img') ?>',
-      currentUrl: '<?= current_url() ?>',
-      profileUrl: '<?= base_url("profile") ?>',
-      projectId: '<?= $projectId ?? "" ?>',
-      isHeroPage: <?= $isTransparentHero ? 'true' : 'false' ?>
-    };
+    const APP_CONFIG = <?= json_encode([
+      'baseUrl'    => base_url(),
+      'apiImg'     => (string) $this->config->item('api_img'),
+      'currentUrl' => current_url(),
+      'profileUrl' => base_url('profile'),
+      'projectId'  => (string) ($projectId ?? ''),
+      'isHeroPage' => (bool) $isTransparentHero,
+      'csrfName'   => (string) $this->security->get_csrf_token_name(),
+      'csrfToken'  => (string) $this->security->get_csrf_hash(),
+    ], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_SLASHES) ?>;
   </script>
   <script src="<?= base_url('asset/js/app-logic.js?v=' . $jsVer) ?>" defer></script>
 </head>

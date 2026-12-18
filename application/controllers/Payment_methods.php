@@ -5,6 +5,11 @@ class Payment_methods extends MY_Controller
 {
   public function index()
   {
+    if (!$this->get_auth_token()) {
+      redirect(base_url('login'));
+      return;
+    }
+
     $paymentData = $this->session->userdata('payment_data');
 
     if (!$paymentData) {

@@ -16,12 +16,12 @@ if ($datapost['prdproj'] == 4) {
 	$remaining = @$remaining_arr[1][1];
 }
 ?>
-<section class="parallax-window" data-parallax="scroll" data-image-src="<?= $datapost['coverImage'] ?>" data-natural-width="1400" data-natural-height="470">
+<section class="parallax-window" data-parallax="scroll" data-image-src="<?= safe_url($datapost['coverImage'] ?? '') ?>" data-natural-width="1400" data-natural-height="470">
 	<div class="parallax-content-2">
 		<div class="container">
 			<div class="row">
 				<div class="col-md-8">
-					<h1><?= $datapost['prdprojnm'] ?></h1>
+					<h1><?= e($datapost['prdprojnm'] ?? '') ?></h1>
 				</div>
 			</div>
 		</div>
@@ -30,6 +30,7 @@ if ($datapost['prdproj'] == 4) {
 
 <main>
 	<form method="post" id="bookingForm">
+		<?= csrf_field() ?>
 		<div class="container margin_60">
 			<div class="row">
 				<div class="col-lg-8">
@@ -57,13 +58,13 @@ if ($datapost['prdproj'] == 4) {
 										<div class="col-sm-6">
 											<div class="form-group">
 												<label><strong>Name</strong></label>
-												<br /><?= $this->session->userdata('customer_name') ?>
+												<br /><?= e($this->session->userdata('customer_name')) ?>
 											</div>
 										</div>
 										<div class="col-sm-6">
 											<div class="form-group">
 												<label><strong>ID Card No.</strong></label>
-												<br /><?= $this->session->userdata('username') ?>
+												<br /><?= e($this->session->userdata('username')) ?>
 											</div>
 										</div>
 									</div>
@@ -71,13 +72,13 @@ if ($datapost['prdproj'] == 4) {
 										<div class="col-sm-6">
 											<div class="form-group">
 												<label><strong>Email</strong></label>
-												<br /><?= $this->session->userdata('email') ?>
+												<br /><?= e($this->session->userdata('email')) ?>
 											</div>
 										</div>
 										<div class="col-sm-6">
 											<div class="form-group">
 												<label><strong>Phone number</strong></label>
-												<br /><?= $profile->phone_number_1 ?>
+												<br /><?= e($profile->phone_number_1 ?? '') ?>
 											</div>
 										</div>
 									</div>
@@ -204,10 +205,10 @@ if ($datapost['prdproj'] == 4) {
 										<div class="row">
 											<div class="col-sm-6">
 												<div class="form-group">
-													<label style="color:#f00;">*You have <strong id="free_night" class="freeNightValue"><?= $remaining ?></strong></strong> available free night(s)</label>
+													<label style="color:#f00;">*You have <strong id="free_night" class="freeNightValue"><?= (int) $remaining ?></strong></strong> available free night(s)</label>
 													<label>Use your free night(s) benefits</label>
 													<div class="numbers-row">
-														<input type="number" value="0" min="0" max="<?= $remaining; ?>" id="free_night" class="qty2 form-control" name="free_night" />
+														<input type="number" value="0" min="0" max="<?= (int) $remaining; ?>" id="free_night" class="qty2 form-control" name="free_night" />
 													</div>
 												</div>
 											</div>
@@ -242,16 +243,16 @@ if ($datapost['prdproj'] == 4) {
 									$nightDay = (strpos($desc, "Breakfast") !== false) ? " / day" : " / night"; // Change str_contains to strpos for backward compatibility
 									echo '
                   <tr>
-                    <td><img style="padding:5px; width: 45px" src="../../asset/facilities/' . $filteredAdditional[$index]->icon . '.png" /></td>
+                    <td><img style="padding:5px; width: 45px" src="../../asset/facilities/' . e($filteredAdditional[$index]->icon ?? '') . '.png" /></td>
                     <td>
-                      ' . $desc . '
+                      ' . e($desc) . '
                       <br/>
-                      <small>' . $filteredAdditional[$index]->description . $nightDay . '</small>
+                      <small>' . e(($filteredAdditional[$index]->description ?? '') . $nightDay) . '</small>
                     </td>
-                    <td width="120px">Rp. ' . number_format($filteredAdditional[$index]->price, 0, ',', '.') . '</td>
+                    <td width="120px">Rp. ' . number_format((float) ($filteredAdditional[$index]->price ?? 0), 0, ',', '.') . '</td>
                     <td>
                       <div class="numbers-row">
-                        <input type="number" value="0" min="0" max="100" id="' . $id[$index] . '" class="qty2 form-control" name="' . $filteredAdditional[$index]->name . '" >
+                        <input type="number" value="0" min="0" max="100" id="' . e($id[$index]) . '" class="qty2 form-control" name="' . e($filteredAdditional[$index]->name ?? '') . '" >
                       </div>
                     </td>
                   </tr>
@@ -274,7 +275,7 @@ if ($datapost['prdproj'] == 4) {
 							<tbody>
 								<tr>
 									<td colspan="2" align="center">
-										<h5 style="color: #00aaff !important;"><?= $project->room_type; ?></h5>
+										<h5 style="color: #00aaff !important;"><?= e($project->room_type ?? ''); ?></h5>
 									</td>
 								</tr>
 								<tr>
@@ -291,16 +292,16 @@ if ($datapost['prdproj'] == 4) {
 								</tr>
 								<tr>
 									<td>Room(s)</td>
-									<td class="text-end"> <?= $datapost['room_count'] ?></td>
+									<td class="text-end"> <?= (int) ($datapost['room_count'] ?? 1) ?></td>
 								</tr>
 								<tr>
 									<td>Guest(s)</td>
-									<td class="text-end"> <?= $datapost['adult'] ?> Adult(s) - <?= $datapost['children'] ?> Children </td>
+									<td class="text-end"> <?= (int) ($datapost['adult'] ?? 1) ?> Adult(s) - <?= (int) ($datapost['children'] ?? 0) ?> Children </td>
 								</tr>
 								<tr>
 									<td>Night(s)</td>
 									<td class="text-end">
-										<?= $adds->night ?>
+										<?= (int) ($adds->night ?? 1) ?>
 									</td>
 								</tr>
 							</tbody>
@@ -311,7 +312,7 @@ if ($datapost['prdproj'] == 4) {
 						<table class="table table_summary">
 							<tbody>
 								<tr>
-									<td><?= $datapost['room_count'] ?>x <?= $project->room_type; ?></td>
+									<td><?= (int) ($datapost['room_count'] ?? 1) ?>x <?= e($project->room_type ?? ''); ?></td>
 									<td style="font-size:0.75rem" class="text-end row justify-content-end">
 										<?php
 										$harga = $project->price;

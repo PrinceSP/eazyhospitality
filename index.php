@@ -67,7 +67,7 @@ if (file_exists(__DIR__ . '/vendor/autoload.php')) {
 	}
 }
 
-	define('ENVIRONMENT', $_ENV['CI_ENV'] ?? $_SERVER['CI_ENV'] ?? 'development');
+	define('ENVIRONMENT', $_ENV['CI_ENV'] ?? $_SERVER['CI_ENV'] ?? 'production');
 
 /*
  *---------------------------------------------------------------

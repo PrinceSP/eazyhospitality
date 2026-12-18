@@ -17,7 +17,7 @@ if ($isPending) {
   $submitLabel = 'Proceed to Payment';
   $confirmMessage = 'Do you want to proceed with the payment?';
   $formAction = base_url('payment');
-  $formMethod = 'GET';
+  $formMethod = 'POST';
   $baseRoomPrice = (float) ($payment['additional_price']->total ?? 0);
 }
 
@@ -320,6 +320,7 @@ $banks = [
       <div class="col-lg-5 mb-4">
         <div class="card p-4">
           <form id="paymentMethodForm" action="<?= $formAction ?>" method="<?= $formMethod ?>" novalidate>
+            <?= csrf_field() ?>
             <?php if ($isPending): ?>
               <input type="hidden" name="booking_id" value="<?= htmlspecialchars($pending_booking['booking_id'], ENT_QUOTES, 'UTF-8') ?>">
             <?php endif; ?>
@@ -449,7 +450,7 @@ $banks = [
           <?php else: ?>
             <h5 class="mb-4">Price Breakdown</h5>
             <div id="priceList">
-              <div class="price-item"><span><?= $payment['datapost']['room_count'] ?>x <?= @$payment['room']->room_type ?> (<?= $payment['additional_price']->night ?> night)</span><span id="roomPrice" class="text-nowrap">Rp <?= number_format((((float)$payment['additional_price']->price)), 0, ',', '.') ?></span></div>
+              <div class="price-item"><span><?= (int) ($payment['datapost']['room_count'] ?? 1) ?>x <?= e($payment['room']->room_type ?? '') ?> (<?= (int) ($payment['additional_price']->night ?? 1) ?> night)</span><span id="roomPrice" class="text-nowrap">Rp <?= number_format((((float)$payment['additional_price']->price)), 0, ',', '.') ?></span></div>
               <div class="price-item"><span>Peak Season Charge</span><span class="text-nowrap"><?= number_format((((float)$payment['additional_price']->high_season_price)), 0, ',', '.') ?></span></div>
               <div class="price-item"><span>Deposit Charge (refundable)</span><span class="text-nowrap">Rp <?= number_format((((float)$payment['additional_price']->deposit_charge)), 0, ',', '.') ?></span></div>
               <div class="price-item"><span>Amenities Charge</span><span class="text-nowrap">Rp <?= number_format((((float)$payment['additional_price']->amenities_charge)), 0, ',', '.') ?></span></div>
@@ -458,7 +459,7 @@ $banks = [
               if (is_array($ch)) {
                 foreach ($ch as $charge) {
                   echo '
-                    <div class="price-item"><span>' . ucfirst(str_replace("_", " ", $charge->display)) . '</span><span class="text-nowrap">Rp ' . number_format(((float) $charge->price), 0, ',', '.') . '</span></div>
+                    <div class="price-item"><span>' . e(ucfirst(str_replace("_", " ", (string) ($charge->display ?? '')))) . '</span><span class="text-nowrap">Rp ' . number_format(((float) $charge->price), 0, ',', '.') . '</span></div>
                   ';
                 }
               }

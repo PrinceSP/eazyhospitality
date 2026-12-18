@@ -41,6 +41,7 @@ $extraAdults = max(0, $adult - (int) $base_adult_capacity);
       <h2 id="villaModifySearchHeading" class="villa-sr-only">Update villa stay dates and guests</h2>
       <search>
         <form id="villaSearchForm" method="post" action="<?= base_url('villa/availability') ?>" data-villa-validated>
+          <?= csrf_field() ?>
           <input type="hidden" name="room_count" value="1">
           <div class="row g-3 align-items-end">
             <div class="col-md-3 col-6">

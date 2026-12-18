@@ -7,11 +7,11 @@
         <div class="card-body">
           <?php if (!empty($success_message)): ?>
             <div id="successMessage" class="alert alert-success" role="alert">
-              <?php echo $success_message; ?> Redirecting to Login in <span id="countdown">5</span> ...
+              <?= e($success_message) ?> Redirecting to Login in <span id="countdown">5</span> ...
             </div>
           <?php elseif (!empty($error_message)): ?>
             <div id="errorMessage" class="alert alert-danger" role="alert">
-              <?php echo $error_message; ?>
+              <?= e($error_message) ?>
             </div>
           <?php endif; ?>
 
@@ -50,6 +50,7 @@
             <p style="color:#40507a;font-size:1rem" class="mb-2">We've sent you the OTP code to this email <?php $this->session->userdata("usernameForgot") ?>.</p>
           </div>
           <form id="otpForm" method="post" action="<?= base_url('forgotpassword/otp') ?>">
+            <?= csrf_field() ?>
             <div class="form-group">
               <div class="d-flex mb-4">
                 <input type="text" name="otp1" class="form-control text-center" id="otp1" maxlength="1" placeholder="0" oninput="moveNextInput(this,'otp2')" required>

@@ -8,9 +8,14 @@ class Home extends MY_Controller
 	{
 		$tncValue = $this->input->post('tncVal');
 
-		// Update TNC if provided
-		if ($tncValue !== null) {
-			$this->apiclient->put("users/edit", ["tnc" => $tncValue]);
+		// Update TNC if provided via authenticated POST with valid binary value
+		if (
+			strtoupper((string) $this->input->method(TRUE)) === 'POST'
+			&& $this->get_auth_token()
+			&& $tncValue !== null
+			&& in_array((string) $tncValue, ['0', '1'], true)
+		) {
+			$this->apiclient->put("users/edit", ["tnc" => (string) $tncValue]);
 			redirect(base_url());
 			return;
 		}

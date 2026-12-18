@@ -5,15 +5,22 @@ class Car_payment extends MY_Controller {
 
 	public function index()
 	{
-		$method = $this->input->get('method');
-
-		if (!$method) {
-			show_error('Payment method is required. Please go back and select a payment method.', 400, 'Missing Payment Method');
+		if (!$this->session->userdata('token')) {
+			redirect(base_url('login'));
 			return;
 		}
 
-		if (!$this->session->userdata('token')) {
-			redirect(base_url('login'));
+		if (strtoupper((string) $this->input->method(TRUE)) !== 'POST') {
+			redirect(base_url('car_rental/car_payment_methods'));
+			return;
+		}
+
+		$method = strtolower(trim((string) $this->input->post('method')));
+		$allowedMethods = ['bri', 'bni', 'mandiri', 'permata', 'bsi', 'cimb', 'qris', 'cc'];
+
+		if ($method === '' || !in_array($method, $allowedMethods, true)) {
+			$this->session->set_flashdata('payment_error', 'Please select a valid payment method before proceeding.');
+			redirect(base_url('car_rental/car_payment_methods'));
 			return;
 		}
 

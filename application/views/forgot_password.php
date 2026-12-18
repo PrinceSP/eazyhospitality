@@ -9,11 +9,11 @@
           $error_message = $this->session->flashdata('error_message');
           if (!empty($success_message)): ?>
             <div id="successMessage" class="alert alert-success" role="alert">
-              <?php echo $success_message; ?>
+              <?= e($success_message) ?>
             </div>
           <?php elseif (!empty($error_message)): ?>
             <div id="errorMessage" class="alert alert-danger" role="alert">
-              <?php echo $error_message; ?>
+              <?= e($error_message) ?>
             </div>
           <?php endif; ?>
 
@@ -45,6 +45,7 @@
           </div>
 
           <form method="post" id="forgotPasswordForm" action="<?= base_url('forgotpassword') ?>">
+            <?= csrf_field() ?>
             <div class="mb-3">
               <input name="forgotPasswordemail" type="text" class="form-control" id="emailForgot" placeholder="Email, ID card, or username" required>
             </div>

@@ -62,9 +62,9 @@ $currentModeLabel = $modeLabels[$currentMode] ?? 'With Driver';
 
       <!-- Search Form -->
       <form method="GET" action="<?= base_url('car_rental/search') ?>" id="carSearchForm">
-        <input type="hidden" name="mode" id="rental_mode" value="<?= $currentMode ?>">
-        <input type="hidden" name="pickup_lat" value="<?= $search_params['pickup_lat'] ?? '' ?>">
-        <input type="hidden" name="pickup_long" value="<?= $search_params['pickup_long'] ?? '' ?>">
+        <input type="hidden" name="mode" id="rental_mode" value="<?= (int) $currentMode ?>">
+        <input type="hidden" name="pickup_lat" value="<?= e($search_params['pickup_lat'] ?? '') ?>">
+        <input type="hidden" name="pickup_long" value="<?= e($search_params['pickup_long'] ?? '') ?>">
 
         <div class="car-search-fields">
           <!-- Fields for Mode 1 & 2 (With/Without Driver) -->
@@ -81,7 +81,7 @@ $currentModeLabel = $modeLabels[$currentMode] ?? 'With Driver';
                     <?php endforeach; ?>
                   </select>
                 <?php else: ?>
-                  <input type="text" id="pickup_name_input" name="pickup_name" placeholder="Ngurah Rai International Airport" value="<?= $search_params['pickup_name'] ?? '' ?>" required autocomplete="address-level2" aria-describedby="pickup_help">
+                  <input type="text" id="pickup_name_input" name="pickup_name" placeholder="Ngurah Rai International Airport" value="<?= e($search_params['pickup_name'] ?? '') ?>" required autocomplete="address-level2" aria-describedby="pickup_help">
                 <?php endif; ?>
               </div>
               <span id="pickup_help" class="sr-only">Start typing to search locations in Bali</span>
@@ -122,11 +122,11 @@ $currentModeLabel = $modeLabels[$currentMode] ?? 'With Driver';
               <label for="pickup_date">Pick-up Date</label>
               <div class="car-field-input">
                 <span class="car-field-icon" aria-hidden="true">📆</span>
-                <input type="text" id="pickup_date" class="date-pick" data-date-format="yyyy-mm-dd" name="date_start" value="<?= $search_params['date_start'] ?? date('Y-m-d') ?>" required>
+                <input type="text" id="pickup_date" class="date-pick" data-date-format="yyyy-mm-dd" name="date_start" value="<?= e($search_params['date_start'] ?? date('Y-m-d')) ?>" required>
               </div>
             </div>
-            <input type="hidden" name="date_end" id="date_end_driver" value="<?= $search_params['date_end'] ?? date('Y-m-d', strtotime('+1 day')) ?>">
-            <input type="hidden" name="pickup_detail" id="pickup_detail_hidden" value="<?= $search_params['pickup_detail'] ?? '' ?>">
+            <input type="hidden" name="date_end" id="date_end_driver" value="<?= e($search_params['date_end'] ?? date('Y-m-d', strtotime('+1 day'))) ?>">
+            <input type="hidden" name="pickup_detail" id="pickup_detail_hidden" value="<?= e($search_params['pickup_detail'] ?? '') ?>">
           </div>
 
           <!-- Fields for Mode 3 (Airport Transport) -->
@@ -188,7 +188,7 @@ $currentModeLabel = $modeLabels[$currentMode] ?? 'With Driver';
               <label for="airport_date_input">Pick-up Date</label>
               <div class="car-field-input">
                 <span class="car-field-icon" aria-hidden="true">📆</span>
-                <input type="text" id="airport_date_input" class="date-pick" data-date-format="yyyy-mm-dd" name="airport_date_start" value="<?= $search_params['date_start'] ?? date('Y-m-d') ?>">
+                <input type="text" id="airport_date_input" class="date-pick" data-date-format="yyyy-mm-dd" name="airport_date_start" value="<?= e($search_params['date_start'] ?? date('Y-m-d')) ?>">
               </div>
             </div>
           </div>
@@ -222,7 +222,7 @@ $currentModeLabel = $modeLabels[$currentMode] ?? 'With Driver';
           <div class="car-card">
             <div class="car-card-image">
               <?php if (!empty($carPhotos)): ?>
-                <img src="<?= $cardThumb ?>" alt="<?= $car->car_name ?>" class="car-img-clickable" data-car-index="<?= $carIdx ?>" role="button" tabindex="0" aria-label="View all photos of <?= htmlspecialchars($car->car_name) ?>" style="cursor:pointer;">
+                <img src="<?= safe_url($cardThumb) ?>" alt="<?= e($car->car_name ?? '') ?>" class="car-img-clickable" data-car-index="<?= (int) $carIdx ?>" role="button" tabindex="0" aria-label="View all photos of <?= e($car->car_name ?? '') ?>" style="cursor:pointer;">
                 <div class="car-image-badge">
                   <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
@@ -231,27 +231,27 @@ $currentModeLabel = $modeLabels[$currentMode] ?? 'With Driver';
                   <?= count($carPhotos) ?> Photos
                 </div>
               <?php else: ?>
-                <img src="<?= $cardThumb ?>" alt="<?= $car->car_name ?>">
+                <img src="<?= safe_url($cardThumb) ?>" alt="<?= e($car->car_name ?? '') ?>">
               <?php endif; ?>
             </div>
             <div class="car-card-body">
-              <span class="car-card-brand"><?= $car->brand ?? 'Toyota' ?></span>
-              <h3 class="car-card-name"><?= $car->car_name ?></h3>
+              <span class="car-card-brand"><?= e($car->brand ?? 'Toyota') ?></span>
+              <h3 class="car-card-name"><?= e($car->car_name ?? '') ?></h3>
               <div class="car-card-specs">
                 <div class="car-spec-row">
                   <span class="car-spec-label">Car Gear</span>
                   <span class="car-spec-sep">:</span>
-                  <span class="car-spec-value"><?= $car->transmission ?? 'Automatic' ?></span>
+                  <span class="car-spec-value"><?= e($car->transmission ?? 'Automatic') ?></span>
                 </div>
                 <div class="car-spec-row">
                   <span class="car-spec-label">Fuel</span>
                   <span class="car-spec-sep">:</span>
-                  <span class="car-spec-value"><?= $car->fuel ?? 'Solar' ?></span>
+                  <span class="car-spec-value"><?= e($car->fuel ?? 'Solar') ?></span>
                 </div>
                 <div class="car-spec-row">
                   <span class="car-spec-label">Power</span>
                   <span class="car-spec-sep">:</span>
-                  <span class="car-spec-value"><?= $car->car_cc ?? '2500' ?>cc</span>
+                  <span class="car-spec-value"><?= e($car->car_cc ?? '2500') ?>cc</span>
                 </div>
               </div>
               <?php if (isset($car->base_price) && $car->base_price > $car->price && $this->session->userdata('token') != ""): ?>
@@ -268,7 +268,7 @@ $currentModeLabel = $modeLabels[$currentMode] ?? 'With Driver';
               </div>
             </div>
             <div class="car-card-footer">
-              <a href="<?= base_url('car_rental/display_price/' . $car->id . '?' . http_build_query(array_merge($search_params, ['mode' => $currentMode]))) ?>" class="car-view-btn">View Car</a>
+              <a href="<?= e(base_url('car_rental/display_price/' . rawurlencode((string) ($car->id ?? '')) . '?' . http_build_query(array_merge(is_array($search_params ?? null) ? $search_params : [], ['mode' => (int) $currentMode])))) ?>" class="car-view-btn">View Car</a>
             </div>
           </div>
         <?php endforeach; ?>
@@ -310,7 +310,7 @@ $currentModeLabel = $modeLabels[$currentMode] ?? 'With Driver';
                           'name' => $c->car_name ?? 'Car',
                           'photos' => (isset($c->photo) && is_array($c->photo)) ? $c->photo : []
                         ];
-                      }, $cars ?? [])) ?>;
+                      }, $cars ?? []), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
 </script>
 
 <!-- Custom CSS for Car Rental Search Page -->
@@ -1561,4 +1561,4 @@ $currentModeLabel = $modeLabels[$currentMode] ?? 'With Driver';
     </div>
   </div>
 </div>
-<script src="https://maps.googleapis.com/maps/api/js?key=<?= $google_maps_api_key ?? '' ?>&libraries=places&v=weekly&callback=initCarMaps" async defer onerror="console.warn('[Car Rental] Google Maps script failed to load.')"></script>
+<script src="https://maps.googleapis.com/maps/api/js?key=<?= rawurlencode((string) ($google_maps_api_key ?? '')) ?>&libraries=places&v=weekly&callback=initCarMaps" async defer onerror="console.warn('[Car Rental] Google Maps script failed to load.')"></script>

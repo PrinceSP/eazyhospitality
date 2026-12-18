@@ -387,6 +387,7 @@ $villaBanks = [
       <div class="col-lg-5 mb-4">
         <div class="card p-4">
           <form id="villaPaymentMethodForm" action="<?= $formAction ?>" method="POST" novalidate>
+            <?= csrf_field() ?>
             <?php if ($isPending): ?>
               <input type="hidden" name="booking_id" value="<?= htmlspecialchars((string) $pending_booking['booking_id'], ENT_QUOTES, 'UTF-8') ?>">
             <?php endif; ?>

@@ -135,8 +135,7 @@ class ApiClient
         $location = '';
 
         $ch = curl_init($targetUrl);
-        curl_setopt_array($ch, [
-            CURLOPT_SSL_VERIFYPEER => 0,
+        $curlOptions = [
             CURLOPT_RETURNTRANSFER => true,
             CURLOPT_FOLLOWLOCATION => false,
             CURLOPT_TIMEOUT        => 45,
@@ -158,7 +157,9 @@ class ApiClient
                 }
                 return $len;
             },
-        ]);
+        ];
+        $this->apply_tls_options($curlOptions);
+        curl_setopt_array($ch, $curlOptions);
 
         $body = curl_exec($ch);
         $error = curl_error($ch);
@@ -196,7 +197,6 @@ class ApiClient
         }
 
         $curlOptions = [
-            CURLOPT_SSL_VERIFYPEER => 0,
             CURLOPT_RETURNTRANSFER => true,
             CURLOPT_FOLLOWLOCATION => true,
             CURLOPT_TIMEOUT => 30, // 30 second timeout (allows payment gateway calls)
@@ -204,6 +204,7 @@ class ApiClient
             CURLOPT_CUSTOMREQUEST => $method,
             CURLOPT_HTTPHEADER => $headers,
         ];
+        $this->apply_tls_options($curlOptions);
 
         if ($method !== 'GET' && $data !== null && $data !== []) {
             if ($method === 'POST') {
@@ -254,6 +255,27 @@ class ApiClient
         }
 
         return $decoded;
+    }
+
+    /**
+     * Enforce strict TLS certificate verification on outbound cURL requests,
+     * falling back to PHP's openssl.cafile when curl.cainfo is not configured (e.g. XAMPP).
+     *
+     * @param array<int, mixed> $curlOptions
+     * @return void
+     */
+    private function apply_tls_options(array &$curlOptions): void
+    {
+        $curlOptions[CURLOPT_SSL_VERIFYPEER] = true;
+        $curlOptions[CURLOPT_SSL_VERIFYHOST] = 2;
+
+        $curlCaInfo = trim((string) ini_get('curl.cainfo'));
+        if ($curlCaInfo === '' || !is_readable($curlCaInfo)) {
+            $openSslCaFile = trim((string) ini_get('openssl.cafile'));
+            if ($openSslCaFile !== '' && is_readable($openSslCaFile)) {
+                $curlOptions[CURLOPT_CAINFO] = $openSslCaFile;
+            }
+        }
     }
 
     /**

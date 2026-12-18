@@ -79,6 +79,7 @@ $endReadable = $date2Obj ? date_format($date2Obj, 'd F Y') : $endDate;
       data-adult="<?= $adult ?>"
       data-villa-validated
     >
+      <?= csrf_field() ?>
       <div class="row g-4 align-items-start">
         <!-- Left Column: Forms & Add-Ons -->
         <div class="col-lg-8">

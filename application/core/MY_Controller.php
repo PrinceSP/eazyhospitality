@@ -14,6 +14,161 @@ class MY_Controller extends CI_Controller
     public function __construct()
     {
         parent::__construct();
+        $this->set_security_headers();
+    }
+
+    /**
+     * Send baseline HTTP security headers via PHP output layer as defense-in-depth
+     * alongside Apache .htaccess headers.
+     *
+     * @return void
+     */
+    protected function set_security_headers(): void
+    {
+        if (is_cli() || !isset($this->output)) {
+            return;
+        }
+
+        $this->output
+            ->set_header('X-Content-Type-Options: nosniff')
+            ->set_header('X-Frame-Options: SAMEORIGIN')
+            ->set_header('Referrer-Policy: strict-origin-when-cross-origin')
+            ->set_header('Permissions-Policy: camera=(), microphone=(), payment=(), usb=()')
+            ->set_header("Content-Security-Policy: frame-ancestors 'self'; object-src 'none'; base-uri 'self';");
+
+        if (is_https()) {
+            $this->output->set_header('Strict-Transport-Security: max-age=31536000; includeSubDomains');
+        }
+    }
+
+    /**
+     * Verify that a redirect URL points strictly to this application's own origin
+     * (prevents Open Redirect attacks via forged Referer or query params).
+     *
+     * @param string $url
+     * @return bool
+     */
+    protected function is_safe_internal_url(string $url): bool
+    {
+        $url = trim($url);
+        if ($url === '' || preg_match('/[\x00-\x1F\x7F\\\\]/', $url)) {
+            return false;
+        }
+
+        $targetParts = parse_url($url);
+        $baseParts = parse_url(base_url());
+        if (!is_array($targetParts) || !is_array($baseParts)) {
+            return false;
+        }
+
+        $targetScheme = strtolower((string) ($targetParts['scheme'] ?? ''));
+        $baseScheme = strtolower((string) ($baseParts['scheme'] ?? ''));
+        if (!in_array($targetScheme, ['http', 'https'], true) || $targetScheme !== $baseScheme) {
+            return false;
+        }
+
+        $targetHost = strtolower((string) ($targetParts['host'] ?? ''));
+        $baseHost = strtolower((string) ($baseParts['host'] ?? ''));
+        if ($targetHost === '' || $targetHost !== $baseHost) {
+            return false;
+        }
+
+        $targetPort = (int) ($targetParts['port'] ?? ($targetScheme === 'https' ? 443 : 80));
+        $basePort = (int) ($baseParts['port'] ?? ($baseScheme === 'https' ? 443 : 80));
+        if ($targetPort !== $basePort) {
+            return false;
+        }
+
+        $basePath = rtrim((string) ($baseParts['path'] ?? ''), '/');
+        $targetPath = (string) ($targetParts['path'] ?? '/');
+        if ($basePath !== '' && strpos($targetPath, $basePath . '/') !== 0 && $targetPath !== $basePath) {
+            return false;
+        }
+
+        return true;
+    }
+
+    /**
+     * Check whether a rate-limit bucket has exceeded its allowed attempts in the window.
+     * Uses file-backed counters in application/cache/ and fails open if unwritable.
+     *
+     * @param string $bucket
+     * @param int    $maxAttempts
+     * @param int    $windowSeconds
+     * @return bool True if allowed, false if rate-limited
+     */
+    protected function is_within_rate_limit(string $bucket, int $maxAttempts, int $windowSeconds): bool
+    {
+        $file = $this->get_rate_limit_file($bucket);
+        if (!is_readable($file)) {
+            return true;
+        }
+
+        $raw = @file_get_contents($file);
+        $timestamps = is_string($raw) ? json_decode($raw, true) : null;
+        if (!is_array($timestamps)) {
+            return true;
+        }
+
+        $cutoff = time() - $windowSeconds;
+        $recent = array_values(array_filter($timestamps, static function ($ts) use ($cutoff) {
+            return is_int($ts) && $ts >= $cutoff;
+        }));
+
+        return count($recent) < $maxAttempts;
+    }
+
+    /**
+     * Record a failed attempt in the specified rate-limit bucket.
+     *
+     * @param string $bucket
+     * @param int    $windowSeconds
+     * @return void
+     */
+    protected function record_rate_limit_attempt(string $bucket, int $windowSeconds): void
+    {
+        $file = $this->get_rate_limit_file($bucket);
+        $now = time();
+        $cutoff = $now - $windowSeconds;
+        $timestamps = [];
+
+        if (is_readable($file)) {
+            $raw = @file_get_contents($file);
+            $decoded = is_string($raw) ? json_decode($raw, true) : null;
+            if (is_array($decoded)) {
+                $timestamps = array_values(array_filter($decoded, static function ($ts) use ($cutoff) {
+                    return is_int($ts) && $ts >= $cutoff;
+                }));
+            }
+        }
+
+        $timestamps[] = $now;
+        @file_put_contents($file, json_encode($timestamps), LOCK_EX);
+    }
+
+    /**
+     * Clear a rate-limit bucket (e.g. after successful authentication).
+     *
+     * @param string $bucket
+     * @return void
+     */
+    protected function clear_rate_limit(string $bucket): void
+    {
+        $file = $this->get_rate_limit_file($bucket);
+        if (is_file($file)) {
+            @unlink($file);
+        }
+    }
+
+    /**
+     * Build a safe cache path for a rate-limit bucket.
+     *
+     * @param string $bucket
+     * @return string
+     */
+    private function get_rate_limit_file(string $bucket): string
+    {
+        return APPPATH . 'cache/rl_' . hash('sha256', $bucket) . '.json';
     }
 
     /**

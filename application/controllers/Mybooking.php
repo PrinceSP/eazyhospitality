@@ -78,16 +78,16 @@ class Mybooking extends MY_Controller {
 			return;
 		}
 
-		$id = $this->uri->segment(3);
-		if (empty($id)) {
+		$id = trim((string) ($this->uri->segment(3) ?? ''));
+		if ($id === '' || !preg_match('/^[a-zA-Z0-9_\-]+$/', $id)) {
 			redirect(base_url('mybooking'));
 			return;
 		}
 
 		$data["booking_id"] = $id;
-		$data["status"] = $this->uri->segment(4);
-		
-		$response = $this->apiclient->get("booking/" . $id . "/detail");
+		$data["status"] = trim((string) ($this->uri->segment(4) ?? ''));
+
+		$response = $this->apiclient->get("booking/" . rawurlencode($id) . "/detail");
 		$data['room'] = $response->data ?? [];
 		$data['content'] = $this->load->view("booking_details", $data, TRUE);
 		$this->load->view("template", $data);

@@ -26,7 +26,7 @@ if ($isPending) {
   $submitLabel = 'Proceed to Payment';
   $confirmMessage = 'Do you want to proceed with the payment?';
   $formAction = base_url('car_payment');
-  $formMethod = 'GET';
+  $formMethod = 'POST';
   $baseTotal = (float) ($price_data->total ?? 0);
 }
 
@@ -549,6 +549,7 @@ $driverWhatsAppUrl = 'https://api.whatsapp.com/send?phone=+6281139617176&text=' 
       <div class="col-lg-5 mb-4">
         <div class="card p-4">
           <form id="carPaymentMethodForm" action="<?= $formAction ?>" method="<?= $formMethod ?>" novalidate>
+            <?= csrf_field() ?>
             <?php if ($isPending): ?>
               <input type="hidden" name="booking_id" value="<?= htmlspecialchars($pending_booking['booking_id'], ENT_QUOTES, 'UTF-8') ?>">
             <?php endif; ?>

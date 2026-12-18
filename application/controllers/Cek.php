@@ -16,8 +16,12 @@ class Cek extends MY_Controller
 		$projectResponse = $this->apiclient->get("booking/get_project", [], 300); // Cache for 5 minutes
 		$datares = $projectResponse->data ?? [];
 		
-		$projectid = $this->uri->segment('3');
-		if ((string) $projectid === '8') {
+		$projectid = trim((string) ($this->uri->segment('3') ?? ''));
+		if ($projectid === '' || !ctype_digit($projectid)) {
+			redirect(base_url());
+			return;
+		}
+		if ($projectid === '8') {
 			redirect(base_url('villa'));
 			return;
 		}
@@ -71,7 +75,7 @@ class Cek extends MY_Controller
 		<!-- Map -->
 		<script src="' . base_url() . 'asset/js/infobox.js"> </script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/polyfill/3.27.4/polyfill.min.js"></script>
-    <script src="https://maps.googleapis.com/maps/api/js?key=' . $this->config->item('google_maps_api_key') . '&libraries=places&v=weekly&callback=startInitMap" async defer></script>
+    <script src="https://maps.googleapis.com/maps/api/js?key=' . rawurlencode((string) $this->config->item('google_maps_api_key')) . '&libraries=places&v=weekly&callback=startInitMap" async defer></script>
 
 		<!-- Carousel -->
 		<script>
@@ -114,14 +118,38 @@ class Cek extends MY_Controller
 
 	public function room()
 	{
-		$datapost = $this->input->post();
+		$rawPost = $this->input->post();
+		$projectId = trim((string) ($rawPost['prdproj'] ?? ''));
+		$startDate = trim((string) ($rawPost['start_date'] ?? ''));
+		$endDate = trim((string) ($rawPost['end_date'] ?? ''));
+
+		if ($projectId === '' || !ctype_digit($projectId) || $startDate === '' || $endDate === '') {
+			redirect(base_url());
+			return;
+		}
+
+		$adult = max(1, min(20, (int) ($rawPost['adult'] ?? 1)));
+		$children = max(0, min(10, (int) ($rawPost['children'] ?? 0)));
+		$roomCount = max(1, min(10, (int) ($rawPost['room_count'] ?? 1)));
+
+		$datapost = [
+			'start_date' => $startDate,
+			'end_date'   => $endDate,
+			'adult'      => $adult,
+			'children'   => $children,
+			'room_count' => $roomCount,
+			'prdproj'    => $projectId,
+			'prdprojnm'  => trim((string) ($rawPost['prdprojnm'] ?? '')),
+			'prdprojloc' => trim((string) ($rawPost['prdprojloc'] ?? '')),
+			'coverImage' => trim((string) ($rawPost['coverImage'] ?? '')),
+		];
 		$this->session->set_userdata(array("datapost" => $datapost));
-		
+
 		$params = [
-			"start_date" => $datapost["start_date"],
-			"end_date" => $datapost["end_date"],
-			"guest" => ($datapost['adult'] + $datapost['children']),
-			"room_count" => $datapost['room_count']
+			"start_date" => $startDate,
+			"end_date"   => $endDate,
+			"guest"      => ($adult + $children),
+			"room_count" => $roomCount
 		];
 
 		$data['js'] = '
@@ -138,54 +166,76 @@ class Cek extends MY_Controller
     });
 		</script>
 		';
-		
+
 		$isToken = $this->session->userdata('token');
 		$data['datapost'] = $datapost;
-		
-		$roomResponse = $this->apiclient->get("booking/get_room/" . $datapost['prdproj'], $params);
+
+		$roomResponse = $this->apiclient->get("booking/get_room/" . $projectId, $params);
 		$data['room'] = $roomResponse->data ?? [];
-		
+
 		$data['content'] = $this->load->view($isToken == "" ? "unauthorized" : "list_room", $isToken == "" ? [] : $data, TRUE);
 		$this->load->view($isToken == "" ? "withoutfoothead" : "template", $data);
 	}
 
 	public function checkout()
 	{
-		$roomid = $this->uri->segment('3');
+		if (!$this->get_auth_token()) {
+			redirect(base_url('login'));
+			return;
+		}
+
+		$roomid = trim((string) ($this->uri->segment('3') ?? ''));
 		$datapost = $this->session->userdata('datapost');
+		$projectId = trim((string) ($datapost['prdproj'] ?? ''));
+
+		if (
+			!is_array($datapost)
+			|| $projectId === ''
+			|| !ctype_digit($projectId)
+			|| $roomid === ''
+			|| !preg_match('/^[a-zA-Z0-9_\-]+$/', $roomid)
+		) {
+			redirect(base_url());
+			return;
+		}
 
 		$roomParams = [
 			'start_date' => $datapost['start_date'],
-			'end_date' => $datapost['end_date'],
-			'guest' => ($datapost['adult'] + $datapost['children']),
-			'room_count' => $datapost['room_count']
+			'end_date'   => $datapost['end_date'],
+			'guest'      => ((int) ($datapost['adult'] ?? 1) + (int) ($datapost['children'] ?? 0)),
+			'room_count' => (int) ($datapost['room_count'] ?? 1)
 		];
 
-		$roomResponse = $this->apiclient->get("booking/get_room/" . $datapost['prdproj'], $roomParams);
+		$roomResponse = $this->apiclient->get("booking/get_room/" . $projectId, $roomParams);
 		$roomData = $roomResponse->data ?? [];
 
 		$room_data = null;
 		foreach ($roomData as $room) {
-			if ($room->id == $roomid) {
+			if ((string) $room->id === $roomid) {
 				$room_data = $room;
 				break;
 			}
+		}
+
+		if ($room_data === null) {
+			redirect(base_url());
+			return;
 		}
 
 		$data['datapost'] = $datapost;
 		$data['project'] = $room_data;
 
 		$additionalParams = [
-			'id_room' => $roomid,
+			'id_room'    => $roomid,
 			'start_date' => $datapost['start_date'],
-			'end_date' => $datapost['end_date'],
-			'room_count' => $datapost['room_count']
+			'end_date'   => $datapost['end_date'],
+			'room_count' => (int) ($datapost['room_count'] ?? 1)
 		];
 		$additionalResponse = $this->apiclient->get("setting/additional", $additionalParams);
 		$data['additional'] = $additionalResponse->data ?? [];
 
 		$profileResponse = $this->apiclient->get("users/profile");
-		$data['profile'] = $profileResponse->data ?? [];
+		$data['profile'] = $profileResponse->data ?? (object) [];
 
 		$data["js"] = '
     <script type="text/javascript">
@@ -200,37 +250,40 @@ class Cek extends MY_Controller
   		});
 		</script>
 		<script>
-  		function myFunction() {
-  		  let text = "Are you sure want to proceed the payment ?";
-  		  if (confirm(text) == true)
-  		  {
-  		    location.href = "' . base_url('payment') . '";
-  		  }
-  		}
 			function goToPayment() {
-				return location.href = "' . base_url('payment_methods') . '"
+				return location.href = "' . base_url('payment_methods') . '";
 			}
 		</script>
 		';
 
 		$datapostsubmit = $this->input->post();
-		$datapost_n = array_merge($datapost, $datapostsubmit);
-		$data['datapost'] = $datapost_n;
 		$this->session->unset_userdata("datapost2");
 
-		if ($datapostsubmit) {
+		if (strtoupper((string) $this->input->method(TRUE)) === 'POST' && is_array($datapostsubmit) && !empty($datapostsubmit)) {
+			$nights = $this->calculate_booking_duration((string) $datapost['start_date'], (string) $datapost['end_date'], 1);
+			$datapostsubmit['free_night'] = max(0, min($nights, (int) ($datapostsubmit['free_night'] ?? 0)));
+			$datapostsubmit['bookfor'] = ((int) ($datapostsubmit['bookfor'] ?? 1) === 2) ? 2 : 1;
+
+			$optionalParams = ['breakfast', 'extra_bed', 'extra_single_bed', 'upgrade_to_family_suite'];
+			foreach ($optionalParams as $param) {
+				if (isset($datapostsubmit[$param])) {
+					$datapostsubmit[$param] = max(0, min(100, (int) $datapostsubmit[$param]));
+				}
+			}
+
+			$datapost_n = array_merge($datapost, $datapostsubmit);
+			$data['datapost'] = $datapost_n;
 			$datapostsubmit['roomid'] = $roomid;
 			$this->session->set_userdata('datapost2', $datapostsubmit);
-			
+
 			$priceParams = [
-				'id_room' => $roomid,
+				'id_room'    => $roomid,
 				'start_date' => $datapost['start_date'],
-				'end_date' => $datapost['end_date'],
-				'room_count' => $datapost['room_count'],
+				'end_date'   => $datapost['end_date'],
+				'room_count' => (int) ($datapost['room_count'] ?? 1),
 				'free_night' => $datapostsubmit["free_night"]
 			];
 
-			$optionalParams = ['breakfast', 'extra_bed', 'extra_single_bed', 'upgrade_to_family_suite'];
 			foreach ($optionalParams as $param) {
 				if (isset($datapostsubmit[$param])) {
 					$priceParams[$param] = $datapostsubmit[$param];
@@ -238,13 +291,13 @@ class Cek extends MY_Controller
 			}
 
 			$priceResponse = $this->apiclient->get("booking/display_price", $priceParams);
-			
+
 			if (isset($priceResponse->data)) {
 				$data['additional_price'] = $priceResponse->data;
 				$this->session->set_userdata('payment_data', [
-					'room' => $room_data,
+					'room'             => $room_data,
 					'additional_price' => $priceResponse->data,
-					'datapost' => $datapost_n,
+					'datapost'         => $datapost_n,
 				]);
 			} else {
 				$data['additional_price_message'] = $priceResponse->message ?? 'Unknown error';
@@ -252,10 +305,10 @@ class Cek extends MY_Controller
 			$data['content'] = $this->load->view("review_order", $data, TRUE);
 		} else {
 			$priceParams = [
-				'id_room' => $roomid,
+				'id_room'    => $roomid,
 				'start_date' => $datapost['start_date'],
-				'end_date' => $datapost['end_date'],
-				'room_count' => $datapost['room_count']
+				'end_date'   => $datapost['end_date'],
+				'room_count' => (int) ($datapost['room_count'] ?? 1)
 			];
 			$priceResponse = $this->apiclient->get("booking/display_price", $priceParams);
 			$data['adds'] = $priceResponse->data ?? [];

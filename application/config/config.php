@@ -28,14 +28,20 @@ defined('BASEPATH') or exit('No direct script access allowed');
 // $config['base_url'] = (isset($_SERVER['HTTPS']) ? 'https' : 'http') 
 //     . '://' . $_SERVER['HTTP_HOST'] . '/eazyhospitality/';
 
-// ✅ Replace with this
-// ngrok terminates SSL and forwards via HTTP, so check X-Forwarded-Proto
-$protocol = !empty($_SERVER['HTTP_X_FORWARDED_PROTO'])
-    ? $_SERVER['HTTP_X_FORWARDED_PROTO']
-    : ((!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http');
+// Resolve base_url safely: prefer explicit APP_BASE_URL from environment;
+// otherwise sanitize forwarded protocol and Host header to prevent Host Header Injection.
+$rawProto = !empty($_SERVER['HTTP_X_FORWARDED_PROTO'])
+    ? strtolower(trim(explode(',', (string) $_SERVER['HTTP_X_FORWARDED_PROTO'])[0]))
+    : ((!empty($_SERVER['HTTPS']) && strtolower((string) $_SERVER['HTTPS']) !== 'off') ? 'https' : 'http');
+$protocol = ($rawProto === 'https') ? 'https' : 'http';
 
-$host = $_SERVER['HTTP_HOST'] ?? 'localhost';
-$config['base_url'] = $_ENV['APP_BASE_URL'] ?? ($protocol . '://' . $host . '/eazyhospitality/');
+$rawHost = (string) ($_SERVER['HTTP_HOST'] ?? $_SERVER['SERVER_NAME'] ?? 'localhost');
+$host = preg_match('/^[a-zA-Z0-9.\-]+(?::\d{1,5})?$/', $rawHost) ? $rawHost : 'localhost';
+
+$envBaseUrl = $_ENV['APP_BASE_URL'] ?? getenv('APP_BASE_URL') ?: '';
+$config['base_url'] = ($envBaseUrl !== '' && filter_var($envBaseUrl, FILTER_VALIDATE_URL))
+    ? rtrim($envBaseUrl, '/') . '/'
+    : ($protocol . '://' . $host . '/eazyhospitality/');
 
 /*
 |--------------------------------------------------------------------------
@@ -236,7 +242,7 @@ $config['allow_get_array'] = TRUE;
 | your log files will fill up very fast.
 |
 */
-$config['log_threshold'] = 0;
+$config['log_threshold'] = 1;
 
 /*
 |--------------------------------------------------------------------------
@@ -337,7 +343,7 @@ $config['cache_query_string'] = FALSE;
 | https://codeigniter.com/userguide3/libraries/encryption.html
 |
 */
-$config['encryption_key'] = '';
+$config['encryption_key'] = $_ENV['ENCRYPTION_SECRET_KEY'] ?? getenv('ENCRYPTION_SECRET_KEY') ?: '';
 
 /*
 |--------------------------------------------------------------------------
@@ -394,14 +400,19 @@ $config['encryption_key'] = '';
 | except for 'cookie_prefix' and 'cookie_httponly', which are ignored here.
 |
 */
+$sessionSavePath = APPPATH . 'cache/sessions';
+if (!is_dir($sessionSavePath)) {
+    @mkdir($sessionSavePath, 0700, TRUE);
+}
+
 $config['sess_driver'] = 'files';
 $config['sess_cookie_name'] = 'ci_session';
 $config['sess_samesite'] = 'Lax';
 $config['sess_expiration'] = 7200;
-$config['sess_save_path'] = NULL;
+$config['sess_save_path'] = (is_dir($sessionSavePath) && is_writable($sessionSavePath)) ? $sessionSavePath : NULL;
 $config['sess_match_ip'] = FALSE;
 $config['sess_time_to_update'] = 300;
-$config['sess_regenerate_destroy'] = FALSE;
+$config['sess_regenerate_destroy'] = TRUE;
 
 /*
 |--------------------------------------------------------------------------
@@ -421,10 +432,10 @@ $config['sess_regenerate_destroy'] = FALSE;
 */
 $config['cookie_prefix']    = '';
 $config['cookie_domain']    = '';
-$config['cookie_path']        = '/';
-$config['cookie_secure']    = FALSE;
-$config['cookie_httponly']     = FALSE;
-$config['cookie_samesite']     = 'Lax';
+$config['cookie_path']      = '/';
+$config['cookie_secure']    = is_https();
+$config['cookie_httponly']  = TRUE;
+$config['cookie_samesite']  = 'Lax';
 
 /*
 |--------------------------------------------------------------------------
@@ -468,11 +479,11 @@ $config['global_xss_filtering'] = FALSE;
 | 'csrf_regenerate' = Regenerate token on every submission
 | 'csrf_exclude_uris' = Array of URIs which ignore CSRF checks
 */
-$config['csrf_protection'] = FALSE;
-$config['csrf_token_name'] = 'csrf_test_name';
-$config['csrf_cookie_name'] = 'csrf_cookie_name';
+$config['csrf_protection'] = TRUE;
+$config['csrf_token_name'] = 'csrf_token';
+$config['csrf_cookie_name'] = 'csrf_cookie';
 $config['csrf_expire'] = 7200;
-$config['csrf_regenerate'] = TRUE;
+$config['csrf_regenerate'] = FALSE;
 $config['csrf_exclude_uris'] = array();
 
 /*

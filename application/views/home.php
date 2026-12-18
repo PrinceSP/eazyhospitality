@@ -337,6 +337,7 @@
            <li>Segala sesuatu yang berhubungan dengan pihak ketiga merupakan tanggung jawab anggota.</li>
          </ul>
          <form id="tncSubmit" action="<?= base_url() ?>" method="post" style="display:flex;flex-direction:column;align-items:center;">
+           <?= csrf_field() ?>
            <label class="mx-auto mt-2">
              <input type="checkbox" id="acceptTnC" name="tncVal" value="0">
              I have read and accepted the Terms and Conditions

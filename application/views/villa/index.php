@@ -224,6 +224,7 @@ $lockedDatesJson = htmlspecialchars(json_encode(array_values($locked_dates ?? []
                 aria-labelledby="villaSearchHeading"
                 data-villa-validated
               >
+                <?= csrf_field() ?>
                 <div class="villa-unit-lock">
                   <span>
                     <i class="bi bi-house-check-fill me-1 text-warning" aria-hidden="true"></i>

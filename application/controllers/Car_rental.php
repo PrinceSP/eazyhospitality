@@ -9,7 +9,8 @@ class Car_rental extends MY_Controller {
 
   public function index()
   {
-    $data['mode'] = $this->input->get('mode') ?? 1;
+    $rawMode = (int) ($this->input->get('mode') ?? 1);
+    $data['mode'] = in_array($rawMode, [1, 2, 3], true) ? $rawMode : 1;
     $data['google_maps_api_key'] = $this->config->item('google_maps_api_key');
     $data['js'] = '
     <script>
@@ -24,9 +25,11 @@ class Car_rental extends MY_Controller {
 
   public function search()
   {
-    $mode = $this->input->get('mode') ?? 1;
-    
-    $input = $this->input->get();
+    $rawMode = (int) ($this->input->get('mode') ?? 1);
+    $mode = in_array($rawMode, [1, 2, 3], true) ? $rawMode : 1;
+
+    $input = $this->input->get() ?: [];
+    $input['mode'] = $mode;
     if ($mode == 3) {
       if (!empty($input['airport_date_start'])) {
         $input['date_start'] = $input['airport_date_start'];
@@ -80,7 +83,14 @@ class Car_rental extends MY_Controller {
 
   public function display_price($id_car)
   {
-    $mode = $this->input->get('mode') ?? 1;
+    $id_car = trim((string) $id_car);
+    if ($id_car === '' || !preg_match('/^[a-zA-Z0-9_\-]+$/', $id_car)) {
+      redirect(base_url('car_rental'));
+      return;
+    }
+
+    $rawMode = (int) ($this->input->get('mode') ?? 1);
+    $mode = in_array($rawMode, [1, 2, 3], true) ? $rawMode : 1;
     $driver = ($mode == 2) ? 0 : 1;
     $searchParams = $this->session->userdata('car_search_params') ?? $this->input->get();
 

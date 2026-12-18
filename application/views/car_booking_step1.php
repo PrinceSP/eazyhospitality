@@ -61,6 +61,7 @@ $search_params = $selected['search_params'];
 <main>
   <div class="container" style="margin-top: 30px; margin-bottom: 60px;">
     <form method="POST" action="<?= base_url('car_rental/booking_step1') ?>" id="step1Form">
+      <?= csrf_field() ?>
       <div class="row">
         <!-- Left Column: Form -->
         <div class="col-lg-7">
@@ -123,7 +124,7 @@ $search_params = $selected['search_params'];
                 <div class="col-md-9">
                   <div class="booking-field">
                     <label>Mobile number<span style="color: red;">*</span></label>
-                    <input type="text" class="booking-input" name="phone_guest" value="<?= $this->session->userdata('phone_number') ?? '' ?>" required>
+                    <input type="text" class="booking-input" name="phone_guest" value="<?= e($this->session->userdata('phone_number') ?? '') ?>" required>
                   </div>
                 </div>
               </div>
@@ -153,7 +154,7 @@ $search_params = $selected['search_params'];
                       </select>
                     <?php else: ?>
                       <select class="booking-input with-icon" name="pickup_name" required>
-                        <option value="<?= $search_params['from'] ?? $search_params['pickup_name'] ?? '' ?>"><?= $search_params['from'] ?? $search_params['pickup_name'] ?? 'Select location' ?></option>
+                        <option value="<?= e($search_params['from'] ?? $search_params['pickup_name'] ?? '') ?>"><?= e($search_params['from'] ?? $search_params['pickup_name'] ?? 'Select location') ?></option>
                       </select>
                     <?php endif; ?>
                   </div>
@@ -166,7 +167,7 @@ $search_params = $selected['search_params'];
                   <div class="col-md-6">
                     <div class="booking-field">
                       <label>Date</label>
-                      <input type="text" class="booking-input" name="pickup_date" value="<?= $search_params['date_start'] ?>" readonly>
+                      <input type="text" class="booking-input" name="pickup_date" value="<?= e($search_params['date_start'] ?? '') ?>" readonly>
                     </div>
                   </div>
                   <div class="col-md-6">
@@ -237,7 +238,7 @@ $search_params = $selected['search_params'];
                           </select>
                         <?php else: ?>
                           <select class="booking-input with-icon" name="pickup_name" required>
-                            <option value="<?= $search_params['pickup_name'] ?? '' ?>"><?= $search_params['pickup_name'] ?? 'Select location' ?></option>
+                            <option value="<?= e($search_params['pickup_name'] ?? '') ?>"><?= e($search_params['pickup_name'] ?? 'Select location') ?></option>
                             <option value="Ubud Monkey Forest">Ubud Monkey Forest</option>
                             <option value="Seminyak Beach">Seminyak Beach</option>
                             <option value="Kuta Beach">Kuta Beach</option>
@@ -286,7 +287,7 @@ $search_params = $selected['search_params'];
                           </select>
                         <?php else: ?>
                           <select class="booking-input with-icon" name="dropoff_name" required>
-                            <option value="<?= $search_params['pickup_name'] ?? '' ?>"><?= $search_params['pickup_name'] ?? 'Select location' ?></option>
+                            <option value="<?= e($search_params['pickup_name'] ?? '') ?>"><?= e($search_params['pickup_name'] ?? 'Select location') ?></option>
                             <option value="Springhill Villas & Resort">Springhill Villas & Resort</option>
                             <option value="Ubud Monkey Forest">Ubud Monkey Forest</option>
                             <option value="Ngurah Rai Airport">Ngurah Rai Airport</option>
@@ -751,10 +752,10 @@ $search_params = $selected['search_params'];
     var ktpInput = document.querySelector('input[name="id_ktp_guest"]');
     var emailInput = document.querySelector('input[name="email_guest"]');
     var phoneInput = document.querySelector('input[name="phone_guest"]');
-    var defaultName = <?= json_encode($this->session->userdata('customer_name') ?? '') ?>;
-    var defaultKtp = <?= json_encode($this->session->userdata('ktp') ?? '') ?>;
-    var defaultEmail = <?= json_encode($this->session->userdata('email') ?? '') ?>;
-    var defaultPhone = <?= json_encode($this->session->userdata('phone_number') ?? '') ?>;
+    var defaultName = <?= json_encode($this->session->userdata('customer_name') ?? '', JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
+    var defaultKtp = <?= json_encode($this->session->userdata('ktp') ?? '', JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
+    var defaultEmail = <?= json_encode($this->session->userdata('email') ?? '', JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
+    var defaultPhone = <?= json_encode($this->session->userdata('phone_number') ?? '', JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
     if (selfBook && otherBook) {
       selfBook.addEventListener('change', function() {
         if (this.checked && nameInput) {
@@ -857,4 +858,4 @@ $search_params = $selected['search_params'];
     </div>
   </div>
 </div>
-<script src="https://maps.googleapis.com/maps/api/js?key=<?= $google_maps_api_key ?? '' ?>&libraries=places&v=weekly&callback=initStep1Maps" async defer></script>
+<script src="https://maps.googleapis.com/maps/api/js?key=<?= rawurlencode((string) ($google_maps_api_key ?? '')) ?>&libraries=places&v=weekly&callback=initStep1Maps" async defer></script>

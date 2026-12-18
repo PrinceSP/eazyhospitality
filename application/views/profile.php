@@ -33,15 +33,16 @@ $tulip = $lot[2][1] ?? 0;
 				<div id="general-information" class="tabs__content" style="display: flex;">
 					<div class="userInfo content-items">
 						<div class="userInfocontent">
-							<img id="displayedImage" style="width: 100px; height: 100px; background: linear-gradient(0deg, #D9D9D9 0%, #D9D9D9 100%) contain no-repeat; border:1px solid #D9D9D9;border-radius: 122px" src="https://api.dicebear.com/9.x/initials/svg?seed=<?= $profile->customer_name ?>" alt="Selected Image" onclick="openFileInput()">
+							<img id="displayedImage" style="width: 100px; height: 100px; background: linear-gradient(0deg, #D9D9D9 0%, #D9D9D9 100%) contain no-repeat; border:1px solid #D9D9D9;border-radius: 122px" src="https://api.dicebear.com/9.x/initials/svg?seed=<?= rawurlencode((string) ($profile->customer_name ?? '')) ?>" alt="Selected Image" onclick="openFileInput()">
 							<form id="imageForm" enctype="multipart/form-data" style="display:none">
 								<input type="file" id="imageInput" accept="image/*" style="display: none;" onchange="displayImage()" name="profile_picture">
 							</form>
 							<section class="bio">
-								<p style="margin:5px 0;padding:0;font-size:1.375rem"><?= $profile->customer_name ?></p>
-								<p style="margin:5px 0;padding:0;"><?= $profile->id_ktp ?></p>
-								<p id="genderChange" style="margin:5px 0;padding:0;"><?= $profile->sex ?></p>
+								<p style="margin:5px 0;padding:0;font-size:1.375rem"><?= e($profile->customer_name ?? '') ?></p>
+								<p style="margin:5px 0;padding:0;"><?= e($profile->id_ktp ?? '') ?></p>
+								<p id="genderChange" style="margin:5px 0;padding:0;"><?= e($profile->sex ?? '') ?></p>
 								<form id="gender" method="post" action="<?= base_url('profile') ?>" style="display:none;">
+									<?= csrf_field() ?>
 									<select name="sex">
 										<option value="">Choose Gender</option>
 										<option value="Male">Male</option>
@@ -69,21 +70,21 @@ $tulip = $lot[2][1] ?? 0;
 							<div>
 								<div>
 									<span>Fullname</span>
-									<p><?= $profile->customer_name; ?></p>
+									<p><?= e($profile->customer_name ?? '') ?></p>
 								</div>
 								<div>
 									<span>Date of Birth</span>
-									<p><?= $profile->date_of_birth; ?></p>
+									<p><?= e($profile->date_of_birth ?? '') ?></p>
 								</div>
 							</div>
 							<div>
 								<div>
 									<span>Email address</span>
-									<p><?= $profile->email; ?></p>
+									<p><?= e($profile->email ?? '') ?></p>
 								</div>
 								<div>
 									<span>Mobile No.</span>
-									<p><?= $profile->phone_number_1; ?></p>
+									<p><?= e($profile->phone_number_1 ?? '') ?></p>
 								</div>
 							</div>
 						</div>
@@ -93,26 +94,27 @@ $tulip = $lot[2][1] ?? 0;
 				<div class="tabs__content col-lg-6">
 					<?php
 					$success_message = $this->session->flashdata('success_message');
-					if (!empty($success_message) && $this->input->post('otp1')) :
+					if (!empty($success_message)) :
 					?>
 						<div id="successMessage" class="alert alert-success" role="alert">
-							<?php echo $success_message; ?>
+							<?= e($success_message) ?>
 						</div>
 						<script>
 							setTimeout(function() {
-								document.getElementById("successMessage").style.display = "none";
-								<?php echo json_encode($this->session->set_flashdata('success_message', null)); ?>;
+								var msgEl = document.getElementById("successMessage");
+								if (msgEl) msgEl.style.display = "none";
 							}, 5000);
 						</script>
 					<?php endif; ?>
 					<form id="submitChangePassword" method="post" action="<?= base_url('profile') ?>">
+						<?= csrf_field() ?>
 						<h2>Change password</h2>
 						<p style="color:#40507a;font-size:1rem;margin-top:20px;margin-bottom:40px;">You'll be logged out of all sessions except this one to protect your account if anyone is trying to gain access.</p>
 						<div>
-							<input id="passwords" placeholder="New password" type="password" name="newChangePassword" class="mb-4" required>
+							<input id="passwords" placeholder="New password" type="password" name="newChangePassword" minlength="8" class="mb-4" required>
 							<i class="bi bi-eye-slash" style="font-size: 1.25rem;" id="togglePassword"></i>
 						</div>
-						<input placeholder="Re-type new password" type="password" name="verifyNewChangePassword" class="mb-5" required>
+						<input placeholder="Re-type new password" type="password" name="verifyNewChangePassword" minlength="8" class="mb-5" required>
 						<button type="submit" class="btn btn-primary">Submit</button>
 					</form>
 				</div>
@@ -141,11 +143,11 @@ $tulip = $lot[2][1] ?? 0;
 									if ($value !== "-" && !in_array($value, $seenValues)) {
 										echo '
                     <tr>
-                      <td>' . $value . '</td>
-                      <td>' . $status . '</td>
-                      <td class="sisa-sangsuran">' . $sisaAngsuran . '</td>
+                      <td>' . e($value) . '</td>
+                      <td>' . e($status) . '</td>
+                      <td class="sisa-sangsuran">' . e($sisaAngsuran) . '</td>
                       <td>
-                        <button class="btn-details btn btn-outline-info py-1 px-3" data-member-id="' . $member_id[$i]->nomor_anggota . '" data-type="nomor_anggota" data-bulk-amount=' . $member_id[$i]->sisa_pembayaran_angsuran . '>Details</button>
+                        <button class="btn-details btn btn-outline-info py-1 px-3" data-member-id="' . e($member_id[$i]->nomor_anggota) . '" data-type="nomor_anggota" data-bulk-amount="' . e($member_id[$i]->sisa_pembayaran_angsuran) . '">Details</button>
                       </td>
                     </tr>';
 										$seenValues[] = $value;
@@ -177,11 +179,11 @@ $tulip = $lot[2][1] ?? 0;
 									if ($value !== "-" && !in_array($value, $seenValues)) {
 										echo '
                     <tr>
-                      <td>' . $value . '</td>
-                      <td>' . $status . '</td>
-                      <td class="sisa-sangsuran">' . formatRupiah($sisaAngsuran) . '</td>
+                      <td>' . e($value) . '</td>
+                      <td>' . e($status) . '</td>
+                      <td class="sisa-sangsuran">' . e(formatRupiah($sisaAngsuran)) . '</td>
                       <td>
-                        <button class="btn-details btn btn-outline-info py-1 px-3" data-member-id="' . $member_id[$i]->nomor_anggota_elite . '" data-type="nomor_anggota_elite" data-bulk-amount=' . $member_id[$i]->sisa_pembayaran_angsuran . '>Details</button>
+                        <button class="btn-details btn btn-outline-info py-1 px-3" data-member-id="' . e($member_id[$i]->nomor_anggota_elite) . '" data-type="nomor_anggota_elite" data-bulk-amount="' . e($member_id[$i]->sisa_pembayaran_angsuran) . '">Details</button>
                       </td>
                     </tr>';
 										$seenValues[] = $value; // Add the value to the seenValues array
@@ -213,11 +215,11 @@ $tulip = $lot[2][1] ?? 0;
 									if ($value !== "-" && !in_array($value, $seenValues)) {
 										echo '
                     <tr>
-                      <td>' . $value . '</td>
-                      <td>' . $status . '</td>
-                      <td class="sisa-sangsuran">' . formatRupiah($sisaAngsuran) . '</td>
+                      <td>' . e($value) . '</td>
+                      <td>' . e($status) . '</td>
+                      <td class="sisa-sangsuran">' . e(formatRupiah($sisaAngsuran)) . '</td>
                       <td>
-                        <button class="btn-details btn btn-outline-info py-1 px-3" data-member-id="' . $member_id[$i]->nomor_anggota_elite_plus . '" data-type="nomor_anggota_elite_plus" data-bulk-amount=' . $member_id[$i]->sisa_pembayaran_angsuran . '>Details</button>
+                        <button class="btn-details btn btn-outline-info py-1 px-3" data-member-id="' . e($member_id[$i]->nomor_anggota_elite_plus) . '" data-type="nomor_anggota_elite_plus" data-bulk-amount="' . e($member_id[$i]->sisa_pembayaran_angsuran) . '">Details</button>
                       </td>
                     </tr>';
 										$seenValues[] = $value;
@@ -230,6 +232,7 @@ $tulip = $lot[2][1] ?? 0;
 				</section>
 				<div id="bank-information" class="tabs__content">
 					<form id="submitBank" method="post" action="<?= base_url('profile') ?>" class="personalInfo content-items">
+						<?= csrf_field() ?>
 						<div class="row justify-content-between">
 							<h1>Bank Account Information</h1>
 							<div id="editBankBtn" class="editBtn">
@@ -245,17 +248,17 @@ $tulip = $lot[2][1] ?? 0;
 							<div>
 								<div class="banks">
 									<span>Bank Name</span>
-									<p><?= $profile->bank_name; ?></p>
+									<p><?= e($profile->bank_name ?? '') ?></p>
 									<label class="input inputBank">
-										<input id="bank_name" name="bank_name" class="input__field" type="text" value="<?= $profile->bank_name ?> " required />
+										<input id="bank_name" name="bank_name" class="input__field" type="text" value="<?= e($profile->bank_name ?? '') ?>" required />
 										<span class="input__label">Bank Name</span>
 									</label>
 								</div>
 								<div class="banks">
 									<span>Account Number</span>
-									<p><?= $profile->bank_account_number; ?></p>
+									<p><?= e($profile->bank_account_number ?? '') ?></p>
 									<label class="input inputBank">
-										<input id="account_number" name="bank_account_number" class="input__field" type="text" placeholder="12345678910" value="<?= $profile->bank_account_number ?> " required />
+										<input id="account_number" name="bank_account_number" class="input__field" type="text" placeholder="12345678910" value="<?= e($profile->bank_account_number ?? '') ?>" required />
 										<span class="input__label">Account Number</span>
 									</label>
 								</div>
@@ -263,17 +266,17 @@ $tulip = $lot[2][1] ?? 0;
 							<div>
 								<div class="banks">
 									<span>Owner Name</span>
-									<p><?= $profile->bank_account_owner_name; ?></p>
+									<p><?= e($profile->bank_account_owner_name ?? '') ?></p>
 									<label class="input inputBank">
-										<input id="owner_name" name="bank_account_owner_name" class="input__field" type="text" placeholder="Mark Zuckerberg" value="<?= $profile->bank_account_owner_name ?>" required />
+										<input id="owner_name" name="bank_account_owner_name" class="input__field" type="text" placeholder="Mark Zuckerberg" value="<?= e($profile->bank_account_owner_name ?? '') ?>" required />
 										<span class="input__label">Owner Name</span>
 									</label>
 								</div>
 								<div class="banks">
 									<span>Swift Code</span>
-									<p><?= $profile->bank_account_swift_code; ?></p>
+									<p><?= e($profile->bank_account_swift_code ?? '') ?></p>
 									<label class="input inputBank">
-										<input id="swift_code" name="bank_account_swift_code" class="input__field" type="text" placeholder="78834238" value="<?= $profile->bank_account_swift_code ?>" />
+										<input id="swift_code" name="bank_account_swift_code" class="input__field" type="text" placeholder="78834238" value="<?= e($profile->bank_account_swift_code ?? '') ?>" />
 										<span class="input__label">Swift Code</span>
 									</label>
 								</div>
@@ -281,9 +284,9 @@ $tulip = $lot[2][1] ?? 0;
 							<div>
 								<div class="banks">
 									<span>Branch Name</span>
-									<p><?= $profile->bank_account_branch_name; ?></p>
+									<p><?= e($profile->bank_account_branch_name ?? '') ?></p>
 									<label class="input inputBank">
-										<input id="branch_name" name="bank_account_branch_name" class="input__field" type="text" placeholder="KCP luwuk" value="<?= $profile->bank_account_branch_name ?>" />
+										<input id="branch_name" name="bank_account_branch_name" class="input__field" type="text" placeholder="KCP luwuk" value="<?= e($profile->bank_account_branch_name ?? '') ?>" />
 										<span class="input__label">Branch Name</span>
 									</label>
 								</div>
@@ -416,12 +419,13 @@ $tulip = $lot[2][1] ?? 0;
 
 				const receiptLinkCell = row.insertCell();
 
-				if (item.e_kwitansi && item.tanggal_pembayaran !== "-") {
+				if (item.e_kwitansi && item.tanggal_pembayaran !== "-" && /^https?:\/\//i.test(String(item.e_kwitansi))) {
 					const link = document.createElement('a');
 					link.href = item.e_kwitansi;
 					link.textContent = 'Download';
 					link.className = "btn btn-outline-secondary";
 					link.target = '_blank';
+					link.rel = 'noopener noreferrer';
 					receiptLinkCell.appendChild(link);
 				} else {
 					receiptLinkCell.textContent = '-';
@@ -493,6 +497,20 @@ $tulip = $lot[2][1] ?? 0;
 			inputAmount.value = amount;
 			form.appendChild(inputAmount);
 
+			const csrfName = (typeof APP_CONFIG !== 'undefined' && APP_CONFIG.csrfName)
+				? APP_CONFIG.csrfName
+				: (document.querySelector('meta[name="csrf-name"]')?.content || '');
+			const csrfToken = (typeof APP_CONFIG !== 'undefined' && APP_CONFIG.csrfToken)
+				? APP_CONFIG.csrfToken
+				: (document.querySelector('meta[name="csrf-token"]')?.content || '');
+			if (csrfName && csrfToken) {
+				const inputCsrf = document.createElement('input');
+				inputCsrf.type = 'hidden';
+				inputCsrf.name = csrfName;
+				inputCsrf.value = csrfToken;
+				form.appendChild(inputCsrf);
+			}
+
 			document.body.appendChild(form);
 			form.submit();
 		}
@@ -550,10 +568,15 @@ $tulip = $lot[2][1] ?? 0;
 				if (existingPayButton) existingPayButton.remove();
 
 				// Fetch payment data
+				const csrfToken = (typeof APP_CONFIG !== 'undefined' && APP_CONFIG.csrfToken)
+					? APP_CONFIG.csrfToken
+					: (document.querySelector('meta[name="csrf-token"]')?.content || '');
 				fetch('<?php echo base_url('/profile/get_installment_history'); ?>', {
 						method: 'POST',
 						headers: {
-							'Content-Type': 'application/json'
+							'Content-Type': 'application/json',
+							'X-Requested-With': 'XMLHttpRequest',
+							'X-CSRF-TOKEN': csrfToken
 						},
 						body: JSON.stringify({
 							id_member,

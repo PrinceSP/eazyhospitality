@@ -66,7 +66,7 @@ $search_params = $selected['search_params'];
           </div>
           <div class="review-field">
             <span class="review-label">Mobile number<span style="color: red;">*</span></span>
-            <span class="review-value"><?= ($details['country_code'] ?? '+62') . ($details['phone_guest'] ?? '') ?></span>
+            <span class="review-value"><?= e(($details['country_code'] ?? '+62') . ($details['phone_guest'] ?? '')) ?></span>
           </div>
         </div>
 
@@ -75,11 +75,11 @@ $search_params = $selected['search_params'];
         <div class="review-card">
           <div class="review-field">
             <span class="review-label"><?= (($selected['mode'] ?? 1) == 3) ? 'From Location' : 'Pick-up Location' ?></span>
-            <span class="review-value"><?= $details['from'] ?? $details['pickup_name'] ?? $search_params['from'] ?? $search_params['pickup_name'] ?? '-' ?></span>
+            <span class="review-value"><?= e($details['from'] ?? $details['pickup_name'] ?? $search_params['from'] ?? $search_params['pickup_name'] ?? '-') ?></span>
           </div>
           <div class="review-field">
             <span class="review-label">Pick-up Time</span>
-            <span class="review-value"><?= $details['pickup_time'] ?? '10:00' ?></span>
+            <span class="review-value"><?= e($details['pickup_time'] ?? '10:00') ?></span>
           </div>
           <?php if (!empty($details['flight_details'])): ?>
             <div class="review-field" style="margin-top: 8px; border-top: 1px dashed #eee; padding-top: 8px;">
@@ -100,12 +100,12 @@ $search_params = $selected['search_params'];
         <div class="review-card">
           <div class="review-field">
             <span class="review-label"><?= (($selected['mode'] ?? 1) == 3) ? 'To Location' : 'Drop-off Location' ?></span>
-            <span class="review-value"><?= $details['to'] ?? $details['dropoff_name'] ?? $details['pickup_detail'] ?? $search_params['to'] ?? $search_params['pickup_detail'] ?? '-' ?></span>
+            <span class="review-value"><?= e($details['to'] ?? $details['dropoff_name'] ?? $details['pickup_detail'] ?? $search_params['to'] ?? $search_params['pickup_detail'] ?? '-') ?></span>
           </div>
           <?php if (isset($details['dropoff_time'])): ?>
             <div class="review-field">
               <span class="review-label">Drop-off Time</span>
-              <span class="review-value"><?= $details['dropoff_time'] ?? '10:00' ?></span>
+              <span class="review-value"><?= e($details['dropoff_time'] ?? '10:00') ?></span>
             </div>
           <?php endif; ?>
           <?php if (!empty($details['dropoff_location_notes'])): ?>
@@ -153,10 +153,10 @@ $search_params = $selected['search_params'];
               $cardThumb = $car_info->image ?? base_url('asset/img/villa.webp');
             }
             ?>
-            <img src="<?= $cardThumb ?>" alt="<?= $car_info->car_name ?>">
+            <img src="<?= safe_url($cardThumb) ?>" alt="<?= e($car_info->car_name ?? '') ?>">
           </div>
-          <h4 class="booking-summary-name"><?= $car_info->car_name ?></h4>
-          <p class="booking-summary-mode" style="color: <?= $modeBadgeColor ?>;"><?= $modeLabel ?></p>
+          <h4 class="booking-summary-name"><?= e($car_info->car_name ?? '') ?></h4>
+          <p class="booking-summary-mode" style="color: <?= e($modeBadgeColor) ?>;"><?= e($modeLabel) ?></p>
 
           <div class="booking-summary-dates">
             <div class="booking-summary-date-row">

@@ -29,11 +29,12 @@ class Villa_payment extends MY_Controller
             return;
         }
 
-        $methodRaw = $this->input->post('method');
-        if ($methodRaw === null || $methodRaw === '') {
-            $methodRaw = $this->input->get('method');
+        if (strtoupper((string) $this->input->method(true)) !== 'POST') {
+            redirect(base_url('villa_payment_methods'));
+            return;
         }
-        $method = strtoupper(trim((string) $methodRaw));
+
+        $method = strtoupper(trim((string) $this->input->post('method')));
 
         if ($method === '' || !in_array($method, self::ALLOWED_METHODS, true)) {
             $this->session->set_flashdata('villa_payment_error', 'Please select a valid payment method before proceeding.');

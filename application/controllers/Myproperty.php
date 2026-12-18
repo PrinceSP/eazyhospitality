@@ -31,15 +31,28 @@ class Myproperty extends MY_Controller {
 			}
 		}
 
-		// 2. Handle Entrustment
-		$projectId = $inputPost["id_project5"] ?? $inputPost["id_project4"] ?? $inputPost["id_project7"] ?? null;
-		$inputValue = $inputPost["numberInput5"] ?? $inputPost["numberInput4"] ?? $inputPost["numberInput7"] ?? null;
+		// 2. Handle Entrustment (POST only, allowlisted project IDs & bounded positive ticket count)
+		if (strtoupper((string) $this->input->method(TRUE)) === 'POST') {
+			$projectId = trim((string) ($inputPost["id_project5"] ?? $inputPost["id_project4"] ?? $inputPost["id_project7"] ?? ''));
+			$rawInputValue = $inputPost["numberInput5"] ?? $inputPost["numberInput4"] ?? $inputPost["numberInput7"] ?? null;
+			$inputValue = is_numeric($rawInputValue) ? (int) $rawInputValue : 0;
 
-		if ($projectId && $inputValue) {
-			$entrustResult = $this->apiclient->put("lot/entrusted", ["id_project" => $projectId, "num" => $inputValue]);
-			if (isset($entrustResult->message) && $entrustResult->message == "success") {
-				redirect('myproperty?success_entrust');
-				return;
+			$availableByProject = [
+				'5' => (int) ($data['installmentResult5'][3] ?? 0),
+				'4' => (int) ($data['installmentResult4'][3] ?? 0),
+				'7' => (int) ($data['installmentResult7'][3] ?? 0),
+			];
+
+			if (
+				isset($availableByProject[$projectId])
+				&& $inputValue > 0
+				&& $inputValue <= $availableByProject[$projectId]
+			) {
+				$entrustResult = $this->apiclient->put("lot/entrusted", ["id_project" => $projectId, "num" => $inputValue]);
+				if (isset($entrustResult->message) && $entrustResult->message == "success") {
+					redirect('myproperty?success_entrust');
+					return;
+				}
 			}
 		}
 

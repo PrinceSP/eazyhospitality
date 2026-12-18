@@ -27,6 +27,7 @@
             <?php endif; ?>
 
             <form method="post" action="<?= base_url('register/aktifasi') ?>">
+              <?= csrf_field() ?>
               <div class="inputBox mb-4">
                 <input
                   type="text"

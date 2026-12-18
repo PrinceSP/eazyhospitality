@@ -23,6 +23,7 @@
             <?php endif; ?>
 
             <form method="post" action="<?= base_url('login/logpros') ?>" class="login-form">
+              <?= csrf_field() ?>
               <div class="inputBox mb-3">
                 <input
                   type="text"
