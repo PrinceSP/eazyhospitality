@@ -8,7 +8,7 @@
   <meta name="description" content="<?= $page_description ?? 'Eazy Hospitality' ?>">
   <meta name="author" content="Prince Siachin Pasombaran">
   <title><?= $page_title ?? 'Eazy Hospitality' ?></title>
-  <link rel="shortcut icon" href="<?= base_url() ?>/asset/img/singlemhi.png" type="image/x-icon">
+  <link rel="shortcut icon" href="<?= base_url('asset/img/singlemhi.png') ?>" type="image/x-icon">
   <link href="<?= base_url() ?>asset/css/bootstrap.min.css" rel="stylesheet">
   <link href="<?= base_url() ?>asset/css/style.css" rel="stylesheet">
   <link href="<?= base_url() ?>asset/css/vendors.css" rel="stylesheet">
@@ -49,7 +49,8 @@
   <script src="<?= base_url() ?>asset/js/jquery-migrate-3.4.1.min.js"></script>
   <script src="<?= base_url() ?>asset/js/common_scripts_min.js"></script>
   <script src="<?= base_url() ?>asset/js/bootstrap.bundle.min.js"></script>
-  <script src="<?= base_url() ?>asset/js/functions.js"></script>
+  <?php $fnVer = file_exists(FCPATH . 'asset/js/functions.js') ? filemtime(FCPATH . 'asset/js/functions.js') : '1.1'; ?>
+  <script src="<?= base_url('asset/js/functions.js?v=' . $fnVer) ?>"></script>
   <?= @$js ?>
 </body>
 

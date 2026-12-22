@@ -8,7 +8,9 @@
   <meta name="description" content="Eazy Hospitality">
   <meta name="author" content="Prince Siachin Pasombaran">
   <title>Eazy Hospitality</title>
-  <link rel="shortcut icon" href="<?= base_url() ?>/asset/img/singlemhi.png" type="image/x-icon">
+  <link rel="preconnect" href="https://admin.eazyproperty.co.id" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="shortcut icon" href="<?= base_url('asset/img/singlemhi.png') ?>" type="image/x-icon">
   <link href="<?= base_url() ?>asset/css/bootstrap.min.css" rel="stylesheet">
   <link href="<?= base_url() ?>asset/css/style.css" rel="stylesheet">
   <link href="<?= base_url() ?>asset/css/vendors.css" rel="stylesheet">
@@ -56,6 +58,7 @@
     };
   </script>
   <script src="<?= base_url('asset/js/app-logic.js?v=' . $jsVer) ?>" defer></script>
+  <noscript><style>#preloader { display: none !important; }</style></noscript>
 </head>
 
 <body style="background-color: <?= current_url() == base_url("profile") ? '#fff' : '#f5f5f5'; ?>">
@@ -164,8 +167,9 @@
   <script src="<?= base_url() ?>asset/js/jquery-migrate-3.4.1.min.js"></script>
   <script src="<?= base_url() ?>asset/js/common_scripts_min.js"></script>
   <script src="<?= base_url() ?>asset/js/bootstrap.bundle.min.js"></script>
-  <script src="<?= base_url() ?>asset/js/functions.js"></script>
-  <script src="https://kit.fontawesome.com/ae07725800.js" crossorigin="anonymous"></script>
+  <?php $fnVer = file_exists(FCPATH . 'asset/js/functions.js') ? filemtime(FCPATH . 'asset/js/functions.js') : '1.1'; ?>
+  <script src="<?= base_url('asset/js/functions.js?v=' . $fnVer) ?>"></script>
+  <script src="https://kit.fontawesome.com/ae07725800.js" crossorigin="anonymous" defer></script>
 
   <!-- Application logic moved to app-logic.js -->
   <?= $js ?? "" ?>

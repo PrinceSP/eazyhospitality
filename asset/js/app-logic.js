@@ -3,6 +3,26 @@
  */
 
 document.addEventListener("DOMContentLoaded", function () {
+    // 0. Lazy-load homepage video metadata only when scrolled near viewport
+    const lazyVideos = Array.from(document.querySelectorAll("video.lazy-home-video"));
+    if (lazyVideos.length > 0 && "IntersectionObserver" in window) {
+        const videoObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach((entry) => {
+                if (!entry.isIntersecting) return;
+                const video = entry.target;
+                if (video.preload === "none") {
+                    video.preload = "metadata";
+                    if (video.readyState === 0 && video.paused) {
+                        video.load();
+                    }
+                }
+                observer.unobserve(video);
+            });
+        }, { rootMargin: "250px 0px" });
+
+        lazyVideos.forEach((video) => videoObserver.observe(video));
+    }
+
     // 1. Responsive Cover Logic
     const navbar = document.getElementById("headerHome");
     const menuToggle = document.getElementById("menu-toggle");

@@ -13,6 +13,13 @@ class Apiclient
     protected $api_url;
     protected static $request_cache = [];
 
+    /**
+     * Public, non-user-specific GET endpoints safe to share across visitors via file cache.
+     */
+    protected static $shared_cache_endpoints = [
+        'booking/get_project',
+    ];
+
     public function __construct()
     {
         $this->CI =& get_instance();
@@ -39,7 +46,20 @@ class Apiclient
             return self::$request_cache[$cache_key];
         }
 
-        // 2. Check session cache if specified
+        $useSharedCache = ($cache_seconds > 0) && $this->is_shared_cache_endpoint((string) $endpoint);
+        $staleSharedData = null;
+
+        // 2. Check shared file cache for public catalog endpoints (avoids per-visitor cold API roundtrips)
+        if ($useSharedCache) {
+            $shared = $this->read_shared_cache($cache_key, (int) $cache_seconds);
+            if ($shared['fresh']) {
+                self::$request_cache[$cache_key] = $shared['data'];
+                return $shared['data'];
+            }
+            $staleSharedData = $shared['stale'];
+        }
+
+        // 3. Check per-session cache if specified
         if ($cache_seconds > 0) {
             $cached = $this->CI->session->userdata($cache_key);
             if ($cached && (time() - $cached['time'] < $cache_seconds)) {
@@ -64,17 +84,100 @@ class Apiclient
         if ($isSuccessResponse) {
             self::$request_cache[$cache_key] = $response;
 
-            // Avoid session-caching empty list responses so transient/empty searches stay fresh
+            // Avoid caching empty list responses so transient/empty searches stay fresh
             $hasCacheableData = !is_array($response->data) || !empty($response->data);
             if ($cache_seconds > 0 && $hasCacheableData) {
+                if ($useSharedCache) {
+                    $this->write_shared_cache($cache_key, $response);
+                }
                 $this->CI->session->set_userdata($cache_key, [
                     'time' => time(),
                     'data' => $response
                 ]);
             }
+        } elseif ($staleSharedData !== null) {
+            // Fall back to stale public catalog cache if the upstream API is transiently unreachable
+            self::$request_cache[$cache_key] = $staleSharedData;
+            return $staleSharedData;
         }
 
         return $response;
+    }
+
+    /**
+     * Check whether an endpoint is allowlisted for cross-visitor shared file caching.
+     */
+    private function is_shared_cache_endpoint(string $endpoint): bool
+    {
+        $normalized = trim($endpoint, '/');
+        return in_array($normalized, self::$shared_cache_endpoints, true);
+    }
+
+    /**
+     * Resolve the file path inside application/cache for a shared cache entry.
+     */
+    private function get_shared_cache_path(string $cache_key): string
+    {
+        $cacheDir = rtrim(APPPATH . 'cache', '/\\');
+        return $cacheDir . DIRECTORY_SEPARATOR . 'api_shared_' . md5($cache_key) . '.json';
+    }
+
+    /**
+     * Read a shared file cache entry, returning both fresh hits and up-to-24h stale fallback data.
+     *
+     * @return array{fresh: bool, data: mixed, stale: mixed}
+     */
+    private function read_shared_cache(string $cache_key, int $ttl): array
+    {
+        $path = $this->get_shared_cache_path($cache_key);
+        if (!is_file($path) || !is_readable($path)) {
+            return ['fresh' => false, 'data' => null, 'stale' => null];
+        }
+
+        $raw = @file_get_contents($path);
+        if (!is_string($raw) || $raw === '') {
+            return ['fresh' => false, 'data' => null, 'stale' => null];
+        }
+
+        $decoded = json_decode($raw);
+        if (!is_object($decoded) || !isset($decoded->time, $decoded->data)) {
+            return ['fresh' => false, 'data' => null, 'stale' => null];
+        }
+
+        $age = time() - (int) $decoded->time;
+        if ($age >= 0 && $age < $ttl) {
+            return ['fresh' => true, 'data' => $decoded->data, 'stale' => $decoded->data];
+        }
+
+        $stale = ($age >= 0 && $age < 86400) ? $decoded->data : null;
+        return ['fresh' => false, 'data' => null, 'stale' => $stale];
+    }
+
+    /**
+     * Atomically write a public catalog response to application/cache.
+     */
+    private function write_shared_cache(string $cache_key, $data): void
+    {
+        $path = $this->get_shared_cache_path($cache_key);
+        $dir = dirname($path);
+        if (!is_dir($dir) || !is_writable($dir)) {
+            return;
+        }
+
+        $payload = json_encode(
+            ['time' => time(), 'data' => $data],
+            JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES
+        );
+        if (!is_string($payload)) {
+            return;
+        }
+
+        $tmpPath = $path . '.' . getmypid() . '.' . mt_rand(1000, 9999) . '.tmp';
+        if (@file_put_contents($tmpPath, $payload, LOCK_EX) !== false) {
+            if (!@rename($tmpPath, $path)) {
+                @unlink($tmpPath);
+            }
+        }
     }
 
     /**
@@ -211,6 +314,7 @@ class Apiclient
             CURLOPT_SSL_VERIFYPEER => 0,
             CURLOPT_RETURNTRANSFER => true,
             CURLOPT_FOLLOWLOCATION => true,
+            CURLOPT_ENCODING => '', // Accept gzip/deflate from upstream API
             CURLOPT_TIMEOUT => 30, // 30 second timeout (allows payment gateway calls)
             CURLOPT_CONNECTTIMEOUT => 5, // 5 second connection timeout
             CURLOPT_CUSTOMREQUEST => $method,

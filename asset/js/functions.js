@@ -1,12 +1,21 @@
-/* Preload */
-$(window).on('load', function () { // makes sure the whole site is loaded
-	$('#status').fadeOut(); // will first fade out the loading animation
-	$('#preloader').delay(350).fadeOut('slow'); // will fade out the white DIV that covers the website.
-	$('body').delay(350).css({
+/* Preload — dismiss once DOM & UI scripts are ready instead of blocking on all remote images/videos */
+var preloaderHidden = false;
+function hidePreloader() {
+	if (preloaderHidden) return;
+	preloaderHidden = true;
+	$('#status').fadeOut(150);
+	$('#preloader').fadeOut(200, function () {
+		$(this).remove();
+	});
+	$('body').css({
 		'overflow': 'visible'
 	});
 	$(window).scroll();
+}
+$(function () {
+	hidePreloader();
 });
+$(window).on('load', hidePreloader);
 
 /* Collapse filters */
 if ($(this).width() < 991) {

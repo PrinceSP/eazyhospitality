@@ -43,7 +43,7 @@
             <div class="row justify-content-center justify-content-md-start">
               <div class="col-lg-12 static">
                 <div class="slide-text text-center white">
-                  <img class="royalTulip" src="<?= $api_img ?>Icon5.png" alt="Anagata Tanjung Benoa Bali" style="display: inline-block; height: 90px; width: 90px; max-height: 90px; max-width: 90px; object-fit: contain; margin: 0 auto 16px auto;" height="90" width="90" />
+                  <img class="royalTulip" src="<?= $api_img ?>Icon5.png" alt="Anagata Tanjung Benoa Bali" loading="lazy" decoding="async" style="display: inline-block; height: 90px; width: 90px; max-height: 90px; max-width: 90px; object-fit: contain; margin: 0 auto 16px auto;" height="90" width="90" />
                   <h2 class="titleMainhehe owl-slide-animated owl-slide-title">Anagata Tanjung Benoa Bali</h2>
                 </div>
               </div>
@@ -57,7 +57,7 @@
             <div class="row justify-content-center justify-content-md-start">
               <div class="col-lg-12 static">
                 <div class="slide-text text-center white">
-                  <img class="royalTulip" src="<?= $api_img ?>Icon4.png" alt="Royal Tulip Springhill Jimbaran Bali" style="display: inline-block; height: 90px; width: 90px; max-height: 90px; max-width: 90px; object-fit: contain; margin: 0 auto 16px auto;" height="90" width="90" />
+                  <img class="royalTulip" src="<?= $api_img ?>Icon4.png" alt="Royal Tulip Springhill Jimbaran Bali" loading="lazy" decoding="async" style="display: inline-block; height: 90px; width: 90px; max-height: 90px; max-width: 90px; object-fit: contain; margin: 0 auto 16px auto;" height="90" width="90" />
                   <h2 class="titleMainhehe owl-slide-animated owl-slide-title">Royal Tulip Springhill Jimbaran Bali</h2>
                 </div>
               </div>
@@ -71,7 +71,7 @@
             <div class="row justify-content-center justify-content-md-start">
               <div class="col-lg-12 static">
                 <div class="slide-text text-center white">
-                  <img class="royalTulip" src="<?= $api_img ?>Icon7.png" alt="Anagata Canggu Bali" style="display: inline-block; height: 90px; width: 90px; max-height: 90px; max-width: 90px; object-fit: contain; margin: 0 auto 16px auto;" height="90" width="90" />
+                  <img class="royalTulip" src="<?= $api_img ?>Icon7.png" alt="Anagata Canggu Bali" loading="lazy" decoding="async" style="display: inline-block; height: 90px; width: 90px; max-height: 90px; max-width: 90px; object-fit: contain; margin: 0 auto 16px auto;" height="90" width="90" />
                   <h2 class="titleMainhehe owl-slide-animated owl-slide-title">Anagata Canggu Bali</h2>
                 </div>
               </div>
@@ -117,7 +117,7 @@
                   ? (string) $hotel->icon_web[0]
                   : '';
                 $logoHtml = $iconSrc !== ''
-                  ? '<div class="entry-card-logo"><img style="height:' . (int) $meta['icon_size'] . 'px;width:' . (int) $meta['icon_size'] . 'px;" src="' . htmlspecialchars($iconSrc, ENT_QUOTES, 'UTF-8') . '" alt="" /></div>'
+                  ? '<div class="entry-card-logo"><img style="height:' . (int) $meta['icon_size'] . 'px;width:' . (int) $meta['icon_size'] . 'px;" src="' . htmlspecialchars($iconSrc, ENT_QUOTES, 'UTF-8') . '" alt="" loading="lazy" decoding="async" /></div>'
                   : '';
 
                 $cardPhoto = $meta['banner'] !== ''
@@ -127,7 +127,7 @@
                 echo '
               <div class="col-sm-4">
                 <a class="home-entry-card" href="' . base_url('cek/index/' . rawurlencode($projId)) . '">
-                  <img src="' . htmlspecialchars($cardPhoto, ENT_QUOTES, 'UTF-8') . '" alt="' . htmlspecialchars(trim($meta['name'] . ' ' . $meta['desc']), ENT_QUOTES, 'UTF-8') . '" class="img-fluid entry-card-bg">
+                  <img src="' . htmlspecialchars($cardPhoto, ENT_QUOTES, 'UTF-8') . '" alt="' . htmlspecialchars(trim($meta['name'] . ' ' . $meta['desc']), ENT_QUOTES, 'UTF-8') . '" class="img-fluid entry-card-bg" loading="lazy" decoding="async">
                   ' . $logoHtml . '
                   <div class="wrapper">
                     <h2>' . htmlspecialchars($meta['name'], ENT_QUOTES, 'UTF-8') . '</h2>
@@ -144,7 +144,7 @@
            <div class="row small-gutters home-entry-row-secondary">
              <div class="col-sm-4">
                <a class="home-entry-card home-entry-card-car" href="<?= base_url('car_rental') ?>" aria-label="Car Rental — Explore Bali">
-                 <img src="<?= base_url('rentcar/car_rent_herobg.webp') ?>" alt="Eazy Car Rental Bali" class="img-fluid entry-card-bg">
+                 <img src="<?= base_url('rentcar/car_rent_herobg.webp') ?>" alt="Eazy Car Rental Bali" class="img-fluid entry-card-bg" loading="lazy" decoding="async">
                  <div class="entry-card-logo entry-card-logo-emblem" aria-hidden="true">
                    <i class="bi bi-car-front-fill entry-emblem-icon"></i>
                    <span class="entry-emblem-title">EAZY RENTAL</span>
@@ -159,10 +159,10 @@
 
              <div id="anagata-villa" class="col-sm-4">
                <a class="home-entry-card" href="<?= base_url('villa') ?>" aria-label="Anagata Villa Tanah Lot Bali">
-                 <img src="<?= htmlspecialchars($villaCardPhoto, ENT_QUOTES, 'UTF-8') ?>" alt="Anagata Villa Tanah Lot Bali" class="img-fluid entry-card-bg">
+                 <img src="<?= htmlspecialchars($villaCardPhoto, ENT_QUOTES, 'UTF-8') ?>" alt="Anagata Villa Tanah Lot Bali" class="img-fluid entry-card-bg" loading="lazy" decoding="async">
                  <?php if ($villaIcon !== ''): ?>
                    <div class="entry-card-logo">
-                     <img class="entry-card-logo-villa" src="<?= htmlspecialchars($villaIcon, ENT_QUOTES, 'UTF-8') ?>" alt="" />
+                     <img class="entry-card-logo-villa" src="<?= htmlspecialchars($villaIcon, ENT_QUOTES, 'UTF-8') ?>" alt="" loading="lazy" decoding="async" />
                    </div>
                  <?php endif; ?>
                  <div class="wrapper">
@@ -174,7 +174,7 @@
 
              <div class="col-sm-4">
                <div class="home-entry-card entry-card-locked" role="region" aria-label="Stego — Coming Soon, not yet available" aria-disabled="true">
-                 <img src="<?= base_url('asset/img/bg_login.webp') ?>" alt="Stego upcoming project preview" class="img-fluid entry-card-bg entry-card-bg-blurred">
+                 <img src="<?= base_url('asset/img/bg_login.webp') ?>" alt="Stego upcoming project preview" class="img-fluid entry-card-bg entry-card-bg-blurred" loading="lazy" decoding="async">
                  <div class="entry-card-locked-veil" aria-hidden="true"></div>
                  <div class="entry-card-locked-center" aria-hidden="true">
                    <span class="entry-card-locked-badge">
@@ -220,7 +220,7 @@
         <div class="item">
           <div class="hotel_container">
             <div class="ribbon_3 popular"><span>Featured</span></div>
-            <video width="320" height="240" controls controlsList="nodownload">
+            <video width="320" height="240" controls controlsList="nodownload" preload="none" playsinline class="lazy-home-video">
               <source src="' . base_url($projectVideos[$i][0]) . '" type="video/mp4">
               Your browser does not support the video tag.
             </video>
@@ -251,7 +251,7 @@
        <div class="row">
          <div class="col-lg-6">
            <a class="box_news" href="<?= base_url('asset/img/newsletter/pdf/juli.pdf') ?>">
-             <figure><img src="<?= base_url('asset/img/newsletter/img/juli.jpeg') ?>" alt="">
+             <figure><img src="<?= base_url('asset/img/newsletter/img/juli.jpeg') ?>" alt="" loading="lazy" decoding="async">
              </figure>
              <h4 class="font-weight-bold">Menguak Keindahan yang Terlupakan</h4>
              <p>Pantai Tegal Wangi, sebuah surga tersembunyi di Bali yang sering kali luput dari pandangan wisatawan, namun begitu dikagumi oleh penduduk setempat.</p>
@@ -259,7 +259,7 @@
          </div>
          <div class="col-lg-6">
            <a class="box_news" href="<?= base_url('asset/img/newsletter/pdf/august.pdf') ?>">
-             <figure><img src="<?= base_url('asset/img/newsletter/img/august.jpeg') ?>" alt="">
+             <figure><img src="<?= base_url('asset/img/newsletter/img/august.jpeg') ?>" alt="" loading="lazy" decoding="async">
              </figure>
              <h4 class="font-weight-bold">Kemegahan Budaya Bali Sambut Hari Kemerdekaan RI</h4>
              <p>Perayaan Hari Kemerdekaan Republik Indonesia yang ke-79 dirayakan dengan penuh seman- gat hingga ke berbagai pelosok daerah, termasuk di Bali.</p>
