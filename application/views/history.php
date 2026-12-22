@@ -449,7 +449,7 @@
                   if (!is_object($carItem)) {
                     continue;
                   }
-                  $carBookingId = trim((string) ($carItem->id ?? $carItem->id_booking ?? $carItem->booking_id ?? ''));
+                  $carBookingId = trim((string) ($carItem->id ?? $carItem->booking_id ?? ''));
                   
                   // Map transaction_status (with safe fallback to status/active) to user-friendly label
                   $rawCarStatusText = trim((string) ($carItem->transaction_status ?? ''));
@@ -478,7 +478,21 @@
                     $carStatusSegment = $rawCarStatusText !== '' ? $rawCarStatusText : 'Open';
                   }
 
-                  $carMode = isset($carItem->mode) ? (int)$carItem->mode : 1;
+                  $carMode = 1;
+                  if (isset($carItem->resolved_mode) && in_array((int) $carItem->resolved_mode, [1, 2, 3], true)) {
+                    $carMode = (int) $carItem->resolved_mode;
+                  } elseif (isset($carItem->mode) && in_array((int) $carItem->mode, [1, 2, 3], true)) {
+                    $carMode = (int) $carItem->mode;
+                  } elseif (isset($carItem->id_booking) && in_array((int) $carItem->id_booking, [1, 2, 3], true)) {
+                    $carMode = (int) $carItem->id_booking;
+                  } elseif (isset($carItem->id_driver) && is_numeric($carItem->id_driver) && (int) $carItem->id_driver === 0) {
+                    $carMode = 2;
+                  } elseif (
+                    (is_string($carItem->notes ?? null) && stripos($carItem->notes, '[Flight:') !== false)
+                    || (is_string($carItem->pickup_detail ?? null) && stripos($carItem->pickup_detail, 'Flight:') !== false)
+                  ) {
+                    $carMode = 3;
+                  }
                   $carModeLabel = $modeLabels[$carMode] ?? 'With Driver';
                   $carName = $carItem->car_name ?? $carItem->name ?? 'Car Rental';
                   $carPhotos = [];
@@ -493,7 +507,7 @@
                   $carImage = '';
                   foreach ($carPhotos as $p) {
                     if (is_string($p) && preg_match('/_6\.(jpg|jpeg|png|webp)$/i', $p)) {
-                      $carImage = $p;
+                      $carImage = ($carName === 'Daihatsu Ayla') ? 'https://admin.eazyproperty.co.id/images/car/8/AYLA.jpg' : $p;
                       break;
                     }
                   }
@@ -503,7 +517,11 @@
                   $carPrice = (float) ($carItem->price ?? $carItem->total ?? 0);
                   $carDateStart = $carItem->date_start ?? '-';
                   $carDateEnd = $carItem->date_end ?? '-';
-                  $carGuestName = $carItem->customer_name ?? $carItem->customer_name_guest ?? '-';
+                  $carTime = trim((string) ($carItem->time ?? ''));
+                  $rawGuestName = trim((string) ($carItem->customer_name_guest ?? ''));
+                  $carGuestName = ($rawGuestName !== '' && $rawGuestName !== '-')
+                    ? $rawGuestName
+                    : (trim((string) ($carItem->customer_name ?? '')) ?: '-');
                   
                   $carPurchasedOn = $carItem->purchased_on ?? $carItem->created_at ?? '-';
                   if (is_numeric($carPurchasedOn) && strlen((string) $carPurchasedOn) > 10) {
@@ -515,6 +533,14 @@
                   $carNameEsc = htmlspecialchars((string) $carName, ENT_QUOTES, 'UTF-8');
                   $carDateStartEsc = htmlspecialchars((string) $carDateStart, ENT_QUOTES, 'UTF-8');
                   $carDateEndEsc = htmlspecialchars((string) $carDateEnd, ENT_QUOTES, 'UTF-8');
+                  $carTimeEsc = htmlspecialchars($carTime, ENT_QUOTES, 'UTF-8');
+                  $carDatesHtml = ($carMode === 3)
+                    ? '<section><p>Transfer</p><p>' . $carDateStartEsc . '</p></section>'
+                      . ($carTimeEsc !== ''
+                        ? '<section><p>Pick-up Time</p><p>' . $carTimeEsc . ' WITA</p></section>'
+                        : '<section><p>Drop-off</p><p>' . $carDateEndEsc . '</p></section>')
+                    : '<section><p>Pick-up</p><p>' . $carDateStartEsc . '</p></section>'
+                      . '<section><p>Drop-off</p><p>' . $carDateEndEsc . '</p></section>';
                   $carContextLabel = $carNameEsc . ' (' . $carDateStartEsc . ')';
                   $carDetailHref = $carBookingId !== ''
                     ? base_url('car_rental/booking_details/' . rawurlencode($carBookingId) . '/' . rawurlencode($carStatusSegment))
@@ -551,14 +577,7 @@
                       </section>
                     </div>
                     <div class="dates col-lg-1">
-                      <section>
-                        <p>Pick-up</p>
-                        <p>' . $carDateStartEsc . '</p>
-                      </section>
-                      <section>
-                        <p>Drop-off</p>
-                        <p>' . $carDateEndEsc . '</p>
-                      </section>
+                      ' . $carDatesHtml . '
                     </div>
                     <div class="col-md-5 tour_list_desc preview-container">
                       <section id="title">

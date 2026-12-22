@@ -51,11 +51,14 @@ class Mybooking extends MY_Controller {
 		// Fetch car rental booking history
 		try {
 			$carResponse = $this->apiclient->get("booking_car/list");
-			if (isset($carResponse->status) && $carResponse->status == 0) {
+			if (isset($carResponse->status) && ($carResponse->status === false || $carResponse->status === 0 || $carResponse->status === '0')) {
 				log_message('error', 'Car booking list API error: ' . ($carResponse->message ?? 'Unknown error'));
 				$data['car_error'] = $carResponse->message ?? 'Failed to load car rentals.';
 			} else {
-				$data['car'] = $carResponse->data ?? [];
+				$rawCars = (is_object($carResponse) && isset($carResponse->data) && is_array($carResponse->data))
+					? $carResponse->data
+					: [];
+				$data['car'] = $this->enrich_car_bookings($rawCars);
 			}
 		} catch (Exception $e) {
 			log_message('error', 'Car booking list exception: ' . $e->getMessage());

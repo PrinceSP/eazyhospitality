@@ -185,7 +185,7 @@ class Car_payment extends MY_Controller {
 			? ($bookingResponse->id ?? ($bookingResponse->data->id ?? null))
 			: null;
 
-		if ($this->is_driver_unavailable_response($bookingResponse, $driver, $booking_id)) {
+		if ($this->is_driver_unavailable_response($bookingResponse)) {
 			log_message('info', 'Car booking blocked - driver unavailable from booking_car/create: ' . json_encode($bookingResponse));
 
 			$carName = '';
@@ -198,6 +198,7 @@ class Car_payment extends MY_Controller {
 				'date_start' => $dateStart,
 				'date_end'   => $dateEnd,
 				'mode'       => $mode,
+				'message'    => $this->extract_api_error($bookingResponse),
 			];
 
 			if ($this->input->is_ajax_request()) {
@@ -205,6 +206,7 @@ class Car_payment extends MY_Controller {
 					'status'             => 0,
 					'driver_unavailable' => true,
 					'title'              => 'Driver Availability',
+					'message'            => $unavailablePayload['message'],
 					'data'               => $unavailablePayload,
 				]);
 				return;
@@ -311,7 +313,7 @@ class Car_payment extends MY_Controller {
 		$carBookings = $listResponse->data ?? [];
 		if (is_array($carBookings)) {
 			foreach ($carBookings as $item) {
-				$itemId = is_object($item) ? (string) ($item->id ?? ($item->id_booking ?? '')) : '';
+				$itemId = is_object($item) ? (string) ($item->id ?? ($item->booking_id ?? '')) : '';
 				if ($itemId !== '' && $itemId === $bookingId) {
 					$matchedCar = $item;
 					break;
@@ -347,60 +349,6 @@ class Car_payment extends MY_Controller {
 		log_message('error', 'Change car payment method pay failed: ' . json_encode($paymentResponse));
 		$this->session->set_flashdata('payment_error', 'Failed to generate payment page: ' . $this->extract_api_error($paymentResponse));
 		redirect(base_url('car_rental/pending_payment_methods/' . rawurlencode($bookingId)));
-	}
-
-	/**
-	 * Determine whether the booking_car/create API response indicates that no driver
-	 * is available for the selected date (driver/drive property equals 0).
-	 *
-	 * Preserves normal self-drive bookings (requestedDriver === 0) that succeed with
-	 * a booking ID and echo driver: 0 in the payload.
-	 *
-	 * @param mixed $response
-	 * @param int   $requestedDriver 1 for driver-included bookings (Mode 1/3), 0 for self-drive (Mode 2)
-	 * @param mixed $bookingId       Extracted booking ID, if present
-	 * @return bool
-	 */
-	private function is_driver_unavailable_response($response, int $requestedDriver, $bookingId): bool
-	{
-		$driverFlag = null;
-
-		if (is_object($response)) {
-			if (property_exists($response, 'driver')) {
-				$driverFlag = $response->driver;
-			} elseif (property_exists($response, 'drive')) {
-				$driverFlag = $response->drive;
-			} elseif (isset($response->data) && is_object($response->data)) {
-				if (property_exists($response->data, 'driver')) {
-					$driverFlag = $response->data->driver;
-				} elseif (property_exists($response->data, 'drive')) {
-					$driverFlag = $response->data->drive;
-				}
-			}
-		} elseif (is_array($response)) {
-			if (array_key_exists('driver', $response)) {
-				$driverFlag = $response['driver'];
-			} elseif (array_key_exists('drive', $response)) {
-				$driverFlag = $response['drive'];
-			} elseif (isset($response['data']) && is_array($response['data'])) {
-				if (array_key_exists('driver', $response['data'])) {
-					$driverFlag = $response['data']['driver'];
-				} elseif (array_key_exists('drive', $response['data'])) {
-					$driverFlag = $response['data']['drive'];
-				}
-			}
-		}
-
-		if ($driverFlag === null) {
-			return false;
-		}
-
-		$isZero = ($driverFlag === 0 || $driverFlag === '0' || $driverFlag === 0.0 || $driverFlag === false);
-		if (!$isZero) {
-			return false;
-		}
-
-		return ($requestedDriver === 1) || empty($bookingId);
 	}
 }
 

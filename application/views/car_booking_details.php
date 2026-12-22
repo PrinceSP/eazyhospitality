@@ -4,9 +4,27 @@ $modeLabels = [
   2 => 'Without Driver',
   3 => 'Airport Transfer',
 ];
-$carMode = isset($mode)
-  ? (int) $mode
-  : (is_object($booking) && isset($booking->mode) ? (int) $booking->mode : 1);
+if (isset($mode) && in_array((int) $mode, [1, 2, 3], true)) {
+  $carMode = (int) $mode;
+} elseif (is_object($booking) && isset($booking->resolved_mode) && in_array((int) $booking->resolved_mode, [1, 2, 3], true)) {
+  $carMode = (int) $booking->resolved_mode;
+} elseif (is_object($booking) && isset($booking->mode) && in_array((int) $booking->mode, [1, 2, 3], true)) {
+  $carMode = (int) $booking->mode;
+} elseif (is_object($booking) && isset($booking->id_booking) && in_array((int) $booking->id_booking, [1, 2, 3], true)) {
+  $carMode = (int) $booking->id_booking;
+} elseif (is_object($booking) && isset($booking->id_driver) && is_numeric($booking->id_driver) && (int) $booking->id_driver === 0) {
+  $carMode = 2;
+} elseif (
+  is_object($booking)
+  && (
+    (is_string($booking->notes ?? null) && stripos($booking->notes, '[Flight:') !== false)
+    || (is_string($booking->pickup_detail ?? null) && stripos($booking->pickup_detail, 'Flight:') !== false)
+  )
+) {
+  $carMode = 3;
+} else {
+  $carMode = 1;
+}
 $modeLabel = $modeLabels[$carMode] ?? 'With Driver';
 $modeBadgeClass = 'car-detail-mode-' . (in_array($carMode, [1, 2, 3], true) ? $carMode : 1);
 
@@ -17,7 +35,7 @@ $carNameRaw = is_object($booking)
 $carName = htmlspecialchars($carNameRaw, ENT_QUOTES, 'UTF-8');
 
 $displayBookingId = is_object($booking)
-  ? trim((string) ($booking->id ?? $booking->id_booking ?? $booking->booking_id ?? $booking_id))
+  ? trim((string) ($booking->id ?? $booking->booking_id ?? $booking_id))
   : (string) $booking_id;
 
 // Decode optional nested JSON payload if present
@@ -115,7 +133,7 @@ if (is_object($booking)) {
     if (is_string($p)) {
       $cleanPhoto = trim($p);
       if (preg_match('#^(https?://|/)#i', $cleanPhoto) && preg_match('/_6\.(jpg|jpeg|png|webp)$/i', $cleanPhoto)) {
-        $carImage = $cleanPhoto;
+        $carImage = ($carNameRaw === 'Daihatsu Ayla') ? 'https://admin.eazyproperty.co.id/images/car/8/AYLA.jpg' : $cleanPhoto;
         break;
       }
     }
@@ -155,11 +173,11 @@ $dateEndRaw = $pickField(['date_end', 'dropoff_date']);
 $pickupTime = $pickField(['time', 'pickup_time', 'pick_up_time']);
 $dropoffTime = $pickField(['dropoff_time', 'drop_off_time']);
 
-$bookingCode = $pickField(['booking_code', 'order_id', 'invoice_number', 'code']);
+$bookingCode = $pickField(['merchant_ref_no', 'booking_code', 'order_id', 'invoice_number', 'code']);
 if ($bookingCode === $displayBookingId) {
   $bookingCode = '';
 }
-$memberId = $pickField(['id_member', 'member_id']);
+$memberId = $pickField(['id_member', 'member_id', 'id_ktp', 'update_by']);
 if ($memberId === '') {
   $memberId = trim((string) ($this->session->userdata('username') ?? ''));
 }
@@ -172,10 +190,6 @@ $notesRaw = $pickField(['notes', 'special_request', 'remark']);
 if ($carMode === 3) {
   $pickupLocation = $pickField(['from', 'airport_from', 'pickup_name', 'pickup_location']);
   $dropoffLocation = $pickField(['to', 'airport_to', 'dropoff_name', 'dropoff_location']);
-  if ($dropoffLocation === '' && $pickupDetailRaw !== '' && stripos($pickupDetailRaw, 'Flight:') !== 0) {
-    $dropoffLocation = $pickupDetailRaw;
-    $pickupDetailRaw = '';
-  }
 } else {
   $pickupLocation = $pickField(['pickup_name', 'pickup_location', 'from']);
   $dropoffLocation = $pickField(['dropoff_name', 'dropoff_location', 'to']);
@@ -187,6 +201,38 @@ if ($flightDetails === '' && $pickupDetailRaw !== '' && preg_match('/Flight:\s*(
 }
 if ($flightDetails === '' && $notesRaw !== '' && preg_match('/\[Flight:\s*([^\]]+)\]/i', $notesRaw, $m)) {
   $flightDetails = trim($m[1]);
+}
+
+// Clean redundant segments from pickup_detail / dropoff_detail (e.g. echoed location names or already-extracted flight tag)
+if ($pickupDetailRaw !== '') {
+  $detailParts = array_map('trim', explode('|', $pickupDetailRaw));
+  $cleanPickupParts = [];
+  foreach ($detailParts as $part) {
+    if ($part === '' || $part === '-') {
+      continue;
+    }
+    if ($flightDetails !== '' && preg_match('/^Flight:\s*/i', $part)) {
+      continue;
+    }
+    if ($pickupLocation !== '' && strcasecmp($part, $pickupLocation) === 0) {
+      continue;
+    }
+    if ($carMode === 3) {
+      if ($dropoffLocation === '') {
+        $dropoffLocation = $part;
+        continue;
+      }
+      if (strcasecmp($part, $dropoffLocation) === 0) {
+        continue;
+      }
+    }
+    $cleanPickupParts[] = $part;
+  }
+  $pickupDetailRaw = implode(' | ', $cleanPickupParts);
+}
+
+if ($dropoffDetailRaw !== '' && $dropoffLocation !== '' && strcasecmp($dropoffDetailRaw, $dropoffLocation) === 0) {
+  $dropoffDetailRaw = '';
 }
 
 // Coordinates for Google Maps links when valid non-zero values exist
@@ -294,7 +340,8 @@ $whatsappText = rawurlencode('Halo, I need assistance with my Car Rental Booking
 <section class="car-hero-banner car-hero-compact" style="--car-hero-bg: url('<?= htmlspecialchars($heroBg, ENT_QUOTES, 'UTF-8') ?>');">
   <div class="container car-hero-inner">
     <span class="car-detail-eyebrow">
-      <i class="bi bi-car-front-fill" aria-hidden="true"></i> Car Rental Reservation
+      <i class="bi <?= $carMode === 3 ? 'bi-airplane-engines-fill' : 'bi-car-front-fill' ?>" aria-hidden="true"></i>
+      <?= $carMode === 3 ? 'Airport Transfer Reservation' : 'Car Rental Reservation' ?>
     </span>
     <h1 class="car-detail-hero-title mb-1"><?= $carName ?></h1>
     <p class="car-detail-hero-subtitle mb-0">
@@ -424,29 +471,30 @@ $whatsappText = rawurlencode('Halo, I need assistance with my Car Rental Booking
               </h2>
             </div>
 
+            <?php $scheduleColClass = ($carMode === 3) ? 'col-sm-6' : 'col-sm-4'; ?>
             <div class="row g-3 mb-3">
-              <div class="col-sm-4">
+              <div class="<?= $scheduleColClass ?>">
                 <div class="car-detail-schedule-box">
                   <span class="car-detail-label"><?= $carMode === 3 ? 'Transfer Date' : 'Pick-up Date' ?></span>
                   <span class="car-detail-value"><?= htmlspecialchars($formatDisplayDate($dateStartRaw), ENT_QUOTES, 'UTF-8') ?></span>
                 </div>
               </div>
               <?php if ($carMode !== 3): ?>
-                <div class="col-sm-4">
+                <div class="<?= $scheduleColClass ?>">
                   <div class="car-detail-schedule-box">
                     <span class="car-detail-label">Drop-off Date</span>
                     <span class="car-detail-value"><?= htmlspecialchars($formatDisplayDate($dateEndRaw), ENT_QUOTES, 'UTF-8') ?></span>
                   </div>
                 </div>
               <?php endif; ?>
-              <div class="col-sm-4">
+              <div class="<?= $scheduleColClass ?>">
                 <div class="car-detail-schedule-box">
                   <span class="car-detail-label">Pick-up Time</span>
                   <span class="car-detail-value"><?= htmlspecialchars($pickupTime !== '' ? $pickupTime . ' WITA' : '-', ENT_QUOTES, 'UTF-8') ?></span>
                 </div>
               </div>
               <?php if ($dropoffTime !== '' && $carMode !== 3): ?>
-                <div class="col-sm-4">
+                <div class="<?= $scheduleColClass ?>">
                   <div class="car-detail-schedule-box">
                     <span class="car-detail-label">Drop-off Time</span>
                     <span class="car-detail-value"><?= htmlspecialchars($dropoffTime . ' WITA', ENT_QUOTES, 'UTF-8') ?></span>
@@ -519,7 +567,7 @@ $whatsappText = rawurlencode('Halo, I need assistance with my Car Rental Booking
               </div>
             <?php endif; ?>
 
-            <?php if ($driverName !== '' || $driverPhone !== ''): ?>
+            <?php if ($carMode !== 2 && ($driverName !== '' || $driverPhone !== '')): ?>
               <hr class="my-3">
               <div class="car-detail-driver-box">
                 <h3 class="h6 fw-bold mb-2">
@@ -596,6 +644,9 @@ $whatsappText = rawurlencode('Halo, I need assistance with my Car Rental Booking
           <section class="car-detail-card">
             <div class="car-detail-card-header">
               <h2 class="car-detail-card-title">Service Inclusions &amp; Rental Terms</h2>
+              <span class="car-detail-mode-pill <?= $modeBadgeClass ?>">
+                <?= htmlspecialchars($modeLabel, ENT_QUOTES, 'UTF-8') ?>
+              </span>
             </div>
 
             <details class="car-detail-disclosure" open>
@@ -607,15 +658,19 @@ $whatsappText = rawurlencode('Halo, I need assistance with my Car Rental Booking
                       <i class="bi bi-check-circle-fill me-1" aria-hidden="true"></i> Includes
                     </h3>
                     <ul class="car-detail-policy-list">
+                      <?php if ($carMode !== 2): ?>
+                        <li>Fuel charges</li>
+                      <?php endif; ?>
                       <li>Vehicle rental (<?= $carName ?>)</li>
                       <?php if ($carMode !== 2): ?>
                         <li>Professional driver</li>
                       <?php endif; ?>
-                      <li>Fuel charges</li>
-                      <li>Pick-up according to agreed location</li>
-                      <li>Taxes &amp; free pick-up/drop-off in area</li>
+                      <li>Pick-up according to location</li>
+                      <li>Taxes</li>
+                      <li>Free pick-up/drop-off in area</li>
                       <?php if ($carMode === 3): ?>
-                        <li>Parking fees (first 2 hours) &amp; toll fees</li>
+                        <li>Parking fees (for the first 2 hours)</li>
+                        <li>Toll fees</li>
                       <?php endif; ?>
                     </ul>
                   </div>
@@ -625,16 +680,21 @@ $whatsappText = rawurlencode('Halo, I need assistance with my Car Rental Booking
                     </h3>
                     <?php if ($carMode === 3): ?>
                       <p class="small text-secondary mb-0">No standard exclusions for one-way airport transfer within included zone.</p>
+                    <?php elseif ($carMode === 2): ?>
+                      <ul class="car-detail-policy-list">
+                        <li>Parking fees</li>
+                        <li>Toll fees</li>
+                        <li>Fuel charges</li>
+                        <li>Driver</li>
+                      </ul>
                     <?php else: ?>
                       <ul class="car-detail-policy-list">
-                        <li>Parking fees &amp; toll fees</li>
-                        <?php if ($carMode === 1): ?>
-                          <li>Driver's meals &amp; tips</li>
-                          <li>Overtime charges &amp; entrance tickets</li>
-                        <?php elseif ($carMode === 2): ?>
-                          <li>Driver service</li>
-                          <li>Overtime charges</li>
-                        <?php endif; ?>
+                        <li>Parking fees</li>
+                        <li>Toll fees</li>
+                        <li>Driver's meals</li>
+                        <li>Overtime charges</li>
+                        <li>Entrance tickets</li>
+                        <li>Tips</li>
                       </ul>
                     <?php endif; ?>
                   </div>
@@ -643,14 +703,16 @@ $whatsappText = rawurlencode('Halo, I need assistance with my Car Rental Booking
             </details>
 
             <details class="car-detail-disclosure">
-              <summary>Rental &amp; Cancellation Policy</summary>
+              <summary>Rental &amp; Cancellation Policy (<?= htmlspecialchars($modeLabel, ENT_QUOTES, 'UTF-8') ?>)</summary>
               <div class="car-detail-disclosure-body">
                 <h3 class="h6 fw-bold mb-2">Rental Terms</h3>
                 <ul class="car-detail-policy-list mb-3">
                   <?php if ($carMode === 1): ?>
-                    <li>Rental duration per day is 12 hours.</li>
-                    <li>Overtime is charged at Rp 50.000/hour; exceeding 10 hours incurs a full day's charge.</li>
-                    <li>Driver accommodation is Rp 150.000/night if used past 23:59 WITA.</li>
+                    <li><strong>Driver and Fuel is included</strong></li>
+                    <li>Rental duration per day is <strong>12 hours</strong></li>
+                    <li>Overtime charged at <strong>10% of the rental fee per additional hour</strong></li>
+                    <li>If overtime exceeds 10 hours, a full day's charge applies</li>
+                    <li>Driver accommodation costs <strong>Rp 150.000 per night</strong> (if vehicle and driver are used past 23:59 WITA)</li>
                     <li>Additional pick-up and drop-off fee (outside Zone 0):
                       <ul class="mt-1 mb-0">
                         <li>Zone 1: Rp 100.000</li>
@@ -661,21 +723,24 @@ $whatsappText = rawurlencode('Halo, I need assistance with my Car Rental Booking
                       </ul>
                     </li>
                   <?php elseif ($carMode === 2): ?>
-                    <li>Rental duration per day is 24 hours (self-drive).</li>
-                    <li>Overtime is charged at Rp 50.000/hour; exceeding 10 hours incurs a full day's charge.</li>
+                    <li>Rental duration per day is <strong>24 hours</strong> (self-drive)</li>
+                    <li>Overtime charged at <strong>10% of the rental fee per additional hour</strong></li>
+                    <li>If overtime exceeds 10 hours, a full day's charge applies</li>
+                    <li>The vehicle must be returned with the same fuel level as provided at pickup. Refueling charges may apply if the fuel level is lower upon return.</li>
                     <li>Valid driver's license (SIM A / International Driving Permit) and ID card required upon handover.</li>
                   <?php else: ?>
-                    <li>One-way airport transfer service according to scheduled pick-up date and time.</li>
+                    <li>Airport transfer service with driver (<strong>Driver and Fuel included</strong>)</li>
+                    <li>One-way transfer only according to scheduled pick-up date and time</li>
                     <li>Please keep your phone reachable upon arrival for smooth driver meet-and-greet coordination.</li>
                   <?php endif; ?>
                 </ul>
 
                 <h3 class="h6 fw-bold mb-2">Cancellation Policy</h3>
                 <ul class="car-detail-policy-list mb-0">
-                  <li>More than 48 hours before pick-up: 100% refund</li>
-                  <li>Within 48 to 24 hours before pick-up: 75% refund</li>
-                  <li>Within 24 to 6 hours before pick-up: 50% refund</li>
-                  <li>Less than 6 hours before pick-up: no refund</li>
+                  <li>Cancellations submitted <strong>more than 48 hours</strong> before pick-up: <strong>100% refund</strong></li>
+                  <li>Cancellations submitted <strong>within 48 to 24 hours</strong> before pick-up: <strong>75% refund</strong></li>
+                  <li>Cancellations submitted <strong>within 24 to 6 hours</strong> before pick-up: <strong>50% refund</strong></li>
+                  <li>Cancellations submitted <strong>less than 6 hours</strong> before pick-up: <strong>no refund</strong></li>
                   <li>No refunds during high season dates (H-7 to H+7 of Christmas, New Year, and Eid holidays)</li>
                 </ul>
               </div>
@@ -699,12 +764,21 @@ $whatsappText = rawurlencode('Halo, I need assistance with my Car Rental Booking
                       <span>Rp <?= number_format($rentalSubtotal, 0, ',', '.') ?></span>
                     </div>
                   <?php endif; ?>
-                  <?php if ($driverPrice > 0): ?>
+                  <?php if ($carMode === 1 || $carMode === 3): ?>
+                    <div class="car-detail-price-row">
+                      <span>Driver &amp; Fuel</span>
+                      <span><?= $driverPrice > 0 ? 'Rp ' . number_format($driverPrice, 0, ',', '.') : 'Included' ?></span>
+                    </div>
+                  <?php elseif ($driverPrice > 0): ?>
                     <div class="car-detail-price-row">
                       <span>Driver &amp; Fuel</span>
                       <span>Rp <?= number_format($driverPrice, 0, ',', '.') ?></span>
                     </div>
                   <?php endif; ?>
+                  <div class="car-detail-price-row">
+                    <span>Taxes</span>
+                    <span>Included</span>
+                  </div>
                   <?php if ($serviceCharge > 0): ?>
                     <div class="car-detail-price-row">
                       <span>Service Fee</span>

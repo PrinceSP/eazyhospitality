@@ -92,7 +92,11 @@ $currentModeLabel = $modeLabels[$currentMode] ?? 'With Driver';
                 <span class="car-field-icon" aria-hidden="true">📅</span>
                 <select id="rental_days" name="days" required>
                   <?php
-                  $selected_days = $search_params['days'] ?? (isset($search_params['date_start'], $search_params['date_end']) ? max(1, (strtotime($search_params['date_end']) - strtotime($search_params['date_start'])) / 86400 + 1) : 2);
+                  $selected_days = isset($search_params['days']) && (int) $search_params['days'] > 0
+                    ? (int) $search_params['days']
+                    : (isset($search_params['date_start'], $search_params['date_end'])
+                      ? max(1, (int) round((strtotime($search_params['date_end']) - strtotime($search_params['date_start'])) / 86400) + ($currentMode == 2 ? 0 : 1))
+                      : 2);
                   for ($i = 1; $i <= 30; $i++):
                   ?>
                     <option value="<?= $i ?>" <?= $i == $selected_days ? 'selected' : '' ?>><?= $i ?> Day<?= $i > 1 ? 's' : '' ?></option>
@@ -235,7 +239,7 @@ $currentModeLabel = $modeLabels[$currentMode] ?? 'With Driver';
               <?php endif; ?>
             </div>
             <div class="car-card-body">
-              <span class="car-card-brand"><?= $car->brand ?? 'Toyota' ?></span>
+              <span class="car-card-brand"><?= htmlspecialchars($car->brand ?? ($car->car_type ?? ''), ENT_QUOTES, 'UTF-8') ?></span>
               <h3 class="car-card-name"><?= $car->car_name ?></h3>
               <div class="car-card-specs">
                 <div class="car-spec-row">
@@ -275,13 +279,34 @@ $currentModeLabel = $modeLabels[$currentMode] ?? 'With Driver';
       </div>
     <?php else: ?>
       <div class="car-empty-state">
-        <p>
-          <?php if (isset($search_params)): ?>
-            No cars available for these dates/location. Please try another search.
-          <?php else: ?>
-            Please enter your rental details to find available cars.
-          <?php endif; ?>
-        </p>
+        <?php if (!empty($driver_unavailable) && is_array($driver_unavailable)): ?>
+          <p style="font-weight: 600; color: #1a1a2e; margin-bottom: 8px;">
+            Driver bookings are currently unavailable online for your selected date.
+          </p>
+          <p style="margin-bottom: 18px;">
+            Please choose another date above or contact our admin via WhatsApp for assistance.
+          </p>
+          <button
+            type="button"
+            class="car-search-btn"
+            style="margin-left: 0;"
+            onclick="if (window.showDriverAvailabilityModal) { window.showDriverAvailabilityModal(); }"
+          >
+            Contact Admin / View Details
+          </button>
+        <?php elseif (!empty($api_error)): ?>
+          <p style="color: #c0392b; font-weight: 500;">
+            Unable to load cars: <?= htmlspecialchars($api_error, ENT_QUOTES, 'UTF-8') ?>
+          </p>
+        <?php else: ?>
+          <p>
+            <?php if (isset($search_params)): ?>
+              No cars available for these dates/location. Please try another search.
+            <?php else: ?>
+              Please enter your rental details to find available cars.
+            <?php endif; ?>
+          </p>
+        <?php endif; ?>
       </div>
     <?php endif; ?>
   </div>
@@ -1068,6 +1093,10 @@ $currentModeLabel = $modeLabels[$currentMode] ?? 'With Driver';
       airportFields.querySelectorAll('input, select').forEach(function(el) {
         el.disabled = false;
       });
+      var airportFromSel = document.getElementById('airport_from_input');
+      if (airportFromSel && airportFromSel.tagName === 'SELECT') {
+        airportFromSel.dispatchEvent(new Event('change'));
+      }
     } else {
       driverFields.style.display = 'flex';
       airportFields.style.display = 'none';
@@ -1077,6 +1106,10 @@ $currentModeLabel = $modeLabels[$currentMode] ?? 'With Driver';
       driverFields.querySelectorAll('input, select').forEach(function(el) {
         el.disabled = false;
       });
+      var pickupSel = document.getElementById('pickup_name_input');
+      if (pickupSel && pickupSel.tagName === 'SELECT') {
+        pickupSel.dispatchEvent(new Event('change'));
+      }
     }
   }
 
@@ -1151,20 +1184,31 @@ $currentModeLabel = $modeLabels[$currentMode] ?? 'With Driver';
         return false;
       }
     } else {
-      // Validate that lat/long were populated from autocomplete (Modes 2 & 3)
+      // Validate that lat/long were populated from autocomplete (Modes 1 & 2)
       if (!latField.value || latField.value === '0' || !lngField.value || lngField.value === '0') {
         e.preventDefault();
         alert('Please select an exact location from the autocomplete suggestions.');
         document.getElementById('pickup_name_input').focus();
         return false;
       }
+      var pickupNameEl = document.getElementById('pickup_name_input');
+      var pickupDetailEl = document.getElementById('pickup_detail_hidden');
+      if (pickupDetailEl && (!pickupDetailEl.value || pickupDetailEl.value.trim() === '') && pickupNameEl && pickupNameEl.value) {
+        pickupDetailEl.value = pickupNameEl.value;
+      }
       var daysInput = document.querySelector('#searchFieldsDriver [name="days"]');
       var startInput = document.querySelector('#searchFieldsDriver [name="date_start"]');
       var endDateInput = document.getElementById('date_end_driver');
-      if (daysInput && startInput && endDateInput) {
-        var startDate = new Date(startInput.value);
-        var days = parseInt(daysInput.value) || 1;
-        startDate.setDate(startDate.getDate() + days - 1);
+      if (daysInput && startInput && endDateInput && startInput.value) {
+        var dateParts = startInput.value.split('-');
+        var startDate = dateParts.length === 3
+          ? new Date(parseInt(dateParts[0], 10), parseInt(dateParts[1], 10) - 1, parseInt(dateParts[2], 10))
+          : new Date(startInput.value);
+        var days = parseInt(daysInput.value, 10) || 1;
+        // Mode 2 (Without Driver, 24h self-drive) uses exclusive end date (night = date_end - date_start)
+        // Mode 1 (With Driver, 12h/day) keeps existing inclusive date calculation
+        var dayOffset = (mode === '2') ? days : (days - 1);
+        startDate.setDate(startDate.getDate() + dayOffset);
         endDateInput.value = startDate.getFullYear() + '-' +
           String(startDate.getMonth() + 1).padStart(2, '0') + '-' +
           String(startDate.getDate()).padStart(2, '0');
@@ -1497,6 +1541,7 @@ $currentModeLabel = $modeLabels[$currentMode] ?? 'With Driver';
     if (window.EXPERIMENTAL_LOCK_LOCATIONS) {
       document.querySelectorAll('.experimental-location-select').forEach(function(sel) {
         function updateCoords() {
+          if (sel.disabled) return;
           var opt = sel.options[sel.selectedIndex];
           if (opt && opt.getAttribute('data-lat') && opt.getAttribute('data-lng')) {
             var targetLat = sel.getAttribute('data-target-lat');
@@ -1507,13 +1552,17 @@ $currentModeLabel = $modeLabels[$currentMode] ?? 'With Driver';
               if (latField) latField.value = opt.getAttribute('data-lat');
               if (lngField) lngField.value = opt.getAttribute('data-lng');
             }
+            if (sel.id === 'pickup_name_input') {
+              var detailField = document.getElementById('pickup_detail_hidden');
+              if (detailField) detailField.value = opt.value;
+            }
             if (typeof showMapPin === 'function') {
               showMapPin(parseFloat(opt.getAttribute('data-lat')), parseFloat(opt.getAttribute('data-lng')), opt.value);
             }
           }
         }
         sel.addEventListener('change', updateCoords);
-        if (sel.value) updateCoords();
+        if (sel.value && !sel.disabled) updateCoords();
       });
     }
 
@@ -1561,4 +1610,15 @@ $currentModeLabel = $modeLabels[$currentMode] ?? 'With Driver';
     </div>
   </div>
 </div>
+
+<?php
+$this->load->view('partials/driver_availability_modal', [
+  'driver_modal_data'               => $driver_unavailable ?? null,
+  'driver_modal_default_car'        => '',
+  'driver_modal_default_start'      => $search_params['date_start'] ?? '',
+  'driver_modal_default_end'        => $search_params['date_end'] ?? '',
+  'driver_modal_default_mode'       => (int) $currentMode,
+  'driver_modal_inline_change_date' => true,
+]);
+?>
 <script src="https://maps.googleapis.com/maps/api/js?key=<?= $google_maps_api_key ?? '' ?>&libraries=places&v=weekly&callback=initCarMaps" async defer onerror="console.warn('[Car Rental] Google Maps script failed to load.')"></script>

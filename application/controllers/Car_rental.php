@@ -9,7 +9,9 @@ class Car_rental extends MY_Controller {
 
   public function index()
   {
-    $data['mode'] = $this->input->get('mode') ?? 1;
+    $rawMode = (int) ($this->input->get('mode') ?? 1);
+    $data['mode'] = in_array($rawMode, [1, 2, 3], true) ? $rawMode : 1;
+    $data['driver_unavailable'] = $this->session->flashdata('driver_unavailable');
     $data['google_maps_api_key'] = $this->config->item('google_maps_api_key');
     $data['js'] = '
     <script>
@@ -24,48 +26,106 @@ class Car_rental extends MY_Controller {
 
   public function search()
   {
-    $mode = $this->input->get('mode') ?? 1;
-    
+    $rawMode = (int) ($this->input->get('mode') ?? 1);
+    $mode = in_array($rawMode, [1, 2, 3], true) ? $rawMode : 1;
+
     $input = $this->input->get();
-    if ($mode == 3) {
+    if (!is_array($input)) {
+      $input = [];
+    }
+    $input['mode'] = $mode;
+
+    if ($mode === 3) {
       if (!empty($input['airport_date_start'])) {
         $input['date_start'] = $input['airport_date_start'];
       }
-      $input['date_end'] = $input['date_start'];
+      $input['date_end'] = $input['date_start'] ?? '';
+    } else {
+      $dateStart = trim((string) ($input['date_start'] ?? ''));
+      $dateEnd = trim((string) ($input['date_end'] ?? ''));
+      $days = max(1, (int) ($input['days'] ?? 1));
+
+      if ($dateStart !== '') {
+        if ($mode === 2) {
+          // Mode 2 (Without Driver, 24h self-drive) uses exclusive end date (night = date_end - date_start >= 1)
+          if ($dateEnd === '' || $dateEnd <= $dateStart) {
+            $dateEnd = date('Y-m-d', strtotime($dateStart . ' +' . $days . ' days'));
+          }
+        } else {
+          // Mode 1 (With Driver, 12h/day) preserves existing inclusive date range behavior
+          if ($dateEnd === '' || $dateEnd < $dateStart) {
+            $dateEnd = date('Y-m-d', strtotime($dateStart . ' +' . ($days - 1) . ' days'));
+          }
+        }
+      }
+
+      $input['date_start'] = $dateStart;
+      $input['date_end'] = $dateEnd;
     }
 
     $params = [
       'mode' => $mode,
-      'date_start' => $input['date_start'],
-      'date_end' => $input['date_end'],
+      'date_start' => $input['date_start'] ?? '',
+      'date_end' => $input['date_end'] ?? '',
       'pickup_lat' => $input['pickup_lat'] ?? '',
       'pickup_long' => $input['pickup_long'] ?? '',
-      'pickup_name' => $input['pickup_name'] ?? '',
-      'pickup_detail' => $input['pickup_detail'] ?? ''
+      'pickup_name' => trim((string) ($input['pickup_name'] ?? '')),
+      'pickup_detail' => trim((string) ($input['pickup_detail'] ?? ''))
     ];
 
-    if ($mode == 3) {
-      $params['from'] = $input['from'] ?? $input['airport_from'] ?? $input['pickup_name'] ?? '';
-      $params['to'] = $input['to'] ?? $input['airport_to'] ?? $input['pickup_detail'] ?? '';
-      if (empty($params['pickup_name'])) $params['pickup_name'] = $params['from'];
-      if (empty($params['pickup_detail'])) $params['pickup_detail'] = $params['to'];
+    if ($mode === 3) {
+      $params['from'] = trim((string) ($input['from'] ?? $input['airport_from'] ?? $input['pickup_name'] ?? ''));
+      $params['to'] = trim((string) ($input['to'] ?? $input['airport_to'] ?? $input['pickup_detail'] ?? ''));
+      if ($params['pickup_name'] === '') $params['pickup_name'] = $params['from'];
+      if ($params['pickup_detail'] === '') $params['pickup_detail'] = $params['to'];
     }
 
-    if (!empty($params['date_start']) && (empty($params['date_end']) || $params['date_end'] < $params['date_start'])) {
-      $days = $this->input->get('days') ?: 1;
-      $params['date_end'] = date('Y-m-d', strtotime($params['date_start'] . ' +' . ($days - 1) . ' days'));
+    // Backend booking_car/get_car expects a non-empty pickup_detail string
+    if ($params['pickup_detail'] === '') {
+      $params['pickup_detail'] = ($params['pickup_name'] !== '') ? $params['pickup_name'] : '-';
     }
 
-    // Store search params in session for subsequent steps
+    // Store normalized search params in session for subsequent steps
     $this->session->set_userdata('car_search_params', $input);
 
     $response = $this->apiclient->get("booking_car/get_car", $params, 60);
-    $data['cars'] = $response->data ?? [];
-    
+
+    if ($this->is_unauthorized_api_response($response)) {
+      $queryString = (string) $this->input->server('QUERY_STRING');
+      $returnUrl = base_url('car_rental/search') . ($queryString !== '' ? '?' . $queryString : '');
+      $this->session->set_userdata('previous_page', $returnUrl);
+      $unauthData['content'] = $this->load->view('unauthorized', [], TRUE);
+      $this->load->view('withoutfoothead', $unauthData);
+      return;
+    }
+
+    $flashDriverUnavailable = $this->session->flashdata('driver_unavailable');
+    $data['driver_unavailable'] = is_array($flashDriverUnavailable) ? $flashDriverUnavailable : null;
+    $data['api_error'] = null;
+
+    if ($this->is_driver_unavailable_response($response)) {
+      log_message('info', 'Car_rental::search driver unavailable (mode=' . $mode . ', ' . $params['date_start'] . '..' . $params['date_end'] . '): ' . json_encode($response));
+      $data['driver_unavailable'] = [
+        'car_name'   => is_array($flashDriverUnavailable) ? (string) ($flashDriverUnavailable['car_name'] ?? '') : '',
+        'date_start' => $params['date_start'] ?? '',
+        'date_end'   => $params['date_end'] ?? '',
+        'mode'       => $mode,
+        'message'    => $this->extract_api_error($response),
+      ];
+      $data['cars'] = [];
+    } elseif ($this->is_failed_api_response($response)) {
+      $errMsg = $this->extract_api_error($response);
+      log_message('error', 'Car_rental::search API error (mode=' . $mode . ', ' . $params['date_start'] . '..' . $params['date_end'] . '): ' . $errMsg);
+      $data['api_error'] = $errMsg;
+      $data['cars'] = [];
+    } else {
+      $data['cars'] = (isset($response->data) && is_array($response->data)) ? $response->data : [];
+    }
+
     $data['search_params'] = $input;
     $data['mode'] = $mode;
     $data['google_maps_api_key'] = $this->config->item('google_maps_api_key');
-    
+
     $data['js'] = '
     <script>
       $("input.date-pick").datepicker({
@@ -73,33 +133,46 @@ class Car_rental extends MY_Controller {
       });
     </script>
     ';
-    
+
     $data['content'] = $this->load->view("search_car", $data, TRUE);
     $this->load->view("template", $data);
   }
 
   public function display_price($id_car)
   {
-    $mode = $this->input->get('mode') ?? 1;
-    $driver = ($mode == 2) ? 0 : 1;
-    $searchParams = $this->session->userdata('car_search_params') ?? $this->input->get();
+    $rawMode = (int) ($this->input->get('mode') ?? 1);
+    $mode = in_array($rawMode, [1, 2, 3], true) ? $rawMode : 1;
+    $driver = ($mode === 2) ? 0 : 1;
 
-    $dateStart = $this->input->get('date_start') ?? $searchParams['date_start'] ?? date('Y-m-d');
-    if ($mode == 3) {
-      $airportDate = $this->input->get('airport_date_start') ?? $searchParams['airport_date_start'] ?? null;
+    $sessionSearch = $this->session->userdata('car_search_params');
+    $getParams = $this->input->get();
+    $searchParams = array_merge(
+      is_array($sessionSearch) ? $sessionSearch : [],
+      is_array($getParams) ? $getParams : []
+    );
+
+    $dateStart = trim((string) ($this->input->get('date_start') ?? ($searchParams['date_start'] ?? date('Y-m-d'))));
+    if ($mode === 3) {
+      $airportDate = $this->input->get('airport_date_start') ?? ($searchParams['airport_date_start'] ?? null);
       if ($airportDate) {
-          $dateStart = $airportDate;
+        $dateStart = trim((string) $airportDate);
       }
     }
 
-    $dateEnd = $this->input->get('date_end') ?? $searchParams['date_end'] ?? '';
-    
-    if ($mode == 3) {
+    $dateEnd = trim((string) ($this->input->get('date_end') ?? ($searchParams['date_end'] ?? '')));
+
+    if ($mode === 3) {
       $dateEnd = $dateStart;
     } else {
-      if (empty($dateEnd) || $dateEnd < $dateStart) {
-        $days = $this->input->get('days') ?? $searchParams['days'] ?? 1;
-        $dateEnd = date('Y-m-d', strtotime($dateStart . ' +' . ($days - 1) . ' days'));
+      $days = max(1, (int) ($this->input->get('days') ?? ($searchParams['days'] ?? 1)));
+      if ($mode === 2) {
+        if ($dateEnd === '' || $dateEnd <= $dateStart) {
+          $dateEnd = date('Y-m-d', strtotime($dateStart . ' +' . $days . ' days'));
+        }
+      } else {
+        if ($dateEnd === '' || $dateEnd < $dateStart) {
+          $dateEnd = date('Y-m-d', strtotime($dateStart . ' +' . ($days - 1) . ' days'));
+        }
       }
     }
 
@@ -111,46 +184,74 @@ class Car_rental extends MY_Controller {
       'driver' => $driver
     ];
 
-    if ($mode == 3) {
-      $params['from'] = $this->input->get('from') ?? $this->input->get('airport_from') ?? $searchParams['from'] ?? $searchParams['pickup_name'] ?? '';
-      $params['to'] = $this->input->get('to') ?? $this->input->get('airport_to') ?? $searchParams['to'] ?? $searchParams['pickup_detail'] ?? '';
+    if ($mode === 3) {
+      $params['from'] = trim((string) ($this->input->get('from') ?? $this->input->get('airport_from') ?? $searchParams['from'] ?? $searchParams['pickup_name'] ?? ''));
+      $params['to'] = trim((string) ($this->input->get('to') ?? $this->input->get('airport_to') ?? $searchParams['to'] ?? $searchParams['pickup_detail'] ?? ''));
       $params['pickup_name'] = $params['from'];
       $params['pickup_detail'] = $params['to'];
     }
 
     // Corrected: Use display_price to get the specific price calculation for a car (backend-calculated)
     $priceResponse = $this->apiclient->get("booking_car/display_price", $params);
+    if ($this->is_unauthorized_api_response($priceResponse)) {
+      $queryString = (string) $this->input->server('QUERY_STRING');
+      $returnUrl = base_url('car_rental/display_price/' . rawurlencode((string) $id_car)) . ($queryString !== '' ? '?' . $queryString : '');
+      $this->session->set_userdata('previous_page', $returnUrl);
+      $unauthData['content'] = $this->load->view('unauthorized', [], TRUE);
+      $this->load->view('withoutfoothead', $unauthData);
+      return;
+    }
+    if ($this->is_driver_unavailable_response($priceResponse)) {
+      $this->handle_display_price_driver_unavailable($priceResponse, $id_car, $mode, $dateStart, $dateEnd, $searchParams);
+      return;
+    }
     $data['price_data'] = $priceResponse->data ?? null;
 
-    // Fetch catalog to get car info (name, etc.)
+    // Fetch catalog to get car info (name, etc.) using normalized params matching search()
     $catalogParams = [
       'mode' => $mode,
       'date_start' => $dateStart,
       'date_end' => $dateEnd,
-      'pickup_lat' => $searchParams['pickup_lat'] ?? 0,
-      'pickup_long' => $searchParams['pickup_long'] ?? 0,
-      'pickup_name' => $searchParams['pickup_name'] ?? '',
-      'pickup_detail' => $searchParams['pickup_detail'] ?? ''
+      'pickup_lat' => $searchParams['pickup_lat'] ?? '',
+      'pickup_long' => $searchParams['pickup_long'] ?? '',
+      'pickup_name' => trim((string) ($searchParams['pickup_name'] ?? '')),
+      'pickup_detail' => trim((string) ($searchParams['pickup_detail'] ?? ''))
     ];
-    if ($mode == 3) {
-      $catalogParams['from'] = $params['from'] ?? ($searchParams['from'] ?? $searchParams['pickup_name'] ?? '');
-      $catalogParams['to'] = $params['to'] ?? ($searchParams['to'] ?? $searchParams['pickup_detail'] ?? '');
-      if (empty($catalogParams['pickup_name'])) $catalogParams['pickup_name'] = $catalogParams['from'];
-      if (empty($catalogParams['pickup_detail'])) $catalogParams['pickup_detail'] = $catalogParams['to'];
+    if ($mode === 3) {
+      $catalogParams['from'] = $params['from'] ?? trim((string) ($searchParams['from'] ?? $searchParams['pickup_name'] ?? ''));
+      $catalogParams['to'] = $params['to'] ?? trim((string) ($searchParams['to'] ?? $searchParams['pickup_detail'] ?? ''));
+      if ($catalogParams['pickup_name'] === '') $catalogParams['pickup_name'] = $catalogParams['from'];
+      if ($catalogParams['pickup_detail'] === '') $catalogParams['pickup_detail'] = $catalogParams['to'];
     }
-    $catalogResponse = $this->apiclient->get("booking_car/get_car", $catalogParams, 60);
-    $cars = $catalogResponse->data ?? [];
-    $data['car_info'] = null;
-    if (is_array($cars)) {
-        foreach ($cars as $car) {
-          if ($car->id == $id_car) {
-            $data['car_info'] = $car;
-            break;
-          }
-        }
+    if ($catalogParams['pickup_detail'] === '') {
+      $catalogParams['pickup_detail'] = ($catalogParams['pickup_name'] !== '') ? $catalogParams['pickup_name'] : '-';
     }
 
-    $data['search_params'] = array_merge(is_array($searchParams) ? $searchParams : [], $this->input->get() ?: []);
+    $catalogResponse = $this->apiclient->get("booking_car/get_car", $catalogParams, 60);
+    if ($this->is_unauthorized_api_response($catalogResponse)) {
+      $queryString = (string) $this->input->server('QUERY_STRING');
+      $returnUrl = base_url('car_rental/display_price/' . rawurlencode((string) $id_car)) . ($queryString !== '' ? '?' . $queryString : '');
+      $this->session->set_userdata('previous_page', $returnUrl);
+      $unauthData['content'] = $this->load->view('unauthorized', [], TRUE);
+      $this->load->view('withoutfoothead', $unauthData);
+      return;
+    }
+    if ($this->is_driver_unavailable_response($catalogResponse)) {
+      $this->handle_display_price_driver_unavailable($catalogResponse, $id_car, $mode, $dateStart, $dateEnd, $searchParams);
+      return;
+    }
+
+    $cars = (isset($catalogResponse->data) && is_array($catalogResponse->data)) ? $catalogResponse->data : [];
+    $data['car_info'] = null;
+    foreach ($cars as $car) {
+      if (is_object($car) && isset($car->id) && (string) $car->id === (string) $id_car) {
+        $data['car_info'] = $car;
+        break;
+      }
+    }
+
+    $data['search_params'] = $searchParams;
+    $data['search_params']['mode'] = $mode;
     $data['search_params']['date_start'] = $dateStart;
     $data['search_params']['date_end'] = $dateEnd;
     $data['id_car'] = $id_car;
@@ -158,6 +259,10 @@ class Car_rental extends MY_Controller {
     $data['driver'] = $driver;
 
     if (!$data['price_data'] || !$data['car_info']) {
+      $errDetail = !$data['price_data']
+        ? $this->extract_api_error($priceResponse)
+        : $this->extract_api_error($catalogResponse);
+      log_message('error', 'Car_rental::display_price failed (id_car=' . $id_car . ', mode=' . $mode . '): ' . $errDetail);
       show_error("Failed to fetch car details or price calculation.");
     }
 
@@ -306,17 +411,8 @@ class Car_rental extends MY_Controller {
       $apiError = 'Car rental booking was not found.';
     }
 
-    $mode = (is_object($booking) && isset($booking->mode)) ? (int) $booking->mode : 1;
-    $dateStart = is_object($booking) ? (string) ($booking->date_start ?? '-') : '-';
-    $dateEnd = is_object($booking) ? (string) ($booking->date_end ?? '-') : '-';
-    $days = 1;
-    if (is_object($booking)) {
-      $days = isset($booking->night) && (int) $booking->night > 0
-        ? (int) $booking->night
-        : (isset($booking->days) && (int) $booking->days > 0
-          ? (int) $booking->days
-          : ($mode === 3 ? 1 : $this->calculate_booking_duration($dateStart, $dateEnd, 1)));
-    }
+    $mode = $this->resolve_car_booking_mode($booking);
+    $days = $this->resolve_car_booking_days($booking, $mode);
 
     $documents = is_object($booking)
       ? $this->extract_booking_documents($booking)
@@ -401,25 +497,27 @@ class Car_rental extends MY_Controller {
     }
 
     $modeLabels = [1 => 'Rent with Driver', 2 => 'Rent without Driver', 3 => 'Airport Transfer'];
-    $mode = isset($matchedCar->mode) ? (int) $matchedCar->mode : 1;
+    $mode = $this->resolve_car_booking_mode($matchedCar);
     $dateStart = (string) ($matchedCar->date_start ?? '-');
     $dateEnd = (string) ($matchedCar->date_end ?? '-');
-    $days = isset($matchedCar->night) && (int) $matchedCar->night > 0
-      ? (int) $matchedCar->night
-      : (isset($matchedCar->days) && (int) $matchedCar->days > 0
-        ? (int) $matchedCar->days
-        : ($mode === 3 ? 1 : $this->calculate_booking_duration($dateStart, $dateEnd, 1)));
+    $days = $this->resolve_car_booking_days($matchedCar, $mode);
+
+    $guestName = trim((string) ($matchedCar->customer_name_guest ?? ''));
+    if ($guestName === '' || $guestName === '-') {
+      $guestName = trim((string) ($matchedCar->customer_name ?? '-'));
+    }
 
     $data['is_pending'] = true;
     $data['pending_booking'] = [
-      'booking_id'    => (string) ($matchedCar->id ?? $matchedCar->id_booking ?? $matchedCar->booking_id ?? $bookingId),
+      'booking_id'    => (string) ($matchedCar->id ?? $matchedCar->booking_id ?? $bookingId),
       'car_name'      => (string) ($matchedCar->car_name ?? ($matchedCar->name ?? 'Car Rental')),
       'mode'          => $mode,
       'mode_label'    => $modeLabels[$mode] ?? 'Rent with Driver',
       'date_start'    => $dateStart,
       'date_end'      => $dateEnd,
+      'time'          => trim((string) ($matchedCar->time ?? '')),
       'days'          => $days,
-      'customer_name' => (string) ($matchedCar->customer_name ?? ($matchedCar->customer_name_guest ?? '-')),
+      'customer_name' => $guestName !== '' ? $guestName : '-',
       'price'         => (float) ($matchedCar->price ?? ($matchedCar->total ?? 0)),
     ];
     $data['payment_error'] = $this->session->flashdata('payment_error');
@@ -464,10 +562,10 @@ class Car_rental extends MY_Controller {
       if (!is_object($item)) {
         continue;
       }
-      $itemId = trim((string) ($item->id ?? $item->id_booking ?? $item->booking_id ?? ''));
+      $itemId = trim((string) ($item->id ?? $item->booking_id ?? ''));
       if ($itemId !== '' && $itemId === $bookingId) {
         return [
-          'booking' => $item,
+          'booking' => $this->enrich_car_booking($item),
           'error'   => null,
         ];
       }
@@ -988,6 +1086,100 @@ class Car_rental extends MY_Controller {
       ->set_header('X-Content-Type-Options: nosniff')
       ->set_header('Cache-Control: private, no-store, max-age=0')
       ->set_output($body);
+  }
+
+  /**
+   * Handle 502 "Driver not available." during car detail / price checks by flashing
+   * driver availability context and redirecting back to the car search page so the
+   * Driver Availability modal is displayed cleanly.
+   *
+   * @param mixed  $response
+   * @param mixed  $idCar
+   * @param int    $mode
+   * @param string $dateStart
+   * @param string $dateEnd
+   * @param array  $searchParams
+   * @return void
+   */
+  private function handle_display_price_driver_unavailable($response, $idCar, int $mode, string $dateStart, string $dateEnd, array $searchParams): void
+  {
+    log_message('info', 'Car_rental::display_price driver unavailable (id_car=' . $idCar . ', mode=' . $mode . '): ' . json_encode($response));
+
+    $carName = '';
+    $previousSelected = $this->session->userdata('car_selected');
+    if (
+      is_array($previousSelected)
+      && isset($previousSelected['id_car'], $previousSelected['car_info'])
+      && (string) $previousSelected['id_car'] === (string) $idCar
+      && is_object($previousSelected['car_info'])
+    ) {
+      $carName = (string) ($previousSelected['car_info']->car_name ?? '');
+    }
+
+    $this->session->set_flashdata('driver_unavailable', [
+      'car_name'   => $carName,
+      'date_start' => $dateStart,
+      'date_end'   => $dateEnd,
+      'mode'       => $mode,
+      'message'    => $this->extract_api_error($response),
+    ]);
+
+    $redirectParams = $searchParams;
+    $redirectParams['mode'] = $mode;
+    $redirectParams['date_start'] = $dateStart;
+    $redirectParams['date_end'] = $dateEnd;
+    if ($mode === 3) {
+      $redirectParams['airport_date_start'] = $dateStart;
+    }
+
+    redirect(base_url('car_rental/search?' . http_build_query($redirectParams)));
+  }
+
+  /**
+   * Determine whether an API response represents HTTP 401 Unauthorized.
+   *
+   * @param mixed $response
+   * @return bool
+   */
+  private function is_unauthorized_api_response($response): bool
+  {
+    if (!is_object($response)) {
+      return false;
+    }
+
+    if (isset($response->http_code) && (int) $response->http_code === 401) {
+      return true;
+    }
+
+    return isset($response->status) && is_numeric($response->status) && (int) $response->status === 401;
+  }
+
+  /**
+   * Determine whether an API response indicates an error or transport failure.
+   *
+   * @param mixed $response
+   * @return bool
+   */
+  private function is_failed_api_response($response): bool
+  {
+    if (!is_object($response)) {
+      return true;
+    }
+
+    if (isset($response->http_code) && (int) $response->http_code >= 400) {
+      return true;
+    }
+
+    if (isset($response->status)) {
+      if ($response->status === false || $response->status === 0 || $response->status === '0') {
+        return true;
+      }
+      if (is_numeric($response->status) && (int) $response->status >= 400) {
+        return true;
+      }
+    }
+
+    return false;
   }
 
   /**

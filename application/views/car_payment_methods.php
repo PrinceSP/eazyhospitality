@@ -27,7 +27,12 @@ if ($isPending) {
   $confirmMessage = 'Do you want to proceed with the payment?';
   $formAction = base_url('car_payment');
   $formMethod = 'GET';
-  $baseTotal = (float) ($price_data->total ?? 0);
+  $rentalPrice = (float) ($price_data->price ?? ($car_info->price ?? 0));
+  $serviceCharge = (float) ($price_data->service_charge ?? 0);
+  $driverPrice = (float) ($price_data->driver_price ?? 0);
+  $baseTotal = isset($price_data->total)
+    ? (float) $price_data->total
+    : ($rentalPrice + $driverPrice + $serviceCharge);
 }
 
 $carBanks = [
@@ -38,37 +43,6 @@ $carBanks = [
   ['code' => 'BSI',     'img' => 'https://raw.githubusercontent.com/PrinceSP/bank-images/89994d75b33f121c3d3ac787a97317e8d0fe6f92/BSI.webp'],
   ['code' => 'CIMB',    'img' => 'https://raw.githubusercontent.com/PrinceSP/bank-images/89994d75b33f121c3d3ac787a97317e8d0fe6f92/CIMB.webp'],
 ];
-
-$driverUnavailable = (!empty($driver_unavailable) && is_array($driver_unavailable))
-  ? $driver_unavailable
-  : null;
-$driverUnavailableCar = trim((string) ($driverUnavailable['car_name'] ?? $carName));
-$driverUnavailableStart = trim((string) ($driverUnavailable['date_start'] ?? ($selected['search_params']['date_start'] ?? '')));
-$driverUnavailableEnd = trim((string) ($driverUnavailable['date_end'] ?? ($selected['search_params']['date_end'] ?? '')));
-$driverUnavailableMode = (int) ($driverUnavailable['mode'] ?? ($selected['mode'] ?? 1));
-
-$driverDateLabel = '';
-if ($driverUnavailableStart !== '') {
-  $startTs = strtotime($driverUnavailableStart);
-  $startFmt = $startTs !== false ? date('d M Y', $startTs) : $driverUnavailableStart;
-  if ($driverUnavailableEnd !== '' && $driverUnavailableEnd !== $driverUnavailableStart && $driverUnavailableMode !== 3) {
-    $endTs = strtotime($driverUnavailableEnd);
-    $endFmt = $endTs !== false ? date('d M Y', $endTs) : $driverUnavailableEnd;
-    $driverDateLabel = $startFmt . ' – ' . $endFmt;
-  } else {
-    $driverDateLabel = $startFmt;
-  }
-}
-
-$driverWaMessage = 'Hello, I would like to book a car with a driver';
-if ($driverUnavailableCar !== '') {
-  $driverWaMessage .= ' (' . $driverUnavailableCar . ')';
-}
-if ($driverDateLabel !== '') {
-  $driverWaMessage .= ' for ' . $driverDateLabel;
-}
-$driverWaMessage .= '.';
-$driverWhatsAppUrl = 'https://api.whatsapp.com/send?phone=+6281139617176&text=' . rawurlencode($driverWaMessage);
 ?>
 
 <?php if (!$isPending): ?>
@@ -356,187 +330,6 @@ $driverWhatsAppUrl = 'https://api.whatsapp.com/send?phone=+6281139617176&text=' 
       outline: 3px solid #0b57d0;
       outline-offset: 2px;
     }
-
-    /* Driver Availability Modal */
-    .driver-modal-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 1055;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      background: rgba(15, 23, 42, 0.72);
-      backdrop-filter: blur(4px);
-    }
-
-    .driver-modal-overlay.is-open {
-      display: flex;
-    }
-
-    .driver-modal-card {
-      position: relative;
-      width: 100%;
-      max-width: 460px;
-      max-height: 92vh;
-      overflow-y: auto;
-      background: #ffffff;
-      border-radius: 16px;
-      padding: 28px 24px 24px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
-      text-align: center;
-    }
-
-    .driver-modal-close {
-      position: absolute;
-      top: 12px;
-      right: 12px;
-      width: 38px;
-      height: 38px;
-      border: 1px solid #e2e8f0;
-      border-radius: 50%;
-      background: #ffffff;
-      color: #475569;
-      font-size: 1.25rem;
-      line-height: 1;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: background-color 0.2s ease, color 0.2s ease;
-    }
-
-    .driver-modal-close:hover {
-      background: #f1f5f9;
-      color: #0f172a;
-    }
-
-    .driver-modal-close:focus-visible,
-    .driver-modal-wa-btn:focus-visible,
-    .driver-modal-secondary-btn:focus-visible {
-      outline: 3px solid #0b57d0;
-      outline-offset: 2px;
-    }
-
-    .driver-modal-badge {
-      width: 56px;
-      height: 56px;
-      border-radius: 50%;
-      background: #fef3c7;
-      color: #b45309;
-      font-size: 1.6rem;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 14px;
-    }
-
-    .driver-modal-title {
-      font-size: 1.35rem;
-      font-weight: 700;
-      color: #1a1a2e;
-      margin: 0 0 12px;
-    }
-
-    .driver-modal-desc {
-      font-size: 0.95rem;
-      line-height: 1.6;
-      color: #4b5563;
-      margin-bottom: 16px;
-    }
-
-    .driver-modal-desc p {
-      margin: 0 0 10px;
-    }
-
-    .driver-modal-desc p:last-child {
-      margin-bottom: 0;
-    }
-
-    .driver-modal-date-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 12px;
-      margin-bottom: 16px;
-      border-radius: 999px;
-      background: #f1f5f9;
-      color: #334155;
-      font-size: 0.85rem;
-      font-weight: 600;
-    }
-
-    .driver-modal-qr-wrap {
-      margin: 0 auto 20px;
-      max-width: 240px;
-    }
-
-    .driver-modal-qr-img {
-      display: block;
-      width: 100%;
-      height: auto;
-      border-radius: 12px;
-    }
-
-    .driver-modal-actions {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .driver-modal-wa-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      width: 100%;
-      min-block-size: 48px;
-      padding: 12px 20px;
-      border-radius: 10px;
-      border: none;
-      background: #15803d;
-      color: #ffffff;
-      font-size: 0.98rem;
-      font-weight: 600;
-      text-decoration: none;
-      transition: background-color 0.2s ease;
-    }
-
-    .driver-modal-wa-btn:hover {
-      background: #166534;
-      color: #ffffff;
-      text-decoration: none;
-    }
-
-    .driver-modal-secondary-row {
-      display: flex;
-      gap: 10px;
-    }
-
-    .driver-modal-secondary-btn {
-      flex: 1;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-block-size: 44px;
-      padding: 10px 14px;
-      border-radius: 10px;
-      border: 1px solid #cbd5e1;
-      background: #ffffff;
-      color: #334155;
-      font-size: 0.9rem;
-      font-weight: 600;
-      text-decoration: none;
-      cursor: pointer;
-      transition: background-color 0.2s ease, border-color 0.2s ease;
-    }
-
-    .driver-modal-secondary-btn:hover {
-      background: #f8fafc;
-      border-color: #94a3b8;
-      color: #0f172a;
-      text-decoration: none;
-    }
   </style>
 
   <div class="container payment-container">
@@ -634,15 +427,27 @@ $driverWhatsAppUrl = 'https://api.whatsapp.com/send?phone=+6281139617176&text=' 
               <span class="badge bg-success">Pending</span>
             </div>
 
+            <?php $pendingMode = (int) ($pending_booking['mode'] ?? 1); ?>
             <div class="pending-summary-meta">
-              <div>
-                <div class="pending-summary-label">Pick-up Date</div>
-                <div class="pending-summary-value"><?= htmlspecialchars($pending_booking['date_start'], ENT_QUOTES, 'UTF-8') ?></div>
-              </div>
-              <div>
-                <div class="pending-summary-label">Drop-off Date</div>
-                <div class="pending-summary-value"><?= htmlspecialchars($pending_booking['date_end'], ENT_QUOTES, 'UTF-8') ?></div>
-              </div>
+              <?php if ($pendingMode === 3): ?>
+                <div>
+                  <div class="pending-summary-label">Transfer Date</div>
+                  <div class="pending-summary-value"><?= htmlspecialchars($pending_booking['date_start'], ENT_QUOTES, 'UTF-8') ?></div>
+                </div>
+                <div>
+                  <div class="pending-summary-label">Pick-up Time</div>
+                  <div class="pending-summary-value"><?= htmlspecialchars(!empty($pending_booking['time']) ? $pending_booking['time'] . ' WITA' : '-', ENT_QUOTES, 'UTF-8') ?></div>
+                </div>
+              <?php else: ?>
+                <div>
+                  <div class="pending-summary-label">Pick-up Date</div>
+                  <div class="pending-summary-value"><?= htmlspecialchars($pending_booking['date_start'], ENT_QUOTES, 'UTF-8') ?></div>
+                </div>
+                <div>
+                  <div class="pending-summary-label">Drop-off Date</div>
+                  <div class="pending-summary-value"><?= htmlspecialchars($pending_booking['date_end'], ENT_QUOTES, 'UTF-8') ?></div>
+                </div>
+              <?php endif; ?>
               <div>
                 <div class="pending-summary-label">Guest Name</div>
                 <div class="pending-summary-value"><?= htmlspecialchars($pending_booking['customer_name'], ENT_QUOTES, 'UTF-8') ?></div>
@@ -657,7 +462,7 @@ $driverWhatsAppUrl = 'https://api.whatsapp.com/send?phone=+6281139617176&text=' 
             <h5 class="mb-3">Price Breakdown</h5>
             <div id="priceList">
               <div class="price-item">
-                <span><?= (int) ($pending_booking['days'] ?? 1) ?> day(s) x 1 unit</span>
+                <span><?= $pendingMode === 3 ? 'One-way transfer x 1 unit' : ((int) ($pending_booking['days'] ?? 1) . ' day(s) x 1 unit') ?></span>
                 <span class="text-nowrap">Rp <?= number_format($baseTotal, 0, ',', '.') ?></span>
               </div>
               <div class="price-item">
@@ -678,12 +483,17 @@ $driverWhatsAppUrl = 'https://api.whatsapp.com/send?phone=+6281139617176&text=' 
             <div id="priceList">
               <div class="price-item">
                 <span><?= $price_data->night ?? 1 ?> day(s) x 1 unit</span>
-                <span class="text-nowrap">Rp <?= number_format($car_info->price ?? 0, 0, ',', '.') ?></span>
+                <span class="text-nowrap">Rp <?= number_format($rentalPrice, 0, ',', '.') ?></span>
               </div>
-              <?php if (isset($price_data->driver_price) && $price_data->driver_price > 0): ?>
+              <?php if (($selected['mode'] ?? 1) == 1 || ($selected['mode'] ?? 1) == 3): ?>
                 <div class="price-item">
                   <span>Driver and Fuel</span>
                   <span>Included</span>
+                </div>
+              <?php elseif ($driverPrice > 0): ?>
+                <div class="price-item">
+                  <span>Driver and Fuel</span>
+                  <span class="text-nowrap">Rp <?= number_format($driverPrice, 0, ',', '.') ?></span>
                 </div>
               <?php endif; ?>
               <div class="price-item">
@@ -692,7 +502,7 @@ $driverWhatsAppUrl = 'https://api.whatsapp.com/send?phone=+6281139617176&text=' 
               </div>
               <div class="price-item">
                 <span>Service Fee</span>
-                <span class="text-nowrap">Rp <?= number_format($price_data->service_charge ?? 0, 0, ',', '.') ?></span>
+                <span class="text-nowrap">Rp <?= number_format($serviceCharge, 0, ',', '.') ?></span>
               </div>
               <div class="price-item">
                 <span>Payment Charge</span>
@@ -700,7 +510,7 @@ $driverWhatsAppUrl = 'https://api.whatsapp.com/send?phone=+6281139617176&text=' 
               </div>
               <div class="price-item price-total">
                 <span style="color: #d63031;">Grand Total</span>
-                <span id="totalPrice" class="text-nowrap" style="color: #d63031;">Rp <?= number_format(($car_info->price ?? 0) + ($price_data->service_charge ?? 0), 0, ',', '.') ?></span>
+                <span id="totalPrice" class="text-nowrap" style="color: #d63031;">Rp <?= number_format($baseTotal, 0, ',', '.') ?></span>
               </div>
             </div>
           <?php endif; ?>
@@ -709,71 +519,16 @@ $driverWhatsAppUrl = 'https://api.whatsapp.com/send?phone=+6281139617176&text=' 
     </div>
   </div>
 
-  <!-- Driver Availability Modal (shown when booking_car/create returns driver = 0) -->
-  <div
-    id="driverAvailabilityModal"
-    class="driver-modal-overlay"
-    role="dialog"
-    aria-modal="true"
-    aria-hidden="true"
-    aria-labelledby="driverAvailabilityTitle"
-    aria-describedby="driverAvailabilityDesc"
-  >
-    <div class="driver-modal-card">
-      <button type="button" class="driver-modal-close" data-driver-modal-close aria-label="Close Driver Availability dialog">
-        &times;
-      </button>
-
-      <div class="driver-modal-badge" aria-hidden="true">
-        <i class="bi bi-exclamation-triangle-fill"></i>
-      </div>
-
-      <h3 id="driverAvailabilityTitle" class="driver-modal-title">Driver Availability</h3>
-
-      <div id="driverAvailabilityDesc" class="driver-modal-desc">
-        <p>Driver bookings are currently unavailable online for your selected date.</p>
-        <p>To book a car with a driver, please contact our admin via WhatsApp by clicking the Contact Admin button or scanning the QR code below.</p>
-      </div>
-
-      <?php if ($driverDateLabel !== ''): ?>
-        <div class="driver-modal-date-pill">
-          <i class="bi bi-calendar-event" aria-hidden="true"></i>
-          <span>Selected date: <?= htmlspecialchars($driverDateLabel, ENT_QUOTES, 'UTF-8') ?></span>
-        </div>
-      <?php endif; ?>
-
-      <div class="driver-modal-qr-wrap">
-        <img
-          src="<?= base_url('rentcar/whatsapp_qr.png') ?>"
-          alt="EAZY RENTAL WhatsApp Business QR Code"
-          class="driver-modal-qr-img"
-          width="472"
-          height="504"
-        >
-      </div>
-
-      <div class="driver-modal-actions">
-        <a
-          id="driverModalContactBtn"
-          href="<?= htmlspecialchars($driverWhatsAppUrl, ENT_QUOTES, 'UTF-8') ?>"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="driver-modal-wa-btn"
-        >
-          <i class="bi bi-whatsapp" aria-hidden="true"></i>
-          <span>Contact Admin</span>
-        </a>
-        <div class="driver-modal-secondary-row">
-          <a href="<?= base_url('car_rental?mode=' . $driverUnavailableMode) ?>" class="driver-modal-secondary-btn">
-            Change Date
-          </a>
-          <button type="button" class="driver-modal-secondary-btn" data-driver-modal-close>
-            Close
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
+  <?php
+  $this->load->view('partials/driver_availability_modal', [
+    'driver_modal_data'               => $driver_unavailable ?? null,
+    'driver_modal_default_car'        => $carName,
+    'driver_modal_default_start'      => $isPending ? ($pending_booking['date_start'] ?? '') : ($selected['search_params']['date_start'] ?? ''),
+    'driver_modal_default_end'        => $isPending ? ($pending_booking['date_end'] ?? '') : ($selected['search_params']['date_end'] ?? ''),
+    'driver_modal_default_mode'       => (int) ($isPending ? ($pending_booking['mode'] ?? 1) : ($selected['mode'] ?? 1)),
+    'driver_modal_inline_change_date' => false,
+  ]);
+  ?>
 
   <script>
     (function() {
@@ -898,54 +653,6 @@ $driverWhatsAppUrl = 'https://api.whatsapp.com/send?phone=+6281139617176&text=' 
           proceedBtn.textContent = defaultSubmitLabel;
         }
       });
-
-      const driverModal = document.getElementById('driverAvailabilityModal');
-      const driverCloseBtns = driverModal
-        ? Array.from(driverModal.querySelectorAll('[data-driver-modal-close]'))
-        : [];
-      const driverContactBtn = document.getElementById('driverModalContactBtn');
-
-      function openDriverAvailabilityModal() {
-        if (!driverModal) return;
-        driverModal.classList.add('is-open');
-        driverModal.setAttribute('aria-hidden', 'false');
-        document.body.style.overflow = 'hidden';
-        if (driverContactBtn) {
-          driverContactBtn.focus();
-        }
-      }
-
-      function closeDriverAvailabilityModal() {
-        if (!driverModal) return;
-        driverModal.classList.remove('is-open');
-        driverModal.setAttribute('aria-hidden', 'true');
-        document.body.style.overflow = '';
-      }
-
-      window.showDriverAvailabilityModal = openDriverAvailabilityModal;
-
-      if (driverModal) {
-        driverCloseBtns.forEach(function(btn) {
-          btn.addEventListener('click', closeDriverAvailabilityModal);
-        });
-
-        driverModal.addEventListener('click', function(e) {
-          if (e.target === driverModal) {
-            closeDriverAvailabilityModal();
-          }
-        });
-
-        document.addEventListener('keydown', function(e) {
-          if (e.key === 'Escape' && driverModal.classList.contains('is-open')) {
-            closeDriverAvailabilityModal();
-          }
-        });
-
-        const shouldShowDriverModal = <?= $driverUnavailable ? 'true' : 'false' ?>;
-        if (shouldShowDriverModal) {
-          openDriverAvailabilityModal();
-        }
-      }
     })();
   </script>
 </main>

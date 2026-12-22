@@ -169,15 +169,26 @@ $search_params = $selected['search_params'];
             </div>
           </div>
 
+          <?php
+          $rentalPrice = (float) ($price_data->price ?? ($car_info->price ?? 0));
+          $basePrice = isset($price_data->base_price)
+            ? (float) $price_data->base_price
+            : (isset($car_info->base_price) ? (float) $car_info->base_price * ($price_data->night ?? 1) : 0);
+          $serviceCharge = (float) ($price_data->service_charge ?? 0);
+          $driverPrice = (float) ($price_data->driver_price ?? 0);
+          $grandTotal = isset($price_data->total)
+            ? (float) $price_data->total
+            : ($rentalPrice + $driverPrice + $serviceCharge);
+          ?>
           <div class="booking-summary-price-section">
             <h5 class="booking-summary-price-title">Detail Price</h5>
             <div class="booking-summary-price-row">
               <span><?= $price_data->night ?? 1 ?> days x 1 unit</span>
               <span>
-                <?php if (isset($car_info->base_price) && $car_info->base_price > ($car_info->price ?? 0) && $this->session->userdata('token') != ""): ?>
-                <span style="text-decoration: line-through; color: #777; font-size: 0.9em; margin-right: 5px;">Rp <?= number_format($car_info->base_price * ($price_data->night ?? 1), 0, ',', '.') ?></span><br>
+                <?php if ($basePrice > $rentalPrice && $this->session->userdata('token') != ""): ?>
+                <span style="text-decoration: line-through; color: #777; font-size: 0.9em; margin-right: 5px;">Rp <?= number_format($basePrice, 0, ',', '.') ?></span><br>
               <?php endif; ?>
-              Rp <?= number_format($car_info->price ?? 0, 0, ',', '.') ?>
+              Rp <?= number_format($rentalPrice, 0, ',', '.') ?>
               </span>
             </div>
           </div>
@@ -189,10 +200,10 @@ $search_params = $selected['search_params'];
                 <span>Driver and Fuel</span>
                 <span>Included</span>
               </div>
-            <?php elseif (isset($price_data->driver_price) && $price_data->driver_price > 0): ?>
+            <?php elseif ($driverPrice > 0): ?>
               <div class="booking-summary-price-row">
                 <span>Driver and Fuel</span>
-                <span>Rp. <?= number_format($price_data->driver_price, 0, ',', '.') ?></span>
+                <span>Rp. <?= number_format($driverPrice, 0, ',', '.') ?></span>
               </div>
             <?php endif; ?>
             <div class="booking-summary-price-row">
@@ -201,13 +212,13 @@ $search_params = $selected['search_params'];
             </div>
             <div class="booking-summary-price-row">
               <span>Service Fee</span>
-              <span>Rp. <?= number_format($price_data->service_charge ?? 0, 0, ',', '.') ?></span>
+              <span>Rp. <?= number_format($serviceCharge, 0, ',', '.') ?></span>
             </div>
           </div>
 
           <div class="booking-summary-total">
             <span>Grand Total</span>
-            <span class="booking-summary-total-price">Rp. <?= number_format($car_info->price+$price_data->service_charge ?? 0, 0, ',', '.') ?></span>
+            <span class="booking-summary-total-price">Rp. <?= number_format($grandTotal, 0, ',', '.') ?></span>
           </div>
         </div>
       </aside>

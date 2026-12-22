@@ -51,10 +51,22 @@ class ApiClient
         $url = $this->build_url($endpoint, $params);
         $response = $this->request('GET', $url);
 
-        if ($response && isset($response->data)) {
+        $isSuccessResponse = is_object($response)
+            && isset($response->data)
+            && (!isset($response->http_code) || (int) $response->http_code < 400)
+            && (!isset($response->status) || (
+                $response->status !== false
+                && $response->status !== 0
+                && $response->status !== '0'
+                && (!is_numeric($response->status) || (int) $response->status < 400)
+            ));
+
+        if ($isSuccessResponse) {
             self::$request_cache[$cache_key] = $response;
 
-            if ($cache_seconds > 0) {
+            // Avoid session-caching empty list responses so transient/empty searches stay fresh
+            $hasCacheableData = !is_array($response->data) || !empty($response->data);
+            if ($cache_seconds > 0 && $hasCacheableData) {
                 $this->CI->session->set_userdata($cache_key, [
                     'time' => time(),
                     'data' => $response
@@ -251,6 +263,17 @@ class ApiClient
                 ? trim($decoded)
                 : 'Unexpected API response' . ($httpCode ? ' (HTTP ' . $httpCode . ')' : '');
             return (object)['status' => 0, 'http_code' => $httpCode, 'message' => $msg];
+        }
+
+        if ($httpCode >= 400) {
+            log_message(
+                'error',
+                'API Client HTTP ' . $httpCode . ' | ' . $method . ' ' . $url
+                . ' | Response: ' . substr(trim((string) $response), 0, 500)
+            );
+            if (is_object($decoded) && !isset($decoded->http_code)) {
+                $decoded->http_code = $httpCode;
+            }
         }
 
         return $decoded;

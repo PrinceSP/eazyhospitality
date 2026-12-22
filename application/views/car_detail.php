@@ -60,9 +60,11 @@ $modeBadgeColor = ($mode == 1) ? '#28a745' : (($mode == 2) ? '#ffc107' : '#17a2b
                         <span style="color:#28a745;font-size:20px;">✓</span> Service Includes
                     </h4>
                     <ul style="list-style: none; padding: 0;">
-                        <li style="padding: 8px 0; display:flex; align-items:center; gap:10px;">
-                            <img src="<?= base_url() ?>rentcar/svgs/fuels.svg" alt="" width="20" height="20" aria-hidden="true"> Fuel Charges
-                        </li>
+                        <?php if ($mode != 2): ?>
+                            <li style="padding: 8px 0; display:flex; align-items:center; gap:10px;">
+                                <img src="<?= base_url() ?>rentcar/svgs/fuels.svg" alt="" width="20" height="20" aria-hidden="true"> Fuel Charges
+                            </li>
+                        <?php endif; ?>
                         <li style="padding: 8px 0; display:flex; align-items:center; gap:10px;">
                             <img src="<?= base_url() ?>rentcar/svgs/car.svg" alt="" width="20" height="20" aria-hidden="true"> Car
                         </li>
@@ -123,6 +125,9 @@ $modeBadgeColor = ($mode == 1) ? '#28a745' : (($mode == 2) ? '#ffc107' : '#17a2b
                                 </li>
                             <?php elseif ($mode == 2): ?>
                                 <li style="padding: 8px 0; display:flex; align-items:center; gap:10px;">
+                                    <img src="<?= base_url() ?>rentcar/svgs/fuels.svg" alt="" width="20" height="20" aria-hidden="true"> Fuel Charges
+                                </li>
+                                <li style="padding: 8px 0; display:flex; align-items:center; gap:10px;">
                                     <img src="<?= base_url() ?>rentcar/svgs/driver.svg" alt="" width="20" height="20" aria-hidden="true"> Driver
                                 </li>
                             <?php endif; ?>
@@ -166,7 +171,6 @@ apply if the fuel level is lower upon return.</li>
                             <ul>
                                 <li>Airport transfer service with driver</li>
                                 <li>One-way transfer only</li>
-                                <li>Additional Pick-up and Drop-off Fee (Outside Zone 0)</li>
                             </ul>
                         <?php endif; ?>
                     </div>
@@ -193,6 +197,17 @@ apply if the fuel level is lower upon return.</li>
             <!-- Right Column: Price & Zone -->
             <aside class="col-lg-4">
                 <!-- Price Detail Box -->
+                <?php
+                $rentalPrice = (float) ($price_data->price ?? ($car_info->price ?? 0));
+                $basePrice = isset($price_data->base_price)
+                    ? (float) $price_data->base_price
+                    : (isset($car_info->base_price) ? (float) $car_info->base_price * ($price_data->night ?? 1) : 0);
+                $serviceCharge = (float) ($price_data->service_charge ?? 0);
+                $driverPrice = (float) ($price_data->driver_price ?? 0);
+                $grandTotal = isset($price_data->total)
+                    ? (float) $price_data->total
+                    : ($rentalPrice + $driverPrice + $serviceCharge);
+                ?>
                 <div class="box_style_1">
                     <h3 class="inner">Price Detail</h3>
                     <table class="table table_summary">
@@ -200,10 +215,10 @@ apply if the fuel level is lower upon return.</li>
                             <tr>
                                 <td><?= $price_data->night ?? 1 ?> day(s) x 1 unit</td>
                                 <td class="text-end">
-                                    <?php if (isset($car_info->base_price) && $car_info->base_price > ($car_info->price ?? 0) && $this->session->userdata('token') != ""): ?>
-                                        <span style="text-decoration: line-through; color: #777; font-size: 0.9em; margin-right: 5px;">Rp <?= number_format($car_info->base_price * ($price_data->night ?? 1), 0, ',', '.') ?></span><br>
+                                    <?php if ($basePrice > $rentalPrice && $this->session->userdata('token') != ""): ?>
+                                        <span style="text-decoration: line-through; color: #777; font-size: 0.9em; margin-right: 5px;">Rp <?= number_format($basePrice, 0, ',', '.') ?></span><br>
                                     <?php endif; ?>
-                                    Rp <?= number_format($car_info->price ?? 0, 0, ',', '.') ?>
+                                    Rp <?= number_format($rentalPrice, 0, ',', '.') ?>
                                 </td>
                             </tr>
                             <?php if ($mode == 1 || $mode == 3): ?>
@@ -211,10 +226,10 @@ apply if the fuel level is lower upon return.</li>
                                     <td>Driver and Fuel</td>
                                     <td class="text-end">Included</td>
                                 </tr>
-                            <?php elseif (isset($price_data->driver_price) && $price_data->driver_price > 0): ?>
+                            <?php elseif ($driverPrice > 0): ?>
                                 <tr>
                                     <td>Driver and Fuel</td>
-                                    <td class="text-end">Rp <?= number_format($price_data->driver_price, 0, ',', '.') ?></td>
+                                    <td class="text-end">Rp <?= number_format($driverPrice, 0, ',', '.') ?></td>
                                 </tr>
                             <?php endif; ?>
                             <tr>
@@ -223,11 +238,11 @@ apply if the fuel level is lower upon return.</li>
                             </tr>
                             <tr>
                                 <td>Service Fee</td>
-                                <td class="text-end">Rp <?= number_format($price_data->service_charge ?? 0, 0, ',', '.') ?></td>
+                                <td class="text-end">Rp <?= number_format($serviceCharge, 0, ',', '.') ?></td>
                             </tr>
                             <tr class="total">
                                 <td><strong style="color: #d63031;">Grand Total</strong></td>
-                                <td class="text-end"><strong style="color: #d63031;">Rp <?= number_format($car_info->price+$price_data->service_charge ?? 0, 0, ',', '.') ?></strong></td>
+                                <td class="text-end"><strong style="color: #d63031;">Rp <?= number_format($grandTotal, 0, ',', '.') ?></strong></td>
                             </tr>
                         </tbody>
                     </table>
