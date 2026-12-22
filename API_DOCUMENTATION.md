@@ -615,45 +615,51 @@ Rental modes are standardized across the car module:
 - **Purpose:** Search available vehicles based on rental mode, dates, and locations.
 - **Called From:** [`Car_rental::search()`](application/controllers/Car_rental.php), [`Car_rental::display_price()`](application/controllers/Car_rental.php)
 - **HTTP Method:** `GET`
-- **Authentication Required:** Optional / Public
-- **Cache TTL:** **60 seconds** in session.
+- **Authentication Required:** Yes (`Authorization: Bearer <token>`; unauthenticated requests return `HTTP 401`, and `Car_rental` renders `unauthorized.php` while preserving `previous_page`)
+- **Cache TTL:** **60 seconds** in session (non-empty successful responses only).
 - **Query Parameters:**
   | Parameter | Type | Required | Description |
   |---|---|---|---|
   | `mode` | integer (1, 2, 3) | Yes | Rental mode (1: With Driver, 2: Self-drive, 3: Airport Transfer) |
   | `date_start` | string (YYYY-MM-DD) | Yes | Rental start date |
-  | `date_end` | string (YYYY-MM-DD) | Yes | Rental end date (forced equal to `date_start` in Mode 3) |
+  | `date_end` | string (YYYY-MM-DD) | Yes | Rental end date (Mode 2 uses exclusive end date `date_start + days` so `night >= 1`; Mode 3 forced equal to `date_start`) |
   | `pickup_lat` | float/string | No | Pickup coordinate latitude |
   | `pickup_long` | float/string | No | Pickup coordinate longitude |
   | `pickup_name` | string | No | Pickup location name |
-  | `pickup_detail` | string | No | Detailed address or landmark |
+  | `pickup_detail` | string | Yes | Detailed address or landmark (falls back to `pickup_name` or `"-"` when empty) |
   | `from` | string | Mode 3 | Airport origin / pickup point |
   | `to` | string | Mode 3 | Drop-off destination point |
 - **Response Structure:**
   ```json
   {
-    "status": "1",
+    "status": true,
     "data": [
       {
-        "id": "8",
-        "car_name": "Toyota Innova Zenix",
-        "seat_capacity": "7",
+        "id": 1,
+        "active": 1,
+        "car_name": "Mitsubishi Xpander Exceed",
+        "car_type": "MPV",
+        "seat_capacity": 5,
         "transmission": "Automatic",
-        "stock_remaining": 3,
-        "car_cc": "2000",
+        "stock": 6,
+        "stock_remaining": 6,
+        "car_cc": "1500",
         "fuel": "Petrol",
-        "year": "2023",
-        "baggage_capacity": "4",
-        "price": 850000,
-        "base_price": 950000,
+        "year": 2024,
+        "baggage_capacity": "3 large suitcase",
+        "price": 320000,
+        "base_price": 400000,
+        "transaction_price": 400000,
+        "discount": 80000,
         "photo": [
-          "https://admin.eazyproperty.co.id/images/car/8/zenix_6.webp",
-          "https://admin.eazyproperty.co.id/images/car/8/zenix_thumb.webp"
+          "https://admin.eazyproperty.co.id/images/car/1/Xpander_6.jpg"
         ]
       }
     ]
   }
   ```
+
+- **Driver Unavailability Handling:** If the backend returns `HTTP 502` (or status `502`) with `'Driver not available.'`, `Car_rental::search()` sets `driver_unavailable` and renders the **Driver Availability** WhatsApp + QR modal (`partials/driver_availability_modal.php`) directly on `search_car.php` instead of displaying a generic error. `Car_rental::display_price()` flashes `driver_unavailable` and redirects back to `/car_rental/search` to display the same modal.
 
 ---
 
@@ -661,29 +667,35 @@ Rental modes are standardized across the car module:
 - **Purpose:** Retrieve authoritative price calculations for a selected vehicle.
 - **Called From:** [`Car_rental::display_price()`](application/controllers/Car_rental.php)
 - **HTTP Method:** `GET`
-- **Authentication Required:** Optional
+- **Authentication Required:** Yes (`Authorization: Bearer <token>`)
 - **Query Parameters:**
   | Parameter | Type | Required | Description |
   |---|---|---|---|
   | `mode` | integer (1, 2, 3) | Yes | Rental mode |
   | `date_start` | string (YYYY-MM-DD) | Yes | Start date |
-  | `date_end` | string (YYYY-MM-DD) | Yes | End date |
+  | `date_end` | string (YYYY-MM-DD) | Yes | End date (Mode 2 requires `date_end > date_start`) |
   | `id_car` | integer | Yes | Selected car ID |
   | `driver` | integer (0 or 1) | Yes | 1 for driver included, 0 for self-drive |
   | `from` / `to` | string | Mode 3 | Origin and destination |
 - **Response Structure:**
   ```json
   {
-    "status": "1",
+    "status": true,
     "data": {
-      "night": 2,
-      "price": 850000,
+      "id": 1,
       "driver_price": 0,
-      "service_charge": 25000,
-      "total": 1725000
+      "transaction_price": 400000,
+      "price": 320000,
+      "base_price": 400000,
+      "discount": 80000,
+      "night": 1,
+      "service_charge": 10000,
+      "total": 330000
     }
   }
   ```
+
+- **Driver Unavailability Handling:** If the backend returns `HTTP 502` (or status `502`) with `'Driver not available.'`, `Car_rental::display_price()` flashes `driver_unavailable` and redirects back to `/car_rental/search` to display the **Driver Availability** WhatsApp + QR modal.
 
 ---
 
@@ -728,7 +740,7 @@ Rental modes are standardized across the car module:
     "message": "Car booking created"
   }
   ```
-- **Driver Unavailability Handling:** If the response contains `"driver": 0` (or `"drive": 0`, top-level or nested inside `data`) for a driver-included booking (or when no booking ID is created), `Car_payment::index()` skips `booking_car/pay`, preserves session state, sets `driver_unavailable` flashdata, and redirects back to `/car_rental/car_payment_methods` to display the **Driver Availability** WhatsApp + QR modal.
+- **Driver Unavailability Handling:** If the backend returns `HTTP 502` (or status `502`) with `'Driver not available.'` (detected via `MY_Controller::is_driver_unavailable_response()`, without relying on a `driver: 0` property), `Car_payment::index()` skips `booking_car/pay`, preserves session state, sets `driver_unavailable` flashdata, and redirects back to `/car_rental/car_payment_methods` to display the **Driver Availability** WhatsApp + QR modal (or returns JSON `{ driver_unavailable: true }` for AJAX requests).
 
 ---
 
@@ -756,30 +768,56 @@ Rental modes are standardized across the car module:
 
 #### `GET booking_car/list`
 - **Purpose:** Fetch historical car rentals and airport transfers for the logged-in customer.
-- **Called From:** [`Mybooking::index()`](application/controllers/Mybooking.php)
+- **Called From:** [`Mybooking::index()`](application/controllers/Mybooking.php), [`Car_rental::booking_details()`](application/controllers/Car_rental.php), [`Car_rental::pending_payment_methods()`](application/controllers/Car_rental.php), [`Car_payment::change_method()`](application/controllers/Car_payment.php)
 - **HTTP Method:** `GET`
 - **Authentication Required:** Yes
 - **Query Parameters:** None
 - **Response Structure:**
   ```json
   {
-    "status": "1",
+    "status": true,
     "data": [
       {
-        "id": "5012",
-        "car_name": "Toyota Innova Zenix",
-        "mode": 1,
-        "date_start": "2026-11-05",
-        "date_end": "2026-11-07",
-        "transaction_status": "SETTLED",
-        "price": 1725000,
-        "car_photo": [
-          "https://admin.eazyproperty.co.id/images/car/8/zenix_6.webp"
-        ]
+        "id": 6,
+        "id_car": 2,
+        "id_driver": 1,
+        "id_booking": 3,
+        "driver_name": "Ahmad",
+        "customer_name": "Customer Test2",
+        "customer_name_guest": "Customer Test2",
+        "email_guest": "yohanna1977@gmail.com",
+        "phone_guest": "6287878730127",
+        "number_day": 1,
+        "date_start": "2026-12-23",
+        "date_end": "2026-12-23",
+        "time": "10:00",
+        "pickup_name": "I Gusti Ngurah Rai International Airport",
+        "pickup_detail": "Eazy Carwash | Flight: GA-402",
+        "dropoff_name": "Eazy Carwash",
+        "dropoff_detail": "-",
+        "notes": "[Flight: GA-402]",
+        "base_price": 150000,
+        "price": 130000,
+        "transaction_price": 150000,
+        "active": 1,
+        "transaction_status": "PENDING",
+        "merchant_ref_no": "C1-23122600006",
+        "payment_page_url": "https://checkout.xendit.co/web/...",
+        "photo": [
+          "https://admin.eazyproperty.co.id/images/car/2/Brio_6.jpg"
+        ],
+        "purchased_on": "1797853131746"
       }
     ]
   }
   ```
+- **Schema Notes:**
+  - `id` is the car booking record ID (`merchant_ref_no` embeds this ID).
+  - `id_booking` carries the rental mode (`1` = With Driver, `2` = Without Driver, `3` = Airport Transfer); `mode` is not returned directly by this endpoint.
+  - `id_driver` is `0` (and `driver_name` is `"-"`) for Mode 2 self-drive bookings, and a positive driver ID for Mode 1 and Mode 3 bookings.
+  - `number_day` is the authoritative rental duration in days.
+  - `car_name` and vehicle specs are omitted by `booking_car/list` (only `id_car` and `photo` are returned); `MY_Controller::enrich_car_bookings()` enriches missing car metadata from the cached `booking_car/get_car` catalog.
+  - `GET booking_car/{id}/detail` is not implemented on the backend (`HTTP 404`); detail pages resolve the booking from `booking_car/list`.
 
 ---
 
