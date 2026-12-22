@@ -28,14 +28,25 @@ defined('BASEPATH') or exit('No direct script access allowed');
 // $config['base_url'] = (isset($_SERVER['HTTPS']) ? 'https' : 'http') 
 //     . '://' . $_SERVER['HTTP_HOST'] . '/eazyhospitality/';
 
-// ✅ Replace with this
-// ngrok terminates SSL and forwards via HTTP, so check X-Forwarded-Proto
-$protocol = !empty($_SERVER['HTTP_X_FORWARDED_PROTO'])
-    ? $_SERVER['HTTP_X_FORWARDED_PROTO']
-    : ((!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http');
+// Resolve base_url from APP_BASE_URL when set, otherwise auto-detect protocol, host, and mount path.
+// Supports reverse proxies / ngrok via X-Forwarded-Proto and root deployments (public_html/) as well as subdirectory dev setups.
+$rawProto = !empty($_SERVER['HTTP_X_FORWARDED_PROTO'])
+    ? strtolower(trim(explode(',', (string) $_SERVER['HTTP_X_FORWARDED_PROTO'])[0]))
+    : ((!empty($_SERVER['HTTPS']) && strtolower((string) $_SERVER['HTTPS']) !== 'off') ? 'https' : 'http');
+$protocol = ($rawProto === 'https') ? 'https' : 'http';
 
-$host = $_SERVER['HTTP_HOST'] ?? 'localhost';
-$config['base_url'] = $_ENV['APP_BASE_URL'] ?? ($protocol . '://' . $host . '/eazyhospitality/');
+$rawHost = (string) ($_SERVER['HTTP_HOST'] ?? $_SERVER['SERVER_NAME'] ?? 'localhost');
+$host = preg_match('/^[a-zA-Z0-9.\-]+(?::\d{1,5})?$/', $rawHost) ? $rawHost : 'localhost';
+
+$scriptDir = str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? ''));
+$basePath = ($scriptDir === '/' || $scriptDir === '.' || $scriptDir === '')
+    ? '/'
+    : rtrim($scriptDir, '/') . '/';
+
+$envBaseUrl = $_ENV['APP_BASE_URL'] ?? $_SERVER['APP_BASE_URL'] ?? getenv('APP_BASE_URL') ?: '';
+$config['base_url'] = ($envBaseUrl !== '' && filter_var($envBaseUrl, FILTER_VALIDATE_URL))
+    ? rtrim($envBaseUrl, '/') . '/'
+    : ($protocol . '://' . $host . $basePath);
 
 /*
 |--------------------------------------------------------------------------

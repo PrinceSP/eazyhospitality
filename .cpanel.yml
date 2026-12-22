@@ -1,10 +1,16 @@
 ---
 deployment:
   tasks:
-    - export DEPLOYPATH=/home/eazyhospitality/public_html/
-    - /bin/cp -f index.php $DEPLOYPATH
-    - /bin/cp -f composer.json $DEPLOYPATH
-    - /bin/cp -Rf application $DEPLOYPATH
-    - /bin/cp -Rf system $DEPLOYPATH
-    - /bin/cp -Rf asset $DEPLOYPATH
-    - /bin/cp -Rf rentcar $DEPLOYPATH
+    - 'export DEPLOYPATH="${HOME:-/home/eazyhospitality}/public_html/"'
+    - 'export COMPOSER_HOME="${HOME:-/home/eazyhospitality}/.composer"'
+    - 'export COMPOSER_MEMORY_LIMIT=-1'
+    - '/bin/mkdir -p "$DEPLOYPATH"'
+    - '/bin/cp -f index.php composer.json composer.lock "$DEPLOYPATH"'
+    - 'if [ ! -f "${DEPLOYPATH}.htaccess" ]; then /bin/cp .htaccess "${DEPLOYPATH}.htaccess"; fi'
+    - 'if command -v rsync >/dev/null 2>&1; then rsync -rlpt --delete --exclude=.DS_Store --include=/cache/index.html --exclude="/cache/*" --include=/logs/index.html --exclude="/logs/*" application/ "${DEPLOYPATH}application/"; else /bin/cp -Rf application "$DEPLOYPATH"; fi'
+    - 'if command -v rsync >/dev/null 2>&1; then rsync -rlpt --delete --exclude=.DS_Store system/ "${DEPLOYPATH}system/"; else /bin/cp -Rf system "$DEPLOYPATH"; fi'
+    - 'if command -v rsync >/dev/null 2>&1; then rsync -rlpt --delete --exclude=.DS_Store asset/ "${DEPLOYPATH}asset/"; else /bin/cp -Rf asset "$DEPLOYPATH"; fi'
+    - 'if command -v rsync >/dev/null 2>&1; then rsync -rlpt --delete --exclude=.DS_Store rentcar/ "${DEPLOYPATH}rentcar/"; else /bin/cp -Rf rentcar "$DEPLOYPATH"; fi'
+    - 'PHP_BIN=""; for p in /opt/cpanel/ea-php82/root/usr/bin/php /opt/cpanel/ea-php81/root/usr/bin/php /opt/cpanel/ea-php83/root/usr/bin/php /opt/cpanel/ea-php80/root/usr/bin/php /opt/cpanel/ea-php74/root/usr/bin/php /opt/cpanel/ea-php84/root/usr/bin/php /opt/alt/php82/usr/bin/php /opt/alt/php81/usr/bin/php /opt/alt/php83/usr/bin/php /opt/alt/php80/usr/bin/php /opt/alt/php74/usr/bin/php /opt/alt/php84/usr/bin/php; do if [ -x "$p" ]; then PHP_BIN="$p"; break; fi; done; if [ -z "$PHP_BIN" ]; then PHP_BIN="$(command -v php || true)"; fi; export PHP_BIN'
+    - 'COMPOSER_BIN=""; for c in /opt/cpanel/composer/bin/composer /usr/local/bin/composer /usr/bin/composer "$HOME/bin/composer" "$HOME/composer.phar"; do if [ -f "$c" ]; then COMPOSER_BIN="$c"; break; fi; done; if [ -z "$COMPOSER_BIN" ]; then COMPOSER_BIN="$(command -v composer || true)"; fi; export COMPOSER_BIN'
+    - 'cd "$DEPLOYPATH" && if [ -n "$COMPOSER_BIN" ] && [ -n "$PHP_BIN" ]; then if head -n 1 "$COMPOSER_BIN" 2>/dev/null | grep -Eq "^#!.*(/sh|/bash|/dash|[[:space:]]sh|[[:space:]]bash)"; then PATH="$(dirname "$PHP_BIN"):$PATH" "$COMPOSER_BIN" install --no-dev --optimize-autoloader --no-interaction; else "$PHP_BIN" "$COMPOSER_BIN" install --no-dev --optimize-autoloader --no-interaction; fi; else echo "ERROR: PHP or Composer not found on server (PHP_BIN=${PHP_BIN:-none}, COMPOSER_BIN=${COMPOSER_BIN:-none})" >&2; exit 1; fi'

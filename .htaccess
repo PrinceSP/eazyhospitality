@@ -1,17 +1,33 @@
+# Disable directory browsing
+Options -Indexes
 
-# BEGIN WordPress
 <IfModule mod_rewrite.c>
 RewriteEngine On
+
+# Block direct HTTP access to dotfiles (.env, .git, .cpanel.yml, etc.) except AutoSSL (.well-known)
+RewriteCond %{REQUEST_URI} !^/\.well-known/
+RewriteRule "(^|/)\." - [F,L]
+
+# Block direct HTTP access to Composer, config, and documentation files in web root
+RewriteRule ^(composer\.(json|lock|phar)|policy\.yml|license\.txt|readme\.rst|.*\.md)$ - [F,L,NC]
+
+# CodeIgniter front controller routing
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteRule ^(.*)$ index.php/$1 [L]
 </IfModule>
 
-# END WordPress
+# Fallback file access blocks if mod_rewrite is unavailable
+<FilesMatch "(^\.|^composer\.(json|lock|phar)$|^policy\.yml$|\.(env|md|rst|yml|yaml|bak|log|sql|ini)$)">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>
 
 # php -- BEGIN cPanel-generated handler, do not edit
-# Set the “ea-php70” package as the default “PHP” programming language.
-#<IfModule mime_module>
-#  AddHandler application/x-httpd-ea-php70 .php .php7 .phtml
-#</IfModule>
+# Manage PHP version via cPanel MultiPHP Manager (PHP 8.0+ / 8.2 recommended).
 # php -- END cPanel-generated handler, do not edit
