@@ -2,12 +2,12 @@
 defined('BASEPATH') or exit('No direct script access allowed');
 
 /**
- * ApiClient Library
+ * Apiclient Library
  *
  * A centralized library to handle all external API communications.
  * Simplifies cURL requests and automates authentication headers.
  */
-class ApiClient
+class Apiclient
 {
     protected $CI;
     protected $api_url;
