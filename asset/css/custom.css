@@ -1,32 +1,38 @@
 .slide-text {
-  padding-top: 300px;
+  padding-top: 416px;
 }
 
 @media (max-width: 900px) {
   .slide-text {
-    padding-top: 160px;
+    padding-top: 240px;
   }
 }
 
+#carousel-home .owl-carousel .owl-item img.royalTulip,
 .royalTulip {
-  display: inline-block !important;
-  position: static !important;
-  margin: 0 auto 16px auto !important;
-  height: 90px !important;
-  width: 90px !important;
-  max-width: 90px !important;
-  max-height: 90px !important;
+  display: block !important;
+  position: absolute !important;
+  top: 39% !important;
+  left: 50% !important;
+  transform: translate(-50%, -50%) !important;
+  margin: 0 !important;
+  height: 165px !important;
+  width: 165px !important;
+  max-width: 165px !important;
+  max-height: 165px !important;
   object-fit: contain !important;
-  transform: none !important;
+  z-index: 3 !important;
 }
 
 @media (max-width: 900px) {
+  #carousel-home .owl-carousel .owl-item img.royalTulip,
   .royalTulip {
-    height: 65px !important;
-    width: 65px !important;
-    max-width: 65px !important;
-    max-height: 65px !important;
-    margin-bottom: 12px !important;
+    top: 38% !important;
+    height: 120px !important;
+    width: 120px !important;
+    max-width: 120px !important;
+    max-height: 120px !important;
+    margin: 0 !important;
   }
 }
 

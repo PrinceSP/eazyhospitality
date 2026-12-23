@@ -32,20 +32,25 @@ class Mybooking extends MY_Controller {
 			$data['room_error'] = 'Unable to connect to the booking service. Please try again later.';
 		}
 
-		// Fetch Anagata Villa booking history
-		try {
-			$villaResponse = $this->apiclient->get("booking_villa/list");
-			if (is_object($villaResponse) && isset($villaResponse->status) && ($villaResponse->status === false || $villaResponse->status === 0 || $villaResponse->status === '0')) {
-				log_message('error', 'Villa booking list API error: ' . $this->extract_api_error($villaResponse));
-				$data['villa_error'] = $this->extract_api_error($villaResponse);
-			} else {
-				$data['villa'] = (is_object($villaResponse) && isset($villaResponse->data) && is_array($villaResponse->data))
-					? $villaResponse->data
-					: [];
+		$villaLocked = $this->is_villa_coming_soon();
+		$data['villa_locked'] = $villaLocked;
+
+		// Fetch Anagata Villa booking history (skipped while Coming Soon)
+		if (!$villaLocked) {
+			try {
+				$villaResponse = $this->apiclient->get("booking_villa/list");
+				if (is_object($villaResponse) && isset($villaResponse->status) && ($villaResponse->status === false || $villaResponse->status === 0 || $villaResponse->status === '0')) {
+					log_message('error', 'Villa booking list API error: ' . $this->extract_api_error($villaResponse));
+					$data['villa_error'] = $this->extract_api_error($villaResponse);
+				} else {
+					$data['villa'] = (is_object($villaResponse) && isset($villaResponse->data) && is_array($villaResponse->data))
+						? $villaResponse->data
+						: [];
+				}
+			} catch (Exception $e) {
+				log_message('error', 'Villa booking list exception: ' . $e->getMessage());
+				$data['villa_error'] = 'Unable to connect to the villa booking service. Please try again later.';
 			}
-		} catch (Exception $e) {
-			log_message('error', 'Villa booking list exception: ' . $e->getMessage());
-			$data['villa_error'] = 'Unable to connect to the villa booking service. Please try again later.';
 		}
 
 		// Fetch car rental booking history
@@ -66,7 +71,8 @@ class Mybooking extends MY_Controller {
 		}
 
 		$requestedTab = (string) $this->input->get('tab');
-		$data['active_tab'] = in_array($requestedTab, ['rooms', 'villa', 'cars'], true) ? $requestedTab : 'rooms';
+		$allowedTabs = $villaLocked ? ['rooms', 'cars'] : ['rooms', 'villa', 'cars'];
+		$data['active_tab'] = in_array($requestedTab, $allowedTabs, true) ? $requestedTab : 'rooms';
 		$data['flash_error'] = $this->session->flashdata('mybooking_error');
 		$data['flash_success'] = $this->session->flashdata('mybooking_success');
 

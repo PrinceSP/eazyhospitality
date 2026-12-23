@@ -59,6 +59,49 @@ class MY_Controller extends CI_Controller
     }
 
     /**
+     * Check whether the Anagata Villa module is currently locked (Coming Soon).
+     *
+     * @return bool
+     */
+    protected function is_villa_coming_soon(): bool
+    {
+        return (bool) $this->config->item('villa_coming_soon');
+    }
+
+    /**
+     * Block access to Villa routes while the Anagata Villa module is marked Coming Soon.
+     * Returns HTTP 503 JSON for AJAX/JSON requests, or redirects to the homepage grid.
+     *
+     * @return void
+     */
+    protected function guard_villa_available(): void
+    {
+        if (!$this->is_villa_coming_soon()) {
+            return;
+        }
+
+        $acceptHeader = (string) $this->input->server('HTTP_ACCEPT');
+        $isJsonRequest = $this->input->is_ajax_request()
+            || strtolower((string) $this->router->fetch_method()) === 'price_preview'
+            || stripos($acceptHeader, 'application/json') !== false;
+
+        if ($isJsonRequest) {
+            $this->output
+                ->set_status_header(503)
+                ->set_content_type('application/json', 'utf-8')
+                ->set_output(json_encode([
+                    'status'  => false,
+                    'message' => 'Anagata Villa booking is coming soon.',
+                ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES))
+                ->_display();
+            exit;
+        }
+
+        redirect(base_url('#hotels'));
+        exit;
+    }
+
+    /**
      * Send a standardized JSON HTTP response.
      *
      * @param mixed $data        Data payload to encode as JSON

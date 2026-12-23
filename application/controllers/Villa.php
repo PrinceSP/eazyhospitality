@@ -27,6 +27,7 @@ class Villa extends MY_Controller
     public function __construct()
     {
         parent::__construct();
+        $this->guard_villa_available();
     }
 
     /**

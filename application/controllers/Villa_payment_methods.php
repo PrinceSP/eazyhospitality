@@ -9,6 +9,12 @@ defined('BASEPATH') or exit('No direct script access allowed');
  */
 class Villa_payment_methods extends MY_Controller
 {
+    public function __construct()
+    {
+        parent::__construct();
+        $this->guard_villa_available();
+    }
+
     /**
      * Step 3: Display Xendit payment methods for a new villa booking.
      */

@@ -4,7 +4,9 @@
       <div style="margin-top: 100px;">
         <?php
         if ($this->session->userdata('token') != "") {
-          $activeTab = (isset($active_tab) && in_array($active_tab, ['rooms', 'villa', 'cars'], true)) ? $active_tab : 'rooms';
+          $villaLocked = !empty($villa_locked) || (bool) $this->config->item('villa_coming_soon');
+          $allowedTabs = $villaLocked ? ['rooms', 'cars'] : ['rooms', 'villa', 'cars'];
+          $activeTab = (isset($active_tab) && in_array($active_tab, $allowedTabs, true)) ? $active_tab : 'rooms';
         ?>
 
         <!-- Section Tabs -->
@@ -163,6 +165,7 @@
           >
             <span aria-hidden="true">🏨</span> Room Bookings
           </button>
+          <?php if (!$villaLocked): ?>
           <button
             id="tab-btn-villa"
             class="history-tab-btn<?= $activeTab === 'villa' ? ' active' : '' ?>"
@@ -175,6 +178,7 @@
           >
             <span aria-hidden="true">🏡</span> Anagata Villa
           </button>
+          <?php endif; ?>
           <button
             id="tab-btn-cars"
             class="history-tab-btn<?= $activeTab === 'cars' ? ' active' : '' ?>"
@@ -288,6 +292,7 @@
           </div>
         </div>
 
+        <?php if (!$villaLocked): ?>
         <!-- Anagata Villa Bookings Section -->
         <div
           id="tab-villa"
@@ -421,6 +426,7 @@
             </div>
           </div>
         </div>
+        <?php endif; ?>
 
         <!-- Car Rentals Section -->
         <div

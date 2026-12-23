@@ -1,5 +1,6 @@
  <?php
   $api_img = $this->config->item('api_img');
+  $villaLocked = (bool) $this->config->item('villa_coming_soon');
   $villaCover = (isset($villa_project) && is_object($villa_project) && !empty($villa_project->cover_web[0]))
     ? (string) $villa_project->cover_web[0]
     : $api_img . 'Villa_1.jpg';
@@ -24,12 +25,17 @@
 
  <div id="carousel-home">
    <div class="owl-carousel owl-theme">
+     <div class="owl-slide cover" style="background-image:url(<?= base_url('asset/img/Banner_Eazy_Rental.webp') ?>);">
+       <div class="opacity-mask d-flex align-items-center" data-opacity-mask="rgba(0, 0, 0, 0.25)">
+       </div>
+     </div>
      <div class="owl-slide cover" style="background-image:url(<?= htmlspecialchars($villaCover, ENT_QUOTES, 'UTF-8') ?>);">
        <div class="opacity-mask d-flex align-items-center" data-opacity-mask="rgba(0, 0, 0, 0.45)">
          <div class="container">
            <div class="row justify-content-center justify-content-md-start">
              <div class="col-lg-12 static">
                <div class="slide-text text-center white">
+                 <img class="royalTulip" src="<?= base_url('asset/img/Anagata-Villa-Logo-Putih.webp') ?>" alt="Anagata Villa" loading="lazy" decoding="async" height="165" width="165" />
                  <h2 class="titleMainhehe owl-slide-animated owl-slide-title">Anagata Villa Tanah Lot Bali</h2>
                </div>
              </div>
@@ -37,49 +43,49 @@
          </div>
        </div>
      </div>
-      <div class="owl-slide cover" style="background-image:url(<?= $api_img ?>Cover5.jpg )">
-        <div class="opacity-mask d-flex align-items-center" data-opacity-mask="rgba(0, 0, 0, 0.5)">
-          <div class="container">
-            <div class="row justify-content-center justify-content-md-start">
-              <div class="col-lg-12 static">
-                <div class="slide-text text-center white">
-                  <img class="royalTulip" src="<?= $api_img ?>Icon5.png" alt="Anagata Tanjung Benoa Bali" loading="lazy" decoding="async" style="display: inline-block; height: 90px; width: 90px; max-height: 90px; max-width: 90px; object-fit: contain; margin: 0 auto 16px auto;" height="90" width="90" />
-                  <h2 class="titleMainhehe owl-slide-animated owl-slide-title">Anagata Tanjung Benoa Bali</h2>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="owl-slide cover" style="background-image:url(<?= $api_img ?>Cover4.jpg )">
-        <div class="opacity-mask d-flex align-items-center" data-opacity-mask="rgba(0, 0, 0, 0.5)">
-          <div class="container">
-            <div class="row justify-content-center justify-content-md-start">
-              <div class="col-lg-12 static">
-                <div class="slide-text text-center white">
-                  <img class="royalTulip" src="<?= $api_img ?>Icon4.png" alt="Royal Tulip Springhill Jimbaran Bali" loading="lazy" decoding="async" style="display: inline-block; height: 90px; width: 90px; max-height: 90px; max-width: 90px; object-fit: contain; margin: 0 auto 16px auto;" height="90" width="90" />
-                  <h2 class="titleMainhehe owl-slide-animated owl-slide-title">Royal Tulip Springhill Jimbaran Bali</h2>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="owl-slide cover" style="background-image:url(<?= $api_img ?>Cover7.jpg )">
-        <div class="opacity-mask d-flex align-items-center" data-opacity-mask="rgba(0, 0, 0, 0.5)">
-          <div class="container">
-            <div class="row justify-content-center justify-content-md-start">
-              <div class="col-lg-12 static">
-                <div class="slide-text text-center white">
-                  <img class="royalTulip" src="<?= $api_img ?>Icon7.png" alt="Anagata Canggu Bali" loading="lazy" decoding="async" style="display: inline-block; height: 90px; width: 90px; max-height: 90px; max-width: 90px; object-fit: contain; margin: 0 auto 16px auto;" height="90" width="90" />
-                  <h2 class="titleMainhehe owl-slide-animated owl-slide-title">Anagata Canggu Bali</h2>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+     <div class="owl-slide cover" style="background-image:url(<?= $api_img ?>Cover5.jpg )">
+       <div class="opacity-mask d-flex align-items-center" data-opacity-mask="rgba(0, 0, 0, 0.5)">
+         <div class="container">
+           <div class="row justify-content-center justify-content-md-start">
+             <div class="col-lg-12 static">
+               <div class="slide-text text-center white">
+                 <img class="royalTulip" src="<?= $api_img ?>Icon5.png" alt="Anagata Tanjung Benoa Bali" loading="lazy" decoding="async" height="165" width="165" />
+                 <h2 class="titleMainhehe owl-slide-animated owl-slide-title">Anagata Tanjung Benoa Bali</h2>
+               </div>
+             </div>
+           </div>
+         </div>
+       </div>
+     </div>
+     <div class="owl-slide cover" style="background-image:url(<?= $api_img ?>Cover4.jpg )">
+       <div class="opacity-mask d-flex align-items-center" data-opacity-mask="rgba(0, 0, 0, 0.5)">
+         <div class="container">
+           <div class="row justify-content-center justify-content-md-start">
+             <div class="col-lg-12 static">
+               <div class="slide-text text-center white">
+                 <img class="royalTulip" src="<?= $api_img ?>Icon4.png" alt="Royal Tulip Springhill Jimbaran Bali" loading="lazy" decoding="async" height="165" width="165" />
+                 <h2 class="titleMainhehe owl-slide-animated owl-slide-title">Royal Tulip Springhill Jimbaran Bali</h2>
+               </div>
+             </div>
+           </div>
+         </div>
+       </div>
+     </div>
+     <div class="owl-slide cover" style="background-image:url(<?= $api_img ?>Cover7.jpg )">
+       <div class="opacity-mask d-flex align-items-center" data-opacity-mask="rgba(0, 0, 0, 0.5)">
+         <div class="container">
+           <div class="row justify-content-center justify-content-md-start">
+             <div class="col-lg-12 static">
+               <div class="slide-text text-center white">
+                 <img class="royalTulip" src="<?= $api_img ?>Icon7.png" alt="Anagata Canggu Bali" loading="lazy" decoding="async" height="165" width="165" />
+                 <h2 class="titleMainhehe owl-slide-animated owl-slide-title">Anagata Canggu Bali</h2>
+               </div>
+             </div>
+           </div>
+         </div>
+       </div>
+     </div>
+   </div>
    <main>
      <div id="hotels" class="container margin_60">
        <div class="main_title">
@@ -140,7 +146,7 @@
               ?>
            </div>
 
-           <!-- Row 2: Car Rental, Anagata Villa, and Stego (Coming Soon) -->
+           <!-- Row 2: Car Rental, Anagata Villa (Coming Soon), and Stego (Coming Soon) -->
            <div class="row small-gutters home-entry-row-secondary">
              <div class="col-sm-4">
                <a class="home-entry-card home-entry-card-car" href="<?= base_url('car_rental') ?>" aria-label="Car Rental — Explore Bali">
@@ -158,18 +164,34 @@
              </div>
 
              <div id="anagata-villa" class="col-sm-4">
-               <a class="home-entry-card" href="<?= base_url('villa') ?>" aria-label="Anagata Villa Tanah Lot Bali">
-                 <img src="<?= htmlspecialchars($villaCardPhoto, ENT_QUOTES, 'UTF-8') ?>" alt="Anagata Villa Tanah Lot Bali" class="img-fluid entry-card-bg" loading="lazy" decoding="async">
-                 <?php if ($villaIcon !== ''): ?>
-                   <div class="entry-card-logo">
-                     <img class="entry-card-logo-villa" src="<?= htmlspecialchars($villaIcon, ENT_QUOTES, 'UTF-8') ?>" alt="" loading="lazy" decoding="async" />
+               <?php if ($villaLocked): ?>
+                 <div class="home-entry-card entry-card-locked" role="region" aria-label="Anagata Villa Tanah Lot Bali — Coming Soon, not yet available" aria-disabled="true">
+                   <img src="<?= htmlspecialchars($villaCardPhoto, ENT_QUOTES, 'UTF-8') ?>" alt="Anagata Villa Tanah Lot Bali upcoming project preview" class="img-fluid entry-card-bg entry-card-bg-blurred" loading="lazy" decoding="async">
+                   <div class="entry-card-locked-veil" aria-hidden="true"></div>
+                   <div class="entry-card-locked-center" aria-hidden="true">
+                     <span class="entry-card-locked-badge">
+                       <i class="bi bi-lock-fill"></i> Coming Soon
+                     </span>
                    </div>
-                 <?php endif; ?>
-                 <div class="wrapper">
-                   <h2>Anagata Villa</h2>
-                   <h2 style="margin-bottom:10px;">Tanah Lot Bali</h2>
+                   <div class="wrapper">
+                     <h2>Anagata Villa</h2>
+                     <h2 style="margin-bottom:10px;">Tanah Lot Bali</h2>
+                   </div>
                  </div>
-               </a>
+               <?php else: ?>
+                 <a class="home-entry-card" href="<?= base_url('villa') ?>" aria-label="Anagata Villa Tanah Lot Bali">
+                   <img src="<?= htmlspecialchars($villaCardPhoto, ENT_QUOTES, 'UTF-8') ?>" alt="Anagata Villa Tanah Lot Bali" class="img-fluid entry-card-bg" loading="lazy" decoding="async">
+                   <?php if ($villaIcon !== ''): ?>
+                     <div class="entry-card-logo">
+                       <img class="entry-card-logo-villa" src="<?= htmlspecialchars($villaIcon, ENT_QUOTES, 'UTF-8') ?>" alt="" loading="lazy" decoding="async" />
+                     </div>
+                   <?php endif; ?>
+                   <div class="wrapper">
+                     <h2>Anagata Villa</h2>
+                     <h2 style="margin-bottom:10px;">Tanah Lot Bali</h2>
+                   </div>
+                 </a>
+               <?php endif; ?>
              </div>
 
              <div class="col-sm-4">
@@ -195,12 +217,13 @@
      <div id="bali" class="white_bg">
        <div class="container margin_60">
          <div class="main_title">
-           <h2>Bali <span>The World's</span> Paradise</h2>
-           <p>Explore our specially designed offers to enrich your stay and make lasting memories.</p>
+           <h2>Discover <span>More</span> with Us</h2>
+           <p>Explore exciting highlights, special features, and inspiring experiences from our
+             destinations in Bali.</p>
          </div>
 
          <button class="banner_2" type="button" name="button">
-           <div class="wrapper d-flex align-items-center opacity-mask" data-opacity-mask="rgba(0, 0, 0, 0.3)" style="background-image: url('<?= base_url('asset/img/coverArticle.webp') ?>');background-position:center;background-size:cover;">
+           <div class="wrapper d-flex align-items-center opacity-mask" data-opacity-mask="rgba(0, 0, 0, 0.3)" style="background-image: url('<?= base_url('asset/img/banner-bawah-resto.webp') ?>');background-position:center;background-size:cover;">
            </div>
          </button>
        </div>
@@ -346,4 +369,4 @@
        </div>
      </div>
    </div>
-  </div>
+ </div>

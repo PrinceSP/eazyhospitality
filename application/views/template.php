@@ -80,10 +80,13 @@
     <label class='menu-button-container' for="menu-toggle">
       <div class='menu-button'></div>
     </label>
+    <?php $villaLocked = (bool) $this->config->item('villa_coming_soon'); ?>
     <ul class="menu">
       <?php if ($this->session->userdata('token') != ""): ?>
         <li class="submenu"><a class="nav-link" href="<?= base_url() ?>">Home</a></li>
-        <li class="submenu"><a class="nav-link" href="<?= base_url('villa') ?>">Anagata Villa</a></li>
+        <?php if (!$villaLocked): ?>
+          <li class="submenu"><a class="nav-link" href="<?= base_url('villa') ?>">Anagata Villa</a></li>
+        <?php endif; ?>
         <li class="submenu"><a class="nav-link" href="<?= base_url('car_rental') ?>">Car Rental</a></li>
         <li class="submenu"><a class="nav-link" href="<?= base_url('myproperty') ?>">My Property</a></li>
         <li class="submenu"><a class="nav-link" href="<?= base_url('profile') ?>">Profile</a></li>
@@ -91,7 +94,9 @@
         <li class="submenu"><a class="nav-link nav-auth-btn <?= $isTransparentHero ? 'btn btn-outline-light' : 'btn btn-outline-primary' ?> rounded-pill" href="<?= base_url("login/logout") ?>">Sign Out</a></li>
       <?php else: ?>
         <li class="submenu"><a class="nav-link" href="<?= base_url() ?>">Home</a></li>
-        <li class="submenu"><a class="nav-link" href="<?= base_url('villa') ?>">Anagata Villa</a></li>
+        <?php if (!$villaLocked): ?>
+          <li class="submenu"><a class="nav-link" href="<?= base_url('villa') ?>">Anagata Villa</a></li>
+        <?php endif; ?>
         <li class="submenu"><a class="nav-link" href="<?= base_url('car_rental') ?>">Car Rental</a></li>
         <li class="submenu"><a class="nav-link nav-auth-btn <?= $isTransparentHero ? 'btn btn-outline-light' : 'btn btn-primary text-white' ?> rounded-pill" href="<?= base_url('login') ?>">Login</a></li>
       <?php endif; ?>
@@ -144,7 +149,9 @@
             <h3>DISCOVER</h3>
             <ul>
               <li><a href="<?= base_url('#hotels') ?>">Our Hotels</a></li>
-              <li><a href="<?= base_url('villa') ?>">Anagata Villa</a></li>
+              <?php if (!$villaLocked): ?>
+                <li><a href="<?= base_url('villa') ?>">Anagata Villa</a></li>
+              <?php endif; ?>
               <li><a href="<?= base_url('#bali') ?>">Bali</a></li>
               <li><a href="<?= base_url('#eazy') ?>">Video Gallery</a></li>
               <li><a href="https://www.youtube.com/@indonesiajamansekarang" target="blank">Testimonies</a></li>

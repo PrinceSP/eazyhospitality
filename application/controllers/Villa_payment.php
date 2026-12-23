@@ -19,6 +19,12 @@ class Villa_payment extends MY_Controller
         'BCA', 'BRI', 'BNI', 'MANDIRI', 'PERMATA', 'BSI', 'CIMB', 'BJB', 'SAMPOERNA', 'BNC', 'QRIS', 'CC',
     ];
 
+    public function __construct()
+    {
+        parent::__construct();
+        $this->guard_villa_available();
+    }
+
     /**
      * Create Anagata Villa booking and initiate Xendit payment.
      */

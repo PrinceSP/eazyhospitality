@@ -18,7 +18,7 @@ class Cek extends MY_Controller
 		
 		$projectid = $this->uri->segment('3');
 		if ((string) $projectid === '8') {
-			redirect(base_url('villa'));
+			redirect($this->is_villa_coming_soon() ? base_url('#hotels') : base_url('villa'));
 			return;
 		}
 		$project_data = "";
@@ -33,7 +33,7 @@ class Cek extends MY_Controller
 			return;
 		}
 		if (stripos((string) ($project_data->name ?? ''), 'villa') !== false) {
-			redirect(base_url('villa'));
+			redirect($this->is_villa_coming_soon() ? base_url('#hotels') : base_url('villa'));
 			return;
 		}
 

@@ -10,3 +10,7 @@ $config['google_maps_api_key'] = $_ENV['GOOGLE_MAPS_API_KEY'] ?? getenv('GOOGLE_
 $config['encryption_secret_key'] = $_ENV['ENCRYPTION_SECRET_KEY'] ?? getenv('ENCRYPTION_SECRET_KEY') ?: "ini rahasia aku kunci";
 $config['encryption_secret_iv'] = $_ENV['ENCRYPTION_SECRET_IV'] ?? getenv('ENCRYPTION_SECRET_IV') ?: "dan ini rahasia aku iv";
 
+// Feature Flags
+// Set to false once the Anagata Villa booking API is fully ready
+$config['villa_coming_soon'] = true;
+
